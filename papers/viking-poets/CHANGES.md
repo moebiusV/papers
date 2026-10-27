@@ -1,3 +1,55 @@
+# 2026-10-27 — The psychology follows the engineering (rev 17)
+
+One paragraph and four footnotes added to the Interlude on Beauty, after the paragraph
+that closes the grammar history, so that the engineering story (generation lost,
+description won) now has its psychological counterpart: the claim about the mind inside
+the generative program has taken damage in 2026, in specific places and by specific
+amounts.
+
+## Interlude: what the 2026 studies do and do not say
+
+- **Cornell (Christiansen and Nielsen, *Nature Human Behaviour*, 21 January).** Linear
+  chunks of word classes, many of them non-constituents, are primed like stored units.
+  The text says the trees now have company, not that they are gone. The footnote quotes
+  the authors' own hedges ("cannot capture *all*," "*might* even be possible") against the
+  viral "Chomsky was wrong."
+- **FAU and Heidelberg (Krauss, Schilling et al., *NeuroImage*).** Prediction is
+  measurable, before and after word onset, in step with a language model's
+  probabilities. The footnote carries Schilling's own limit: similar results do not
+  automatically mean the same mechanism.
+- **Zou, Poeppel and Ding (*Nature Neuroscience*).** Brain surprisal tracks an LLM's
+  inside a phrase and weakens across a major boundary. This is the actual source of the
+  "structural predictor" idea, and the paragraph credits it to a listener predicting
+  within a structure.
+- **Goldstein et al. (*Nature Communications*, 2025).** The model is not flat in the
+  sense the popular contrast implies: its layers line up in time with cortical stages.
+  Cited with the Google Research overview's own statement of what still differs.
+
+## Mozeson
+
+Mozeson is named once, as a classical linguist working with stored, reusable pieces, and
+Edenics once, as that comparison method fitting how a brain stores and matches patterns.
+This is a deliberate, limited step back from rev 16's "What was left out": it claims a fit
+of method to mind and endorses no conclusions, and the footnote says so. The verdict on
+Chomsky stays out for the reasons rev 16 gave.
+
+## What was left out, and why
+
+- **"The mental map of the whole conversation."** No source consulted shows it. It came
+  from an AI-generated summary that merged several studies, and it is not in the text.
+- **Social media and video posts as citations.** Followed for the misreadings they spread,
+  not cited. The Hacker News thread was read for the arguments (hierarchical structure
+  dependence against probabilistic processing, and the equivocation over the word
+  "grammar") and is not cited.
+- **Antonello (*eLife*, 2026)** on whether apparent prediction reflects the statistical
+  structure of language: seen only as a snippet, so not used.
+
+## Build
+
+Markdown only. Run `make`.
+
+---
+
 # 2026-10-04 — Generation lost, description won (rev 16)
 
 Material carried over from the HBNF history, which traces seventy years of formal
