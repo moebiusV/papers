@@ -1,3 +1,61 @@
+# 2026-11-25 — The loop and the daydream (rev 18)
+
+Three small additions prompted by Zhipu's GLM-5.4 post (23 November 2026) and the Hacker
+News thread around it. The thread was read for its arguments and the post it links was read
+in full; the post is the source cited, and the commenters are not cited. The new material
+confirms what Chapters 3 and 7 already said and closes a gap in Chapter 3 and Appendix 2,
+which both leaned on the model's "fixed internal depth."
+
+## Chapter 3: the strip and the daydream
+
+One paragraph after the flight-strip passage, with two footnotes.
+
+- **The loop transformer.** A block of layers run more than once makes depth something
+  builders can add. The depth that ran out is no longer a fixed constant. The vendor's own
+  figure (chains of thought ten to fourteen per cent shorter in a controlled comparison at
+  thirty billion parameters) is quoted with its limits.
+- **The trade.** Reasoning moves from the page into the loop. A written step can be read by
+  someone else, and a second pass through the same layers cannot. That is the strip traded
+  for the daydream, in the chapter's own terms.
+- **Daydreaming (the author's addition).** People made the same trade: working memory is
+  bounded, and a mind with nothing to write on drifts into private iteration. A fixed bound
+  keeps it short. Do models daydream? Once the loop is unbounded, yes. This is stated in the
+  author's voice as a proposal, and both footnotes say the vendor and the paper do not make
+  it. Killingsworth and Gilbert (*Science*, 2010) are cited only for the fact that
+  mind-wandering is common and measurable.
+
+## Appendix 2, Layer 3
+
+A qualification to "the model's fixed internal depth" and a sharper design rule: extend the
+depth if you like, but keep the intermediate state where the verification layer can read it.
+
+## Chapter 7, Narcissus
+
+The vendor's admission that its model "tends to get caught in overly long 'marathon thinking'
+loops," set beside its claim that the same reflection improves accuracy, as a present-day
+case of a loop with no outside reference. Those loops are on the page, so the failure
+named is that nothing outside them says stop, which is the book's reading and not the
+vendor's.
+
+## What was left out, and why
+
+- **The thread's commenters.** The 100,000-token "plan, verify, re-plan, re-verify" report,
+  the reading of "generalized coding" as code used as long-term memory, and the monitoring
+  concern attributed to a leak about another lab are anecdotes or one commenter's
+  interpretation. They agree with the book, which is the reason to be careful with them.
+- **A claim that marathon thinking is the unbounded daydream.** Those loops are visible
+  tokens, not hidden-state iteration, and Chapter 7 says only that the failure is shared.
+- **The editorial review's findings.** A full review of the book was run alongside this
+  change and is being taken up separately. None of it is applied here.
+
+## Build
+
+Markdown only. Footnotes use named labels (`[^loop]`, `[^wander]`, `[^looped]`,
+`[^marathon]`), so no existing footnote label or hand-written "note N" reference changes.
+Run `make`.
+
+---
+
 # 2026-10-27 — The psychology follows the engineering (rev 17)
 
 One paragraph and four footnotes added to the Interlude on Beauty, after the paragraph
