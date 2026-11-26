@@ -13,5 +13,8 @@ c:id00105  The Room That Remembers
 c:id00106  The Adversarial Problem
 c:id00107  What the Meditators Knew
 d:id00190  Conclusion: The Incorruptible Manuscript
-a:id00201  The Recovered Word
-a:id00202  Building the Stack in Silicon
+c:label:Appendix|App
+c:number:letter
+c:count:1
+c:id00201  The Recovered Word
+c:id00202  Building the Stack in Silicon
