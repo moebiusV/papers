@@ -30,6 +30,9 @@ a time. If *Gödel, Escher, Bach* and *Hackers & Painters* are on your shelf, yo
 have felt this convergence coming. The question the book leaves you turning
 over: what can the information technologies of the ancient world teach modern AI?
 
+Since it was released almost a year ago, new research papers have been confirming
+the insights and theories in this book. The Viking Poets knew.
+
 ---
 
 ## Shorter alternate

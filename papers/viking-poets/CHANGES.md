@@ -1,3 +1,62 @@
+# 2026-11-27 — The victory lap (rev 19)
+
+A new Appendix C, "The Victory Lap: Predictions Confirmed," with four of our best calls, each a
+section (§C.1 to §C.4) written in the house voice: remember when we said that, and now someone
+else says nearly the same thing. It was prompted by "Plato's Key" (Hazy Research, Stanford,
+25 November 2026) and the X thread announcing it. The post, its linked article and the
+papers its first reply cites were read; the article is the source cited for its figures. The
+thread's one visible reply is cited, with who wrote it. The full pass over every confirmation in
+the history is left for volume 2.
+
+## Appendix C
+
+- **§C.1 Three people, one notebook.** Karpathy (2 April 2026), MemPalace (6 April) and
+  OpenClaw (early 2026) arrive at the notebook layer of Chapter 2 and Appendix B.
+- **§C.2 The room that was there all along.** The Anthropic global-workspace paper (6 July 2026):
+  the workspace of Chapters 3 and 7, grown by the machine on its own.
+- **§C.3 The critic is the ceiling.** The Red Queen Gödel Machine (Cambridge, July 2026): the
+  Chapter 6 claim that verification, not generation, is the binding constraint, measured.
+- **§C.4 The key and the lock.** "Plato's Key": the retrieval key of Chapter 5, with dark memories,
+  the convergence of the Introduction, Mozeson's method, and Neuralese.
+
+## Pointers from the chapters
+
+One parenthetical sentence each in Chapter 2 (after the map-and-territory paragraph), Chapter 5 (after
+"The melody is a retrieval key") and the Interlude on Beauty (after the Mozeson sentence), ending
+"see Appendix C, §C.4."
+
+## Mozeson
+
+The Interlude's sentence that the Mozeson passage "is a claim about how the method fits the mind, and
+not about where the method ends up," and the closing clause of note `[^cornell]` ("and does not
+endorse his conclusions"), are removed. The author's decision of 2026-11-27: the correspondences are
+real and Mozeson was onto something. This supersedes the cautious wording of revs 16 and 17.
+
+## Jacket copy
+
+A new last paragraph in the Primary blurb: "Since it was released almost a year ago, new research
+papers have been confirming the insights and theories in this book. The Viking Poets knew."
+
+## What was left out, and why
+
+- **Other confirmations** (van der Giessen, Ataraxos, the 2026 grammar and prediction studies, Laya,
+  GLM-5.4, Sawyer): listed in one line each at the end of Appendix C as a teaser, to be discussed in
+  volume 2; they are already in their chapters.
+- **No outside citation for "Neuralese is real, and it is Mozeson's technique again."** It is the
+  author's own reading and observation, stated plainly in §C.4 with its examples (Scandza from
+  *shakan* and *yatsa*, Berig from *gever*, Sakya and Ikṣvāku against Yitzchak), and the author is the
+  source. The Bantu line is his statement and has no example yet.
+
+## Build
+
+buildabook 0~git20261127.7393f3e (static build, 256 MiB stack), installed into `$HOME/.local`; the
+previous binary is kept beside it with the suffix `.old-2026-11-27`. The unchanged book rendered
+byte for byte the same under both. `book.header.typ` and `book.html.typ` now pass `pgan` and `pageof`
+to cmarker, which the section anchors need. The `Makefile` runs `buildabook typst` before
+`buildabook pdf`, because the `pdf` stage only compiles what the last `typst` stage wrote. Run `make`.
+
+---
+
 # 2026-11-25 — The loop and the daydream (rev 18)
 
 Three small additions prompted by Zhipu's GLM-5.4 post (23 November 2026) and the Hacker

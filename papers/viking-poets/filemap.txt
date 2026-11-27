@@ -13,3 +13,4 @@ id00107:07_chapter_7_what_the_meditators_knew.md
 id00190:08_conclusion_the_incorruptible_manuscript.md
 id00201:09_appendix_the_recovered_word.md
 id00202:10_appendix_2_building_the_stack_in_silicon.md
+id00203:11_appendix_3_the_victory_lap.md

@@ -1,8 +1,8 @@
 # What the Viking Poets Knew
 
-That AI Researchers Need To (13 documents)
+That AI Researchers Need To (14 documents)
 
-<small>Created: March 2026 · Updated: 2026-10-04</small>
+<small>Created: March 2026 · Updated: 2026-11-27</small>
 
 *The beauty of the baud, the poetry of the process.*
 
@@ -48,8 +48,8 @@ same stack.*
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [viking-poets.pdf](viking-poets.pdf) | 2026-03-18 | 2026-10-04 |
-| HTML | [viking-poets.html](viking-poets.html) | 2026-03-18 | 2026-10-04 |
+| PDF | [viking-poets.pdf](viking-poets.pdf) | 2026-03-18 | 2026-11-27 |
+| HTML | [viking-poets.html](viking-poets.html) | 2026-03-18 | 2026-11-27 |
 
 ## Contents
 
@@ -93,13 +93,17 @@ same stack.*
 
 <small>Created: 2026-07-10 · Updated: 2026-09-19</small>
 
-**[Appendix: The Recovered Word](viking-poets.html#ch-09_appendix_the_recovered_word)** — A companion exploration of language recovery and restoration.
+**[Appendix A: The Recovered Word](viking-poets.html#ch-09_appendix_the_recovered_word)** — A companion exploration of language recovery and restoration.
 
 <small>Created: 2026-07-10 · Updated: 2026-07-13</small>
 
-**[Appendix 2: Building the Stack in Silicon](viking-poets.html#ch-10_appendix_2_building_the_stack_in_silicon)** — The thesis translated into a program: each of the seven human layers mapped to its LLM analog, the round trip as the acceptance test for Layer 4, the two routers Layer 6 has to supply rather than one, plus the eighth question the stack leaves open, motivation, and why grounding must keep the drives honest.
+**[Appendix B: Building the Stack in Silicon](viking-poets.html#ch-10_appendix_2_building_the_stack_in_silicon)** — The thesis translated into a program: each of the seven human layers mapped to its LLM analog, the round trip as the acceptance test for Layer 4, the two routers Layer 6 has to supply rather than one, plus the eighth question the stack leaves open, motivation, and why grounding must keep the drives honest.
 
 <small>Created: 2026-07-10 · Updated: 2026-10-04</small>
+
+**[Appendix C: The Victory Lap: Predictions Confirmed](viking-poets.html#ch-11_appendix_3_the_victory_lap)** — Remember when we said that? Four of the book's best calls, each now echoed by someone who never read it: the notebook layer (Karpathy, MemPalace, OpenClaw), the workspace (Anthropic), the critic as ceiling (Cambridge), and the retrieval key (Stanford's Plato's Key).
+
+<small>Created: 2026-11-27 · Updated: 2026-11-27</small>
 
 **[Jacket Copy / Blurb](chapters/blurb_jacket_copy.md)** — The book in 150 words: a three-millennium architecture of error correction, the brain built and its seven-layer architecture missing, pitched across information theory and comparative philology.
 

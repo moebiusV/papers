@@ -130,6 +130,8 @@
     blockquote: it => html.elem("blockquote", it),
     scope: (
       render: render,
+      pgan: pgan,
+      pageof: pageof,
       chapter-argument: chapter-argument,
       render-math: render-math,
       verse-quote: verse-quote,

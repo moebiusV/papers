@@ -24,6 +24,7 @@ CHAPTERS := \
 	chapters/08_conclusion_the_incorruptible_manuscript.md \
 	chapters/09_appendix_the_recovered_word.md \
 	chapters/10_appendix_2_building_the_stack_in_silicon.md \
+	chapters/11_appendix_3_the_victory_lap.md \
 	chapters/blurb_jacket_copy.md \
 
 BOOK_TYP := book.header.typ
@@ -45,6 +46,7 @@ html: $(HTML)
 
 $(PDF): $(BOOK_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf
 	@echo "  BUILDABOOK $(SLUG)"
+	@buildabook typst
 	@buildabook pdf
 
 $(HTML): $(BOOK_HTML_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf

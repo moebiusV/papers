@@ -4,7 +4,7 @@ Parent: [All Projects](https://moebiusv.github.io/) | Git Repo: [github.com/moeb
 
 - [12 Hz Power Grid for National Energy Sovereignty](papers/12hz-power-grid/) — *Breaking the Transformer Chokehold* (6 documents)
 - [Vom Wagner zum Walther: Siegfried Entfesselt](papers/entfesselt/) — *When not Pretending to be Italian, how Similar are the Germanic languages really?* (23 documents)
-- [What the Viking Poets Knew](papers/viking-poets/) — *That AI Researchers Need To* (12 documents)
+- [What the Viking Poets Knew](papers/viking-poets/) — *That AI Researchers Need To* (14 documents)
 
 ---
 
@@ -56,9 +56,9 @@ resemblance of these sister languages becomes much more visible.
 
 ## [What the Viking Poets Knew](papers/viking-poets/)
 
-That AI Researchers Need To (12 documents)
+That AI Researchers Need To (14 documents)
 
-<small>Created: March 2026 · Updated: 2026-07-13</small>
+<small>Created: March 2026 · Updated: 2026-11-27</small>
 
 *From ancient epic poems to modern AI: the technology of mind.*
 
