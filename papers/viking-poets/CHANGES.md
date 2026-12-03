@@ -1,3 +1,43 @@
+# 2026-12-02 — The closed loop, measured (rev 20)
+
+A fifth section in Appendix C, §C.5 "A closed loop with good morale," prompted by Valerio
+Capraro's post on X (2 December 2026) about Kong, Lai, Piao and Evans, "Multi-large language
+model systems exhibit robust semantic collapse," *Nature Machine Intelligence* (1 December
+2026). The post and its replies, the paper's page on nature.com (abstract, figure titles,
+extended-data captions, author, funding and code notes), the README of its code repository,
+and the arXiv abstract of the "fault lines" paper Capraro's phrase comes from were read. The
+body of the paper is behind the paywall, and the free reader link in the post would not
+render in the browser, so every figure is from the abstract and captions, and the note says so.
+
+## Appendix C
+
+- **§C.5 A closed loop with good morale.** Three agents in a closed loop for up to 1,000 rounds:
+  more words, less meaning, across model families, through thirteen interventions (the
+  Simon, Pearl and Mayo personas among them). That is the "recursion with nothing outside it"
+  of Chapter 7 and the "closed loop with good morale" of Chapter 6, measured. Two details
+  favor the book's stack: removing the agents' retrieval memory made the meaning narrower
+  (Chapter 2, Appendix B Layer 2), and human threads stayed more varied (Chapter 1, the
+  dark room). Set beside §C.3: the anchored Cambridge loop climbed, the unanchored Chicago
+  loop collapsed.
+- The reply that the paper tested only "small models that are years behind the frontier" is
+  answered in passing, in the body and in note `[^capraro]`: the 1,000-round runs include
+  GPT-5.6 Terra and Claude Sonnet 5, which the paper calls frontier models.
+- The opening says "five of our favorites"; the chapter-argument line, the sidecar tagline
+  and the outline (`s:id00208`) name the new section.
+
+## What was left out, and why
+
+- **The rest of the paper's mechanism** (tail tokens thinning, attention heads, a drift in a
+  shared semantic direction, Fig. 4): known only from a figure title, so not described.
+- **Capraro's "Epistemia"**, the fault-lines paper's name for the condition: not needed for
+  the win, and it belongs with Chapter 7 if it is used in volume 2.
+
+## Build
+
+`make build` with the buildabook of rev 19; the spine in `cover.typ` widens to 0.77 in (308 pages). `make readme` is not run: since the sidecars lost `Title:` it writes empty chapter titles, so the README keeps its text and only its dates and the Appendix C line are changed by hand.
+
+---
+
 # 2026-11-27 — The victory lap (rev 19)
 
 A new Appendix C, "The Victory Lap: Predictions Confirmed," with four of our best calls, each a

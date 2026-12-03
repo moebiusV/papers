@@ -2,7 +2,7 @@
 
 That AI Researchers Need To (14 documents)
 
-<small>Created: March 2026 · Updated: 2026-11-27</small>
+<small>Created: March 2026 · Updated: 2026-12-02</small>
 
 *The beauty of the baud, the poetry of the process.*
 
@@ -48,8 +48,8 @@ same stack.*
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [viking-poets.pdf](viking-poets.pdf) | 2026-03-18 | 2026-11-27 |
-| HTML | [viking-poets.html](viking-poets.html) | 2026-03-18 | 2026-11-27 |
+| PDF | [viking-poets.pdf](viking-poets.pdf) | 2026-03-18 | 2026-12-02 |
+| HTML | [viking-poets.html](viking-poets.html) | 2026-03-18 | 2026-12-02 |
 
 ## Contents
 
@@ -101,9 +101,9 @@ same stack.*
 
 <small>Created: 2026-07-10 · Updated: 2026-10-04</small>
 
-**[Appendix C: The Victory Lap: Predictions Confirmed](viking-poets.html#ch-11_appendix_3_the_victory_lap)** — Remember when we said that? Four of the book's best calls, each now echoed by someone who never read it: the notebook layer (Karpathy, MemPalace, OpenClaw), the workspace (Anthropic), the critic as ceiling (Cambridge), and the retrieval key (Stanford's Plato's Key).
+**[Appendix C: The Victory Lap: Predictions Confirmed](viking-poets.html#ch-11_appendix_3_the_victory_lap)** — Remember when we said that? Five of the book's best calls, each now echoed by someone who never read it: the notebook layer (Karpathy, MemPalace, OpenClaw), the workspace (Anthropic), the critic as ceiling (Cambridge), the retrieval key (Stanford's Plato's Key), and the closed loop (Chicago's semantic collapse).
 
-<small>Created: 2026-11-27 · Updated: 2026-11-27</small>
+<small>Created: 2026-11-27 · Updated: 2026-12-02</small>
 
 **[Jacket Copy / Blurb](chapters/blurb_jacket_copy.md)** — The book in 150 words: a three-millennium architecture of error correction, the brain built and its seven-layer architecture missing, pitched across information theory and comparative philology.
 

@@ -4,7 +4,7 @@
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.76in   // spine width (305 pp, 50# cream)
+#let sw = 0.77in   // spine width (308 pp, 50# cream)
                    // speedrun book's 523 pp → 1.31 in; confirm against printer spec
 #let bd = 0.125in  // bleed
 

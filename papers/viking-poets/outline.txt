@@ -24,3 +24,4 @@ s:id00204  Three people, one notebook
 s:id00205  The room that was there all along
 s:id00206  The critic is the ceiling
 s:id00207  The key and the lock
+s:id00208  A closed loop with good morale
