@@ -18,17 +18,17 @@ s1:id02002  The Grid Chokehold: Why Every Country Waits
 s1:id02003  Historical Context: How Power Frequencies Were Chosen
 s2:id02004  The 50/60 Hz Divide and the Right/Left Road Analogy
 s2:id02005  Tesla, Niagara, and the Available Options of 1893
-s1:id02006  The Bahnstrom Precedent: 113 Years at 16.7 Hz
+s1:id02006  The Bahnstrom Precedent: 114 Years at 16.7 Hz
 s1:id02007  12 Hz Architecture: Technical Parameters
 s2:id02008  Frequency Selection
-s2:id02009  Transformer Design
-s2:id02010  Supply Chain Resilience
-s2:id02011  Generation Interface and Rotary Frequency Conversion
+s2:id02009  Transformer Design and Aging-Immune Commodity Metallurgy
+s2:id02010  Supply Chain Resilience and Switchgear Architecture
+s2:id02011  Generation Interface, Hydro Advantage, and Frequency Conversion
 s2:id02012  Sodium-Ion Storage Integration
-s2:id02013  High-Voltage Distribution and Consumer Voltage
+s2:id02013  Distribution Architecture and Compound 12-Pulse 380 V DC Delivery
 s2:id02014  End-Use Compatibility and Transition Path
-s2:id02015  Protection Coordination
-s2:id02016  Mechanical and Acoustic Considerations: Magnetostriction, Ground Coupling, and Substation Siting
+s2:id02015  Protection Coordination and 12 / 12.5 Hz Switchgear
+s2:id02016  Mechanical and Acoustic Considerations: Magnetostriction, LFN Compliance, and Siting
 s1:id02017  Applications
 s2:id02018  Post-Conflict Reconstruction
 s2:id02019  Domestic Grid Expansion
@@ -38,7 +38,7 @@ s2:id02022  Global Export and Sovereign Manufacturing
 s1:id02023  Path to Validation
 s1:id02024  Conclusion
 s1:id02025  Appendix A: Grid Cutover Plan—The River Diversion Method
-s2:id02026  The Problem
+s2:id02026  Scope and Applicability
 s2:id02027  Conductors Are Frequency-Agnostic
 s2:id02028  The River Diversion Method
 s2:id02029  The Bus-Tie Rotary Converter
@@ -74,21 +74,23 @@ s2:id03024  Voltage and power class coverage
 s2:id03025  End-of-life handling
 s1:id03026  Failure mitigation: protection engineering despite ester
 s2:id03027  Protection philosophy: alarm tier and trip tier
-s2:id03028  Cooling regime: ONAN as architectural standard
+s2:id03028  Cooling regime: ONAN up to ~80 MVA, ONAF/ODAF above
 s2:id03029  Alarm tier: signals routed to operator investigation
 s2:id03030  IEC 61850 integration of alarm tier
 s2:id03031  Trip tier: thermal path and fault path
 s2:id03032  Differential protection at 12 Hz
 s2:id03033  Site policy: load preservation versus asset preservation
 s2:id03034  Other protection-stack elements
-s2:id03035  Hz protection considerations
+s2:id03035  12 Hz and 12.5 Hz protection considerations
+s1:id03080  Electromagnetic, Core-Metallurgy, Transport, and Short-Circuit Reference Specification
+s2:id03081  Factory Acceptance Testing (IEEE C57.12.90 / IEC 60076) and Real LPT Manufacturing Bottlenecks
 s1:id03036  Synergies with the 12 Hz architecture
 s2:id03037  Magnetostriction and acoustic emissions
 s2:id03038  Thermal mass and natural-convection cooling
 s2:id03039  Insulation stress headroom
 s2:id03040  Switching transient envelope
 s2:id03041  Cooling regime extension to dry-type
-s2:id03042  Ground vibration coupling: a real concern, not an "earthquake machine"
+s2:id03042  Ground vibration coupling and foundation isolation
 s2:id03043  Tesla's frequency preferences and the design space they assumed
 s1:id03044  Hostile-action survivability
 s2:id03045  Failure mode analysis
@@ -110,7 +112,7 @@ s2:id03060  The ABB BIOTEMP cold-soak result
 s2:id03061  Why synthetic ester is rejected for the architecture
 s2:id03062  Why PMA pour-point depressants are rejected
 s2:id03063  Graduated cold-start protocol — three deployment scenarios
-s2:id03064  Auxiliary heating: external-spiral propane heating with tiger-torch fallback
+s2:id03064  Auxiliary heating: liquid-withdrawal propane, hydronic jackets, and safe field recovery
 s2:id03065  Russian and Soviet cold-climate practice
 s2:id03066  Below-frost-line burial and permafrost
 s2:id03067  The architecture: rapeseed natural ester everywhere
@@ -132,24 +134,24 @@ s1:id04001  Military deployment, civilian deployment, and the synergies between 
 s1:id04002  Abstract
 s1:id04003  Why military first
 s2:id04004  The political-continuity problem
-s2:id04005  How military procurement partially bypasses this — and where it doesn't
+s2:id04005  How defence procurement creates institutional-continuity redundancy
 s2:id04006  The dual-use precedent
 s2:id04007  The institutional-continuity argument
 s1:id04008  The strategic case for hardened defense electrical infrastructure
 s2:id04009  Hostile-action survivability for defense installations
 s2:id04010  Supply-chain sovereignty for defense electrical infrastructure
-s2:id04011  Reduced acoustic signature
+s2:id04011  Reduced acoustic signature (subject to Phase 0 LFN validation)
 s2:id04012  Mobile and expeditionary deployment
 s2:id04013  The integrated defense case
-s1:id04014  Phase 1 pilot specification
+s1:id04014  Two-stage Canadian defence pilot specification (Phase 0 bench + Phase 1 CAF microgrid)
 s2:id04015  Site selection criteria
-s2:id04016  Candidate sites
-s2:id04017  Phase 1 scope
-s2:id04018  Phase 1 cost envelope
-s2:id04019  Phase 1 timeline
+s2:id04016  Canadian candidate sites
+s2:id04017  Pilot scope and Canadian approval pathway
+s2:id04018  Pilot cost envelope (CAD / USD)
+s2:id04019  Phased CAF timeline
 s1:id04020  Why electrically-isolated jurisdictions first
-s2:id04021  Candidate jurisdictions
-s2:id04022  Scope of this paper's analysis: Western/allied deployment
+s2:id04021  Candidate civilian first-movers (Canada and comparative benchmarks)
+s2:id04022  Strategic scope: Canadian and allied deployment context
 s2:id04023  Quebec-specific political risks
 s2:id04024  The synchronous-interface problem and how Quebec sidesteps it
 s1:id04025  End-use device transition
@@ -166,12 +168,12 @@ s2:id04035  Manufacturing base
 s2:id04036  Operating data and regulatory legitimacy
 s2:id04037  Workforce and training
 s2:id04038  Standards-setting and the IEEE/IEC pathway
-s2:id04039  Allied interoperability
+s2:id04039  Allied interoperability, coalition cost-sharing, and Canadian first-mover revenue
 s2:id04040  Industrial-policy reinforcement
 s2:id04041  Political continuity (the cross-path manifestation of the Section 1 institutional argument)
 s1:id04042  Summary
-s2:id04043  The military path
-s2:id04044  The civilian path
+s2:id04043  The Canadian defence path
+s2:id04044  The Canadian civilian path
 s2:id04045  The synergies
 s2:id04046  The 12 Hz / 12.5 Hz unified architecture
 s2:id04047  Headline numbers
@@ -181,29 +183,30 @@ s1:id04049  References
 p:id00500  Field Guide for Electricians
 s1:id05001  What This Is About
 s1:id05002  What You Already Know
-s1:id05003  Concepts You Know, Sharpened for 12 Hz
-s1:id05004  Why Lower Frequency Allows Cheaper Steel
-s2:id05005  Core material upgrade path
+s1:id05033  Electrical Safety, Instruments, Protection, and Code Compliance
+s1:id05003  Concepts You Know, Sharpened for 12 Hz and 12.5 Hz
+s1:id05004  Why Lower Frequency Allows Commodity Sheet Steel
+s2:id05005  Preventing Magnetic Aging and Upgrading Cores
 s1:id05006  The Voltage System
-s2:id05007  Three tiers
-s2:id05008  The 600 V wye system at the building panel
-s2:id05009  Why this voltage matters: 380 V DC compatibility
-s2:id05010  Wiring at the building level
-s2:id05011  The eliminated transformer tier
-s1:id05012  What Works at 12 Hz Without Modification
-s2:id05013  Lighting at 12 Hz
+s2:id05007  Three Tiers
+s2:id05008  The 580 V Wye Backbone at the Compound Panel
+s2:id05009  Safe 380 V DC Delivery: Twelve-Pulse Isolation vs. Bare Rectifiers
+s2:id05010  Wiring and Circuit Separation at the Building Level
+s2:id05011  Why Individual Pole-Mount Transformers Shrink to Compound Substations
+s1:id05012  Load Compatibility and Fire-Hazard Equipment
+s2:id05013  Lighting Without Flicker
 s1:id05014  Why AC, Not DC, for the Backbone
-s2:id05015  Zero-crossing and circuit breaking
-s2:id05016  What fails and how fast you can fix it
-s2:id05017  Who can do the work
+s2:id05015  Zero-Crossing and Circuit Breaking
+s2:id05016  What Fails and How Fast You Can Fix It
+s2:id05017  Who Can Do the Work
 s1:id05018  The Kariba Lesson
 s1:id05019  The Rotary Frequency Converter
-s2:id05020  The flywheel bonus
+s2:id05020  The Inertia and Flywheel Bonus
 s1:id05021  Installation Procedures
-s2:id05022  Distribution-class transformer installation
-s2:id05023  Modular core assembly (sub-transmission class)
+s2:id05022  Distribution-Class Transformer Installation
+s2:id05023  Field-Stacked Core Assembly (Sub-Transmission Class)
 s1:id05024  Maintenance
-s2:id05025  Warning signs that a transformer is failing
+s2:id05025  Warning Signs That a Transformer Is Failing
 s1:id05026  Tools and Equipment
 s1:id05027  Training Path
 s1:id05028  Connecting Existing Solar: The Missing Layer
@@ -215,13 +218,13 @@ s1:id05032  Summary
 p:id00600  Technical Annex: 12 Hz AC vs. All-DC Grids
 s1:id06001  EXECUTIVE SUMMARY
 s1:id06002  ARCHITECTURE SPECIFICATIONS
-s2:id06003  The 12 Hz AC Architecture
+s2:id06003  The 12 / 12.5 Hz AC Architecture
 s2:id06004  The All-DC Architecture
 s1:id06005  ANATOMY OF A POWER TRANSFORMER
 s2:id06006  The Core: Grain-Oriented Electrical Steel (GOES)
 s2:id06007  The Windings: Copper (or Aluminum)
-s2:id06008  The 12 Hz Advantage
-s2:id06009  Modular Construction: Segmented Cores vs. Series-Stacked Units
+s2:id06008  The 12 / 12.5 Hz Advantage
+s2:id06009  Modular Construction: Single-Phase Banks & Step-Lap Site Assembly vs. Series-Stacked Units
 s1:id06010  THE CONVERSION DEVICE COMPARISON
 s2:id06011  AC-AC: The Passive Transformer
 s2:id06012  DC-DC: The Solid-State Transformer (SST)
@@ -233,7 +236,7 @@ s2:id06017  Supply Chain Failure Modes
 s2:id06018  The Quartz Supply Chain
 s2:id06019  The Brushless Motor Paradox
 s1:id06020  THE DC CIRCUIT BREAKING PROBLEM
-s2:id06021  AC: Physics Cooperates
+s2:id06021  AC: Physics Cooperates (With Explicit 12 / 12.5 Hz Vacuum Duty)
 s2:id06022  DC: Physics Resists
 s1:id06023  COMPONENT LIFESPAN AND FIELD RELIABILITY
 s2:id06024  Passive Transformer
@@ -248,7 +251,7 @@ s2:id06032  Maintenance Comparison
 s2:id06033  The Labor Availability Reality
 s1:id06034  COMMODITY HARDWARE COMPARISON
 s2:id06035  The 380V Component Ecosystem
-s2:id06036  The 12 Hz Line-to-Neutral Voltage: Electrical Compatibility with 380V DC Equipment
+s2:id06036  Compound-Level 12-Pulse 380 V DC Delivery: Safe Compatibility Without Overvoltage
 s2:id06037  Adoptable Ideas from the DC Architecture
 s2:id06038  Component Cost and Lead Time Comparison
 s2:id06039  Adopting the 380V DC Commodity Insight

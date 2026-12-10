@@ -1,37 +1,36 @@
 Technical whitepapers and policy briefs in the public interest.
 
-Parent: [All Projects](https://moebiusv.github.io/) | Git Repo: [github.com/moebiusV/papers](https://github.com/moebiusV/papers) | `git clone https://github.com/moebiusV/papers`
-
-- [12 Hz Power Grid for National Energy Sovereignty](papers/12hz-power-grid/) — *Breaking the Transformer Chokehold* (6 documents)
+- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *Breaking the Transformer Chokehold with Low-Frequency AC Architecture* (6 documents)
 - [Vom Wagner zum Walther: Siegfried Entfesselt](papers/entfesselt/) — *When not Pretending to be Italian, how Similar are the Germanic languages really?* (23 documents)
 - [What the Viking Poets Knew](papers/viking-poets/) — *That AI Researchers Need To* (14 documents)
 
 ---
 
-## [12 Hz Power Grid for National Energy Sovereignty](papers/12hz-power-grid/)
+## [12 Hz Power for Energy Security](papers/12hz-power-grid/)
 
-Breaking the Transformer Chokehold (6 documents)
+Breaking the Transformer Chokehold with Low-Frequency AC Architecture (6 documents)
 
-<small>Created: March 2026 · Updated: 2026-07-03</small>
+<small>Created: March 2026 · Updated: 2026-12-09</small>
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
-country building or expanding grid capacity must wait 2.5 to 3 years for transformers and
-depend on a handful of foreign mills — fewer than a dozen worldwide, distributed across just
-five nations (Japan, South Korea, Germany, Russia, China) — for the specialty steel that
-conventional 50/60 Hz transformer cores require. The United States imports 80 percent of its
-power transformers. The Department of Energy named this the single most critical vulnerability
-in national grid infrastructure.
+country building or expanding grid capacity must wait 2.5 to 4 years for large power
+transformers and depend on roughly thirteen foreign mills across about ten nations (~70% of
+capacity in Asia-Pacific, one producer in the United States, and zero mills anywhere in Africa)
+for the grain-oriented electrical steel (GOES) that conventional 50/60 Hz cores require. The
+United States imports ~80 percent of its power transformers, and the Department of Energy named
+this bottleneck the single most critical vulnerability in national grid infrastructure.
 
-Germany's Bahnstrom railway power grid has run at 16.7 Hz since 1912. At that frequency,
-transformers don't need grain-oriented electrical steel. Ordinary mild steel works. That grid
-still runs today, unchanged in principle, across five countries. At 12 Hz, adapted for North
-American grids, commodity steel works with greater margin. Any steel mill can supply the
-cores. A transformer factory commissions in six to nine months. The supplier base expands
-from a handful of foreign gatekeepers to hundreds of competing mills.
-
-The engineering has a century of operational proof. Deployment means grid expansion on a
-locally controlled timeline, with transformers built and repaired from local materials by
-local workers.
+Europe's 16.7 Hz Bahnstrom railway power grid has proven low-frequency AC transmission,
+switchgear, vacuum tap changers, protection, and frequency conversion for 114 years (since 1912)
+across five countries. Stepping down to 12 Hz (5:1 for 60 Hz grids) or 12.5 Hz (4:1 for 50 Hz
+grids) unlocks permanent transformer cores wound from commodity cold-rolled Interstitial-Free
+(IF) sheet steel (EN 10130 DC06 / ASTM A1008 EDDS) — ordinary automotive and appliance sheet
+rolled worldwide that is completely immune to magnetic aging and matches 50 Hz GOES core loss
+without a single GOES or specialty NOES mill. Paired with hermetically sealed rapeseed natural
+ester dielectric, 12 / 12.5 Hz vacuum switchgear, and compound 12-pulse 380 V DC consumer
+delivery, the architecture breaks foreign supply-chain dependence, compresses hostile-action
+recovery from 6–18 months to days or weeks, and enables local manufacturing and trade-skilled
+maintenance worldwide.
 
 ---
 
@@ -58,9 +57,11 @@ resemblance of these sister languages becomes much more visible.
 
 That AI Researchers Need To (14 documents)
 
-<small>Created: March 2026 · Updated: 2026-11-27</small>
+<small>Created: March 2026 · Updated: 2026-12-02</small>
 
-*From ancient epic poems to modern AI: the technology of mind.*
+*The beauty of the baud, the poetry of the process.*
+
+From ancient epic poems to modern AI: the technology of mind.
 
 The skalds were the poets of the Viking world. They didn't just entertain. They were the
 oral historians, the legal record-keepers, the living memory of their civilization. Their
