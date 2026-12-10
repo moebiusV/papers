@@ -20,12 +20,13 @@ CHAPTERS := \
 BOOK_TYP := book.header.typ
 BOOK_HTML_TYP := book.html.typ
 
-PDF  := $(OUTPUT).pdf
-HTML := $(OUTPUT).html
+PDF   := $(OUTPUT).pdf
+HTML  := $(OUTPUT).html
+COVER := $(OUTPUT)-cover.pdf
 
-.PHONY: build pdf html check readme clean
+.PHONY: build pdf html cover check readme clean
 
-build: pdf html
+build: pdf html cover
 
 check:
 	@buildabook check
@@ -33,6 +34,12 @@ check:
 pdf: $(PDF)
 
 html: $(HTML)
+
+cover: $(COVER)
+
+$(COVER): cover.typ cover.png
+	@echo "  TYPST COVER $(SLUG)"
+	@typst compile cover.typ $(COVER)
 
 $(PDF): $(BOOK_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf
 	@echo "  BUILDABOOK $(SLUG)"
@@ -49,4 +56,4 @@ readme:
 	@buildabook readme
 
 clean:
-	rm -f $(PDF) $(HTML)
+	rm -f $(PDF) $(HTML) $(COVER)
