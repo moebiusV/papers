@@ -47,21 +47,21 @@ maintenance worldwide.
 
 <small>Created: 2026-03-13 · Updated: 2026-12-09</small>
 
-**[Part III: Resilient Large Transformer Architecture](12hz-power-grid.html#ch-03-transformer-architecture)** — One Bullet Should Not Take Out a Substation: Harder to Kill, 40x Faster to Fix with Ester Dielectric and Field Rewindability.
-
-<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
-
-**[Part IV: Grid Transition Plan](12hz-power-grid.html#ch-04-grid-transition-plan)** — Phased defence-first and civilian transition strategy for deploying 12 Hz / 12.5 Hz infrastructure without political-cycle failure.
-
-<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
-
-**[Part V: Field Guide for Electricians](12hz-power-grid.html#ch-05-field-guide-electricians)** — Practical safety, instrumentation, protection, installation, and maintenance field guide for licensed electricians and technicians.
-
-<small>Created: 2026-04-09 · Updated: 2026-12-09</small>
-
-**[Part VI: Technical Annex: 12 Hz AC vs. All-DC Grids](12hz-power-grid.html#ch-06-ac-vs-dc-comparison)** — Engineering and economic comparison of 12 Hz / 12.5 Hz AC backbones against all-DC and conventional 50/60 Hz alternatives.
+**[Part III: 12 Hz AC vs. All-DC Grids](12hz-power-grid.html#ch-03-ac-vs-dc-comparison)** — Engineering and economic comparison of 12 Hz / 12.5 Hz AC backbones against all-DC and conventional 50/60 Hz alternatives.
 
 <small>Created: 2026-03-25 · Updated: 2026-12-09</small>
+
+**[Part IV: Resilient Large Transformer Architecture](12hz-power-grid.html#ch-04-transformer-architecture)** — One Bullet Should Not Take Out a Substation: Harder to Kill, 40x Faster to Fix with Ester Dielectric and Field Rewindability.
+
+<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
+
+**[Part V: Grid Transition Plan](12hz-power-grid.html#ch-05-grid-transition-plan)** — Phased defence-first and civilian transition strategy for deploying 12 Hz / 12.5 Hz infrastructure without political-cycle failure.
+
+<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
+
+**[Part VI: Field Guide for Electricians](12hz-power-grid.html#ch-06-field-guide-electricians)** — Practical safety, instrumentation, protection, installation, and maintenance field guide for licensed electricians and technicians.
+
+<small>Created: 2026-04-09 · Updated: 2026-12-09</small>
 
 **[Conclusion: The Sovereignty Question](12hz-power-grid.html#ch-07-conclusion)** — Closing synthesis tying the five grid malfunctions back to energy sovereignty and local industrial control.
 

@@ -340,4 +340,4 @@ For the working electrician, success and safety depend on respecting six clear r
 5. **Keep 50/60 Hz iron-core loads (microwaves, 24 VAC HVAC transformers, AC contactors, legacy induction motors) strictly off 12 / 12.5 Hz AC.**
 6. **Build permanent cores from coated IF sheet steel (`DC06` / `A1008 EDDS`)** with step-lap stacking (or thermally stabilized AKDQ/1008 for emergency builds) inside hermetically sealed natural-ester tanks.
 
-*See {{p:id00200}} for system economics and architecture, {{p:id00300}} for large power transformer design and natural-ester protection engineering, {{p:id00400}} for phased transition planning, and {{p:id00600}} for detailed AC-versus-DC engineering comparisons.*
+*See {{p:id00200}} for system economics and architecture, {{p:id00600}} for AC-versus-DC engineering comparisons, {{p:id00300}} for large power transformer design and natural-ester protection engineering, {{p:id00400}} for phased transition planning, and {{d:id00900}} for the closing strategic synthesis.*

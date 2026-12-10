@@ -30,9 +30,9 @@ The six Parts of this volume walk that entire stack from executive motive to wre
 |---|---|---|
 | **Ministers, executives, & energy planners** | {{p:id00100}} | {{p:id00400}} & {{d:id00900}} |
 | **Grid & utility system engineers** | {{p:id00200}} | {{p:id00600}} & {{p:id00300}} |
+| **Developing-nation & microgrid planners** | {{p:id00600}} | {{p:id00200}} & {{p:id00500}} |
 | **Transformer OEMs & substation designers** | {{p:id00300}} | {{p:id00200}} & {{d:id00950}} |
 | **Defence & procurement staff (CAF / NATO)** | {{p:id00400}} | {{p:id00300}} & {{p:id00100}} |
 | **Licensed electricians & field technicians** | {{p:id00500}} | {{p:id00200}} ({{s:id02013}}) |
-| **Developing-nation & microgrid planners** | {{p:id00600}} | {{p:id00200}} & {{p:id00500}} |
 
 Every Part stands on its own for its primary audience, while cross-references tie the entire specification into one consistent engineering whole. Keep the lights on and the water running: when the supply chains fail, our power won't.

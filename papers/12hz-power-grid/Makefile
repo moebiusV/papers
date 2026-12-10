@@ -10,10 +10,10 @@ CHAPTERS := \
 	chapters/00-foreword.md \
 	chapters/01-executive-summary.md \
 	chapters/02-white-paper.md \
-	chapters/03-transformer-architecture.md \
-	chapters/04-grid-transition-plan.md \
-	chapters/05-field-guide-electricians.md \
-	chapters/06-ac-vs-dc-comparison.md \
+	chapters/03-ac-vs-dc-comparison.md \
+	chapters/04-transformer-architecture.md \
+	chapters/05-grid-transition-plan.md \
+	chapters/06-field-guide-electricians.md \
 	chapters/07-conclusion.md \
 	chapters/08-standards-and-references.md
 
