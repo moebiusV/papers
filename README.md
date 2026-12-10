@@ -1,6 +1,6 @@
 Technical whitepapers and policy briefs in the public interest.
 
-- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *Keeping the Lights On and the Water Running When the Supply Chains Break Down* (7 documents)
+- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *When the Supply Chains Fail, Our Power Won't* (9 documents)
 - [Vom Wagner zum Walther: Siegfried Entfesselt](papers/entfesselt/) — *When not Pretending to be Italian, how Similar are the Germanic languages really?* (23 documents)
 - [What the Viking Poets Knew](papers/viking-poets/) — *That AI Researchers Need To* (14 documents)
 
@@ -8,9 +8,9 @@ Technical whitepapers and policy briefs in the public interest.
 
 ## [12 Hz Power for Energy Security](papers/12hz-power-grid/)
 
-Keeping the Lights On and the Water Running When the Supply Chains Break Down (7 documents)
+When the Supply Chains Fail, Our Power Won't (9 documents)
 
-<small>Created: March 2026 · Updated: 2026-12-09</small>
+<small>Created: March 2026 · Updated: 2026-12-10</small>
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
 country building or expanding grid capacity must wait 2.5 to 4 years for large power

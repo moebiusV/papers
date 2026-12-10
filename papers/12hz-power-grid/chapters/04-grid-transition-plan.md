@@ -1,19 +1,14 @@
 # {{p:id00400}} — Grid Transition Plan
 
+*Military deployment, civilian deployment, and the synergies between them.*
 
-## {{s:id04001}} — Military deployment, civilian deployment, and the synergies between them
+> **Prepared for:** General Jennie Carignan, CMM, MSC, MSM, CD, Chief of the Defence Staff, Canadian Armed Forces
+>
+> **Routed through:** Assistant Deputy Minister (Infrastructure and Environment) [ADM(IE)], National Defence Headquarters, Ottawa, for review and forwarding
 
-*Companion transition roadmap to {{p:id00200}}, {{p:id00300}}, {{p:id00500}}, and {{p:id00600}}. This paper addresses how a functioning advanced economy with a mature 60 Hz infrastructure, specifically Canada, starting with Canadian Armed Forces (CAF) installations and provincial hydro utilities, can practically validate and deploy a 12 Hz / 12.5 Hz architecture without disrupting existing civilian service.*
+## {{s:id04002}} — Overview
 
-**Prepared for**: General Jennie Carignan, CMM, MSC, MSM, CD; Chief of the Defence Staff, Canadian Armed Forces
-
-**Routed through**: Assistant Deputy Minister (Infrastructure and Environment) [ADM(IE)], National Defence Headquarters, Ottawa; for review and forwarding
-
----
-
-## {{s:id04002}} — Abstract
-
-The engineering case for a 12 Hz (60 Hz regions) / 12.5 Hz (50 Hz regions) grid, built around **aging-immune commodity Interstitial-Free (IF) sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`)**, **hermetically sealed rapeseed natural ester**, **12 / 12.5 Hz vacuum switchgear**, and **compound 12-pulse 380 V DC delivery**: is established in {{p:id00200}} and {{p:id00300}}. This paper addresses the harder institutional question: in a functioning advanced economy with hundreds of billions of dollars of installed 60 Hz infrastructure, multi-decade utility rate-setting cycles, and regular political turnover, how does Canada actually validate and transition toward sovereign, survivable grid infrastructure?
+The engineering case for a 12 Hz (60 Hz regions) / 12.5 Hz (50 Hz regions) grid (built around **aging-immune commodity Interstitial-Free (IF) sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`)**, **hermetically sealed rapeseed natural ester**, **12 / 12.5 Hz vacuum switchgear**, and **compound 12-pulse 380 V DC delivery**) is established in {{p:id00200}} and {{p:id00300}}. This Part addresses the harder institutional question: in a functioning advanced economy with hundreds of billions of dollars of installed 60 Hz infrastructure, multi-decade utility rate-setting cycles, and regular political turnover, how does Canada actually validate and transition toward sovereign, survivable grid infrastructure?
 
 The argument splits cleanly into two parallel, mutually reinforcing paths: a **Canadian defence pilot path**, where Department of National Defence (DND) / Canadian Armed Forces (CAF) installations provide controlled behind-the-meter testbeds and multi-year capital continuity, not political immunity, but institutional-continuity *redundancy* decoupled from civilian utility rate cases; and a **civilian first-mover path**, led by synchronously isolated hydro-dominant jurisdictions (foremost **Quebec**, alongside comparative international benchmarks such as Iceland and Tasmania) that can scale manufacturing volume and standards adoption once defence pilots validate the hardware.
 
@@ -21,7 +16,7 @@ These paths are complementary rather than redundant. Defence procurement funds a
 
 Two structural principles underpin the roadmap. First, **12 Hz (60/5) and 12.5 Hz (50/4) form one unified manufacturing family**, enabling Canadian and allied equipment manufacturers to serve both 60 Hz and 50 Hz international markets without tooling bifurcation. Second, **partial transitions are stable**: historical public-infrastructure transitions such as Munich's LiMux reversal (2003–2017) and Barcelona's partial open-source migration (2017–2019) demonstrate that multi-decade programs succeed only when structured so each completed stage delivers standalone operational value even if later phases pause.
 
-This Part proceeds through four thematic stages: defence deployment and the two-stage CAF pilot ({{s:id04003}}–{{s:id04019}}), civilian first-mover transition and institutional lessons ({{s:id04020}}–{{s:id04033}}), defence–civilian synergies ({{s:id04034}}–{{s:id04041}}), and executive summary, recommendations, and references ({{s:id04042}}–{{s:id04049}}).
+This Part proceeds through four thematic stages: defence deployment and the two-stage CAF pilot ({{s:id04003}}–{{s:id04019}}), civilian first-mover transition and institutional lessons ({{s:id04020}}–{{s:id04033}}), defence–civilian synergies ({{s:id04034}}–{{s:id04041}}), and executive summary and recommendations ({{s:id04042}}–{{s:id04048}}).
 
 ---
 
@@ -408,11 +403,6 @@ The civilian deployment will face challenges Munich faced. The architectural and
 
 ---
 
----
-
-**PART III: SYNERGIES**
-
-
 ## {{s:id04034}} — Why the two paths reinforce each other
 
 The military and civilian deployment paths are not redundant. They cover different operating envelopes, serve different procurement constituencies, face different timelines, and produce different artifacts. Run sequentially, either path could fail; run in parallel, each path's outputs become the other path's inputs at every phase, and the combined transition succeeds because the synergies are decisive rather than incidental.
@@ -489,14 +479,9 @@ This is the deepest synergy and the one that justifies the dual-path strategy on
 
 ---
 
----
-
-**PART IV: SUMMARY AND CONCLUSION**
-
-
 ## {{s:id04042}} — Summary
 
-The transition from existing 50/60 Hz infrastructure to the 12 Hz / 12.5 Hz architecture in functioning advanced economies requires a structural strategy that the parent architectural papers do not address. This paper argues that the right strategy is parallel deployment along two paths (military and civilian) that interlock at every phase.
+The transition from existing 50/60 Hz infrastructure to the 12 Hz / 12.5 Hz architecture in functioning advanced economies requires an institutional strategy alongside the hardware specifications in {{p:id00200}} and {{p:id00300}}. This Part argues for parallel deployment along two paths (military and civilian) that interlock at every phase.
 
 ### {{s:id04043}} — The Canadian defence path
 
@@ -563,36 +548,4 @@ The concrete recommendations for Canadian defence and civilian leadership:
 4. **Standards Bodies (CSA Group, IEEE C57/C37, IEC TC 14/17)**: Channel Phase 0/Phase 1 empirical operating data directly into 12 / 12.5 Hz transformer, switchgear, Type B RCD, and natural-ester cold-climate standards revisions.
 5. **ISED & NATO / Five Eyes Defence Engineering**: Align Canadian Industrial and Technological Benefits (ITB) policy around domestic transformer, vacuum-equipment, and canola-ester refining capacity, and initiate Five Eyes / NATO dialogue on a natural-ester dielectric STANAG alongside **STANAG 1135** and **STANAG 3747** ({{s:id03076}}).
 
-The transition is demanding, but it is executable. Pairing a bounded, low-risk Canadian defence validation pathway with Quebec's long-horizon hydro-industrial depth turns a proven low-frequency physical architecture into sovereign, survivable Canadian infrastructure.
-
----
-
-## {{s:id04049}} — References
-
-Companion Parts in this volume:
-
-- {{p:id00100}}; Executive Summary
-- {{p:id00200}}; Breaking the Grid Chokehold: Commodity-Steel Transformers at 12 Hz
-- {{p:id00300}}; Resilient Large Transformer Architecture
-- {{p:id00500}}; Field Guide for Electricians
-- {{p:id00600}}; Technical Annex: 12 Hz AC vs. All-DC Grids
-
-Historical infrastructure-transition case studies:
-
-- LiMux (Munich): municipal IT transition 2003–2017 (initiated by SPD/Greens; reversed in 2017 following SPD/CSU coalition shift and maintenance underinvestment).
-- Barcelona Digital City Plan: 2017–2019 application-layer migration; partial OS swap.
-- French Gendarmerie Linux deployment: 2005 onward, ongoing.
-- Italian Ministry of Defense LibreOffice deployment: 2014 onward, ongoing.
-- German Federal Sovereign Tech Fund (2022, BMWK/SPRIND) and Sovereign Tech Agency (2024).
-- Public Money, Public Code initiative (FSFE): ongoing.
-
-Relevant technical and defence standards:
-
-- CSA C22.1 (Canadian Electrical Code) & SCC Special Inspection Framework
-- IEEE C57 series (C57.12, C57.147, C57.155) & IEEE C37 series (switchgear)
-- IEC 60076 series, IEC 60479-1/2, IEC 62423 (Type B RCDs), IEC 62770 (natural esters), DIN 45680 (LFN)
-- NATO STANAG 1135 (Interchangeability of Fuels, Lubricants and Associated Products) & STANAG 3747 (Guide Specifications for Aviation Turbine Fuels)
-
-Canadian defence and industrial-policy frameworks:
-
-- Canada: *Our North, Strong and Free* (2024 Defence Policy Update); Industrial and Technological Benefits (ITB) Policy; ADM(IE) / DCC / PSPC / DIA Procurement & Treasury Board Submission Governance; Canada Energy Regulator (CER) & NERC/NPCC Reliability Standards.
+The transition is demanding, but it is executable. Pairing a bounded, low-risk Canadian defence validation pathway with Quebec's long-horizon hydro-industrial depth turns a proven low-frequency physical architecture into sovereign, survivable Canadian infrastructure. *(Consolidated standards, case-study citations, and Canadian policy frameworks appear in {{d:id00950}}.)*

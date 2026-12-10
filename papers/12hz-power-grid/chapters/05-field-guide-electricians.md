@@ -1,9 +1,8 @@
 # {{p:id00500}} — Field Guide for Electricians
 
-**Field Guide for Licensed Electricians, Substation Technicians, and Electrical Contractors** 
-*Companion to {{p:id00200}}, {{p:id00300}}, and {{p:id00600}}*
+**Practical Safety, Instrumentation, Protection, Installation, and Maintenance Manual for Licensed Electricians, Substation Technicians, and Electrical Contractors**
 
-This field guide is written for working electricians, linemen, and electrical technicians in both 60 Hz regions (North America, operating the low-frequency backbone at **12 Hz** = 60 ÷ 5) and 50 Hz regions (Southern and East Africa, Europe, and Asia, operating at **12.5 Hz** = 50 ÷ 4). It explains the low-frequency AC architecture in terms of equipment you already know, the exact safety and instrumentation rules that **change** at 12 / 12.5 Hz, and how to build, protect, and maintain the system without endangering workers or destroying customer equipment.
+This Part is written for working electricians, linemen, and electrical technicians in both 60 Hz regions (North America, operating the low-frequency backbone at **12 Hz** = 60 ÷ 5) and 50 Hz regions (Southern and East Africa, Europe, and Asia, operating at **12.5 Hz** = 50 ÷ 4). Backed by the system and transformer specifications in {{p:id00200}}, {{p:id00300}}, and {{p:id00600}}, it explains the low-frequency AC architecture in terms of equipment you already know, the exact safety and instrumentation rules that **change** at 12 / 12.5 Hz, and how to build, protect, and maintain the system without endangering workers or destroying customer equipment.
 
 > **Frequency Convention Used Throughout This Guide**: Where a calculation depends on exact frequency, both **12 Hz** (60 Hz regions, 41.7 ms half-cycle) and **12.5 Hz** (50 Hz regions, 40.0 ms half-cycle) are noted. Using **12.5 Hz** in 50 Hz countries gives an exact 4:1 pole ratio for rotary converters (750 RPM instead of 120 RPM) and lets 50 Hz hydroelectric turbines run at their exact original shaft speed without replacing runners.
 

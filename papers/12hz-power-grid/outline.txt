@@ -15,7 +15,7 @@ s1:id01003  What This Means
 s1:id01004  The Numbers
 
 p:id00200  Breaking the Grid Chokehold: Commodity-Steel Transformers at 12 Hz
-s1:id02001  Abstract
+s1:id02001  Scope and Overview
 s1:id02002  The Grid Chokehold: Why Every Country Waits
 s1:id02003  Historical Context: How Power Frequencies Were Chosen
 s2:id02004  The 50/60 Hz Divide and the Right/Left Road Analogy
@@ -93,7 +93,7 @@ s2:id03039  Insulation stress headroom
 s2:id03040  Switching transient envelope
 s2:id03041  Cooling regime extension to dry-type
 s2:id03042  Ground vibration coupling and foundation isolation
-s2:id03043  Tesla's frequency preferences and the design space they assumed
+s2:id03043  Tesla's frequency preferences and the transformer materials of the 1890s
 s1:id03044  Hostile-action survivability
 s2:id03045  Failure mode analysis
 s2:id03046  Per-radiator coolant sensors as alarm tier
@@ -122,18 +122,16 @@ s1:id03068  Cost and adoption analysis
 s2:id03069  Cost as fraction of total grid expenditure
 s2:id03070  Cold-climate stack incremental cost
 s2:id03071  Adoption status
-s1:id03072  Conclusion
 s1:id03073  Military and expeditionary deployment
 s2:id03074  Forward operating base power
 s2:id03075  Mobile and trailer-mounted transformers
 s2:id03076  Allied interoperability and STANAG considerations
 s2:id03077  Arctic and expeditionary cold-climate deployment
-s2:id03078  Section 13 summary
-s1:id03079  References
+s2:id03078  Expeditionary deployment summary
+s1:id03072  Conclusion
 
 p:id00400  Grid Transition Plan
-s1:id04001  Military deployment, civilian deployment, and the synergies between them
-s1:id04002  Abstract
+s1:id04002  Overview
 s1:id04003  Why military first
 s2:id04004  The political-continuity problem
 s2:id04005  How defence procurement creates institutional-continuity redundancy
@@ -180,7 +178,6 @@ s2:id04045  The synergies
 s2:id04046  The 12 Hz / 12.5 Hz unified architecture
 s2:id04047  Headline numbers
 s1:id04048  Conclusion
-s1:id04049  References
 
 p:id00500  Field Guide for Electricians
 s1:id05001  What This Is About
@@ -218,69 +215,68 @@ s1:id05031  The Global Opportunity
 s1:id05032  Summary
 
 p:id00600  Technical Annex: 12 Hz AC vs. All-DC Grids
-s1:id06001  EXECUTIVE SUMMARY
-s1:id06002  ARCHITECTURE SPECIFICATIONS
+s1:id06001  Executive Summary
+s1:id06002  Architecture Specifications
 s2:id06003  The 12 / 12.5 Hz AC Architecture
 s2:id06004  The All-DC Architecture
-s1:id06005  ANATOMY OF A POWER TRANSFORMER
+s1:id06005  Anatomy of a Power Transformer
 s2:id06006  The Core: Grain-Oriented Electrical Steel (GOES)
 s2:id06007  The Windings: Copper (or Aluminum)
 s2:id06008  The 12 / 12.5 Hz Advantage
 s2:id06009  Modular Construction: Single-Phase Banks & Step-Lap Site Assembly vs. Series-Stacked Units
-s1:id06010  THE CONVERSION DEVICE COMPARISON
+s1:id06010  The Conversion Device Comparison
 s2:id06011  AC-AC: The Passive Transformer
 s2:id06012  DC-DC: The Solid-State Transformer (SST)
 s2:id06013  The Missing Comparison: AC-AC vs. DC-DC
-s1:id06014  END-TO-END EFFICIENCY COMPARISON
-s1:id06015  SEMICONDUCTOR DEPENDENCY ANALYSIS
+s1:id06014  End-to-End Efficiency Comparison
+s1:id06015  Semiconductor Dependency Analysis
 s2:id06016  Semiconductor Content by Architecture
 s2:id06017  Supply Chain Failure Modes
 s2:id06018  The Quartz Supply Chain
 s2:id06019  The Brushless Motor Paradox
-s1:id06020  THE DC CIRCUIT BREAKING PROBLEM
+s1:id06020  The DC Circuit Breaking Problem
 s2:id06021  AC: Physics Cooperates (With Explicit 12 / 12.5 Hz Vacuum Duty)
 s2:id06022  DC: Physics Resists
-s1:id06023  COMPONENT LIFESPAN AND FIELD RELIABILITY
+s1:id06023  Component Lifespan and Field Reliability
 s2:id06024  Passive Transformer
 s2:id06025  Semiconductor Devices
-s1:id06026  DEPLOYMENT LOGISTICS AND CONSTRUCTION TIMELINE
+s1:id06026  Deployment Logistics and Construction Timeline
 s2:id06027  Lead Time Comparison
 s2:id06028  Construction Time
 s2:id06029  National Deployment Math
-s1:id06030  WORKFORCE REQUIREMENTS
+s1:id06030  Workforce Requirements
 s2:id06031  Skill Level Comparison
 s2:id06032  Maintenance Comparison
 s2:id06033  The Labor Availability Reality
-s1:id06034  COMMODITY HARDWARE COMPARISON
+s1:id06034  Commodity Hardware Comparison
 s2:id06035  The 380V Component Ecosystem
 s2:id06036  Compound-Level 12-Pulse 380 V DC Delivery: Safe Compatibility Without Overvoltage
 s2:id06037  Adoptable Ideas from the DC Architecture
 s2:id06038  Component Cost and Lead Time Comparison
 s2:id06039  Adopting the 380V DC Commodity Insight
-s1:id06040  MATERIAL SOVEREIGNTY AND CIRCULAR ECONOMY
+s1:id06040  Material Sovereignty and Circular Economy
 s2:id06041  Material Recovery
 s2:id06042  The Dependency Structure
-s1:id06043  SODIUM-ION BATTERY INTEGRATION
+s1:id06043  Sodium-Ion Battery Integration
 s2:id06044  Design Philosophy: Batteries as Buffer, Not Baseload
 s2:id06045  Battery Interface Differences
-s1:id06046  CASE STUDIES: REAL-WORLD CRISIS PERFORMANCE
+s1:id06046  Case Studies: Real-World Crisis Performance
 s2:id06047  Case Study: Kariba Dam Drought (2023–2026)
 s2:id06048  Case Study: Uganda — Ground Conditions
 s2:id06049  Uganda: The Exploding Transformer Under Both Architectures
 s2:id06050  Case Study: Pakistan — The People-Led Solar Revolution
-s1:id06051  THE COMPLEMENTARY ARCHITECTURE
+s1:id06051  The Complementary Architecture
 s2:id06052  Integration with Existing PAYG Solar Deployments
-s1:id06053  TRANSITION COST AND COMPLEXITY
+s1:id06053  Transition Cost and Complexity
 s2:id06054  Transition to 12 Hz AC
 s2:id06055  Transition to All-DC
 s2:id06056  Transition Cost Comparison
-s1:id06057  SHOWSTOPPER ANALYSIS
+s1:id06057  Showstopper Analysis
 s2:id06058  The 16.7 Hz Precedent
 s2:id06059  Showstopper Comparison
 s2:id06060  Assessment Summary
-s1:id06061  THE SOVEREIGNTY QUESTION
 
-d:id00900  Conclusion
+d:id00900  Conclusion: The Sovereignty Question
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

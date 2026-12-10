@@ -1,6 +1,6 @@
 # 12 Hz Power for Energy Security
 
-Keeping the Lights On and the Water Running When the Supply Chains Break Down (7 documents)
+When the Supply Chains Fail, Our Power Won't (9 documents)
 
 <small>Created: March 2026 · Updated: 2026-12-09</small>
 
@@ -59,7 +59,15 @@ maintenance worldwide.
 
 <small>Created: 2026-04-09 · Updated: 2026-12-09</small>
 
-**[Part VI: Technical Annex: 12 Hz AC vs. All-DC Grids](12hz-power-grid.html#ch-06-technical-annex)** — Engineering and economic comparison of 12 Hz / 12.5 Hz AC backbones against all-DC and conventional 50/60 Hz alternatives.
+**[Part VI: Technical Annex: 12 Hz AC vs. All-DC Grids](12hz-power-grid.html#ch-06-ac-vs-dc-comparison)** — Engineering and economic comparison of 12 Hz / 12.5 Hz AC backbones against all-DC and conventional 50/60 Hz alternatives.
 
 <small>Created: 2026-03-25 · Updated: 2026-12-09</small>
+
+**[Conclusion: The Sovereignty Question](12hz-power-grid.html#ch-07-conclusion)** — Closing synthesis tying the five grid malfunctions back to energy sovereignty and local industrial control.
+
+<small>Created: 2026-12-09 · Updated: 2026-12-09</small>
+
+**[Standards and References](12hz-power-grid.html#ch-08-standards-and-references)** — Consolidated master bibliography of electrical standards, metallurgy, dielectrics, HVDC benchmarks, and Canadian defence frameworks.
+
+<small>Created: 2026-12-09 · Updated: 2026-12-09</small>
 

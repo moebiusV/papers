@@ -1,5 +1,5 @@
 Title: 12 Hz Power for Energy Security
-Tagline: Keeping the Lights On and the Water Running When the Supply Chains Break Down
+Tagline: When the Supply Chains Fail, Our Power Won't
 Creation-Date: 2026-03-13
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every

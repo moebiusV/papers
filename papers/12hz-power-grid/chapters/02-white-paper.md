@@ -1,24 +1,8 @@
 # {{p:id00200}} — Breaking the Grid Chokehold: Commodity-Steel Transformers at 12 Hz
 
-**Breaking the Grid Chokehold:**
+## {{s:id02001}} — Scope and Overview
 
-**12 Hz Architecture for Autonomous Infrastructure and Rapid Deployment**
-
-**Proven Technology, Local Manufacturing, National Sovereignty**
-
-*A Technical White Paper on Low-Frequency AC Grid Architecture*
-
-*for Breaking International Technology Dependence and Enabling Sovereign Grid Expansion*
-
-July 2026: Revision 5
-
-## {{s:id02001}} — Abstract
-
-The global electrical grid is held prisoner by a structural supply-chain chokehold. Production of the specialty steel that conventional 50/60 Hz transformer cores require, grain-oriented electrical steel (GOES), is concentrated in roughly thirteen mills across about ten nations, with ~70% of global capacity in Asia-Pacific, a single producer in the United States, and zero mills anywhere in Africa. Every country building or expanding grid capacity must wait 2.5–4 years and depend on a handful of foreign mills for the transformers that power its national infrastructure. A single geopolitical event, sanctions regime, mill outage, or demand shock can freeze grid expansion worldwide. Wood Mackenzie estimates a ~30% shortfall for power transformers, with lead times of 2.5–2.8 years for power transformers and up to 4 years for generator step-up (GSU) units, throttling data centers, renewable interconnections, industrial loads, and hospital connections simultaneously.
-
-This paper breaks the chokehold. A **12 Hz (60 Hz regions) / 12.5 Hz (50 Hz regions)** low-frequency AC grid architecture eliminates GOES as a prerequisite for deployment. Rather than using unannealed structural steel (which suffers magnetic aging in warm oil), permanent transformer cores are wound from **commodity cold-rolled Interstitial-Free (IF) sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`, 0.5–0.8 mm)**: the exact titanium/niobium-stabilized automotive body-panel and appliance sheet rolled worldwide at ordinary sheet mills (~$800–$1,050/tonne, zero specialty electrical-steel mill required). At 12 / 12.5 Hz, coated IF sheet achieves **0.56–0.89 W/kg total core loss at 1.4 T**, matching 50 Hz GOES while remaining completely **immune to magnetic aging** over a 40-year service life (with shop-floor thermal over-aging stabilization available for fallback `AKDQ`/`1008` stock). Any nation with ordinary sheet-rolling or import access can manufacture grid-critical transformers locally in months instead of waiting years for GOES.
-
-The low-frequency grid engineering envelope is proven, not speculative: the European Bahnstrom railway system has operated at 16.7 Hz continuously for **114 years** (since 1912) across Germany, Austria, Switzerland, Sweden, and Norway. While Bahnstrom itself uses GOES cores for traction compactness, its century of operation validates low-frequency transmission, switchgear, vacuum on-load tap changers, protection relays, and rotary/static frequency conversion at national scale. Pushing frequency down to 12 / 12.5 Hz extends that proven envelope into the aging-immune commodity-steel regime while delivering major AC transmission physics advantages: **4.17–5× higher angular stability**, **17–25× lower Ferranti voltage rise**, and **>4× longer underground/submarine XLPE cable reach**. At the consumer edge, shared **compound-level 12-pulse passive rectification** delivers isolated, flicker-free **380 V DC** (369.5–382.5 V DC, ETSI EN 300 132-3-1 compliant) with zero active control electronics. A companion specification ({{p:id00300}}) pairs this core architecture with hermetically sealed natural-ester dielectric and layered protection for ballistic survivability and rapid field recovery.
+This Part establishes the core electrical engineering specification for a **12 Hz (60 Hz regions) / 12.5 Hz (50 Hz regions)** AC backbone built to bypass the global grain-oriented electrical steel (GOES) chokehold. By lowering transmission frequency four to five times (extending the proven 114-year operational envelope of Europe's 16.7 Hz Bahnstrom network), stationary utility transformers wind permanent, aging-immune cores from **commodity cold-rolled Interstitial-Free (IF) sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`, 0.5–0.8 mm)**, matching 50 Hz GOES core loss without a single GOES or specialty NOES mill. Alongside core metallurgy, this Part covers frequency selection, transmission physics gains (angular stability, Ferranti suppression, XLPE cable reach), runner-free 12.5 Hz hydroelectric conversion, compound 12-pulse 380 V DC consumer delivery, protection coordination, validation milestones, and phased corridor cutover. Transformer fire survivability and Arctic cold-climate engineering follow in {{p:id00300}}.
 
 ## {{s:id02002}} — The Grid Chokehold: Why Every Country Waits
 
@@ -214,9 +198,7 @@ Low-frequency AC grid architecture breaks the chokehold, building on 114 years o
 
 At the transmission tier, 12 / 12.5 Hz unlocks 4.17–5× higher angular stability, 17–25× lower Ferranti rise, and >4× longer XLPE cable reach. At the consumer edge, shared **compound-level 12-pulse passive rectification** delivers isolated, flicker-free **380 V DC** (369.5–382.5 V DC, ETSI EN 300 132-3-1 compliant) directly to modern IT, lighting, inverter-appliance, and sodium-ion storage loads, connecting PAYG solar islands into resilient regional grids without putting MW-scale cleanroom power electronics in the backbone.
 
-The technology is not speculative. It combines 114 years of proven low-frequency AC grid practice with modern aging-immune commodity sheet metallurgy, natural-ester dielectrics, and passive 12-pulse DC delivery. What remains is a disciplined Phase 0 validation bench and the engineering decision to build sovereign grid capacity.
-
-**Key Standards & Primary References**: Wood Mackenzie North America Power Transformer Market Reports (2024–2026); U.S. DOE Large Power Transformer Supply Chain Assessments & DHS/EPRI RecX Program Reports; IEEE C57.12 / C57.147 / C57.155; IEC 60076 (Parts 1–10), IEC 60479-1/2, IEC 62423 (Type B RCD), IEC 62770 (Natural Esters), DIN 45680 (Low-Frequency Noise); EN 10130 (`DC06`) / ASTM A1008 (`EDDS`) Cold-Rolled Sheet Specifications; ETSI EN 300 132-3-1 (380 V DC Power Supply Interface); DB Energie / SBB / ÖBB 16.7 Hz Bahnstrom Technical Specifications (see also full transformer bibliography in {{s:id03079}}).
+The technology is not speculative. It combines 114 years of proven low-frequency AC grid practice with modern aging-immune commodity sheet metallurgy, natural-ester dielectrics, and passive 12-pulse DC delivery. What remains is a disciplined Phase 0 validation bench and the engineering decision to build sovereign grid capacity. *(Full standards and primary citations are consolidated in {{d:id00950}}.)*
 
 ---
 

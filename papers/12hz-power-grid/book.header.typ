@@ -6,8 +6,8 @@
 #import "@preview/cmarker:0.1.8": render
 
 #let book-title     = "12 Hz Power for Energy Security"
-#let book-subtitle  = "Keeping the Lights On and the Water Running When the Supply Chains Break Down"
-#let book-tagline   = "Breaking the transformer chokehold with 12 Hz / 12.5 Hz commodity-steel AC architecture"
+#let book-subtitle  = "When the Supply Chains Fail, Our Power Won't"
+#let book-tagline   = "Keeping the lights on and the water running with 12 Hz / 12.5 Hz commodity-steel AC grids"
 #let book-author    = "David Walther"
 #let book-year      = "2026"
 

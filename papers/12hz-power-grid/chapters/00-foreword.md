@@ -26,11 +26,13 @@ Connect drought-struck hydro basins to distributed solar and East Africa's volca
 
 The six Parts of this volume walk that entire stack from executive motive to wrench-in-hand field practice:
 
-- **{{p:id00100}}** lays out the problem, the numbers, and the stakes in two pages.
-- **{{p:id00200}}** gives the full engineering white paper: frequency selection, aging-immune commodity IF-steel metallurgy, transmission physics, runner-free 12.5 Hz hydro conversion, compound 12-pulse 380 V DC delivery, and phased corridor cutover.
-- **{{p:id00300}}** specifies the large power transformer itself: fire-resistant natural ester, per-radiator ballistic survivability, worked 50 MVA and 300 MVA reference designs, short-circuit withstand, factory testing, acoustics, and Arctic heating.
-- **{{p:id00400}}** maps the institutional path in an advanced economy, starting with a bounded two-stage Canadian Armed Forces pilot backed by Five Eyes and Arctic NATO coalition standards before scaling to hydro-dominant civilian grids like Quebec.
-- **{{p:id00500}}** is written for the licensed electrician and substation technician putting probes on live steel: shock lethality, false-dead meters, Type B RCDs, load-compatibility fire hazards, installation, and maintenance.
-- **{{p:id00600}}** stress-tests the 12 / 12.5 Hz AC backbone head-to-head against all-DC solid-state grids, HVDC, and amorphous-metal transformers under real crisis conditions, closing with the sovereignty question that governs the whole book.
+| Audience | Start With | Then Read |
+|---|---|---|
+| **Ministers, executives, & energy planners** | {{p:id00100}} | {{p:id00400}} & {{d:id00900}} |
+| **Grid & utility system engineers** | {{p:id00200}} | {{p:id00600}} & {{p:id00300}} |
+| **Transformer OEMs & substation designers** | {{p:id00300}} | {{p:id00200}} & {{d:id00950}} |
+| **Defence & procurement staff (CAF / NATO)** | {{p:id00400}} | {{p:id00300}} & {{p:id00100}} |
+| **Licensed electricians & field technicians** | {{p:id00500}} | {{p:id00200}} ({{s:id02013}}) |
+| **Developing-nation & microgrid planners** | {{p:id00600}} | {{p:id00200}} & {{p:id00500}} |
 
-The goal is simple. Keep the lights on and the water running when the supply chains break down.
+Every Part stands on its own for its primary audience, while cross-references tie the entire specification into one consistent engineering whole. Keep the lights on and the water running: when the supply chains fail, our power won't.

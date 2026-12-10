@@ -14,4 +14,4 @@ Look back at the five malfunctions that opened this book. The three-year GOES qu
 
 The 12 / 12.5 Hz AC backbone is the energy-sovereignty equivalent of a nation growing its own food: less compact than buying specialty imports when global markets are smooth, dramatically more survivable when global supply chains fracture. A semiconductor-dependent backbone is a technology subscription service disguised as infrastructure. The dependency is the product. The grid is the delivery mechanism.
 
-The physics are settled. A century of European low-frequency transmission has already proven the operating envelope. What remains is a bounded Phase 0 validation bench and the decision to build infrastructure that keeps the lights on and the water running when the supply chains break down.
+The physics are settled. A century of European low-frequency transmission has already proven the operating envelope. What remains is a bounded Phase 0 validation bench and the decision to build infrastructure that keeps the lights on and the water running. When the supply chains fail, our power won't.

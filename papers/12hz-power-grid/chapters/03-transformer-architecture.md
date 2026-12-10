@@ -615,26 +615,9 @@ The architectural mitigation: standard vibration-isolation engineering practice.
 
 Phase 0 pilot deliverable: ground-vibration spectral measurement at 1 m, 10 m, 50 m, and 100 m from the Phase 0 pilot transformer ({{s:id02023}}) to establish empirical foundation-isolation baselines for siting near vibration-sensitive structures.
 
-### {{s:id03043}} — Tesla's frequency preferences and the design space they assumed
+### {{s:id03043}} — Tesla's frequency preferences and the transformer materials of the 1890s
 
-Nikola Tesla's historical preferences on grid frequency are sometimes invoked in modern grid-architecture conversations, and deserve serious engagement. The historical record:
-
-- Tesla's induction motor required a lower frequency than the 133 Hz common for lighting systems in the late 1880s. The first Westinghouse-Tesla collaboration involved adapting the lighting frequency downward to support motor operation.
-- Tesla's calculations and testing concluded that 60 cycles per second was the most efficient power supply frequency for the materials and applications available in the 1890s. He preferred 60 Hz over the higher lighting frequencies and over the 25 Hz that Niagara Falls eventually adopted.
-- The original Niagara Falls plant used 25 Hz to accommodate Westinghouse turbine-generator limitations established before AC was definitively selected; Tesla worked within this constraint rather than choosing it.
-- Westinghouse settled on 60 Hz partly because existing arc-lighting equipment operated marginally better at 60 Hz than at 50 Hz, and the higher frequency allowed slightly smaller and lighter transformers within the materials available.
-- A General Electric study concluded that 40 Hz would have been a better compromise between lighting, motor, and transmission needs given materials and equipment available in the first quarter of the 20th century. This conclusion was reached after the 60 / 50 / 25 Hz choices had already locked in regional standards.
-- Tesla explored *higher* frequencies extensively in his later research (the Colorado Springs experiments and related work). His high-frequency interests were oriented toward wireless transmission and resonant coupling, not toward optimum power-distribution frequency.
-
-Three observations worth making in the context of this architecture:
-
-1. *Tesla optimized within the constraints of his time*. His 60 Hz conclusion was reached using 1890s materials science: soft-iron and low-carbon-steel sheet cores (silicon-iron sheet did not appear until about 1900-1905), the copper alloy specifications, the cotton-wrapped and oil-paper insulation systems, the manufacturing processes for laminated cores and wound coils. Materials and manufacturing constraints Tesla faced are not the constraints of the 21st century. Ester dielectrics, modern core options (and the 12 Hz architecture's mild-steel approach which exploits low flux density rather than premium core material), polymer insulation systems, vacuum interrupters, semiconductor-based protection; all expand the design space beyond what was available in 1890. Tesla's "most efficient" was a constrained optimum; the architecture's choice optimizes over a different feasible region.
-
-2. *Tesla argued for lower frequency than the dominant standard of his time*. The dominant lighting frequency when Tesla entered the field was 133 Hz; he argued down to 60 Hz against the prevailing standard. The pattern is that frequency standards reflect specific technological eras and can be revisited when the underlying technology shifts. The 12 Hz / 12.5 Hz architecture follows the same pattern at a different scale, with different supporting technology.
-
-3. *Tesla treated frequency as a profound architectural choice, not a free parameter*. He understood that operating frequency has consequences across many physical regimes: magnetic, mechanical, acoustic, biological, and what he called "vibrational" in his broader thinking. Whether he would endorse the specific 12 Hz / 12.5 Hz choice cannot be known. What can be said is that the architectural posture (treating frequency as a primary design variable rather than as a historical given) is consistent with the engineering attitude Tesla brought to his own design work, even if the specific outcome differs from what he settled on within the technology of his era.
-
-This paper does not invoke Tesla as authority for the 12 Hz / 12.5 Hz choice. It does treat the historical record accurately: Tesla preferred lower frequency than the dominant standard of his time, optimized within technology constraints that no longer apply, and would likely recognize the architectural posture even if he might not endorse the specific destination.
+{{s:id02005}} covers the broader historical sequence of 133 Hz, 60 Hz, 40 Hz, and 25 Hz. At the transformer-materials level, one point deserves emphasis: Nikola Tesla's 60 Hz optimization rested on 1890s apparatus, specifically soft-iron and low-carbon-steel sheet cores (silicon-iron sheet did not appear until about 1900–1905, as traced in {{s:id03080}}), cotton-wrapped and oil-paper insulation, and hand-stacked laminations. Natural-ester dielectrics, titanium/niobium-stabilized Interstitial-Free (`DC06` / `EDDS`) commodity sheet steel, vacuum interrupters, and low-frequency digital protection expand the feasible design space far beyond what existed in 1893. Tesla argued downward from the prevailing 133 Hz lighting standard when motor physics demanded it; this Part follows the same engineering posture under 21st-century materials and supply-chain constraints.
 
 ---
 
@@ -1114,40 +1097,6 @@ Adoption inertia is economic and institutional, not technical. Utility conservat
 
 ---
 
-## {{s:id03072}} — Conclusion
-
-The transformer specification for the 12 Hz / 12.5 Hz AC backbone grid architecture: **commodity IF cold-rolled sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`)** cores (with thermally stabilized AKDQ/1008 emergency fallback), rapeseed-based natural ester in **hermetically sealed / N₂-blanketed / cold-rated bladder tanks**, **ONAN cooling up to ~80 MVA** and **ONAF/ODAF above ~80 MVA**, single-phase banks (3+1 spare) or site assembly for ≥100 MVA, **12 / 12.5 Hz vacuum interrupters & vacuum OLTCs**, 4–5× oversized bushing CTs paired with 16.7 Hz-pedigree digital 87T relays, layered alarm/trip protection, and a thermodynamically valid Arctic heating stack (hydronic glycol / liquid-withdrawal vaporizer propane + indirect-fired warm-air fallback).
-
-Two chemical shortcuts to the cold-climate envelope were evaluated and rejected with documented rationale: synthetic ester (rejected for petrochemical pentaerythritol dependency, duplicate supply chains, and cost) and PMA pour-point depressants (rejected because the polymers persist as microplastic-class residues that compromise land-application disposal). The architecture preserves one agricultural dielectric chemistry, one procurement specification, and clean end-of-life disposal through one-time cold-climate cabinet engineering.
-
-Improvements over the mineral-oil incumbent across multiple independent dimensions:
-
-- *Dramatically reduced fire risk* in accidental internal-arc faults: ester does not propagate fire from sprayed dielectric at typical fault temperatures.
-- *Dramatically reduced fire risk* in hostile-action scenarios: rifle-fire attacks on ester transformers fail without burning, fail without toxic smoke, and fail without spreading damage to adjacent equipment.
-- *Recovery time compression* from 6–18 months (replacement, the mineral-oil + fire-propagation baseline) to 1–3 days (refill case, developed logistics) or 1–2 weeks (refill case, limited logistics), with rewind cases at 3–10 weeks (developed) to 6–24 weeks (limited). **The headline figure is 40× faster recovery in the dominant single-round-attack outcome**, even in limited-logistics deployment. The asymmetric warfare math is broken: substation attacks no longer produce strategic-impact damage.
-- *Biodegradable feedstock* from agricultural sources scalable globally without specialized industrial chemistry. End-of-life spent fluid genuinely land-applicable due to deliberate exclusion of microplastic-class polymer additives.
-- *Supply-chain resilience to industrial disruption*: oilseed agriculture and commodity oil refining are present in essentially every populated region; the dielectric-grade refining chain is an incremental extension of food-grade oil processing. No synthetic ester sub-specification, no petrochemical pentaerythritol dependency.
-- *Universal specification across the climate envelope*: rapeseed natural ester serves all populated climates from equatorial to continental subarctic and continuous permafrost through engineering accommodation rather than chemistry substitution.
-- *Lower acoustic emissions* in 12 Hz operation: projected 15–25 dB(A) below conventional 50/60 Hz transformers of equivalent rating, with fundamental excitation at 24 Hz near the threshold of human audibility (theoretical estimate; empirical validation is a Phase 0 pilot deliverable).
-- *ONAN cooling up to ~80 MVA (ONAF/ODAF above)*: eliminates auxiliary cooling failure modes across distribution and sub-transmission tiers while protecting winding hot spots at large transmission ratings.
-- *Theft resistance improvement*: while informal diversion risks require monitoring as ester fleets grow ({{s:id03057}}), ester is not directly fungible with petroleum motor oil or diesel fuel.
-- *Simplified urban siting (subject to Phase 0 LFN validation)*: Class K ester eliminates mineral-oil fire vaults under IEC 61936-1; residential noise setbacks must be confirmed using Phase 0 dB(A)/dB(C)/dB(Z) measurements.
-- *Extended paper insulation life*: ester's water-absorbing chemistry slows hydrolytic aging, with potential 30 → 45+ year service-life extension.
-- *Negligible rate impact*: the transformer cost premium translates to a calculated range of 0.010–0.036¢/kWh on a 7¢/kWh retail rate (sensitivity to regulatory environment and cold-climate fleet fraction), against the resilience and operational improvements above. Lifecycle cost frequently favors ester over mineral oil despite the higher first cost.
-
-Single dielectric chemistry (rapeseed natural ester) across the entire grid. Single set of maintenance procedures, single filtration rig design, single analytical lab setup, single technician training program. No synthetic ester. No PMA depressants. No climate-specific fluid variants. Architectural simplicity is itself a resilience property.
-
-Trade-offs explicitly accepted:
-
-- *Capital cost premium*: roughly 5–10% on transformer first cost from the fluid premium and design accommodation; 5–15% additional for cold-climate stack in continental cold installations. Total impact on retail electricity rates is in the range 0.010–0.036¢/kWh depending on regulatory environment and cold-climate fleet fraction: invisible to consumers and dwarfed by routine fuel, demand, and policy variation.
-- *Cold-start protocol requirement*: continental cold deployments require graduated cold-start protocol after extended de-energized cold-soak, with 30–90 minute restoration time from full cold-soak to full-rated service. Acceptable for routine grid operation; mission-critical instant-restart applications (military, hospital backup) require local generation backup regardless of transformer specification.
-- *Permafrost foundation engineering*: continuous permafrost installations require talik-tolerant foundation design or surface-elevated installation; the architecture defaults to surface installation with full cabinet to avoid active refrigeration auxiliary dependencies.
-- *Hygroscopic conservator design requirements*: ester's high water-saturation capacity demands tighter commissioning protocols (vacuum dehydration to <10 ppm) and ongoing moisture monitoring, but is not a barrier to deployment in any climate.
-
-The architecture is designed for long-horizon resilience under conditions that include hostile action, supply-chain disruption, and climate extremes. The ester decision, the per-radiator monitoring decision, the ONAN cooling decision, the rejection of synthetic ester and PMA depressants, and the integrated cold-climate stack are deliberate choices consistent with the broader 12 Hz grid design philosophy: prioritize survivability under degraded infrastructure at modest capital cost premium relative to the incumbent mineral-oil baseline, with field rewindability as the foundational repair path that permits the architecture to absorb damage and recover quickly. The grid serves the population over decades; the transformer fleet is designed to serve through the conditions the grid will actually face, not only the conditions under which it is initially commissioned.
-
----
-
 ## {{s:id03073}} — Military and expeditionary deployment
 
 The preceding sections cover fixed civilian and utility infrastructure: transmission and distribution substations, generation step-up units, and urban/rural distribution. Military and expeditionary deployment imposes distinct transport, weight, and logistics constraints that require explicit engineering boundaries.
@@ -1164,7 +1113,7 @@ For FOB power transformers, natural ester is **technically feasible but operatio
 
 The architectural recommendation: **ester transformers for FOB deployment in stable-region operations** (peacekeeping missions, training deployments, allied-territory exercises), where commercial agricultural feedstock supply is available and the operational tempo permits commercial-style resupply logistics. **Mineral oil retained as the FOB transformer baseline for active-conflict deployment**, where supply chains are constrained, hostile interdiction is a real risk, and the existing fuel-and-lubricant logistics chain is the only reliable resupply path. This is a deliberate architectural exception to the universal-ester specification for the fixed-infrastructure domain; it is not a contradiction but a recognition that expeditionary deployment is a distinct regime with distinct constraints.
 
-For FOB deployments where ester is operationally feasible, the fire-safety and theft-resistance arguments developed elsewhere in this paper apply with additional force: a FOB destroyed by transformer fire is a force-protection event, and FOB equipment theft is a recurring operational concern in some deployment theaters.
+For FOB deployments where ester is operationally feasible, the fire-safety and theft-resistance arguments developed elsewhere in this Part apply with additional force: a FOB destroyed by transformer fire is a force-protection event, and FOB equipment theft is a recurring operational concern in some deployment theaters.
 
 ### {{s:id03075}} — Mobile and trailer-mounted transformers
 
@@ -1199,7 +1148,7 @@ Some adaptation is required for mobile deployment:
 
 These adaptations are engineering work, not architectural redesign. CAF operational requirements for forward Arctic deployment can be met by ester-equipped mobile units following Scenario A cold-start within the architectural framework.
 
-### {{s:id03078}} — Section 13 summary
+### {{s:id03078}} — Expeditionary deployment summary
 
 Military and expeditionary deployment is a real use case the universal-ester architecture must address rather than ignore. The recommendations:
 
@@ -1213,59 +1162,34 @@ The architecture as a whole is not weakened by recognizing that one deployment r
 
 ---
 
-## {{s:id03079}} — References
+## {{s:id03072}} — Conclusion
 
-Standards:
+The transformer specification for the 12 Hz / 12.5 Hz AC backbone grid architecture: **commodity IF cold-rolled sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`)** cores (with thermally stabilized AKDQ/1008 emergency fallback), rapeseed-based natural ester in **hermetically sealed / N₂-blanketed / cold-rated bladder tanks**, **ONAN cooling up to ~80 MVA** and **ONAF/ODAF above ~80 MVA**, single-phase banks (3+1 spare) or site assembly for ≥100 MVA, **12 / 12.5 Hz vacuum interrupters & vacuum OLTCs**, 4–5× oversized bushing CTs paired with 16.7 Hz-pedigree digital 87T relays, layered alarm/trip protection, and a thermodynamically valid Arctic heating stack (hydronic glycol / liquid-withdrawal vaporizer propane + indirect-fired warm-air fallback, plus passive zero-power geothermal thermosiphon option).
 
-- IEEE C57.12 series: General requirements for liquid-immersed distribution, power, and regulating transformers
-- IEEE C57.12.90: Standard Test Code for Liquid-Immersed Distribution, Power, and Regulating Transformers
-- IEEE C57.147: Guide for Acceptance and Maintenance of Natural Ester Fluids in Transformers
-- IEEE C57.154: Standard for the Design, Testing, and Application of Liquid-Immersed Distribution, Power, and Regulating Transformers Using High-Temperature Insulation Systems
-- IEEE C57.155: Guide for Interpretation of Gases Generated in Natural Ester and Synthetic Ester-Immersed Transformers
-- IEEE C62.22: Guide for the Application of Metal-Oxide Surge Arresters for Alternating-Current Systems
-- IEC 60076 series (-1 General, -2 Temperature rise, -3 Insulation levels & dielectric tests, -5 Ability to withstand short circuit, -7 Loading guide, -10 Determination of sound levels, -11 Dry-type transformers)
-- IEC 60099-4 / -5: Metal-oxide surge arresters without gaps for a.c. systems
-- IEC 60296: Mineral insulating oils for transformers and switchgear
-- IEC 61039 / IEC 61100: Classification of insulating liquids (fire point Class K >300°C and Class O)
-- IEC 61099: Specifications for unused synthetic organic esters for electrical purposes
-- IEC 61936-1: Power installations exceeding 1 kV a.c. (substation fire-clearance rules referencing Class K liquids)
-- IEC 62770: Fluids for electrotechnical applications: unused natural esters for transformers and similar electrical equipment
-- EN 10130 (DC04 / DC06) & ASTM A1008 (CS-B / EDDS): Cold-rolled low-carbon and interstitial-free (IF) commodity sheet steels
-- DIN 45680 / ISO 1996-2: Measurement and assessment of low-frequency noise (LFN) emissions
-- ASTM D3487: Standard Specification for Mineral Insulating Oil Used in Electrical Apparatus
-- ASTM D6866: Standard Test Methods for Determining the Biobased Content of Solid, Liquid, and Gaseous Samples
-- ASTM D6871: Standard Specification for Natural (Vegetable Oil) Ester Fluids Used in Electrical Apparatus
-- FM Approvals 3990, Less-Flammable Transformer Fluids
-- OECD 301B: Ready Biodegradability: CO2 Evolution Test
-- ГОСТ Р МЭК 60076 (GOST R IEC 60076): Russian adoption of IEC 60076 series for power transformers
+Two chemical shortcuts to the cold-climate envelope were evaluated and rejected with documented rationale: synthetic ester (rejected for petrochemical pentaerythritol dependency, duplicate supply chains, and cost) and PMA pour-point depressants (rejected because the polymers persist as microplastic-class residues that compromise land-application disposal). The architecture preserves one agricultural dielectric chemistry, one procurement specification, and clean end-of-life disposal through one-time cold-climate cabinet engineering.
 
-Protection-engineering literature:
+Improvements over the mineral-oil incumbent across multiple independent dimensions:
 
-- CIGRE Working Group A2.33, *Guide for Transformer Fire Safety Practices*, CIGRE Technical Brochure 537 (2013).
-- Brodeur, S. (ÉTS Montréal / Hydro-Québec), finite-element modeling of transformer tank rupture under internal arc faults.
-- Magnier, P., Périgaud, G., and Muller, S. (SERGI), transformer tank rupture prevention and rapid depressurization technical publications (2008–2018).
+- *Dramatically reduced fire risk* in accidental internal-arc faults: ester does not propagate fire from sprayed dielectric at typical fault temperatures.
+- *Dramatically reduced fire risk* in hostile-action scenarios: rifle-fire attacks on ester transformers fail without burning, fail without toxic smoke, and fail without spreading damage to adjacent equipment.
+- *Recovery time compression* from 6–18 months (replacement, the mineral-oil + fire-propagation baseline) to 1–3 days (refill case, developed logistics) or 1–2 weeks (refill case, limited logistics), with rewind cases at 3–10 weeks (developed) to 6–24 weeks (limited). **The headline figure is 40× faster recovery in the dominant single-round-attack outcome**, even in limited-logistics deployment. The asymmetric warfare math is broken: substation attacks no longer produce strategic-impact damage.
+- *Biodegradable feedstock* from agricultural sources scalable globally without specialized industrial chemistry. End-of-life spent fluid genuinely land-applicable due to deliberate exclusion of microplastic-class polymer additives.
+- *Supply-chain resilience to industrial disruption*: oilseed agriculture and commodity oil refining are present in essentially every populated region; the dielectric-grade refining chain is an incremental extension of food-grade oil processing. No synthetic ester sub-specification, no petrochemical pentaerythritol dependency.
+- *Universal specification across the climate envelope*: rapeseed natural ester serves all populated climates from equatorial to continental subarctic and continuous permafrost through engineering accommodation rather than chemistry substitution.
+- *Lower acoustic emissions* in 12 Hz operation: projected 15–25 dB(A) below conventional 50/60 Hz transformers of equivalent rating, with fundamental excitation at 24 Hz near the threshold of human audibility (theoretical estimate; empirical validation is a Phase 0 pilot deliverable).
+- *ONAN cooling up to ~80 MVA (ONAF/ODAF above)*: eliminates auxiliary cooling failure modes across distribution and sub-transmission tiers while protecting winding hot spots at large transmission ratings.
+- *Theft resistance improvement*: while informal diversion risks require monitoring as ester fleets grow ({{s:id03057}}), ester is not directly fungible with petroleum motor oil or diesel fuel.
+- *Simplified urban siting (subject to Phase 0 LFN validation)*: Class K ester eliminates mineral-oil fire vaults under IEC 61936-1; residential noise setbacks must be confirmed using Phase 0 dB(A)/dB(C)/dB(Z) measurements.
+- *Extended paper insulation life*: ester's water-absorbing chemistry slows hydrolytic aging, with potential 30 → 45+ year service-life extension.
+- *Negligible rate impact*: the transformer cost premium translates to a calculated range of 0.010–0.036¢/kWh on a 7¢/kWh retail rate (sensitivity to regulatory environment and cold-climate fleet fraction), against the resilience and operational improvements above. Lifecycle cost frequently favors ester over mineral oil despite the higher first cost.
 
-Cold-climate engineering data:
+Single dielectric chemistry (rapeseed natural ester) across the entire grid. Single set of maintenance procedures, single filtration rig design, single analytical lab setup, single technician training program. No synthetic ester. No PMA depressants. No climate-specific fluid variants. Architectural simplicity is itself a resilience property.
 
-- ABB internal test reports on BIOTEMP cold-soak performance at –70°C / –94°F (25 kVA distribution unit; cited in IEEE C57.147 supporting literature).
+Trade-offs explicitly accepted:
 
-Pour-point depressant chemistry and environmental data:
+- *Capital cost premium*: roughly 5–10% on transformer first cost from the fluid premium and design accommodation; 5–15% additional for cold-climate stack in continental cold installations. Total impact on retail electricity rates is in the range 0.010–0.036¢/kWh depending on regulatory environment and cold-climate fleet fraction: invisible to consumers and dwarfed by routine fuel, demand, and policy variation.
+- *Cold-start protocol requirement*: continental cold deployments require graduated cold-start protocol after extended de-energized cold-soak, with 30–90 minute restoration time from full cold-soak to full-rated service. Acceptable for routine grid operation; mission-critical instant-restart applications (military, hospital backup) require local generation backup regardless of transformer specification.
+- *Permafrost foundation engineering*: continuous permafrost installations require talik-tolerant foundation design or surface-elevated installation; the architecture defaults to surface installation with full cabinet to avoid active refrigeration auxiliary dependencies.
+- *Hygroscopic conservator design requirements*: ester's high water-saturation capacity demands tighter commissioning protocols (vacuum dehydration to <10 ppm) and ongoing moisture monitoring, but is not a barrier to deployment in any climate.
 
-- US Patent 5,658,864 (Ethyl Corp., 1997), Biodegradable pour point depressants for industrial fluids derived from biodegradable base oils.
-- Petro-Canada Lubricants, Biodegradable fluids patents and supporting data on additive-base biodegradation.
-- Meng et al. (2025), "Persistence and Recovery of Polystyrene and Polymethyl Methacrylate Microplastic Toxicity on Diatoms," *Toxics* 13(5):376 (noting this study evaluated solid PMMA microplastics rather than oil-soluble alkyl PMA viscosity modifiers, cited as an environmental persistence caution for synthetic acrylate polymers).
-
-Manufacturer specifications:
-
-- Cargill Envirotemp FR3: high-oleic soybean natural ester
-- M&I Materials MIDEL eN 1215 (soybean), MIDEL eN 1204 (rapeseed)
-- ABB BIOTEMP: high-oleic vegetable ester
-- Reinhausen Vacutap: vacuum-interrupter on-load tap changer (including 16.7 Hz Bahnstrom variants)
-- Siemens SIPROTEC 7UT6 / 7UT8: 16.7 Hz Bahnstrom transformer differential protection platforms
-
-Companion parts of this volume:
-
-- {{p:id00200}}
-- {{p:id00400}}
-- {{p:id00500}}
-- {{p:id00600}}
+The architecture is designed for long-horizon resilience under conditions that include hostile action, supply-chain disruption, and climate extremes. The grid serves the population over decades; the transformer fleet is designed to serve through the conditions the grid will actually face, not only the conditions under which it is initially commissioned. *(All standards, patent citations, and primary literature for this Part are consolidated in {{d:id00950}}.)*
