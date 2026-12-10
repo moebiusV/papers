@@ -1,4 +1,5 @@
-# Resilient Transformer Architecture for a 12 Hz AC Backbone Grid
+# {{p:id00300}} — Resilient Large Transformer Architecture
+
 
 *One Bullet Should Not Take Out a Substation: Harder to Kill, 40× Faster to Fix with Ester Dielectric and Field Rewindability*
 
@@ -6,7 +7,7 @@
 
 ---
 
-## Abstract
+## {{s:id03001}} — Abstract
 
 Conventional mineral-oil transformers carry two unresolved liabilities. The first is well-documented but rarely acknowledged in lifecycle accounting: an internal arc fault produces a thermodynamic event — not a capacitive discharge — in which oil-vapor cracking products evolve at ~1500× volume expansion within 5–30 ms, faster than mechanical relief valves can respond, with secondary fire from sprayed oil at the 145°C / 293°F flash point igniting on the still-arcing fault. The second is environmental and toxicological: petroleum-derived dielectric fluid is not biodegradable on practical timescales, contaminates soil and groundwater for decades after spill, carries a persistent regulatory legacy from the PCB era, and is routinely stolen from rural transformers and resold as motor oil or fuel adulterant.
 
@@ -26,7 +27,7 @@ The architecture trades a fluid-cost premium of roughly $4–6/L vs $1–2/L for
 
 ---
 
-## Section 1 — The transformer explosion problem
+## {{s:id03002}} — The transformer explosion problem
 
 The dominant catastrophic failure mode of oil-filled power transformers is not slow thermal aging or gradual insulation breakdown; it is rapid tank rupture following internal arc fault, with secondary fire propagation from sprayed flammable dielectric. The mechanism is a thermodynamic event driven by external system fault current feed plus stored magnetic energy, not a capacitive discharge of the transformer itself.
 
@@ -61,7 +62,7 @@ The aggregate failure picture: a properly maintained mineral-oil transformer exp
 
 ---
 
-## Section 2 — The hidden problem: mineral oil's environmental and toxicological burden
+## {{s:id03003}} — The hidden problem: mineral oil's environmental and toxicological burden
 
 The fire-safety case for ester is the visible argument. The environmental and toxicological case is the hidden argument, and substantial in its own right.
 
@@ -75,15 +76,15 @@ Treating "continue with mineral oil" as the cost-free default ignores three pers
 
 ---
 
-## Section 3 — Survey of dielectric alternatives
+## {{s:id03004}} — Survey of dielectric alternatives
 
 Each dielectric option is presented with its real strengths and limitations. The architectural decision in Section 5 follows from the comparison; the survey establishes that the decision is informed.
 
-### Mineral oil
+### {{s:id03005}} — Mineral oil
 
 Incumbent technology, cheapest available dielectric at $1–2/L / $4–8/gal in commodity quantities. 130-year service record dating to the original Stanley transformers of the 1880s. Well-understood thermal, dielectric, and aging behavior; mature analytical standards (IEC 60296, ASTM D3487); deep installed base of refurbishment, filtration, and processing infrastructure. Best low-temperature performance of liquid options: pour points of –40°C to –60°C / –40°F to –76°F depending on naphthenic content and additive package, enabling deployment in unheated outdoor service across the full populated cold envelope. Flash point ≥145°C / 293°F (Class O per IEC 61936), fire point ≥160°C / 320°F. Liabilities as enumerated in Sections 1 and 2: catastrophic fire failure mode, environmental persistence, theft vulnerability, PCB-era regulatory legacy.
 
-### Natural ester (FR3, MIDEL eN, BIOTEMP, equivalents)
+### {{s:id03006}} — Natural ester (FR3, MIDEL eN, BIOTEMP, equivalents)
 
 Triglyceride-based dielectric refined from high-oleic vegetable oil. Typical fatty acid profile: >75% oleic (C18:1), <8% linoleic (C18:2), <3% linolenic (C18:3) — the high oleic and low polyunsaturated content is essential for oxidative stability. Major commercial products: Cargill FR3 (high-oleic soybean), MIDEL eN 1215 (soybean) and MIDEL eN 1204 (rapeseed), ABB BIOTEMP (high-oleic sunflower or soybean blend). Specifications: IEC 62770, IEEE C57.147, ASTM D6871.
 
@@ -98,7 +99,7 @@ Key parameters:
 
 The pour point limitation is addressed in Section 10 through integrated cold-climate engineering rather than dielectric-chemistry substitution.
 
-### Synthetic ester (MIDEL 7131, TRANSOL Synth.100, equivalents) — considered and rejected
+### {{s:id03007}} — Synthetic ester (MIDEL 7131, TRANSOL Synth.100, equivalents) — considered and rejected
 
 Pentaerythritol-based polyol ester. Manufacturing chain: formaldehyde + acetaldehyde aldol condensation → pentaerythritol → esterification with C5–C10 fatty acids (typically a mixed feed for property tuning). Specification: IEC 61099.
 
@@ -117,7 +118,7 @@ The architectural case against synthetic ester rests on supply-chain dependency 
 
 The architectural redundancy argument is the decisive one. Synthetic ester would only be specified to address an operating envelope where natural ester is functionally disqualified — that is, deep cold below the natural ester pour point. Section 10 develops the engineering stack (insulated cabinets, external-spiral propane heating, graduated cold-start protocol) that resolves the cold-climate problem with rapeseed-based natural ester and the ABB BIOTEMP cold-soak result as the underlying physics. With that stack in place, synthetic ester becomes a redundant dielectric option that introduces a second supply chain, a second analytical lab profile, a second technician training program, and a second procurement specification — for no operational benefit the architecture cannot deliver from natural ester. Synthetic ester is therefore excluded from the architecture's standard specification. It remains noted here as a survey entry; it would be appropriate for installations that genuinely cannot deploy the cold-climate engineering stack and require a single-fluid solution to deep-cold service.
 
-### SF6 (sulfur hexafluoride)
+### {{s:id03008}} — SF6 (sulfur hexafluoride)
 
 Gaseous dielectric used in gas-insulated switchgear (GIS), gas-insulated transformers (GIT), and high-voltage circuit breakers. Excellent dielectric strength (~3× air at atmospheric pressure, ~6× air at typical operating pressure of 0.4 MPa / 58 psi), excellent arc-quench properties (electronegative gas captures free electrons, accelerates arc extinction at current zero), non-flammable, chemically inert at room temperature.
 
@@ -130,7 +131,7 @@ Liabilities are severe and multiplying:
 
 SF6 is more supply-chain-fragile than semiconductors. The fluorine chemistry chain has no agricultural fallback and no commodity substitute. SF6 is not a viable dielectric for a degraded-infrastructure or self-sufficient grid architecture.
 
-### Cast resin (epoxy) dry-type transformers
+### {{s:id03009}} — Cast resin (epoxy) dry-type transformers
 
 Dry-type transformers use solid insulation (cast epoxy, varnish-impregnated paper, or resin-impregnated fiber) with air or forced-air cooling. Cast resin specifically uses bisphenol-A or bisphenol-F epoxy vacuum-cast around the windings, encapsulating the conductor in a void-free resin block.
 
@@ -153,15 +154,15 @@ Limitations:
 
 Cast resin is the right choice for indoor urban distribution where fire safety dominates and voltage/power class is within the cast-resin envelope. It is not a universal architecture and cannot serve transmission, generation step-up, or large industrial duty.
 
-### VPI dry-type
+### {{s:id03010}} — VPI dry-type
 
 Vacuum-pressure-impregnated dry-type transformers, with windings impregnated in solvent-based varnish or resin under vacuum then cured. A cheaper subset of dry-type technology, with lower voltage ceiling (typically ≤15 kV), lower power rating, and indoor-only deployment due to environmental sensitivity. Useful for low-voltage utility and industrial distribution; not relevant to transmission or generation.
 
-### SF6-vacuum hybrids and gas-insulated alternatives
+### {{s:id03011}} — SF6-vacuum hybrids and gas-insulated alternatives
 
 Alternative gases under development: g3 (3M Novec-based blend with reduced GWP), CF3I, hydrofluoroolefins. All retain some level of fluorine chemistry dependency and most retain toxicity concerns from arc decomposition. None has displaced SF6 in commercial deployment at scale; none addresses the supply chain fragility argument. Vacuum interrupters for circuit breakers are mature and SF6-free, but vacuum technology does not extend to bulk dielectric for transformer windings.
 
-### Pour-point depressant additives — considered and rejected as architectural standard
+### {{s:id03012}} — Pour-point depressant additives — considered and rejected as architectural standard
 
 Polymethacrylate (PMA) pour-point depressants are not a dielectric but an additive class; they are surveyed here because they are the conventional "easy fix" for the natural-ester pour-point limitation and require explicit treatment.
 
@@ -181,11 +182,11 @@ The architectural decision is to avoid depressants entirely in the standard spec
 
 ---
 
-## Section 4 — Supply chain analysis
+## {{s:id03013}} — Supply chain analysis
 
 This section is the architectural decision point. The 12 Hz grid architecture is designed for resilience under degraded-infrastructure conditions — supply chain disruption from geopolitical conflict, sanctions regimes, pandemic-class production shutdown, or progressive deindustrialization. Each dielectric option is evaluated against a "what survives degraded infrastructure" filter.
 
-### Mineral oil
+### {{s:id03014}} — Mineral oil
 
 Requires petroleum extraction, refining, and distillation to dielectric specifications. The specifications are demanding — low aromatic content for oxidation stability, controlled molecular weight distribution for viscosity, low sulfur content for corrosion control, additive packages requiring specialty chemistry — but the base stock is a commodity product of any functioning oil refinery. The supply chain is:
 
@@ -195,7 +196,7 @@ Geopolitical concentration: globally distributed extraction (Saudi Arabia, Russi
 
 Environmental constraint compounds geopolitical: regulatory pressure on petroleum products is increasing globally, and progressive carbon-pricing schemes are raising delivered cost. Mineral oil's cost trajectory is upward over the architectural design horizon (40+ years).
 
-### Natural ester
+### {{s:id03015}} — Natural ester
 
 Requires only oilseed agriculture, commodity oilseed processing, and a small additional refining stage. The supply chain is:
 
@@ -211,7 +212,7 @@ Note: PMA pour-point depressants are *not* part of the standard additive package
 
 The supply chain survives degraded infrastructure substantially better than mineral oil. An economy with functioning oilseed agriculture and a working edible-oil industry — which describes essentially every populated region of the world — can produce dielectric-grade natural ester with incremental additional capital. The chain has no specialized industrial chemistry, no rare materials, no concentrated geographic dependency.
 
-### Synthetic ester
+### {{s:id03016}} — Synthetic ester
 
 Pentaerythritol manufacture requires functioning industrial chemistry: formaldehyde from methanol oxidation over silver or iron-molybdenum catalysts; acetaldehyde from ethylene oxidation (Wacker process, palladium catalyst) or ethanol dehydrogenation; aldol condensation of formaldehyde with acetaldehyde under base catalysis; esterification with mixed C5–C10 fatty acids from petrochemical sources or fatty acid distillates.
 
@@ -219,7 +220,7 @@ Geographic concentration: pentaerythritol production is dominated by China (~55%
 
 The architecture excludes synthetic ester from its standard specification for the reasons developed in Section 3: redundancy with the cold-climate engineering stack rather than supply-chain failure per se. A well-functioning industrial economy can produce synthetic ester; the architecture's preference for natural ester is about preserving the agricultural-feedstock supply chain across the entire deployment, not about synthetic ester being unworkable in absolute terms.
 
-### SF6
+### {{s:id03017}} — SF6
 
 Most fragile of the dielectric options. The supply chain summary from Section 3:
 
@@ -229,7 +230,7 @@ China dominates fluorspar mining (~60% global), HF production (~70% global), and
 
 If supply chains permit SF6 manufacturing they permit anything; SF6 fragility is a leading indicator of broader industrial-chemistry fragility.
 
-### Cast resin
+### {{s:id03018}} — Cast resin
 
 Bisphenol-A or bisphenol-F production: phenol + acetone (BPA) or phenol + formaldehyde (BPF), with acid catalysis. Phenol from cumene oxidation (Hock process, requires petroleum aromatics). Acetone from cumene oxidation (co-product) or isopropanol dehydrogenation. Formaldehyde as in synthetic ester chain.
 
@@ -237,19 +238,19 @@ Vacuum casting infrastructure: heated mixing reactors, vacuum chambers sized to 
 
 Conclusion: cast resin manufacturing is mid-industrial-economy technology. Where supply chains permit cast resin, they permit petroleum products generally; cast resin's "no oil" advantage doesn't apply at the supply-chain resilience margin. Cast resin's appropriate use is fire-safety differentiation in indoor urban deployment, not supply-chain resilience. The repair-by-replacement constraint additionally disqualifies cast resin from any role where damaged units must return to service quickly.
 
-### Conclusion of supply chain analysis
+### {{s:id03019}} — Conclusion of supply chain analysis
 
 Natural ester is the only dielectric option that is simultaneously fire-safe, environmentally sound, producible by an agricultural economy without specialized industrial chemistry, and field rewindable. The architecture standardizes on natural ester universally. Synthetic ester is excluded from the universal specification through the cold-climate engineering of Section 10; PMA pour-point depressants are excluded for environmental reasons (Section 3); mineral oil, SF6, and cast resin all carry supply-chain dependencies that the 12 Hz architecture is designed to escape.
 
 ---
 
-## Section 5 — The unified ester architecture
+## {{s:id03020}} — The unified ester architecture
 
 The architectural specification: natural ester-filled oil-immersed transformers across all voltage and power classes — generation step-up, transmission backbone, sub-transmission, primary distribution, secondary distribution, pad-mount — as the universal global standard. All transformers in the architecture share a single dielectric chemistry family, a single set of maintenance procedures, a single filtration rig design, a single analytical lab setup, and a single technician training program. No synthetic ester sub-specification; no PMA depressant additives; no climate-dependent dielectric variants; one fluid.
 
 Architectural simplicity is itself a resilience property. A grid in which every transformer carries the same fluid chemistry, accepts the same processing equipment, and produces diagnostic signals interpretable on the same analytical framework is operationally simpler, faster to repair under stress, and more forgiving of cross-utility resource sharing during emergencies. An ester transformer truck from one utility can service a transformer from another utility without compatibility checks. An analytical laboratory in one region can interpret samples from any region. A technician trained on one unit class is qualified on all. End-of-life spent fluid carries no microplastic-fraction contamination and is genuinely land-applicable in agricultural regions.
 
-### Field rewindability as architectural foundation
+### {{s:id03021}} — Field rewindability as architectural foundation
 
 Oil-immersed transformer construction permits field disassembly: remove the cover, drain the fluid, lift the active part (core and windings) from the tank, replace damaged windings on a winding shop floor or in a substation rewind facility, reinstall, refill, and recommission. The procedure is mature and routinely performed by major utilities and specialist transformer service organizations (such as SPX Transformer Solutions, ABB transformer service centers, Siemens Energy regional service hubs, and equivalent organizations globally).
 
@@ -270,7 +271,7 @@ The categorical asymmetry relative to cast resin is that cast resin offers no eq
 
 The ester architecture combined with the layered protection scheme of Section 8 (radiator and Buchholz sensors as alarm signals; trip authority on direct damage measurement at the active part) makes case (1) the dominant outcome for hostile-action and accidental coolant-loss scenarios, with case (2) or (3) for more severe events. Case (4) is essentially eliminated.
 
-### Feedstock flexibility
+### {{s:id03022}} — Feedstock flexibility
 
 The specification is written by fatty acid profile, not by source crop:
 
@@ -290,7 +291,7 @@ Each region uses what it grows. The dielectric-grade refining line is identical 
 
 Rapeseed-based natural ester is the architecture's preferred default specification globally, including for cold-climate deployment, on the basis of its –31°C / –24°F pour point combined with the cold-climate engineering stack of Section 10.
 
-### Refining chain detail
+### {{s:id03023}} — Refining chain detail
 
 The first five processing steps are existing food-grade oilseed processing, present in any agricultural economy at industrial scale:
 
@@ -312,7 +313,7 @@ Reference specifications:
 - ASTM D6871 — Standard Specification for Natural (Vegetable Oil) Ester Fluids Used in Electrical Apparatus
 - ASTM D6866 — Standard Test Methods for Determining the Biobased Content (relevant for verification of agricultural feedstock)
 
-### Voltage and power class coverage
+### {{s:id03024}} — Voltage and power class coverage
 
 Natural ester has been qualified and deployed across the full transformer voltage and power range:
 
@@ -323,7 +324,7 @@ Natural ester has been qualified and deployed across the full transformer voltag
 
 The voltage-class limitation that historically restricted ester to distribution has been retired by qualification testing and field experience. The 12 Hz architecture's reduced dV/dt (Section 7) further relaxes the dielectric stress envelope.
 
-### End-of-life handling
+### {{s:id03025}} — End-of-life handling
 
 Natural ester at end of service life:
 
@@ -337,11 +338,11 @@ The end-of-life chain is not just easier than mineral oil — it is qualitativel
 
 ---
 
-## Section 6 — Failure mitigation: protection engineering despite ester
+## {{s:id03026}} — Failure mitigation: protection engineering despite ester
 
 Ester does not eliminate the need for protection engineering. The failure mode is *less catastrophic* — localized smoldering instead of fireball-class explosion, contained tank rupture instead of substation-loss event — but every protection element specified for mineral-oil practice is specified for ester practice. What ester *does* change is the protection philosophy. Mineral oil's seconds-timescale fire-propagation risk forces protection schemes toward hair-trigger trip-on-first-indication logic; ester's 330°C / 626°F flash point converts the relevant timescale from seconds (fire risk) to minutes-to-hours (thermal aging risk), and the protection scheme can use that margin.
 
-### Protection philosophy: alarm tier and trip tier
+### {{s:id03027}} — Protection philosophy: alarm tier and trip tier
 
 The architecture splits protection signals into two tiers with distinct authority:
 
@@ -353,7 +354,7 @@ This split is the architectural payoff of ester chemistry. With mineral oil, ala
 
 The false-trip failure mode — overly aggressive protection that gets disabled by frustrated operators after repeated nuisance trips — is structurally avoided. Alarm signals may be noisy without consequence; trip signals are downstream of physics that doesn't fluctuate.
 
-### Cooling regime: ONAN as architectural standard
+### {{s:id03028}} — Cooling regime: ONAN as architectural standard
 
 The architecture specifies natural-convection cooling (ONAN — Oil Natural Air Natural) as the universal cooling mode across all power classes. No oil pumps, no forced-air fans, no auxiliary cooling systems beyond the radiators themselves. The 12 Hz architecture's larger thermal mass per kVA, larger natural radiator area (Section 7), and the broader operating temperature margin afforded by ester combine to make ONAN sufficient at ratings where 50/60 Hz mineral-oil designs require ONAF (Oil Natural Air Forced) or ONAN/OFAF (Oil Forced) cooling.
 
@@ -361,7 +362,7 @@ The architectural advantage of ONAN-only cooling is the elimination of auxiliary
 
 ONAN cooling also provides natural reserve: a typical transformer at 60% nameplate load has substantial cooling margin. Loss of one or two radiator banks (out of 8–12 typical) reduces cooling capacity by a corresponding fraction, raising top-oil temperature by a few degrees but remaining within the thermal envelope that ester chemistry tolerates indefinitely. This reserve is what makes the alarm-tier-then-investigate protection logic operationally sound: the unit continues serving load while the alarm is investigated, and trip occurs only if temperatures actually rise to damage thresholds.
 
-### Alarm tier: signals routed to operator investigation
+### {{s:id03029}} — Alarm tier: signals routed to operator investigation
 
 **Per-radiator coolant level switches** in each radiator header. Mechanical float-and-magnetic-reed-switch assemblies (or differential temperature sensors comparing radiator inlet/outlet ΔT) detect coolant loss in any individual radiator, dispatching a maintenance alarm to the substation control room and supervisory dispatch. The signal does not trip the breaker; it tells the operator that one radiator has lost fluid and the unit's cooling capacity is reduced. Implementation detail and per-unit cost developed in Section 8.
 
@@ -382,7 +383,7 @@ DGA results are reviewed on a maintenance schedule (monthly for transmission, qu
 
 **Bushing condition monitoring**. Capacitance and tan-delta monitoring on bushing taps where instrumented; partial discharge sensors on transmission-class units. Alarms on parameter drift indicating developing bushing degradation.
 
-### IEC 61850 integration of alarm tier
+### {{s:id03030}} — IEC 61850 integration of alarm tier
 
 All alarm-tier signals must integrate with the substation's protection and control system per IEC 61850. The dry-contact outputs from per-radiator float switches, Buchholz upper float, main-tank level gauge, and bushing condition monitors connect to a station-level multifunction relay or remote terminal unit (RTU), which publishes alarms to the SCADA system via IEC 61850 MMS messaging. Suitable RTU/IED platforms include:
 
@@ -399,7 +400,7 @@ For installations in regions with limited SCADA infrastructure, the architectura
 
 
 
-### Trip tier: thermal path and fault path
+### {{s:id03031}} — Trip tier: thermal path and fault path
 
 The trip tier divides into two paths with fundamentally different timescales and causation. Both are necessary; conflating them produces protection design errors.
 
@@ -432,7 +433,7 @@ The fault path is fast, automated, and not subject to the alarm-investigate-conf
 
 The two paths together cover the full failure space: thermal path catches gradual events using ester's thermal margin to support thoughtful response; fault path catches sudden events using conventional millisecond automation.
 
-### 6.5 — Differential protection at 12 Hz
+### {{s:id03032}} — Differential protection at 12 Hz
 
 The 12 Hz operating frequency requires the transformer differential relay (87T) to be reconfigured for the new fundamental and harmonic content. Standard 50/60 Hz 87T relays implement two principal restraint mechanisms to prevent false trips during normal switching transients:
 
@@ -454,7 +455,7 @@ REF protection and overcurrent protection (50/51) follow the same pattern: digit
 
 
 
-### Site policy: load preservation versus asset preservation
+### {{s:id03033}} — Site policy: load preservation versus asset preservation
 
 The trip-tier thresholds above are the architectural baseline — the temperatures and signals at which the unit is genuinely about to sustain damage. Within the alarm tier, the question of whether operator response prioritizes load preservation (keep the unit running while investigating) or asset preservation (de-energize on alarm, accept service interruption) is a *site policy decision* set per installation, not a universal architectural rule.
 
@@ -470,7 +471,7 @@ Sites where asset preservation outranks load preservation:
 
 The architecture provides the sensor stack and the protection-relay logic; the per-site configuration sets the thresholds for transitioning from alarm to trip, the time delays on alarm-tier signals, and the operator authority for manual intervention. Default thresholds suitable for most installations are documented above; site-specific tuning is part of commissioning.
 
-### Other protection-stack elements
+### {{s:id03034}} — Other protection-stack elements
 
 **Surge arresters (MOV, metal-oxide varistor)** on every bushing terminal. ZnO varistor blocks clip lightning impulse and switching transient overvoltages before they reach windings. Coordinated to operate below transformer BIL with margin; specified per IEEE C62.22 or IEC 60099-5. In tropical deployment with high lightning flash density (Section 9), arrester sizing and lead-length minimization are critical.
 
@@ -497,7 +498,7 @@ The ester expansion ratio is comparable to mineral oil within ~7% on the cubical
 
 **Compartmentalized on-load tap changer (OLTC)** where applicable. The OLTC is the most arc-prone subassembly; isolating it in a separate oil chamber from the main winding tank prevents OLTC fault from propagating to the main tank. Standard in modern transmission designs; carried forward in the ester specification. Note that OLTC contacts arc through ester at every tap change (this is true of any oil-filled OLTC); ester's higher flash point reduces the fire-propagation risk from contact arcing but does not eliminate the gas-evolution and contact-erosion phenomena. Vacuum-interrupter OLTCs (such as Reinhausen Vacutap) eliminate oil arcing entirely and are preferred for new installations.
 
-### 12 Hz protection considerations
+### {{s:id03035}} — Hz protection considerations
 
 The 12 Hz operating frequency requires breaker arc-quench design suited to the longer zero-crossing interval. At 60 Hz, current zeros occur every 8.3 ms; at 50 Hz, every 10 ms; at 12 Hz, every 41.7 ms / approximately 42 ms. The roughly 4–5× longer interval between zero crossings makes legacy air-magnetic and air-blast circuit breakers — which depend on rapid recovery between zeros — unsuitable. Vacuum interrupters perform identically across the frequency range (vacuum arc extinction is current-zero-driven but does not depend on rapid recovery rate); SF6 puffer breakers are suitable but carry the supply-chain dependencies discussed in Sections 3 and 4. The 12 Hz architecture specifies vacuum interrupters as the primary breaker technology, with appropriate sizing for the longer arcing interval and slightly higher single-shot energy requirement.
 
@@ -505,11 +506,11 @@ The 12 Hz architecture's lower flux density also relaxes the protection envelope
 
 ---
 
-## Section 7 — Synergies with the 12 Hz architecture
+## {{s:id03036}} — Synergies with the 12 Hz architecture
 
 The 12 Hz architecture's lower operating frequency produces several physical effects that compound favorably with ester selection. Each synergy is presented with its physical basis.
 
-### Magnetostriction and acoustic emissions
+### {{s:id03037}} — Magnetostriction and acoustic emissions
 
 Transformer audible noise originates in magnetostrictive deformation of the core laminations under cyclic magnetic flux. Magnetostriction is a quadratic phenomenon: the strain is symmetric in flux direction (positive and negative B produce the same direction of strain), so mechanical excitation occurs at twice the electrical frequency. Strain magnitude scales with B²; for grain-oriented silicon steel the magnetostrictive strain is on the order of 1–10 ppm at typical operating flux densities (1.5–1.7 T) — for a 1-meter-tall core, a few microns of dimensional change per cycle.
 
@@ -533,7 +534,7 @@ Magnetostrictive strain magnitude depends on operating flux density. The 12 Hz a
 
 Aggregate effect (theoretical estimate based on B² → B⁴ scaling, frequency-shift, and Fletcher-Munson dB(A) weighting; empirical validation pending Phase 0 pilot acoustic testing per the parent grid proposal Section 5.2): 12 Hz ester transformers project to run an estimated 15–25 dB(A) below conventional 50/60 Hz mineral-oil transformers of equivalent rating. The reduction, if validated at the projected magnitude, is large enough to qualitatively change the deployment envelope: transformers that conventionally require setback distance from residential property lines for noise reasons could be sited closer; urban substations that conventionally require sound-attenuating enclosures might operate without additional treatment. Architectural decisions that depend on this acoustic improvement (urban siting, residential-proximity allowance) should be deferred until empirical validation establishes the actual reduction magnitude on a Phase 0 pilot transformer.
 
-### Thermal mass and natural-convection cooling
+### {{s:id03038}} — Thermal mass and natural-convection cooling
 
 Larger core cross-section is a geometric consequence of low-frequency operation: the induced voltage per turn scales as f × B × A, so for a given V/turn at fixed B, A scales as 1/f. The 12 Hz architecture therefore uses cores with cross-section approximately 4–5× larger than 50/60 Hz units of equivalent voltage rating. The mass of the core (and the surrounding tank, oil, and auxiliary structures) scales similarly. Thermal capacity per kVA — the heat capacity of the unit divided by its power rating — is correspondingly larger.
 
@@ -541,19 +542,19 @@ The radiator surface area scales similarly upward. Larger units carry more radia
 
 Operationally, the larger thermal mass delivers slower temperature rise during overload conditions and slower thermal fault propagation. A 12 Hz transformer with larger thermal mass tolerates partial cooling loss for longer before reaching critical insulation temperature; operator response time after coolant-loss events (Sections 8 and 10) is extended; emergency overload capability is enhanced. The thermal mass is a passive resilience property requiring no additional equipment.
 
-### Insulation stress headroom
+### {{s:id03039}} — Insulation stress headroom
 
 Lower flux density operates the magnetic circuit further from saturation and the insulation system further from dielectric breakdown. The transformer designer's working margin is wider; partial discharge inception voltage is further from operating voltage; cumulative insulation aging proceeds more slowly. The combined effect is extended service life and reduced rate of incipient fault development. Quantification depends on specific designs, but a service-life extension of 20–40% is plausible relative to a 50/60 Hz unit of equivalent rating with equivalent insulation systems.
 
-### Switching transient envelope
+### {{s:id03040}} — Switching transient envelope
 
 dV/dt during fault clearing scales with operating frequency: a transformer interrupting fault current at 12 Hz experiences slower voltage transients than one interrupting at 50/60 Hz, by approximately the frequency ratio. Capacitive stress on winding insulation during protection events is proportionally reduced; the rate of insulation degradation from switching transients (which is significant in conventional transformers, particularly for distribution units exposed to frequent capacitor switching) is correspondingly lower.
 
-### Cooling regime extension to dry-type
+### {{s:id03041}} — Cooling regime extension to dry-type
 
 The dry-type viability extension at lower frequency is real and deserves note, though not the path chosen for the universal architecture. Reduced core loss per kg at lower frequency means dry-type transformers — which are cooling-limited at high MVA ratings in 50/60 Hz operation — may achieve higher MVA ratings at 12 Hz. A 12 Hz dry-type at 50 MVA / 25 kV may be feasible where the same rating at 60 Hz is not. Indoor urban substations particularly may benefit from extending the dry-type envelope, eliminating dielectric fluid management entirely for those applications. This is identified as a future-work area; ester-immersed designs remain the universal architecture choice for the reasons developed in Sections 3 through 5, foremost among them field rewindability.
 
-### Ground vibration coupling: a real concern, not an "earthquake machine"
+### {{s:id03042}} — Ground vibration coupling: a real concern, not an "earthquake machine"
 
 The 12 Hz architecture's mechanical excitation frequency is 24 Hz (twice the electrical fundamental, because magnetostriction is symmetric in flux direction so both half-cycles drive the same direction of strain). This places the excitation in a frequency band where ground vibration coupling is non-trivial: soil resonant frequency in coupled foundation-soil systems for vibratory compaction is approximately 17 Hz with optimum compaction near 18 Hz, and traffic-and-construction-induced ground vibrations in the 5–50 Hz range are the band most relevant to building damage and structural-vibration concerns. The architecture's 24 Hz excitation sits squarely within this band, in contrast to conventional 50/60 Hz architecture's 100/120 Hz excitation which sits well above the soil-resonance regime.
 
@@ -573,7 +574,7 @@ The architectural mitigation: standard vibration-isolation engineering practice.
 
 Phase 0 pilot deliverable: ground-vibration measurement at the Sandia (or analog) pilot transformer to validate the coupling-regime analysis. Measured ground vibration spectral content at 1 m, 10 m, 50 m, and 100 m from the pilot transformer establishes empirical baselines for substation siting near vibration-sensitive structures.
 
-### Tesla's frequency preferences and the design space they assumed
+### {{s:id03043}} — Tesla's frequency preferences and the design space they assumed
 
 Nikola Tesla's historical preferences on grid frequency are sometimes invoked in modern grid-architecture conversations, and deserve serious engagement. The historical record:
 
@@ -596,7 +597,7 @@ This paper does not invoke Tesla as authority for the 12 Hz / 12.5 Hz choice. It
 
 ---
 
-## Section 8 — Hostile-action survivability
+## {{s:id03044}} — Hostile-action survivability
 
 Treat the transformer as a target. The threat is real, low-skill, low-cost, and asymmetric — a single rifle round costs less than a dollar and historically has produced tens to hundreds of millions of dollars in load-shed economic damage with a 6–18 month replacement lead time on large units. Substations are attractive targets for several reasons: high-value infrastructure, often remote and lightly secured, single-point-of-failure characteristics, and disproportionate downstream impact on the populations served. The 2013 Metcalf substation attack in California demonstrated the lone-gunman scenario in detail: rifle fire from a perimeter position, seventeen transformers knocked out of service by oil drainage from coolant radiator punctures leading to thermal failure, no perpetrators identified, load served by emergency reroutes for weeks. The 2022 Moore County, North Carolina attacks repeated the pattern with similar outcomes. Investigative reporting through 2025 documents continued substation attacks at lower intensity but higher frequency than pre-Metcalf baseline. The threat is not theoretical and is not declining.
 
@@ -609,7 +610,7 @@ The architectural objective is to break the asymmetric warfare math. A rifle rou
 
 The combination changes the per-round consequence by 2–3 orders of magnitude. Rifle attacks remain asymmetric in the attacker's favor (rounds are still cheap), but the attrition cost no longer rises to grid-level economic damage per round expended. Substation attacks shift from strategic-impact events to nuisance events.
 
-### Failure mode analysis
+### {{s:id03045}} — Failure mode analysis
 
 The damage mechanism is rarely direct destruction of windings. Rifle rounds (typical threat: .308 Winchester / 7.62×51mm NATO, .50 BMG / 12.7×99mm in the worst case) defeat radiator fins and thinner tank sections trivially. A .308 round at 100 m / 330 ft retains roughly 2,700 J / 2,000 ft·lbf of kinetic energy and penetrates on the order of 10–15 mm / 0.4–0.6 in of mild steel with ball ammunition — more with armor-piercing loads; .50 BMG penetrates 25+ mm / 1 in. Radiator penetration is therefore never in question, and thinner tank walls can be holed as well.
 
@@ -619,7 +620,7 @@ Critical observation about the timescale: thermal runaway from cooling loss is a
 
 The architectural protection logic: alarm immediately on radiator loss, dispatch operator response, allow load transfer or manual de-energization where appropriate, and trip automatically only when damage is actually progressing as measured at the active part. Ester chemistry prevents fire propagation throughout this window, preserving the option to keep load on the unit while investigation occurs.
 
-### Per-radiator coolant sensors as alarm tier
+### {{s:id03046}} — Per-radiator coolant sensors as alarm tier
 
 The Buchholz relay described in Section 6 monitors the main-tank-to-conservator interface, not the radiators. Radiators are bolted to the main tank through gate valves and contain perhaps 30–40% of the unit's total coolant inventory in surface-area-maximized fin assemblies. A round through a radiator fin drains that radiator below the radiator-tank gate valve before main tank level drops detectably; the Buchholz upper float remains satisfied while cooling capacity quietly degrades.
 
@@ -650,7 +651,7 @@ Implementation options for per-radiator monitoring:
 
 Either implementation integrates with existing protection relay panels through dry-contact alarm inputs (not trip inputs). The upgrade is non-invasive to installed equipment (radiator headers can be tapped during scheduled maintenance) and small-cost relative to transformer total cost (a 50 MVA unit with 12 radiator banks adds USD $1,000–2,500 / £800–2,000 in sensors plus integration labor).
 
-### Why this architecture beats trip-on-first-loss
+### {{s:id03047}} — Why this architecture beats trip-on-first-loss
 
 A trip-on-first-radiator-loss scheme would, under a hostile-action attack, take the unit offline in seconds — preserving the asset but immediately interrupting load. The same scheme, faced with non-hostile causes (corroded gasket, ice damage, tree branch impact, single accidental round, hunting incident, sensor fault), produces the same outcome: immediate service interruption for an event the unit could ride through.
 
@@ -666,7 +667,7 @@ The asymmetric-warfare math benefit is preserved because:
 
 The architecture reserves trip authority for situations where trip is genuinely warranted, and uses ester's flash-point margin to convert what would otherwise be a panic-trip decision into a managed-investigation decision.
 
-### Dielectric chemistry comparison against hostile action
+### {{s:id03048}} — Dielectric chemistry comparison against hostile action
 
 Assuming the alarm-tier-plus-damage-driven-trip protection scheme is in place across all comparisons:
 
@@ -677,7 +678,7 @@ Assuming the alarm-tier-plus-damage-driven-trip protection scheme is in place ac
 
 Only ester combines fire prevention (no propagation), the time margin to use alarm-investigate-confirm-trip protection logic (rather than trip-on-first-signal), winding preservation (damage-driven trip authority), and field rewindability (recovery in days to weeks). The combination is unique to ester-immersed transformers.
 
-### Recovery time spectrum
+### {{s:id03049}} — Recovery time spectrum
 
 The expected outcome distribution under hostile action against ester transformers with the layered protection scheme is split by regional engineering logistics. The two regimes correspond approximately to "OECD utility infrastructure" (developed) and "limited regional logistics" (target deployment regions per the parent grid proposal), with the architectural commitment that limited-logistics regions can be upgraded to developed-logistics status through the industrial buildout developed in Section 11.
 
@@ -701,7 +702,7 @@ Expected-value recovery time in Regime 2: **3–8 weeks**.
 
 **The headline figure across both regimes**: even in the worst-case Regime 2 expected-value recovery (6–8 weeks for a typical attack), recovery is **8–13× faster** than the mineral-oil + fire-propagation baseline (6–18 months). In Regime 1, the improvement is **20–100×**. *In the dominant single-round-attack outcome*, the improvement is **40× faster** even in limited-logistics deployment (1–2 weeks vs 6–18 months) — the asymmetric warfare math is broken by this factor alone, before considering fire safety, environmental, or acoustic improvements.
 
-### Logistics buildout: how Regime 2 becomes Regime 1
+### {{s:id03050}} — Logistics buildout: how Regime 2 becomes Regime 1
 
 The Regime 2 → Regime 1 upgrade is bounded engineering capital and time, not a fundamental capability question. The supporting infrastructure breaks down as:
 
@@ -756,7 +757,7 @@ The architectural commitment in this paper: limited-logistics deployment is a *c
 
 
 
-### Complementary hardening
+### {{s:id03051}} — Complementary hardening
 
 Ester selection and per-radiator monitoring address the consequence side of hostile action. The threat side is addressed by hardening, the same hardening Russian and Soviet practice has applied to mineral-oil substations for decades:
 
@@ -769,19 +770,19 @@ Ester selection and per-radiator monitoring address the consequence side of host
 
 The 12 Hz architecture's larger thermal mass per kVA is a modest passive advantage here — a transformer that runs cooler under load tolerates partial cooling loss longer before reaching critical temperature, extending operator response time after an attack and giving the per-radiator monitoring system more time to act before damage accumulates.
 
-### Broader deployment context
+### {{s:id03052}} — Broader deployment context
 
 Hostile-action survivability matters in conflict zones (the architecture is designed for resilience under degraded conditions, which include conflict) and in peaceful jurisdictions where domestic political instability and substation attacks have been increasing. The architectural contribution is the recovery-time compression: substations attacked with ester transformers and per-radiator monitoring are repairable in days to weeks rather than 6–18 months. The grid is no longer brittle to attrition warfare; the political and economic value of attacking substations declines because the consequence per attack drops below the threshold of strategic impact.
 
 ---
 
-## Section 9 — Tropical and equatorial deployment
+## {{s:id03053}} — Tropical and equatorial deployment
 
 Tropical and equatorial deployment imposes a distinct set of constraints: high ambient temperature, high humidity, intense solar exposure, very high lightning flash density, high biological activity (vermin, vegetation, microbial growth), and frequently degraded infrastructure for installation and maintenance. The architecture's tropical specification addresses each constraint without requiring climate-controlled enclosures or imported industrial components.
 
 The 12 Hz architecture's geometric advantage compounds favorably in the tropics: the larger radiator area per kVA (Section 7) provides more natural-convection cooling capacity at a given air temperature differential, partially offsetting the reduced cooling effectiveness at high tropical ambients (35–40°C / 95–104°F vs the 20°C / 68°F design ambient typical of temperate-climate transformer specifications). A 12 Hz ester transformer at 50 MVA in a 40°C / 104°F ambient delivers natural-convection cooling capacity comparable to a 50/60 Hz mineral-oil unit of the same rating in a 20°C / 68°F ambient, by virtue of the larger radiator geometry. ONAN cooling without forced air remains adequate at tropical ambient temperatures.
 
-### Outdoor enclosure design
+### {{s:id03054}} — Outdoor enclosure design
 
 Specify a shaded, naturally ventilated enclosure for outdoor units in tropical climates. Design elements:
 
@@ -791,11 +792,11 @@ Specify a shaded, naturally ventilated enclosure for outdoor units in tropical c
 - *Sealed cable entries* to prevent insect and small-mammal ingress through cable channels. Standard practice in any climate; particularly important in the tropics where ant colonies and small reptiles may otherwise establish residence inside the enclosure.
 - *Drainage* at the lowest point of the enclosure footprint, sized for tropical rainfall intensity (50–100 mm/hr / 2–4 in/hr in convective storm conditions). Standing water inside the enclosure produces corrosion and supports biological growth.
 
-### Ester tropical performance
+### {{s:id03055}} — Ester tropical performance
 
 Ester's tropical performance is excellent. The pour point limitation is irrelevant in equatorial deployment (lowest ambient temperatures rarely below 15°C / 59°F even in highland regions). The higher viscosity is acceptable when ambient runs 35–40°C / 95–104°F rather than the −20°C / −4°F where viscosity becomes a cooling-limit issue. The hygroscopic moisture-absorption behavior is operationally useful: ambient humidity in the tropics is consistently high (relative humidity 70–95%), and any moisture that does penetrate the conservator breathing system is harmlessly dissolved into the ester rather than coalescing as free water at the bottom of the tank. Paper insulation aging is consistently slower in ester than in mineral oil under tropical operating conditions.
 
-### Lightning consideration
+### {{s:id03056}} — Lightning consideration
 
 Equatorial Africa carries the world's highest lightning flash densities. Kifuka in the Democratic Republic of the Congo holds the global maximum at 158 flashes/km²/year, with broad regions of central Africa exceeding 80 flashes/km²/year. Comparable densities occur in northwestern South America (Catatumbo region of Venezuela) and parts of Indonesia. Conventional surge arrester coordination — coordinated MOV arresters at every bushing, coordinated arrester gaps on overhead conductors, low-impedance grounding — is critical regardless of dielectric choice but becomes a design priority rather than an afterthought in these regions.
 
@@ -808,7 +809,7 @@ Specifications for tropical lightning duty:
 
 The 12 Hz architecture's lower dV/dt during normal switching events relaxes some surge constraints, but the lightning impulse withstand voltage (BIL) requirements are unchanged — lightning impulse is a stress class set by physics external to the grid, not by grid frequency.
 
-### Theft resistance
+### {{s:id03057}} — Theft resistance
 
 Mineral oil's drainability is the standard rural transformer attack vector in sub-Saharan Africa, South Asia, and parts of Latin America. The thieves drain the oil through a tap or by puncturing the tank, sell the fluid into the informal motor-oil or fuel market, and the destroyed transformer produces an extended outage. The economics work because mineral oil is fungible with petroleum products; a stolen drum sells for a meaningful fraction of new motor oil cost.
 
@@ -822,7 +823,7 @@ The strongest of these claims is the absent resale market. It is also the most l
 
 The architectural improvement is meaningful but not absolute and not permanent. Theft of complete transformer units (for the copper and steel content) continues regardless of dielectric. Theft of fluid specifically is reduced by ester at current scales but the long-term theft loss rate at large-scale deployment is unknown. The architectural claim is "ester is operationally less attractive to theft at current deployment scales and may continue to be modestly less attractive at scale, but the theft market will adapt and the long-term theft loss rate is not yet measurable." The cost analysis in Section 11 includes sensitivity to assumed theft loss rates in target regions.
 
-### The consequence argument: even if theft rates equalize, consequence does not
+### {{s:id03058}} — The consequence argument: even if theft rates equalize, consequence does not
 
 The strongest theft-resistance argument the architecture makes is *not* "ester is less attractive to drain." It is that the *consequence per successful theft event* is categorically lower with ester than with mineral oil, because of how ester chemistry combines with field rewindability and per-radiator monitoring.
 
@@ -841,11 +842,11 @@ For target deployment regions, the architecture commits to partnership with regi
 
 ---
 
-## Section 10 — Cold-climate and high-latitude deployment
+## {{s:id03059}} — Cold-climate and high-latitude deployment
 
 This section establishes the engineering stack that allows natural ester to serve as the universal architectural dielectric across all populated cold climates, including the deepest continental cold envelopes. The conventional analysis — that natural ester is disqualified by pour point below approximately –30°C / –22°F design winter temperature — addresses the wrong question. The relevant questions are: (1) does ester gelling during de-energized standby damage the unit? and (2) can the unit be cold-started safely from solid-fluid condition? The answers, established by laboratory data and addressable by integrated engineering, are: no, cold-soak gelling is not destructive; and yes, graduated cold-start is straightforward set-and-forget protocol.
 
-### The ABB BIOTEMP cold-soak result
+### {{s:id03060}} — The ABB BIOTEMP cold-soak result
 
 ABB conducted accelerated cold-soak testing of BIOTEMP-filled 25 kVA, 12.5/7.2 kV distribution transformers cooled to –70°C / –94°F (well below the natural ester pour point of approximately –18°C / 0°F for BIOTEMP, with the fluid fully solidified throughout the unit). Upon re-energization with appropriate protocol, the units performed normally as the fluid liquefied during warm-up, validating that natural ester gelling during de-energized cold-soak is not a destructive failure mode. The unit survives cold-soak intact and resumes full service when warmed.
 
@@ -853,7 +854,7 @@ This result reframes the cold-climate decision categorically. Pour point is not 
 
 The architectural consequence: natural ester is acceptable in any cold-climate deployment provided the cold-start protocol is observed.
 
-### Why synthetic ester is rejected for the architecture
+### {{s:id03061}} — Why synthetic ester is rejected for the architecture
 
 Synthetic ester (MIDEL 7131, TRANSOL Synth.100) has pour points to –50°C to –57°C / –58°F to –71°F and would, in isolation, address the cold-climate operating envelope without requiring auxiliary heating or cold-start protocol. It is a genuinely competent dielectric chemistry with full ester-class fire safety.
 
@@ -865,7 +866,7 @@ The architecture nonetheless rejects it as a sub-specification on three grounds:
 
 For installations that genuinely cannot deploy the engineering stack (small unmanned units in extreme remote areas with no station-service redundancy, retrofits where cabinet construction is impractical), synthetic ester remains a fallback option. It is not part of the architecture's standard specification.
 
-### Why PMA pour-point depressants are rejected
+### {{s:id03062}} — Why PMA pour-point depressants are rejected
 
 Polymethacrylate pour-point depressants would extend rapeseed-based natural ester's effective operating range from –31°C / –24°F to roughly –40°C / –40°F at <1% loading, partially closing the gap to deep cold without requiring synthetic ester chemistry.
 
@@ -879,7 +880,7 @@ Where pour-point depressant action is genuinely required despite the architectur
 
 The architectural decision is to avoid depressants entirely in the standard specification by deploying the integrated cold-climate stack that follows.
 
-### Graduated cold-start protocol — three deployment scenarios
+### {{s:id03063}} — Graduated cold-start protocol — three deployment scenarios
 
 The cold-start problem is real but its solution depends on what kind of upstream voltage source is available. The graduated-stage protocol described below works only where excitation can be applied at controlled voltage levels. For transmission-class units energized from a fixed-voltage transmission bus, controlled-voltage staging is not generally possible, and the architectural answer is different. Three scenarios cover the deployment envelope:
 
@@ -921,7 +922,7 @@ For Scenario C, calibration is simpler — the energization-permit threshold (po
 
 The cold-start architecture across all three scenarios does not require pour-point depressant additives, synthetic ester chemistry, or fluid chemistry substitution to function. Cold-climate deployment is solved through control (Scenarios A, B) or through auxiliary heating (Scenario C), with rapeseed natural ester serving the entire envelope.
 
-### Auxiliary heating: external-spiral propane heating with tiger-torch fallback
+### {{s:id03064}} — Auxiliary heating: external-spiral propane heating with tiger-torch fallback
 
 Most service interruptions in cold climates are short (minutes to hours), and the transformer's thermal mass keeps the bulk fluid above pour point during such interruptions without intervention. The auxiliary heating system addresses extended outages where the unit cools toward ambient.
 
@@ -976,7 +977,7 @@ No layer depends on battery chemistry working at low temperatures; every layer i
 
 
 
-### Russian and Soviet cold-climate practice
+### {{s:id03065}} — Russian and Soviet cold-climate practice
 
 The USSR and Russian Federation have deployed mineral-oil transformers across Siberia for nearly a century. The engineering stack — insulated transformer cabinets, conservator heating, earth berms, deep-snow cover, graduated startup — is mature and codified in Russian-language standards (ГОСТ Р МЭК 60076 series and predecessor GOST documents; Latin-letter rendering: GOST R IEC 60076) that parallel IEC specifications. Russian transformer manufacturers (Elektrozavod in Moscow, SVEL in Yekaterinburg, and others) produce units rated for service in winter design conditions to –60°C / –76°F using mineral oil with appropriate cold-flow base-stock selection.
 
@@ -992,7 +993,7 @@ Practical cabinet specifications for ester service in continental cold (–40°C
 - Heated conservator volume with heating tape or jacket on the conservator pipe, ensuring that the standing fluid in the conservator (which has lowest flow velocity and is most vulnerable to gelling) remains above pour point throughout cold-soak.
 - Cold-start protocol and external-spiral propane heating as architectural standard.
 
-### Below-frost-line burial and permafrost
+### {{s:id03066}} — Below-frost-line burial and permafrost
 
 For critical urban substations in cold climates where surface footprint is constrained and capital cost is acceptable, vault construction below frost depth maintains a soil-temperature ambient that reduces the cabinet thermal load substantially. Below frost line, soil temperature stabilizes near the local mean annual air temperature: approximately 0°C / 32°F to +10°C / 50°F in temperate-to-subarctic continental climates at depths of 1.5–3 m / 5–10 ft. The thermal benefit is real and well-documented in seasonal-frost regions.
 
@@ -1010,7 +1011,7 @@ For the 12 Hz architecture in continuous permafrost, the recommended approach is
 
 In *seasonal frost* regions (most of populated cold climates, including most of Canada, Scandinavia, the Russian temperate zone, the contiguous US north tier, and northern China), below-frost-line burial provides the conventional thermal benefit without permafrost complications: foundation depth of 1.5–3 m / 5–10 ft below local frost line places the vault in soil that maintains 0°C / 32°F to +10°C / 50°F year-round, reducing cabinet heating load by an order of magnitude.
 
-### The architecture: rapeseed natural ester everywhere
+### {{s:id03067}} — The architecture: rapeseed natural ester everywhere
 
 The cold-climate engineering stack — insulated cabinet, external-spiral propane heating with tiger-torch fallback, graduated cold-start protocol, optionally earth berms or below-frost-line burial in seasonal-frost regions — eliminates the operating envelope where synthetic ester or PMA depressants would otherwise be required. The architectural specification is rapeseed-based natural ester (MIDEL eN 1204 specification or equivalent) globally, including in continental cold climates and in continuous permafrost. Synthetic ester is not part of the architecture's standard procurement, training, or maintenance program. PMA pour-point depressants are not part of the standard additive package.
 
@@ -1020,7 +1021,7 @@ The trade-off is a one-time engineering capital investment in the cold-climate s
 
 ---
 
-## Section 11 — Cost and adoption analysis
+## {{s:id03068}} — Cost and adoption analysis
 
 Natural ester carries a $4–6/L vs $1–2/L premium on fluid alone; on a 50 MVA transformer holding 30,000 liters / 7,925 gallons, this is a ~$100K capital delta on a unit total cost of $1–2 million. The fluid premium is real but represents 5–10% of total transformer cost, not a doubling.
 
@@ -1032,7 +1033,7 @@ Current commercial ester production by manufacturer category:
 - *Manufacturers with engineering capacity but no current commercial ester product line*: Russian manufacturers (Elektrozavod in Moscow, SVEL in Yekaterinburg, and others). These manufacturers have prototype and limited-run ester experience and the engineering capability to build commercial ester product lines on demand, but at the time of this paper there is no Russian-domestic commercial ester product line at scale. Architectural deployment in the Russian-speaking sphere will require either commercial product development by Russian manufacturers (achievable in 2–4 years from architectural commitment) or import from established producers (operationally feasible but with sanctions and supply-chain considerations).
 - *Manufacturers under development or partnership*: a number of producers in target deployment regions (Iran, central Asia, parts of Africa) are developing ester capability through technology partnerships with established producers; these will come online over the parent grid proposal's deployment timeline.
 
-### Cost as fraction of total grid expenditure
+### {{s:id03069}} — Cost as fraction of total grid expenditure
 
 The transformer cost premium must be evaluated against total grid costs, not against transformer costs alone, to assess the realistic impact on delivered electricity rates.
 
@@ -1088,7 +1089,7 @@ Lifecycle cost considerations further reduce the realized premium:
 
 The integrated lifecycle cost comparison frequently shows ester transformers cheaper than mineral-oil equivalents over service life. The first-cost premium is the visible disadvantage; the lifecycle cost is the actual decision criterion.
 
-### Cold-climate stack incremental cost
+### {{s:id03070}} — Cold-climate stack incremental cost
 
 The cold-climate engineering stack (Section 10) — insulated cabinet, external-spiral propane heating with tiger-torch fallback, graduated cold-start commissioning, optional earth berm or below-frost-line burial — adds capital cost specifically for installations in continental cold climates. Approximate incremental cost for a 50 MVA transmission-class transformer:
 
@@ -1100,7 +1101,7 @@ The cold-climate engineering stack (Section 10) — insulated cabinet, external-
 
 Total cold-climate stack incremental cost: $75K–200K per unit, against the unit's $1–2M base cost — 5–15% additional. This is comparable to the synthetic-ester fluid cost premium that would otherwise apply ($150K–300K for synthetic ester fill on a 50 MVA unit) but with the architectural advantages that the cold-climate stack is engineering capital rather than ongoing fluid cost dependency, and that the architecture's universal natural-ester specification is preserved.
 
-### Adoption status
+### {{s:id03071}} — Adoption status
 
 Current adoption: approximately 40% of new US distribution transformers as of 2025 specify natural ester; the trajectory is steeply upward. EU adoption is accelerating, driven by F-class fire regulations and PFAS-style environmental scrutiny on petroleum products. Chinese manufacturers have integrated ester product lines for export markets; domestic Chinese deployment is growing in fire-sensitive applications. Russian deployment lags but is beginning in the Far East and Asian republics where Chinese manufacturer pricing is competitive.
 
@@ -1108,7 +1109,7 @@ Adoption inertia is economic and institutional, not technical. Utility conservat
 
 ---
 
-## Section 12 — Conclusion
+## {{s:id03072}} — Conclusion
 
 The transformer specification for the 12 Hz AC backbone grid architecture: rapeseed-based natural ester-filled oil-immersed transformers as the universal global standard across all voltage and power classes and all climate zones. ONAN natural-convection cooling at all power classes. Layered protection: per-radiator coolant sensors and Buchholz upper float as alarm-tier signals routing to operator investigation; winding hot-spot temperature, top-oil temperature, Buchholz lower float, baffle plate, sudden-pressure relay, and differential current as trip-tier signals with breaker authority on confirmed damage. Integrated cold-climate engineering stack (insulated cabinet, external-spiral propane heating with tiger-torch fallback, graduated cold-start protocol, optional earth berm or below-frost-line burial) for continental cold deployment, with rapeseed natural ester serving the entire envelope including continuous permafrost. Shaded ventilated enclosures for tropical deployment. Field rewinding as the dominant repair path for damaged units.
 
@@ -1142,11 +1143,11 @@ The architecture is designed for long-horizon resilience under conditions that i
 
 ---
 
-## Section 13 — Military and expeditionary deployment
+## {{s:id03073}} — Military and expeditionary deployment
 
 The architecture as developed in Sections 1–12 covers fixed civilian/utility infrastructure: transmission and distribution substations, generation step-up units, urban and rural distribution. Military and expeditionary deployment imposes a distinct set of constraints not addressed by the fixed-infrastructure specification, and requires its own treatment. This section is added per a red team observation: silence on military deployment was untenable for a document claiming universal architecture.
 
-### Forward operating base power
+### {{s:id03074}} — Forward operating base power
 
 Forward operating bases (FOBs) and contingency operating sites are typically powered by tactical generators (military-grade diesel or gas turbine generators in the 30 kW – 5 MW range) feeding a local distribution network. Distribution transformers in this scale are typically pad-mount or pole-mount units, ≤5 MVA, ≤24 kV, with rapid-deployment requirements: shipped by C-17 or C-130 air transport, set up in 24–48 hours, operated under local crew that may not have specialized transformer training, and removed at the end of mission.
 
@@ -1160,7 +1161,7 @@ The architectural recommendation: **ester transformers for FOB deployment in sta
 
 For FOB deployments where ester is operationally feasible, the fire-safety and theft-resistance arguments developed elsewhere in this paper apply with additional force: a FOB destroyed by transformer fire is a force-protection event, and FOB equipment theft is a recurring operational concern in some deployment theaters.
 
-### Mobile and trailer-mounted transformers
+### {{s:id03075}} — Mobile and trailer-mounted transformers
 
 Some military and emergency-response deployments use trailer-mounted mobile transformers — units in the 1–25 MVA range packaged with their own bushings, switchgear, and protection on a single transport platform, deployable to substations with damaged or destroyed primary transformers. These units function as temporary replacements while permanent units are repaired or rebuilt; they are also used by civilian utilities for storm response and emergency restoration.
 
@@ -1168,7 +1169,7 @@ For mobile transformer deployment, the architecture's specification applies as S
 
 The recommendation: mobile transformers in military and civilian emergency-response fleets follow the standard architecture specification, with ester as the dielectric and Scenario A cold-start protocol where deployment ambient temperatures may approach pour point.
 
-### Allied interoperability and STANAG considerations
+### {{s:id03076}} — Allied interoperability and STANAG considerations
 
 At the electrical-system level, ester transformers and mineral-oil transformers are fully interoperable: voltage, frequency, and current characteristics at terminals are identical, and an allied utility's mineral-oil unit can replace an architectural ester unit (or vice versa) at the substation level without any electrical compatibility concern. The interoperability question lives entirely in the supply chain.
 
@@ -1181,7 +1182,7 @@ If the architecture is adopted by Five Eyes partners, NATO infrastructure, or al
 
 The architectural recommendation, per the red team review: *the question should be opened at the Conference of Defence Associations level for Canadian/NATO consideration, with parallel engagement through US/UK/Five Eyes channels*. The matter is not urgent — current allied infrastructure is mineral oil and will remain so for years to decades during fleet turnover — but should be addressed before allied ester deployment reaches scale where supply-chain coordination becomes operationally necessary.
 
-### Arctic and expeditionary cold-climate deployment
+### {{s:id03077}} — Arctic and expeditionary cold-climate deployment
 
 Canadian Armed Forces operations in Joint Task Force North area of operations face the same cold-climate constraints as fixed Russian or Canadian utility infrastructure, but at smaller scale and with mobile/expeditionary requirements. The integrated cold-climate stack of Section 10 — insulated cabinet, external-spiral propane heating with tiger-torch fallback, graduated cold-start protocol — applies to expeditionary cold-climate transformers with Scenario A as the relevant cold-start regime (mobile units are distribution-class with controllable LV-side energization through their own genset).
 
@@ -1193,7 +1194,7 @@ Some adaptation is required for mobile deployment:
 
 These adaptations are engineering work, not architectural redesign. CAF operational requirements for forward Arctic deployment can be met by ester-equipped mobile units following Scenario A cold-start within the architectural framework.
 
-### Section 13 summary
+### {{s:id03078}} — Section 13 summary
 
 Military and expeditionary deployment is a real use case the universal-ester architecture must address rather than ignore. The recommendations:
 
@@ -1207,7 +1208,7 @@ The architecture as a whole is not weakened by recognizing that one deployment r
 
 ---
 
-## References
+## {{s:id03079}} — References
 
 Standards:
 

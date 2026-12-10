@@ -1,8 +1,8 @@
-# 12 Hz Power Grid for National Energy Sovereignty
+# 12 Hz Power for Energy Security
 
-Breaking the Transformer Chokehold (6 documents)
+Breaking the Transformer Chokehold with Low-Frequency AC Architecture (6 documents)
 
-<small>Created: March 2026 · Updated: 2026-07-03</small>
+<small>Created: March 2026 · Updated: 2026-12-09</small>
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
 country building or expanding grid capacity must wait 2.5 to 3 years for transformers and
@@ -23,49 +23,38 @@ The engineering has a century of operational proof. Deployment means grid expans
 locally controlled timeline, with transformers built and repaired from local materials by
 local workers.
 
-
 ---
 
 ## Download
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [12Hz_Executive_Summary_EN.pdf](12Hz_Executive_Summary_EN.pdf) | 2026-03-13 | 2026-07-03 |
-| PDF | [12Hz_Commodity_Steel_Transformers_White_Paper_Rev5.pdf](12Hz_Commodity_Steel_Transformers_White_Paper_Rev5.pdf) | 2026-03-13 | 2026-07-03 |
-| PDF | [12Hz_Large_Transformer_Architecture_Rev2.pdf](12Hz_Large_Transformer_Architecture_Rev2.pdf) | 2026-03-13 | 2026-07-03 |
-| PDF | [12Hz_Grid_Transition_Plan_Rev2.pdf](12Hz_Grid_Transition_Plan_Rev2.pdf) | 2026-03-13 | 2026-07-03 |
-| PDF | [12Hz_AC_vs_DC_Grid_Technical_Annex_Rev11.pdf](12Hz_AC_vs_DC_Grid_Technical_Annex_Rev11.pdf) | 2026-03-13 | 2026-07-03 |
-| PDF | [12Hz_Field_Guide_Electricians.pdf](12Hz_Field_Guide_Electricians.pdf) | 2026-03-13 | 2026-07-03 |
-| DOCX | [12Hz_Executive_Summary_EN.docx](12Hz_Executive_Summary_EN.docx) | 2026-03-13 | 2026-07-03 |
-| DOCX | [12Hz_Commodity_Steel_Transformers_White_Paper_Rev5.docx](12Hz_Commodity_Steel_Transformers_White_Paper_Rev5.docx) | 2026-03-13 | 2026-07-03 |
-| DOCX | [12Hz_Large_Transformer_Architecture_Rev2.docx](12Hz_Large_Transformer_Architecture_Rev2.docx) | 2026-03-13 | 2026-07-03 |
-| DOCX | [12Hz_Grid_Transition_Plan_Rev2.docx](12Hz_Grid_Transition_Plan_Rev2.docx) | 2026-03-13 | 2026-07-03 |
-| DOCX | [12Hz_AC_vs_DC_Grid_Technical_Annex_Rev11.docx](12Hz_AC_vs_DC_Grid_Technical_Annex_Rev11.docx) | 2026-03-13 | 2026-07-03 |
-| DOCX | [12Hz_Field_Guide_Electricians.docx](12Hz_Field_Guide_Electricians.docx) | 2026-03-13 | 2026-07-03 |
+| PDF | [12hz-power-grid.pdf](12hz-power-grid.pdf) | 2026-03-13 | 2026-12-09 |
+| HTML | [12hz-power-grid.html](12hz-power-grid.html) | 2026-03-13 | 2026-12-09 |
 
 ## Contents
 
-**[Executive Summary](12Hz_Executive_Summary_EN.md)** — One-page summary of the 12 Hz power grid proposal for national energy sovereignty.
+**[Part I: Executive Summary](12hz-power-grid.html#ch-01-executive-summary)** — Executive overview of the 12 Hz / 12.5 Hz commodity-steel power architecture for national and regional energy security.
 
-<small>Created: 2026-04-08 · Updated: 2026-04-09</small>
+<small>Created: 2026-04-01 · Updated: 2026-12-09</small>
 
-**[Commodity Steel Transformers — White Paper (Rev 5)](12Hz_Commodity_Steel_Transformers_White_Paper_Rev5.md)** — How 12 Hz operation eliminates the grain-oriented electrical steel chokehold, enabling transformer construction from commodity mild steel.
+**[Part II: Breaking the Grid Chokehold: Commodity-Steel Transformers at 12 Hz](12hz-power-grid.html#ch-02-white-paper)** — Breaking the GOES transformer chokehold with 12 Hz (60 Hz regions) and 12.5 Hz (50 Hz regions) commodity-steel AC backbones.
 
-<small>Created: 2026-04-08 · Updated: 2026-07-01</small>
+<small>Created: 2026-03-13 · Updated: 2026-12-09</small>
 
-**[Field Guide for Electricians](12Hz_Field_Guide_Electricians.html)** — Practical reference for electricians working with 12 Hz grid equipment and installations.
+**[Part III: Resilient Large Transformer Architecture](12hz-power-grid.html#ch-03-transformer-architecture)** — One Bullet Should Not Take Out a Substation: Harder to Kill, 40x Faster to Fix with Ester Dielectric and Field Rewindability.
 
-<small>Created: 2026-04-08 · Updated: 2026-04-08</small>
+<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
 
-**[Resilient Transformer Architecture (Rev 2)](12Hz_Large_Transformer_Architecture_Rev2.md)** — Ester dielectric and field rewindability compress recovery from 6–18 months to 1–2 weeks after physical attack.
+**[Part IV: Grid Transition Plan](12hz-power-grid.html#ch-04-grid-transition-plan)** — Phased defence-first and civilian transition strategy for deploying 12 Hz / 12.5 Hz infrastructure without political-cycle failure.
 
-<small>Created: 2026-04-27 · Updated: 2026-07-01</small>
+<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
 
-**[Grid Transition Plan (Rev 2)](12Hz_Grid_Transition_Plan_Rev2.md)** — Deployment strategy running military and civilian paths in parallel to survive political-continuity failure modes.
+**[Part V: Field Guide for Electricians](12hz-power-grid.html#ch-05-field-guide-electricians)** — Practical safety, instrumentation, protection, installation, and maintenance field guide for licensed electricians and technicians.
 
-<small>Created: 2026-04-27 · Updated: 2026-07-01</small>
+<small>Created: 2026-04-09 · Updated: 2026-12-09</small>
 
-**[AC vs. DC Grid — Technical Annex (Rev 11)](12Hz_AC_vs_DC_Grid_Technical_Annex_Rev11.md)** — Technical comparison of AC and DC grid architectures at 12 Hz, with efficiency and stability analysis.
+**[Part VI: Technical Annex: 12 Hz AC vs. All-DC Grids](12hz-power-grid.html#ch-06-technical-annex)** — Engineering and economic comparison of 12 Hz / 12.5 Hz AC backbones against all-DC and conventional 50/60 Hz alternatives.
 
-<small>Created: 2026-04-08 · Updated: 2026-07-01</small>
+<small>Created: 2026-03-25 · Updated: 2026-12-09</small>
 

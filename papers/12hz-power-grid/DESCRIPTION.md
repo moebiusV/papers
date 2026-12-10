@@ -1,5 +1,5 @@
-Title: 12 Hz Power Grid for National Energy Sovereignty
-Tagline: Breaking the Transformer Chokehold
+Title: 12 Hz Power for Energy Security
+Tagline: Breaking the Transformer Chokehold with Low-Frequency AC Architecture
 Creation-Date: 2026-03-13
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every

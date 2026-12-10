@@ -1,0 +1,276 @@
+# outline.txt — 12 Hz Power for Energy Security
+# Each paper in the 12 Hz series sits in its own Part.
+# Order is the order of the book; UUIDs are pure identity, not numbers.
+
+p:label:Part
+p:number:roman
+s:root:unit
+
+p:id00100  Executive Summary
+s1:id01001  The Problem
+s1:id01002  The Solution
+s1:id01003  What This Means
+s1:id01004  The Numbers
+
+p:id00200  Breaking the Grid Chokehold: Commodity-Steel Transformers at 12 Hz
+s1:id02001  Abstract
+s1:id02002  The Grid Chokehold: Why Every Country Waits
+s1:id02003  Historical Context: How Power Frequencies Were Chosen
+s2:id02004  The 50/60 Hz Divide and the Right/Left Road Analogy
+s2:id02005  Tesla, Niagara, and the Available Options of 1893
+s1:id02006  The Bahnstrom Precedent: 113 Years at 16.7 Hz
+s1:id02007  12 Hz Architecture: Technical Parameters
+s2:id02008  Frequency Selection
+s2:id02009  Transformer Design
+s2:id02010  Supply Chain Resilience
+s2:id02011  Generation Interface and Rotary Frequency Conversion
+s2:id02012  Sodium-Ion Storage Integration
+s2:id02013  High-Voltage Distribution and Consumer Voltage
+s2:id02014  End-Use Compatibility and Transition Path
+s2:id02015  Protection Coordination
+s2:id02016  Mechanical and Acoustic Considerations: Magnetostriction, Ground Coupling, and Substation Siting
+s1:id02017  Applications
+s2:id02018  Post-Conflict Reconstruction
+s2:id02019  Domestic Grid Expansion
+s2:id02020  Resilient Infrastructure
+s2:id02021  Developing-Nation Electrification
+s2:id02022  Global Export and Sovereign Manufacturing
+s1:id02023  Path to Validation
+s1:id02024  Conclusion
+s1:id02025  Appendix A: Grid Cutover Plan—The River Diversion Method
+s2:id02026  The Problem
+s2:id02027  Conductors Are Frequency-Agnostic
+s2:id02028  The River Diversion Method
+s2:id02029  The Bus-Tie Rotary Converter
+s2:id02030  Section Sequencing
+s2:id02031  Outage Budget
+s2:id02032  Temporary Conductor Accounting
+
+p:id00300  Resilient Large Transformer Architecture
+s1:id03001  Abstract
+s1:id03002  The transformer explosion problem
+s1:id03003  The hidden problem: mineral oil's environmental and toxicological burden
+s1:id03004  Survey of dielectric alternatives
+s2:id03005  Mineral oil
+s2:id03006  Natural ester (FR3, MIDEL eN, BIOTEMP, equivalents)
+s2:id03007  Synthetic ester (MIDEL 7131, TRANSOL Synth.100, equivalents) — considered and rejected
+s2:id03008  SF6 (sulfur hexafluoride)
+s2:id03009  Cast resin (epoxy) dry-type transformers
+s2:id03010  VPI dry-type
+s2:id03011  SF6-vacuum hybrids and gas-insulated alternatives
+s2:id03012  Pour-point depressant additives — considered and rejected as architectural standard
+s1:id03013  Supply chain analysis
+s2:id03014  Mineral oil
+s2:id03015  Natural ester
+s2:id03016  Synthetic ester
+s2:id03017  SF6
+s2:id03018  Cast resin
+s2:id03019  Conclusion of supply chain analysis
+s1:id03020  The unified ester architecture
+s2:id03021  Field rewindability as architectural foundation
+s2:id03022  Feedstock flexibility
+s2:id03023  Refining chain detail
+s2:id03024  Voltage and power class coverage
+s2:id03025  End-of-life handling
+s1:id03026  Failure mitigation: protection engineering despite ester
+s2:id03027  Protection philosophy: alarm tier and trip tier
+s2:id03028  Cooling regime: ONAN as architectural standard
+s2:id03029  Alarm tier: signals routed to operator investigation
+s2:id03030  IEC 61850 integration of alarm tier
+s2:id03031  Trip tier: thermal path and fault path
+s2:id03032  Differential protection at 12 Hz
+s2:id03033  Site policy: load preservation versus asset preservation
+s2:id03034  Other protection-stack elements
+s2:id03035  Hz protection considerations
+s1:id03036  Synergies with the 12 Hz architecture
+s2:id03037  Magnetostriction and acoustic emissions
+s2:id03038  Thermal mass and natural-convection cooling
+s2:id03039  Insulation stress headroom
+s2:id03040  Switching transient envelope
+s2:id03041  Cooling regime extension to dry-type
+s2:id03042  Ground vibration coupling: a real concern, not an "earthquake machine"
+s2:id03043  Tesla's frequency preferences and the design space they assumed
+s1:id03044  Hostile-action survivability
+s2:id03045  Failure mode analysis
+s2:id03046  Per-radiator coolant sensors as alarm tier
+s2:id03047  Why this architecture beats trip-on-first-loss
+s2:id03048  Dielectric chemistry comparison against hostile action
+s2:id03049  Recovery time spectrum
+s2:id03050  Logistics buildout: how Regime 2 becomes Regime 1
+s2:id03051  Complementary hardening
+s2:id03052  Broader deployment context
+s1:id03053  Tropical and equatorial deployment
+s2:id03054  Outdoor enclosure design
+s2:id03055  Ester tropical performance
+s2:id03056  Lightning consideration
+s2:id03057  Theft resistance
+s2:id03058  The consequence argument: even if theft rates equalize, consequence does not
+s1:id03059  Cold-climate and high-latitude deployment
+s2:id03060  The ABB BIOTEMP cold-soak result
+s2:id03061  Why synthetic ester is rejected for the architecture
+s2:id03062  Why PMA pour-point depressants are rejected
+s2:id03063  Graduated cold-start protocol — three deployment scenarios
+s2:id03064  Auxiliary heating: external-spiral propane heating with tiger-torch fallback
+s2:id03065  Russian and Soviet cold-climate practice
+s2:id03066  Below-frost-line burial and permafrost
+s2:id03067  The architecture: rapeseed natural ester everywhere
+s1:id03068  Cost and adoption analysis
+s2:id03069  Cost as fraction of total grid expenditure
+s2:id03070  Cold-climate stack incremental cost
+s2:id03071  Adoption status
+s1:id03072  Conclusion
+s1:id03073  Military and expeditionary deployment
+s2:id03074  Forward operating base power
+s2:id03075  Mobile and trailer-mounted transformers
+s2:id03076  Allied interoperability and STANAG considerations
+s2:id03077  Arctic and expeditionary cold-climate deployment
+s2:id03078  Section 13 summary
+s1:id03079  References
+
+p:id00400  Grid Transition Plan
+s1:id04001  Military deployment, civilian deployment, and the synergies between them
+s1:id04002  Abstract
+s1:id04003  Why military first
+s2:id04004  The political-continuity problem
+s2:id04005  How military procurement partially bypasses this — and where it doesn't
+s2:id04006  The dual-use precedent
+s2:id04007  The institutional-continuity argument
+s1:id04008  The strategic case for hardened defense electrical infrastructure
+s2:id04009  Hostile-action survivability for defense installations
+s2:id04010  Supply-chain sovereignty for defense electrical infrastructure
+s2:id04011  Reduced acoustic signature
+s2:id04012  Mobile and expeditionary deployment
+s2:id04013  The integrated defense case
+s1:id04014  Phase 1 pilot specification
+s2:id04015  Site selection criteria
+s2:id04016  Candidate sites
+s2:id04017  Phase 1 scope
+s2:id04018  Phase 1 cost envelope
+s2:id04019  Phase 1 timeline
+s1:id04020  Why electrically-isolated jurisdictions first
+s2:id04021  Candidate jurisdictions
+s2:id04022  Scope of this paper's analysis: Western/allied deployment
+s2:id04023  Quebec-specific political risks
+s2:id04024  The synchronous-interface problem and how Quebec sidesteps it
+s1:id04025  End-use device transition
+s2:id04026  End-use device taxonomy
+s2:id04027  End-use replacement strategy and full cost analysis
+s2:id04028  The temporal-phasing principle (drawing on Barcelona's sequencing lesson)
+s1:id04029  The Munich/LiMux precedent and the post-Munich landscape
+s2:id04030  Munich's LiMux program (2003–2017): what actually happened
+s2:id04031  Barcelona's response (2017–2019): mixed results, partial lessons
+s2:id04032  EU public-sector open-source adoption: the broader context
+s2:id04033  Application to the 12 Hz transition
+s1:id04034  Why the two paths reinforce each other
+s2:id04035  Manufacturing base
+s2:id04036  Operating data and regulatory legitimacy
+s2:id04037  Workforce and training
+s2:id04038  Standards-setting and the IEEE/IEC pathway
+s2:id04039  Allied interoperability
+s2:id04040  Industrial-policy reinforcement
+s2:id04041  Political continuity (the cross-path manifestation of the Section 1 institutional argument)
+s1:id04042  Summary
+s2:id04043  The military path
+s2:id04044  The civilian path
+s2:id04045  The synergies
+s2:id04046  The 12 Hz / 12.5 Hz unified architecture
+s2:id04047  Headline numbers
+s1:id04048  Conclusion
+s1:id04049  References
+
+p:id00500  Field Guide for Electricians
+s1:id05001  What This Is About
+s1:id05002  What You Already Know
+s1:id05003  Concepts You Know, Sharpened for 12 Hz
+s1:id05004  Why Lower Frequency Allows Cheaper Steel
+s2:id05005  Core material upgrade path
+s1:id05006  The Voltage System
+s2:id05007  Three tiers
+s2:id05008  The 600 V wye system at the building panel
+s2:id05009  Why this voltage matters: 380 V DC compatibility
+s2:id05010  Wiring at the building level
+s2:id05011  The eliminated transformer tier
+s1:id05012  What Works at 12 Hz Without Modification
+s2:id05013  Lighting at 12 Hz
+s1:id05014  Why AC, Not DC, for the Backbone
+s2:id05015  Zero-crossing and circuit breaking
+s2:id05016  What fails and how fast you can fix it
+s2:id05017  Who can do the work
+s1:id05018  The Kariba Lesson
+s1:id05019  The Rotary Frequency Converter
+s2:id05020  The flywheel bonus
+s1:id05021  Installation Procedures
+s2:id05022  Distribution-class transformer installation
+s2:id05023  Modular core assembly (sub-transmission class)
+s1:id05024  Maintenance
+s2:id05025  Warning signs that a transformer is failing
+s1:id05026  Tools and Equipment
+s1:id05027  Training Path
+s1:id05028  Connecting Existing Solar: The Missing Layer
+s1:id05029  Material Costs at a Glance
+s1:id05030  Glossary
+s1:id05031  The Global Opportunity
+s1:id05032  Summary
+
+p:id00600  Technical Annex: 12 Hz AC vs. All-DC Grids
+s1:id06001  EXECUTIVE SUMMARY
+s1:id06002  ARCHITECTURE SPECIFICATIONS
+s2:id06003  The 12 Hz AC Architecture
+s2:id06004  The All-DC Architecture
+s1:id06005  ANATOMY OF A POWER TRANSFORMER
+s2:id06006  The Core: Grain-Oriented Electrical Steel (GOES)
+s2:id06007  The Windings: Copper (or Aluminum)
+s2:id06008  The 12 Hz Advantage
+s2:id06009  Modular Construction: Segmented Cores vs. Series-Stacked Units
+s1:id06010  THE CONVERSION DEVICE COMPARISON
+s2:id06011  AC-AC: The Passive Transformer
+s2:id06012  DC-DC: The Solid-State Transformer (SST)
+s2:id06013  The Missing Comparison: AC-AC vs. DC-DC
+s1:id06014  END-TO-END EFFICIENCY COMPARISON
+s1:id06015  SEMICONDUCTOR DEPENDENCY ANALYSIS
+s2:id06016  Semiconductor Content by Architecture
+s2:id06017  Supply Chain Failure Modes
+s2:id06018  The Quartz Supply Chain
+s2:id06019  The Brushless Motor Paradox
+s1:id06020  THE DC CIRCUIT BREAKING PROBLEM
+s2:id06021  AC: Physics Cooperates
+s2:id06022  DC: Physics Resists
+s1:id06023  COMPONENT LIFESPAN AND FIELD RELIABILITY
+s2:id06024  Passive Transformer
+s2:id06025  Semiconductor Devices
+s1:id06026  DEPLOYMENT LOGISTICS AND CONSTRUCTION TIMELINE
+s2:id06027  Lead Time Comparison
+s2:id06028  Construction Time
+s2:id06029  National Deployment Math
+s1:id06030  WORKFORCE REQUIREMENTS
+s2:id06031  Skill Level Comparison
+s2:id06032  Maintenance Comparison
+s2:id06033  The Labor Availability Reality
+s1:id06034  COMMODITY HARDWARE COMPARISON
+s2:id06035  The 380V Component Ecosystem
+s2:id06036  The 12 Hz Line-to-Neutral Voltage: Electrical Compatibility with 380V DC Equipment
+s2:id06037  Adoptable Ideas from the DC Architecture
+s2:id06038  Component Cost and Lead Time Comparison
+s2:id06039  Adopting the 380V DC Commodity Insight
+s1:id06040  MATERIAL SOVEREIGNTY AND CIRCULAR ECONOMY
+s2:id06041  Material Recovery
+s2:id06042  The Dependency Structure
+s1:id06043  SODIUM-ION BATTERY INTEGRATION
+s2:id06044  Design Philosophy: Batteries as Buffer, Not Baseload
+s2:id06045  Battery Interface Differences
+s1:id06046  CASE STUDIES: REAL-WORLD CRISIS PERFORMANCE
+s2:id06047  Case Study: Kariba Dam Drought (2023–2026)
+s2:id06048  Case Study: Uganda — Ground Conditions
+s2:id06049  Uganda: The Exploding Transformer Under Both Architectures
+s2:id06050  Case Study: Pakistan — The People-Led Solar Revolution
+s1:id06051  THE COMPLEMENTARY ARCHITECTURE
+s2:id06052  Integration with Existing PAYG Solar Deployments
+s1:id06053  TRANSITION COST AND COMPLEXITY
+s2:id06054  Transition to 12 Hz AC
+s2:id06055  Transition to All-DC
+s2:id06056  Transition Cost Comparison
+s1:id06057  SHOWSTOPPER ANALYSIS
+s2:id06058  The 16.7 Hz Precedent
+s2:id06059  Showstopper Comparison
+s2:id06060  Assessment Summary
+s1:id06061  THE SOVEREIGNTY QUESTION

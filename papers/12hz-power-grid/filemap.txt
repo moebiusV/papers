@@ -1,0 +1,8 @@
+# filemap.txt — authoritative UUID:filename mapping (relative to chapters/)
+
+id00100:01-executive-summary.md
+id00200:02-white-paper.md
+id00300:03-transformer-architecture.md
+id00400:04-grid-transition-plan.md
+id00500:05-field-guide-electricians.md
+id00600:06-technical-annex.md

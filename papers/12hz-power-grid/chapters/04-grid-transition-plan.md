@@ -1,6 +1,7 @@
-# Transitioning to a 12 Hz / 12.5 Hz Grid Architecture
+# {{p:id00400}} — Grid Transition Plan
 
-## Military deployment, civilian deployment, and the synergies between them
+
+## {{s:id04001}} — Military deployment, civilian deployment, and the synergies between them
 
 *Companion paper to the 12 Hz AC Backbone Grid Architecture, the AC vs. DC Distribution Comparative Analysis, and the Resilient Transformer Architecture for a 12 Hz AC Backbone Grid. This paper addresses the transition from existing 50/60 Hz infrastructure to the 12 Hz / 12.5 Hz architecture in functioning advanced economies — the inverse of the parent grid proposal's focus on greenfield deployment in reconstruction contexts. This paper assumes the reader is familiar with the architectural specifications developed in the companion documents.*
 
@@ -12,7 +13,7 @@
 
 ---
 
-## Abstract
+## {{s:id04002}} — Abstract
 
 The architectural case for a 12 Hz / 12.5 Hz grid was developed in three parent documents addressing the technology stack, the AC-vs-DC distribution decision, and the transformer specification. Those papers answer the question "what should be built." This paper answers the harder question: "in a functioning advanced economy with hundreds of billions of dollars of installed 50/60 Hz infrastructure, hundreds of millions of end-use devices on customer premises, regulatory bodies and rate-setting processes that operate on multi-decade timescales, and political coalitions that turn over every few years — how do you actually get there?"
 
@@ -26,13 +27,16 @@ The paper proceeds in four parts: military deployment (Sections 1–3), civilian
 
 ---
 
-# PART I — MILITARY DEPLOYMENT
+---
 
-## Section 1 — Why military first
+**PART I — MILITARY DEPLOYMENT**
+
+
+## {{s:id04003}} — Why military first
 
 The military deployment path is the right *first* deployment path for the 12 Hz / 12.5 Hz architecture, for reasons that have less to do with strategic-resilience arguments specific to defense and more to do with the *institutional structure* that defense procurement provides. The strategic-resilience case is real and substantial; it is developed in Section 2. But the deeper argument for military-first deployment is that defense procurement routes around the institutional failure modes that have killed every previous attempt at long-horizon civilian infrastructure transitions in advanced economies.
 
-### The political-continuity problem
+### {{s:id04004}} — The political-continuity problem
 
 Civilian electrical infrastructure transitions in functioning advanced economies operate on regulatory timelines that no political coalition reliably outlives. A civilian utility that commits to a frequency-conversion program needs:
 
@@ -49,7 +53,7 @@ Munich's LiMux program is the canonical case study of this failure mode in a dif
 
 A 12 Hz civilian grid transition with a 30-year horizon would face the same dynamics scaled up by several orders of magnitude in capital investment and political visibility. The transition would inevitably traverse multiple changes of party control at provincial/state and federal levels, multiple regulatory commission compositions, multiple utility executive teams. Any of these turnovers could produce a reversal. The probability that a coalition supporting the transition holds continuous authority for 30 years in any advanced democracy is approximately zero.
 
-### How military procurement partially bypasses this — and where it doesn't
+### {{s:id04005}} — How military procurement partially bypasses this — and where it doesn't
 
 Defense procurement does not depend on the same coalitions or the same regulatory timelines as civilian rate-setting, and is *partially* but not *fully* resistant to the failure modes that killed Munich. The structural advantages are real, and so are the failure modes that defense procurement has its own version of.
 
@@ -75,7 +79,7 @@ The accurate framing: *military deployment provides political-continuity redunda
 
 The Munich-class reversal pattern is harder to execute against a defense program at small scale aligned with established priorities, but it is not impossible. Once a transformer architecture is qualified for use at, say, CFB Trenton and CFB Halifax, and the supporting manufacturing base has been established at Hitachi Energy Brockville or equivalent, a reversal requires either: (a) defense engineering organizations declaring the qualified architecture deficient (hard if it works), (b) defense appropriations being withdrawn from infrastructure modernization (politically costly because it visibly degrades national security), or (c) manufacturing capacity being decommissioned (politically costly because it visibly destroys industrial-policy investment). None of these is impossible, but all are substantially harder than the political-coalition-turnover that killed LiMux. The relative difficulty is the source of the redundancy benefit.
 
-### The dual-use precedent
+### {{s:id04006}} — The dual-use precedent
 
 The history of transformative civilian infrastructure technology in advanced economies is overwhelmingly a history of defense-developed and defense-matured technology becoming commercially dominant after a decade or more of military use:
 
@@ -89,7 +93,7 @@ The 12 Hz architecture would follow the same pattern. Defense funds the early ma
 
 This is the *dual-use* deployment pattern. It is the canonical pattern through which advanced economies introduce major new infrastructure technologies, and the 12 Hz architecture fits the pattern naturally.
 
-### The institutional-continuity argument
+### {{s:id04007}} — The institutional-continuity argument
 
 The deepest argument for military-first deployment is that the institutional continuity required to sustain a 30-year transition program is much more reliably available through defense organizations than through civilian utility regulatory bodies.
 
@@ -101,13 +105,13 @@ The military deployment path provides the architectural transition with an insti
 
 ---
 
-## Section 2 — The strategic case for hardened defense electrical infrastructure
+## {{s:id04008}} — The strategic case for hardened defense electrical infrastructure
 
 The institutional-continuity argument in Section 1 is the deepest reason for military-first deployment, but it is not the *visible* reason in defense procurement reviews. The visible reason has to be the strategic case: why does the defense organization actually benefit from converting some of its installations to a 12 Hz / 12.5 Hz architecture? This section makes that case.
 
 The companion documents have already developed most of the strategic-resilience argument. The 12 Hz Grid Architecture proposal addresses supply-chain sovereignty, mild-steel core construction, and elimination of semiconductor dependencies in the power path. The Resilient Transformer Architecture paper addresses hostile-action survivability with documented recovery-time compression from 6–18 months (mineral oil + fire propagation) to 1–2 weeks (ester + per-radiator alarm + field rewinding) even in limited-logistics deployment. This section consolidates the resulting case for defense application.
 
-### Hostile-action survivability for defense installations
+### {{s:id04009}} — Hostile-action survivability for defense installations
 
 Substations on military installations are high-value targets. A continental defense command site, a strategic naval base, a forward operating base, or a hardened command-and-control facility all depend on electrical infrastructure that is itself a target for the adversaries the installation exists to deter. Conventional civilian electrical infrastructure on defense installations has historically been the same mineral-oil-transformer + 50/60 Hz grid as the surrounding civilian infrastructure, with whatever incremental hardening is provided by the installation's perimeter security.
 
@@ -117,7 +121,7 @@ The 12 Hz architecture's recovery-time compression directly addresses this. A de
 
 This argument applies with additional force at expeditionary sites in active conflict, where the adversary is presumed to have both intent and capability to attack infrastructure. A forward operating base that loses power for 2 days and then recovers is operationally functional with workarounds. A FOB that loses power for 6 months is mission-killed.
 
-### Supply-chain sovereignty for defense electrical infrastructure
+### {{s:id04010}} — Supply-chain sovereignty for defense electrical infrastructure
 
 Defense installations in advanced economies have historically depended on civilian supply chains for transformer dielectric (mineral oil), transformer core steel (grain-oriented electrical steel), high-voltage switchgear (SF6-insulated equipment), and protection electronics (semiconductor-based relays). Each of these has supply-chain concentrations that constrain defense-installation infrastructure availability:
 
@@ -135,13 +139,13 @@ A defense installation constructed on the 12 Hz architecture has dramatically im
 
 The supply-chain improvement is most decisive at expeditionary sites where the local supply chain is not the home-jurisdiction supply chain. A FOB in a region with active conflict can sustain transformer service through the architectural specification with much less reliance on long-distance supply lines than would be possible with mineral-oil practice.
 
-### Reduced acoustic signature
+### {{s:id04011}} — Reduced acoustic signature
 
 The 12 Hz architecture's acoustic emission is theoretically projected at 15–25 dB(A) below conventional 50/60 Hz transformers of equivalent rating, with empirical validation pending Phase 0 pilot testing per the parent grid proposal. For defense installations where acoustic detectability is a security consideration — sensitive command-and-control sites, certain naval bases, hardened bunker complexes — the reduced signature is a meaningful security improvement. Substations that hum less are harder to locate by acoustic survey from a perimeter standoff position.
 
 This argument is contingent on the empirical validation result. If Phase 0 testing demonstrates the projected reduction, the security improvement is meaningful; if testing shows a smaller reduction, the argument is weaker but other strategic arguments still hold.
 
-### Mobile and expeditionary deployment
+### {{s:id04012}} — Mobile and expeditionary deployment
 
 The architecture's adaptation for mobile and expeditionary deployment is developed in Section 13 of the Resilient Transformer Architecture paper. Mobile transformers in trailer-mounted or skid-mounted form factors follow the standard architectural specification with adaptations for transport-compatible cabinet construction and field-deployable propane heating. The military application includes:
 
@@ -151,7 +155,7 @@ The architecture's adaptation for mobile and expeditionary deployment is develop
 
 The single architectural specification across fixed defense installations, mobile/expeditionary deployment, and emergency-response equipment provides operational standardization that current mineral-oil practice does not — a defense maintenance crew trained on a fixed-site transformer can service a mobile unit using the same procedures and equipment, and field-deployed mobile units can replace damaged fixed units with no fluid-compatibility concerns.
 
-### The integrated defense case
+### {{s:id04013}} — The integrated defense case
 
 Across hostile-action survivability, supply-chain sovereignty, acoustic signature, and expeditionary deployment, the 12 Hz / 12.5 Hz architecture provides a coherent strategic improvement over the current mineral-oil-and-50/60-Hz baseline. The improvement is not in any single dimension — for any one of these arguments, alternatives could be developed (better hardening, alternate dielectrics, alternate supply sources). The improvement is in the *combination* and in the *single-architecture coherence*: the same architectural choices that solve hostile-action survivability also solve supply-chain sovereignty, also solve acoustic signature, also solve expeditionary deployment. Each strategic argument reinforces the others, and no single improvement is sufficient to justify the architectural commitment by itself, but the integrated case is decisive.
 
@@ -159,11 +163,11 @@ This is the visible argument that defense procurement processes will respond to.
 
 ---
 
-## Section 3 — Phase 1 pilot specification
+## {{s:id04014}} — Phase 1 pilot specification
 
 The Phase 1 deployment is a small-scale pilot at a strategically-selected installation, intended to: (a) develop the manufacturing base for 12 Hz / 12.5 Hz equipment; (b) accumulate operating data on the architecture's performance under defense conditions; (c) validate the strategic-resilience claims; (d) train the initial cadre of engineers, technicians, and operations personnel. The pilot is sized to be tractable — small enough to fit within a single defense procurement program, large enough to develop genuine deployment data.
 
-### Site selection criteria
+### {{s:id04015}} — Site selection criteria
 
 A Phase 1 pilot site should satisfy several criteria simultaneously:
 
@@ -173,7 +177,7 @@ A Phase 1 pilot site should satisfy several criteria simultaneously:
 - *Operational tempo compatibility*: the installation should be able to absorb commissioning downtime, equipment swaps, and operational changes without unacceptable mission impact during the pilot.
 - *Engineering culture*: the installation's facilities engineering staff should have the technical depth to participate in pilot operations and contribute to operating-data collection.
 
-### Candidate sites
+### {{s:id04016}} — Candidate sites
 
 For a Canadian DND deployment, several candidate sites fit the criteria:
 
@@ -192,7 +196,7 @@ For a US DoD deployment, analogous candidate sites include:
 
 For European defense organizations, candidate sites include UK strategic sites in Scotland (cold-climate, geographically isolated), Norwegian Arctic installations (genuine cold), and German command-and-control facilities (continental temperate).
 
-### Phase 1 scope
+### {{s:id04017}} — Phase 1 scope
 
 A defensible Phase 1 scope is *one installation, one substation, two to four transformers in the 25–100 MVA class, full architectural specification including 12 Hz / 12.5 Hz frequency, ester dielectric, mild-steel cores, vacuum interrupters, layered protection, ONAN cooling, and external-spiral propane heating where cold-climate conditions apply*. The substation's load is served by a frequency-conversion interface to the surrounding civilian grid (rotary converter or static converter, depending on size and operational requirements), allowing the pilot substation to operate at 12 Hz / 12.5 Hz without affecting civilian grid frequency.
 
@@ -207,7 +211,7 @@ Pilot deliverables:
 - *Manufacturing-base certification*: domestic manufacturers (Canadian: Hitachi Energy Brockville and equivalent; US: SPX Transformer Solutions, Hitachi Energy Greater Memphis facility; European: Siemens Energy and Hitachi Energy plants) qualified to produce architecture-conforming equipment at production volume.
 - *Workforce training program*: defense engineers, civilian utility engineers (admitted to pilot under appropriate liaison arrangements), and manufacturing personnel trained on the architecture.
 
-### Phase 1 cost envelope
+### {{s:id04018}} — Phase 1 cost envelope
 
 A Phase 1 pilot at a single installation with 2–4 transmission-class transformers has approximate cost envelope:
 
@@ -220,7 +224,7 @@ A Phase 1 pilot at a single installation with 2–4 transmission-class transform
 
 This is within range of typical defense infrastructure modernization line items. For comparison: Canadian DND typical major capital projects are in the C$50M–500M range; US DoD MILCON program lines are often in the $50M–500M range; European defense ministries scale similarly. Phase 1 is small enough to fit within standard procurement processes without requiring special legislative authorization; it is large enough to develop meaningful deployment data and manufacturing capacity.
 
-### Phase 1 timeline
+### {{s:id04019}} — Phase 1 timeline
 
 A defensible Phase 1 timeline:
 
@@ -235,15 +239,18 @@ The 6-year timeline is fast for defense major-capital procurement (10-year is mo
 
 ---
 
-# PART II — CIVILIAN DEPLOYMENT
+---
 
-## Section 4 — Why electrically-isolated jurisdictions first
+**PART II — CIVILIAN DEPLOYMENT**
+
+
+## {{s:id04020}} — Why electrically-isolated jurisdictions first
 
 The civilian deployment path complements the military path but operates on different timescales and through different institutions. Where Phase 1 military deployment can be initiated by defense procurement decisions within existing authority, civilian deployment requires regulatory approvals, rate-setting decisions, customer-acceptance processes, and political coalitions that span multiple election cycles. The civilian path is harder to start, takes longer to execute, and carries higher risk of Munich-class reversal — but produces vastly larger volume than the military path can, and ultimately drives the architectural transition to scale.
 
 The right strategy for civilian deployment is *electrically-isolated jurisdictions first*. A jurisdiction whose grid is already isolated synchronously from neighboring grids, with frequency-control authority residing in a single utility or grid operator, can convert to the new architecture without coordinating frequency conversion with adjacent jurisdictions. The isolation eliminates the most operationally complex aspect of grid-frequency transition: the synchronous-interface problem. It also concentrates regulatory authority (one provincial commission, one federal regulator, one utility) in a small enough footprint that the political coalition required for the transition is much narrower than for a full federal-state transition.
 
-### Candidate jurisdictions
+### {{s:id04021}} — Candidate jurisdictions
 
 Several jurisdictions in advanced economies satisfy the electrical-isolation criterion:
 
@@ -255,7 +262,7 @@ Several jurisdictions in advanced economies satisfy the electrical-isolation cri
 - *The Iberian peninsula (Spain + Portugal)*: synchronously isolated from the rest of the European synchronous area, with HVDC and limited AC ties to France through the Pyrenees. Two countries with separate utilities (REE in Spain, REN in Portugal) but synchronous coordination through MIBEL. The April 2025 Iberian blackout illustrated both the isolation and the coordination challenges; conversion would require both countries to commit, which is politically more complex but technically tractable.
 - *South Australia*: previously synchronously connected to the rest of the National Electricity Market through the Heywood interconnector, but has frequently operated as an electrical island during transmission incidents. Less cleanly isolated than Quebec or Iceland but still tractable.
 
-### Scope of this paper's analysis: Western/allied deployment
+### {{s:id04022}} — Scope of this paper's analysis: Western/allied deployment
 
 The candidate-jurisdiction list above is explicitly scoped to Western/allied deployment. This is a deliberate choice that the paper should acknowledge openly.
 
@@ -279,7 +286,7 @@ For a North American or English-speaking deployment, Quebec is the strongest can
 6. *Engineering depth*. Quebec has substantial engineering depth in electrical infrastructure (Hydro-Québec, IREQ research institute, École Polytechnique de Montréal, Université Laval), in cold-climate engineering (Université Laval's cold-region research, INRS), and in heavy industry (the aluminum sector at Alcan / Rio Tinto Alcan, the steel sector at ArcelorMittal Long Products Canada).
 7. *Manufacturing-policy alignment*. Quebec has actively pursued domestic manufacturing capacity for energy infrastructure (the recent investment in battery-cell manufacturing, the long-standing aluminum-and-magnesium investments). A 12 Hz transition that requires building domestic vacuum-equipment, transformer-rewind, and ester-refining capacity aligns with existing provincial industrial-policy direction.
 
-### Quebec-specific political risks
+### {{s:id04023}} — Quebec-specific political risks
 
 The case for Quebec as a strong first-mover candidate is real but Quebec also has political risks specific to its context that the architectural strategy has to acknowledge. Insider observation from Hydro-Québec government relations identifies four:
 
@@ -303,7 +310,7 @@ For comparison, the alternative first-mover candidates have their own risk profi
 
 Quebec remains the strongest North American candidate even with these risks squarely on the table. The other candidates are plausible alternatives, particularly if Quebec engagement runs into the political risks identified above.
 
-### The synchronous-interface problem and how Quebec sidesteps it
+### {{s:id04024}} — The synchronous-interface problem and how Quebec sidesteps it
 
 The hardest technical aspect of any frequency-conversion transition in a non-isolated grid is the synchronous-interface problem. A jurisdiction synchronously connected to neighbors at the original frequency cannot unilaterally change frequency; either the entire synchronous area changes together (impossible in practice because it requires unanimous coordination across multiple regulatory bodies, multiple political coalitions, and multiple utility commercial arrangements) or the converting jurisdiction must install frequency converters at every interface point, which is operationally complex and capital-intensive.
 
@@ -313,11 +320,11 @@ The same advantage applies to Iceland (no inter-grid AC ties at all), Hawaii (ea
 
 ---
 
-## Section 5 — End-use device transition
+## {{s:id04025}} — End-use device transition
 
 The hardest part of any civilian grid frequency transition is not the generation or transmission infrastructure — those are concentrated assets with limited owner counts and tractable replacement programs. The hardest part is the millions of end-use devices on customer premises: motors, ballasts, transformers in consumer electronics, line-frequency clocks, motor-driven appliances. A transition strategy lives or dies on what happens at the meter.
 
-### End-use device taxonomy
+### {{s:id04026}} — End-use device taxonomy
 
 End-use loads can be classified by their frequency dependence:
 
@@ -350,7 +357,7 @@ The aggregate frequency-tolerant fraction in a typical advanced-economy mixed lo
 
 **These percentages are educated estimates, not data.** No utility-scale survey of installed end-use device frequency tolerance exists in any advanced economy that this paper's authors are aware of. The numbers above are inferences from market penetration of LED lighting, inverter-compressor appliances, VFD-driven HVAC, and switching-supply electronics — each of which has documented adoption rates that bound the frequency-tolerant fraction within plausible ranges. Phase 0 deliverable for civilian transition planning: utility-scale surveys of installed end-use device frequency tolerance in candidate first-mover jurisdictions, with statistically meaningful sampling across residential, commercial, and industrial categories. Real numbers will replace these estimates within 2–3 years of any serious transition planning effort.
 
-### End-use replacement strategy and full cost analysis
+### {{s:id04027}} — End-use replacement strategy and full cost analysis
 
 The civilian transition strategy should be structured around the following observations:
 
@@ -372,7 +379,7 @@ Per-customer cost spread over the transition period works out to a few hundred d
 
 The cost figures above are estimates with high uncertainty (±50% should be assumed). Better numbers will emerge from actual engineering studies in candidate first-mover jurisdictions; the architectural strategy should not commit to a specific cost figure ahead of those studies.
 
-### The temporal-phasing principle (drawing on Barcelona's sequencing lesson)
+### {{s:id04028}} — The temporal-phasing principle (drawing on Barcelona's sequencing lesson)
 
 The Barcelona open-source migration applied a strategic principle that translates partially to the grid transition: **migrate user-facing components first, keep the underlying infrastructure running, then change the infrastructure once the user-facing components are validated**. Barcelona's specific implementation: replace user applications (Outlook → Open-Xchange, Office → LibreOffice, IE → Firefox) while keeping Windows running, then swap the OS to Ubuntu only after the application layer was working.
 
@@ -389,11 +396,11 @@ This is the right structural principle for the civilian transition, learned from
 
 ---
 
-## Section 6 — The Munich/LiMux precedent and the post-Munich landscape
+## {{s:id04029}} — The Munich/LiMux precedent and the post-Munich landscape
 
 The Munich / LiMux story is worth examining in detail because it is the most relevant cautionary tale for any long-horizon civilian infrastructure transition. It is a source of cautionary lessons rather than a confident maturation-curve template: the actual dynamics of European public-sector open-source adoption are more complicated, and the Munich → Barcelona → EU-wide causal chain is looser than a simple maturation framing would imply. Treated carefully, the record supports a weaker but still substantive argument.
 
-### Munich's LiMux program (2003–2017): what actually happened
+### {{s:id04030}} — Munich's LiMux program (2003–2017): what actually happened
 
 Munich began migrating its 15,000+ municipal workstations from Microsoft Windows to LiMux (a Kubuntu-based distribution) and from Microsoft Office to OpenOffice/LibreOffice in 2003. The program was politically driven, with both CSU and Greens supporting it. It was technically functional at most points in its lifecycle and produced documented cost savings versus the Microsoft-baseline counterfactual the city used internally.
 
@@ -413,7 +420,7 @@ The lessons that draw correctly from this:
 3. *Reversal is politically possible but technically expensive*. The reversal cost is what makes reversal harder to execute. A 12 Hz transition program that has accumulated meaningful capital investment in the manufacturing base, the deployed equipment, and the customer-side end-use device base presents a higher reversal cost than one that has been deployed thinly. The architectural strategy should target meaningful capital deployment in the early phases to raise the eventual reversal threshold.
 4. *Communication of program benefits matters but is not a substitute for technical investment*. Munich's failure to communicate LiMux benefits effectively contributed to the reversal, but communication alone could not have saved a program with the underlying technical issues LiMux had. The 12 Hz transition needs both visible communication and ongoing technical investment.
 
-### Barcelona's response (2017–2019): mixed results, partial lessons
+### {{s:id04031}} — Barcelona's response (2017–2019): mixed results, partial lessons
 
 Barcelona's open-source migration began in December 2017, immediately after Munich announced its reversal. The Barcelona program was deliberately structured to address several of Munich's failure modes:
 
@@ -434,7 +441,7 @@ This is not a clean success story. It is partial completion with both lasting be
 
 The Barcelona program is best understood as *one partial success rather than a clean second-generation triumph*. It demonstrates that some Munich failure modes can be addressed; it also demonstrates that addressing some failure modes is not sufficient to guarantee full program completion. The realistic framing for the 12 Hz transition is similar: address the failure modes that can be addressed, accept that not all of them can be eliminated, and design the program so that partial completion produces meaningful lasting benefit.
 
-### EU public-sector open-source adoption: the broader context
+### {{s:id04032}} — EU public-sector open-source adoption: the broader context
 
 European public-sector open-source adoption in the post-2017 period has expanded substantially, but the drivers are not primarily a Munich-Barcelona maturation chain:
 
@@ -446,7 +453,7 @@ European public-sector open-source adoption in the post-2017 period has expanded
 
 The pattern is *not* a tight maturation curve where Munich → Barcelona → EU-wide adoption forms a causal chain. It is *broader contextual pressure for sovereignty in public-sector technology* combined with *specific operational examples that demonstrate feasibility in the right institutional context*. Munich was a visible early failure that contributed to the conversation; Barcelona was an early attempt to do better that produced partial success; the broader EU adoption is driven by external pressures that interact with but are not caused by the Munich-Barcelona examples specifically.
 
-### Application to the 12 Hz transition
+### {{s:id04033}} — Application to the 12 Hz transition
 
 The civilian 12 Hz transition does not have a clean precedent it is following. The Munich/Barcelona experience offers cautionary lessons rather than a confident template. The applicable lessons:
 
@@ -469,15 +476,18 @@ The civilian deployment will face challenges Munich faced. The architectural and
 
 ---
 
-# PART III — SYNERGIES
+---
 
-## Section 7 — Why the two paths reinforce each other
+**PART III — SYNERGIES**
+
+
+## {{s:id04034}} — Why the two paths reinforce each other
 
 The military and civilian deployment paths are not redundant. They cover different operating envelopes, serve different procurement constituencies, face different timelines, and produce different artifacts. Run sequentially, either path could fail; run in parallel, each path's outputs become the other path's inputs at every phase, and the combined transition succeeds because the synergies are decisive rather than incidental.
 
 This section enumerates the synergies and shows how the two paths interlock.
 
-### Manufacturing base
+### {{s:id04035}} — Manufacturing base
 
 Military Phase 1 deployment qualifies a small number of manufacturers for production of architecture-conforming transformers, vacuum interrupters, rotary converters, protection relays, vacuum dehydration rigs, and ester dielectric. The Phase 1 production volume is small (a few units per manufacturer per year) but it establishes the industrial capacity, the supplier qualifications, the workforce training, and the production processes.
 
@@ -489,7 +499,7 @@ Without the military Phase 1, the civilian first-mover faces a manufacturing-sup
 
 Without the civilian deployment, the military manufacturing base has no path to economic sustainability. Defense procurement can fund Phase 1 establishment and modest Phase 2 production, but cannot indefinitely sustain a manufacturing base producing only at defense volumes. Either the military procurement scales up (unlikely without a strategic emergency) or civilian deployment provides the volume.
 
-### Operating data and regulatory legitimacy
+### {{s:id04036}} — Operating data and regulatory legitimacy
 
 Military Phase 1 produces operating data: thermal performance under load, reliability statistics, fault rates, maintenance interval requirements, paper insulation aging rates, hostile-action survivability validation, cold-climate stack performance. This data is initially proprietary to the defense organization but progressively releases to civilian regulators, manufacturers, and prospective utility deployers as the architecture proves itself.
 
@@ -499,7 +509,7 @@ The military Phase 1 data is exactly what the civilian regulator needs. It repre
 
 This synergy is the regulatory-legitimacy contribution that the military path makes to the civilian path. Without it, the civilian first-mover regulatory approval is much harder; with it, the approval is straightforward.
 
-### Workforce and training
+### {{s:id04037}} — Workforce and training
 
 Military Phase 1 trains an initial cadre of engineers, technicians, and operations personnel — defense engineers, manufacturer engineers, and a small number of civilian engineers admitted to the pilot under appropriate liaison arrangements. The trained workforce is necessary for Phase 2 fleet rollout in defense and for civilian first-mover deployment.
 
@@ -507,7 +517,7 @@ The civilian first-mover absorbs trained engineers and technicians as the deploy
 
 The same synergy applies to academic training. Universities and technical colleges develop curriculum for 12 Hz / 12.5 Hz electrical engineering once the architecture is in deployment. The early curriculum is shaped by the military pilot's experience; the curriculum then serves the much larger civilian workforce needs. Without the military pilot, the curriculum has no real-world reference point and academic adoption lags.
 
-### Standards-setting and the IEEE/IEC pathway
+### {{s:id04038}} — Standards-setting and the IEEE/IEC pathway
 
 The military deployment generates technical specifications and operating data that become input to the civilian standards-setting process. IEEE C57 (transformer standards), IEC 60076 (international transformer standards), IEEE C37 (switchgear standards), IEC 60099 (surge arresters), and the broader power-system standards framework all incorporate input from manufacturers, operators, and engineering organizations across the deployment ecosystem.
 
@@ -515,13 +525,13 @@ The military pilot accelerates standards-setting by providing the input data tha
 
 This synergy is on a longer timescale than the operating-data synergy. Standards revision cycles are 5–10 years; the architectural input begins arriving at standards committees during military Phase 1 (years 3–6) and progressively works through the standards revision process during military Phase 2 and civilian first-mover deployment (years 6–25).
 
-### Allied interoperability
+### {{s:id04039}} — Allied interoperability
 
 The transformer architecture paper Section 13 raised the STANAG question for allied military interoperability. A military Phase 1 deployment with Five Eyes coordination begins to address the STANAG question through actual deployment experience rather than theoretical specification work. NATO and Five Eyes military interoperability for electrical infrastructure is currently informal (no STANAG covers transformer dielectric or grid frequency); a coordinated multi-allied Phase 1 program produces the operational experience needed to formalize the interoperability framework.
 
 Civilian deployment in jurisdictions whose national grids are connected through international trading arrangements (US–Canada power exports, ENTSO-E in Europe, GCC interconnections in the Gulf) needs analogous interoperability. The civilian interoperability framework develops more easily once the military framework has been worked out. The synergy is from military to civilian, with the military deployment providing the operational template that civilian standards and trade agreements eventually adapt.
 
-### Industrial-policy reinforcement
+### {{s:id04040}} — Industrial-policy reinforcement
 
 Both paths advance the industrial-policy argument that motivated the architecture in the first place: rebuilding domestic manufacturing capacity in advanced economies that have offshored their heavy-industrial base.
 
@@ -539,7 +549,7 @@ The 12 Hz architecture's allied manufacturing base would face the same dynamics.
 
 The realistic expectation: allied industrial-policy investments will *each* support the architecture, the manufacturing-base argument *will* hold across allied jurisdictions, but the resulting capacity will be partially redundant rather than cleanly distributed. This is fine — partial redundancy in critical infrastructure manufacturing is a feature, not a bug, from a strategic-resilience perspective. It is more expensive than perfect coordination would be, but perfect coordination is not realistically available.
 
-### Political continuity (the cross-path manifestation of the Section 1 institutional argument)
+### {{s:id04041}} — Political continuity (the cross-path manifestation of the Section 1 institutional argument)
 
 This synergy is the cross-path manifestation of the institutional-continuity argument established in Section 1, rather than a fully separate dimension of synergy. Section 1 argued that defense procurement provides political-continuity *redundancy* relative to civilian rate-setting; this section argues that the dual-path structure provides additional political-continuity redundancy by ensuring that failure modes in one path do not necessarily fail the other path. The arguments compound but they are the same fundamental claim about institutional design.
 
@@ -555,19 +565,22 @@ This is the deepest synergy and the one that justifies the dual-path strategy on
 
 ---
 
-# PART IV — SUMMARY AND CONCLUSION
+---
 
-## Section 8 — Summary
+**PART IV — SUMMARY AND CONCLUSION**
+
+
+## {{s:id04042}} — Summary
 
 The transition from existing 50/60 Hz infrastructure to the 12 Hz / 12.5 Hz architecture in functioning advanced economies requires a structural strategy that the parent architectural papers do not address. This paper argues that the right strategy is parallel deployment along two paths — military and civilian — that interlock at every phase.
 
-### The military path
+### {{s:id04043}} — The military path
 
 A defense organization commits to a Phase 1 pilot at a strategically-selected installation (CFB Trenton or analog for Canada; Fort Greely, Bangor, or Diego Garcia for the US; equivalents in European defense organizations). The pilot deploys 2–4 transmission-class transformers and supporting infrastructure under full architectural specification, qualifying domestic manufacturers, accumulating operating data, validating strategic-resilience claims, and training the initial workforce. Phase 1 program timeline approximately 6 years (3–5 years of operations from commissioning), cost envelope $40M–$140M, fits standard defense major-capital procurement. Phase 2 (years 6–15) extends the deployment across the broader defense fleet at modest annual volume, with continued operating-data accumulation and refinement of equipment specifications. Phase 3 (years 15+) continues military procurement at maintenance volumes alongside the civilian deployment ramp.
 
 The military path provides: institutional continuity that survives political-coalition turnover, manufacturing-base establishment, operating-data accumulation, regulatory-legitimacy input, allied-interoperability operational template, workforce training, and industrial-policy investment under defense-procurement authority.
 
-### The civilian path
+### {{s:id04044}} — The civilian path
 
 An electrically-isolated jurisdiction with strong utility institutions (Quebec is the strongest first-mover candidate; Iceland, Tasmania, Texas/ERCOT, Hawaii, and the Iberian peninsula are alternatives) commits to a multi-decade frequency-conversion program. The program is structured around the temporal-phasing principle: end-use device transition to frequency-tolerant equipment first (5–20 year program aligned with natural turnover), grid-side frequency conversion second (concentrated months-to-years phase after the application layer is ready). The transition draws on operating data from the military pilot, manufactured equipment from the established manufacturing base, trained workforce from the military and academic training programs, and standards-setting input that has accumulated through the military deployment's first decade.
 
@@ -575,7 +588,7 @@ The civilian path provides: production volume that justifies long-term manufactu
 
 The civilian path explicitly absorbs lessons from the Munich/LiMux failure mode and the Barcelona maturation: choose institutionally-resilient first-mover jurisdictions, apply temporal phasing, build in-house manufacturing and engineering capacity, frame as sovereignty rather than just cost, plan for partial completion as stable state, communicate program benefits continuously.
 
-### The synergies
+### {{s:id04045}} — The synergies
 
 The two paths reinforce each other on every dimension that matters:
 
@@ -587,7 +600,7 @@ The two paths reinforce each other on every dimension that matters:
 - *Industrial-policy reinforcement*: military procurement provides cover, civilian volume scales to economic sustainability.
 - *Political continuity*: combined deployment is harder to reverse than either path alone, because reversing requires undoing both military and civilian commitments in coordination.
 
-### The 12 Hz / 12.5 Hz unified architecture
+### {{s:id04046}} — The 12 Hz / 12.5 Hz unified architecture
 
 The architecture is a single global standard family across both 60 Hz and 50 Hz markets. 12 Hz for 60 Hz markets (60/5 = 12, integer ratio); 12.5 Hz for 50 Hz markets (50/4 = 12.5, integer ratio). Manufacturing equipment, operating procedures, and standards specifications overlap almost completely between the two; a single global manufacturing base serves both markets without bifurcation. This is the architectural property that makes adoption beyond first-mover jurisdictions feasible within each existing frequency family — there is no 12-vs-12.5 standards war to be fought, and equipment qualified for one market is qualified (with minor frequency-band reconfiguration in digital protection relays) for the other.
 
@@ -595,7 +608,7 @@ The framing for cross-family adoption must be more constrained. The historical r
 
 The implication for the 12 Hz / 12.5 Hz architecture is that adoption proceeds *within* each frequency family rather than achieving cross-family convergence. A 60 Hz market that adopts 12 Hz remains in the 60 Hz family at the consumer interface; a 50 Hz market that adopts 12.5 Hz remains in the 50 Hz family at the consumer interface. The architecture is a global *family of standards* rather than a single global standard. This is the right framing for what civilian transition can plausibly achieve.
 
-### Headline numbers
+### {{s:id04047}} — Headline numbers
 
 For a typical advanced-economy deployment:
 
@@ -608,7 +621,7 @@ For a typical advanced-economy deployment:
 - *Recovery time compression* for hostile-action damaged transformers: 6–18 months → 1–2 weeks (40× improvement) per Resilient Transformer Architecture paper Section 8.
 - *Acoustic emission reduction*: theoretical projection 15–25 dB(A); empirical validation pending Phase 0 pilot per parent grid proposal.
 
-## Section 9 — Conclusion
+## {{s:id04048}} — Conclusion
 
 The architectural arguments for a 12 Hz / 12.5 Hz grid have been made in three parent documents. This paper has addressed the question those documents leave open: in a functioning advanced economy, how does the transition actually happen? The answer is military deployment first, civilian deployment in parallel, with the two paths interlocking at every phase.
 
@@ -640,7 +653,7 @@ The transition is hard. It is not impossible. The structural design proposed in 
 
 ---
 
-## References
+## {{s:id04049}} — References
 
 Companion architectural documents:
 
@@ -671,4 +684,3 @@ Defense procurement and industrial-policy frameworks:
 - US: DoD MILCON; CHIPS and Science Act; Defense Industrial Base Strategy.
 - UK: Defence Equipment & Support; Industrial Strategy.
 - EU: European Defence Fund; Digital Europe Programme; Sovereign Tech Fund.
-
