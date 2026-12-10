@@ -6,6 +6,8 @@ p:label:Part
 p:number:roman
 s:root:unit
 
+d:id00001  Foreword
+
 p:id00100  Executive Summary
 s1:id01001  The Problem
 s1:id01002  The Solution

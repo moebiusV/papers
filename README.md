@@ -1,6 +1,6 @@
 Technical whitepapers and policy briefs in the public interest.
 
-- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *Breaking the Transformer Chokehold with Low-Frequency AC Architecture* (6 documents)
+- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *Keeping the Lights On and the Water Running When the Supply Chains Break Down* (7 documents)
 - [Vom Wagner zum Walther: Siegfried Entfesselt](papers/entfesselt/) — *When not Pretending to be Italian, how Similar are the Germanic languages really?* (23 documents)
 - [What the Viking Poets Knew](papers/viking-poets/) — *That AI Researchers Need To* (14 documents)
 
@@ -8,7 +8,7 @@ Technical whitepapers and policy briefs in the public interest.
 
 ## [12 Hz Power for Energy Security](papers/12hz-power-grid/)
 
-Breaking the Transformer Chokehold with Low-Frequency AC Architecture (6 documents)
+Keeping the Lights On and the Water Running When the Supply Chains Break Down (7 documents)
 
 <small>Created: March 2026 · Updated: 2026-12-09</small>
 
@@ -24,7 +24,7 @@ Europe's 16.7 Hz Bahnstrom railway power grid has proven low-frequency AC transm
 switchgear, vacuum tap changers, protection, and frequency conversion for 114 years (since 1912)
 across five countries. Stepping down to 12 Hz (5:1 for 60 Hz grids) or 12.5 Hz (4:1 for 50 Hz
 grids) unlocks permanent transformer cores wound from commodity cold-rolled Interstitial-Free
-(IF) sheet steel (EN 10130 DC06 / ASTM A1008 EDDS) — ordinary automotive and appliance sheet
+(IF) sheet steel (EN 10130 DC06 / ASTM A1008 EDDS): ordinary automotive and appliance sheet
 rolled worldwide that is completely immune to magnetic aging and matches 50 Hz GOES core loss
 without a single GOES or specialty NOES mill. Paired with hermetically sealed rapeseed natural
 ester dielectric, 12 / 12.5 Hz vacuum switchgear, and compound 12-pulse 380 V DC consumer

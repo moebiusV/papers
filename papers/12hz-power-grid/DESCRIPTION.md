@@ -1,5 +1,5 @@
 Title: 12 Hz Power for Energy Security
-Tagline: Breaking the Transformer Chokehold with Low-Frequency AC Architecture
+Tagline: Keeping the Lights On and the Water Running When the Supply Chains Break Down
 Creation-Date: 2026-03-13
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
@@ -14,7 +14,7 @@ Europe's 16.7 Hz Bahnstrom railway power grid has proven low-frequency AC transm
 switchgear, vacuum tap changers, protection, and frequency conversion for 114 years (since 1912)
 across five countries. Stepping down to 12 Hz (5:1 for 60 Hz grids) or 12.5 Hz (4:1 for 50 Hz
 grids) unlocks permanent transformer cores wound from commodity cold-rolled Interstitial-Free
-(IF) sheet steel (EN 10130 DC06 / ASTM A1008 EDDS) — ordinary automotive and appliance sheet
+(IF) sheet steel (EN 10130 DC06 / ASTM A1008 EDDS): ordinary automotive and appliance sheet
 rolled worldwide that is completely immune to magnetic aging and matches 50 Hz GOES core loss
 without a single GOES or specialty NOES mill. Paired with hermetically sealed rapeseed natural
 ester dielectric, 12 / 12.5 Hz vacuum switchgear, and compound 12-pulse 380 V DC consumer

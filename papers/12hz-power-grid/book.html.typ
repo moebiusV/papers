@@ -3,8 +3,8 @@
 #import "@preview/cmarker:0.1.8": render
 
 #let book-title     = "12 Hz Power for Energy Security"
-#let book-subtitle  = "Breaking the Transformer Chokehold with Low-Frequency AC Architecture"
-#let book-tagline   = "Commodity-steel transformers, resilient substations, transition strategy, and field deployment"
+#let book-subtitle  = "Keeping the Lights On and the Water Running When the Supply Chains Break Down"
+#let book-tagline   = "Breaking the transformer chokehold with 12 Hz / 12.5 Hz commodity-steel AC architecture"
 #let book-author    = "David Walther"
 #let book-year      = "2026"
 #let book-isbn      = ""
