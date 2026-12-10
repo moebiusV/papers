@@ -230,7 +230,7 @@ s2:id04035  Manufacturing base
 s2:id04036  Operating data and regulatory legitimacy
 s2:id04037  Workforce and training
 s2:id04038  Standards-setting and the IEEE/IEC pathway
-s2:id04039  Allied interoperability, coalition cost-sharing, and Canadian first-mover revenue
+s2:id04039  Canadian first-mover leverage, allied interoperability, and optional cost-sharing
 s2:id04040  Industrial-policy reinforcement
 s2:id04041  Political continuity (the cross-path manifestation of the Section 1 institutional argument)
 s1:id04042  Summary
