@@ -279,3 +279,11 @@ s2:id06058  The 16.7 Hz Precedent
 s2:id06059  Showstopper Comparison
 s2:id06060  Assessment Summary
 s1:id06061  THE SOVEREIGNTY QUESTION
+
+d:id00900  Conclusion
+
+d:id00950  Standards and References
+s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards
+s1:id09502  Transformer Protection, Dielectrics, and Cold-Climate Literature
+s1:id09503  Grid Supply Chain, HVDC, Low-Frequency Traction, and Field Case Sources
+s1:id09504  Institutional Transition Cases and Canadian Defence Frameworks
