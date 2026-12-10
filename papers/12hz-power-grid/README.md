@@ -1,8 +1,8 @@
 # 12 Hz Power for Energy Security
 
-When the Supply Chains Fail, Our Power Won't (9 documents)
+When the Supply Chains Fail, Our Power Won't (10 documents)
 
-<small>Created: March 2026 · Updated: 2026-12-09</small>
+<small>Created: March 2026 · Updated: 2026-12-10</small>
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
 country building or expanding grid capacity must wait 2.5 to 4 years for large power
@@ -30,8 +30,8 @@ maintenance worldwide.
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [12hz-power-grid.pdf](12hz-power-grid.pdf) | 2026-03-13 | 2026-12-09 |
-| HTML | [12hz-power-grid.html](12hz-power-grid.html) | 2026-03-13 | 2026-12-09 |
+| PDF | [12hz-power-grid.pdf](12hz-power-grid.pdf) | 2026-03-13 | 2026-12-10 |
+| HTML | [12hz-power-grid.html](12hz-power-grid.html) | 2026-03-13 | 2026-12-10 |
 
 ## Contents
 
@@ -66,6 +66,10 @@ maintenance worldwide.
 **[Conclusion: The Sovereignty Question](12hz-power-grid.html#ch-07-conclusion)** — Closing synthesis tying the five grid malfunctions back to energy sovereignty and local industrial control.
 
 <small>Created: 2026-12-09 · Updated: 2026-12-09</small>
+
+**[Appendix A: Grid Cutover Plan: The River Diversion Method](12hz-power-grid.html#ch-08a-appendix-a-grid-cutover)** — Phased corridor cutover plan using temporary bypass conductors and reusable bus-tie rotary converters.
+
+<small>Created: 2026-03-13 · Updated: 2026-12-10</small>
 
 **[Standards and References](12hz-power-grid.html#ch-08-standards-and-references)** — Consolidated master bibliography of electrical standards, metallurgy, dielectrics, HVDC benchmarks, and Canadian defence frameworks.
 

@@ -549,6 +549,59 @@ Building or rewinding a 138–500 kV LPT is **not** solved by vacuum oil dehydra
 
 ---
 
+## {{s:id03082}} — Modular Design, Disassembled Kits, and Field Transport (Pack Animal to Rail)
+
+The single most frequent practical objection to 12 / 12.5 Hz commodity-steel transformers is total weight. By Faraday's law, operating at one-fourth to one-fifth of 50/60 Hz frequency at 1.4 T increases active core, winding, and dielectric mass by **3.4–4.5×** relative to a 60 Hz GOES equivalent. A 50 kVA distribution transformer that weighs ~250–350 kg at 60 Hz weighs ~850–1,200 kg assembled at 12 / 12.5 Hz; a 500 kVA unit weighs ~4.5–5.5 tonnes; a monolithic three-phase 300 MVA transmission unit would weigh 650–1,100 tonnes, well past road bridge ratings and AAR Schnabel rail-car limits (~350–450 tonnes).
+
+Treated as sealed, indivisible factory monoliths, that weight penalty would block remote rural electrification, mountain and Arctic logistics, and heavy transmission siting. Treated as **modular building blocks designed from the start to ship disassembled and assemble on site**, the same architecture turns weight from a showstopper into a solved logistics schedule spanning every transport mode from mountain pack animals to heavy rail.
+
+### {{s:id03083}} — Why 12 / 12.5 Hz Modularity Works Where GOES Fails
+
+Two engineering rules separate workable modular transformer design from unworkable proposals:
+
+1. **Modularize the *parts* (lamination packs, pre-wound coils, sectional tanks, fluid drums, and single-phase banks), not low-voltage tanks stacked in series.** As proven in {{s:id06009}}, electrically series-stacking complete low-voltage transformers forces upper tanks to float at high potential above earth on massive insulator columns, relocating the high-voltage insulation cost outside the tank. Disassembling a properly rated transformer into mechanical sub-assemblies avoids floating tanks completely: the tank stays grounded and major insulation is sized once at rated voltage.
+2. **Commodity IF sheet steel (`DC06` / `A1008 EDDS`, 0.6–0.8 mm) survives rough field logistics far better than 0.27 mm GOES.** Modern grain-oriented silicon steel is thin, brittle, and magnetically sensitive to mechanical bending or edge shock; rough handling in transit degrades Goss grain performance unless the laminations are returned to a factory furnace for stress-relief annealing. Thicker 0.6–0.8 mm coated IF sheet steel is isotropic, ductile automotive body sheet: strapped into flat steel-banded bundles with protective edge boards, it tolerates mule-trail jolts, bush-road vibration, and crane slings without losing its 0.56–0.89 W/kg loss rating.
+
+One mechanical rule is non-negotiable across every tier below: **field-assembled cores must use step-lap interleaved mitered stacking, never simple bolted butt joints.** A 1–2 mm cumulative air gap across bolted butt joints drives magnetizing current past 10% of rated load, overheats joint edges, and produces severe 24/25 Hz mechanical hammering. Step-lap interleaved packets ship flat-packed in numbered sequences so a trained crew stacks the yokes and legs tightly with hand clamps and alignment pins.
+
+### {{s:id03084}} — Wilderness and Pack-Animal Kits (10–250 kVA Distribution)
+
+In mountain hydro valleys, roadless northern bush, island outposts, and rural East African districts without cranes or paved bridges, even a 50–100 kVA assembled transformer (0.9–1.8 tonnes) cannot reach the pad in one piece. Nineteenth- and early-twentieth-century alpine and Andean hydroelectric installations solved this problem routinely by breaking generators and transformers into **50–100 kg mule-pack loads**. A 12 / 12.5 Hz commodity-steel distribution transformer (≤33 kV) fits that exact disassembled-kit pattern cleanly:
+
+- **Core lamination packs (25–40 kg each):** Pre-sheared, deburred, phosphate/varnish-coated 0.6–0.8 mm IF-steel laminations strapped into waterproofed flat bundles sized for balanced twin panniers on a donkey or mule (50–80 kg total animal load), two human porters, a snowmachine/ATV sled, or a light utility helicopter sling. A 50 kVA 12.5 Hz core (~400–550 kg of steel) breaks into 12–18 flat packs; a 100 kVA core breaks into 20–30 packs.
+- **Pre-wound coil modules or field-wound drums (25–60 kg each):** Cylindrical LV and HV coils pre-wound and varnished at a regional workshop (sized to slip over the assembled core leg) or insulated copper/aluminum wire reels wound on a portable hand-crank mandrel on site.
+- **Sectional bolted tanks (30–60 kg panels):** Flanged mild-steel tank walls, baseplate, cover, and bolt-on radiator fins assembled with fuel- and ester-resistant Viton or fluorosilicone gaskets (or field-welded where a portable welder is on site), sealed hermetically once filled.
+- **Natural ester dielectric in 20 L jerrycans or 200 L drums:** High-oleic canola, rapeseed, or sunflower natural ester ships at ~18.5 kg per 20 L jerrycan, an ideal one-side pannier weight. Crucially, unlike mineral oil, natural ester is **food-grade-origin biodegradable vegetable oil** (OECD 301B): a punctured jerrycan on a mountain trail, tundra winter road, or river crossing is not a toxic petroleum spill.
+- **On-site assembly and drying (≤33 kV class):** Distribution-voltage cellulose insulation (11–33 kV) has far wider moisture tolerance than ≥138 kV EHV insulation. Assembling the step-lap core, slipping on pre-dried vacuum-bagged coils inside a dry canvas tent or timber shed, sealing the bolted tank, and pulling a modest portable vacuum-pump dry-out with warmed ester brings the unit to full service dielectric strength without heavy factory autoclaves.
+
+### {{s:id03085}} — Flatbed Truck, ISO Container, and Rail Building-Block Assembly (250 kVA – 100 MVA)
+
+At road-accessible distribution and sub-transmission scale, modular design eliminates specialized heavy-haul permits and weak-bridge bottlenecks:
+
+- **Standard flatbed and crane trucks (250 kVA – 10 MVA):** Fully assembled 500 kVA (~4.5–5.5 t) through 5–10 MVA (~25–55 t dry) units ship complete on ordinary commercial flatbeds and set with standard mobile cranes.
+- **ISO container flat-pack kits (500 kVA – 25 MVA):** Where rural bridges, narrow mountain switchbacks, or ocean-freight breakbulk rates restrict single-piece loads, complete 12 / 12.5 Hz units ship inside standard **20 ft or 40 ft ISO shipping containers** (20–26 tonnes gross per box): palletized step-lap IF lamination stacks, factory-wound and oven-dried coils sealed inside dry-nitrogen steel transport drums, knocked-down tank plates and bolt-on radiator banks, bushings, and 1,000 L IBC totes of natural ester. Any regional port, rail yard, or rural road that handles standard freight containers can deliver substation power.
+- **Single-phase modular banks and site-assembled sub-transmission units (10–100 MVA):** A three-phase 50 MVA 12 Hz IF-steel unit (~210–250 t installed) splits cleanly into **three single-phase tanks** (~60–80 t dry shipping mass each), well inside standard flatcar rail and routine heavy-flatbed limits without Schnabel rail cars. Where even 60–80 t single-piece transport is blocked by mountainous terrain or damaged bridges, the unit ships as modular building blocks (palletized core steel, factory-dried sealed coil assemblies, sectional tank) and is stacked and assembled inside a **portable climate-controlled cleanroom tent** with mobile heated-oil vacuum dry-out. This follows established commercial utility practice: major OEMs (GE, Hitachi Energy, Siemens) already perform field-stacked core assembly and onsite coil rewinds up to 500 kV / 1,000 MVA inside pressurized temporary cleanrooms.
+
+### {{s:id03086}} — EHV Bulk Stations (≥100 MVA): 3+1 Single-Phase Banks and Cleanroom Site Assembly
+
+Above ~100 MVA, the transport envelope mandate from {{s:id03080}} governs all station design. Because a monolithic three-phase 300 MVA 12 Hz commodity-steel unit (650–1,100 t) exceeds AAR Plate C/H rail clearances and maximum Schnabel rail-car capacity, **every station ≥100 MVA deploys in one of two proven modular configurations**:
+
+1. **3+1 Single-Phase Modular Banks (Primary Utility Standard):** Three single-phase units plus one energized-ready on-site spare (e.g., 3×100 MVA single-phase units at ~220–260 t dry shipping mass each for a 300 MVA bank, matching Hydro-Québec's 735 kV single-phase station standard). Every tank rides on standard Schnabel rail or multi-axle heavy-haul trailers, and losing one phase to sabotage or internal fault requires swapping a single modular phase tank rather than a 900-tonne monolith.
+2. **Site-Assembled Cleanroom Modular Cores (Landlocked / No-Rail Corridors):** For deep inland mines, hydroelectric canyons, or post-conflict sites cut off from heavy rail, pre-cut step-lap IF lamination pallets, dry-N₂ factory-impregnated winding cylinders, and field-welded tank sections move in 20–40 t truck loads and assemble on the substation pad inside a pressurized, dehumidified cleanroom enclosure, followed by controlled heated vacuum dry-out and full electrical commissioning tests (TTR, SFRA, winding resistance, DGA, and induced overvoltage test via mobile variable-frequency set).
+
+### Four-Tier Transport and Modular Assembly Matrix
+
+| Tier | Rating & Voltage Class | Assembled 12 / 12.5 Hz Mass | Modular Building-Block Shipping Unit | Transport Mode | On-Site Assembly & Drying |
+|:---|:---|:---|:---|:---|:---|
+| **A. Wilderness / Remote** | 10–250 kVA (≤33 kV) | 0.5–3.0 t | **25–40 kg** strapped IF lamination bundles, pre-wound coils, bolted tank panels, **20 L** ester jerrycans | Donkey/mule panniers, porters, ATV/snowmachine, light helicopter | Dry shelter step-lap stacking, bolted gasketed tank, portable vacuum pump + warm ester fill |
+| **B. Standard Road / Container** | 250 kVA – 10 MVA (≤69 kV) | 3–65 t | Assembled unit **or** 20/40 ft ISO container flat-pack kits (≤26 t/box) + 1,000 L ester IBCs | Ordinary flatbed truck, crane truck, standard ISO freight container | Direct crane set **or** regional workshop/site clean-tent step-lap assembly + mobile vacuum oil rig |
+| **C. Sub-Transmission Modular** | 10–100 MVA (69–138 kV) | 65–250 t (3-ph) | **3× single-phase tanks** (25–80 t dry each) **or** dry-N₂ coil canisters + IF steel pallets | Standard flatcar rail, routine heavy flatbed, coastal barge | Direct single-phase bank hookup **or** portable cleanroom assembly + heated vacuum dry-out |
+| **D. EHV Bulk Transmission** | 100–500 MVA (138–765 kV) | 350–1,100 t (3-ph equiv.) | **Mandatory 3+1 single-phase bank** (~150–260 t dry/unit) **or** modular 20–40 t truck packages | Schnabel rail / heavy-haul trailer (3+1) **or** standard trucks (site-assembled) | Single-phase bank interconnect **or** pressurized dehumidified cleanroom assembly + mobile VFD commissioning |
+
+Across all four tiers, the trade-off is transparent and bounded: 12 / 12.5 Hz trades compact factory-monolith weight for **universal material availability and break-down transportability**. A 50 Hz GOES transformer can only arrive on a heavy trailer after a three-year wait at one of thirteen foreign mills; a 12 / 12.5 Hz IF-steel transformer can arrive in a 3+1 rail bank, inside standard ISO containers, or strapped to pack animals in 30 kg bundles of automotive sheet steel and non-toxic vegetable oil.
+
+---
+
 ## {{s:id03036}} — Synergies with the 12 Hz architecture
 
 The 12 Hz architecture's lower operating frequency produces several physical effects that compound favorably with ester selection. Each synergy is presented with its physical basis.

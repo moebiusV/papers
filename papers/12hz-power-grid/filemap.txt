@@ -8,4 +8,5 @@ id00300:04-transformer-architecture.md
 id00400:05-grid-transition-plan.md
 id00500:06-field-guide-electricians.md
 id00900:07-conclusion.md
+id02025:08a-appendix-a-grid-cutover.md
 id00950:08-standards-and-references.md

@@ -234,12 +234,14 @@ A 500 kVA 12 / 12.5 Hz commodity-steel transformer weighs roughly **4.5 to 5.5 t
 6. **12-pulse compound rectifier check (if feeding 380 V DC bus)**: Verify phase rotation and 30° wye-delta secondary shift before connecting the 12-diode bridge; verify no-load DC bus voltage is **370–383 V DC** using a **DC-coupled True-RMS meter** and verify DC grounding/RCD trip before closing building feeders.
 7. **Energization**: Energize at no-load, verify normal steady 24/25 Hz hum (remember: 24 Hz sounds quieter to human ears than 100/120 Hz, so check **vibration by touch/accelerometer** as well as sound!), inspect gaskets for leaks, and load incrementally while monitoring top-oil temperature.
 
-### {{s:id05023}} — Field-Stacked Core Assembly (Sub-Transmission Class)
+### {{s:id05023}} — Field-Stacked Core Assembly (Wilderness Kits to Sub-Transmission Class)
 
-For sub-transmission units (10–50 MVA) that exceed local bridge or road crane limits as a single tanked assembly (12 / 12.5 Hz units are 3–4.5× heavier than 50/60 Hz GOES units), cores can be shipped as coated lamination bundles and stacked on-site inside a clean, humidity-controlled temporary shelter.
+Because 12 / 12.5 Hz commodity-steel units weigh 3.4–4.5× more than 50/60 Hz GOES equivalents, transport is built around **modular disassembled kits** wherever cranes, bridges, or roads cannot carry an assembled tank (full four-tier transport specification in {{s:id03082}}):
 
-- **Critical assembly rule**: Field-assembled cores *must* use **step-lap interleaved mitered stacking**, **never simple bolted butt joints**. Even a 1–2 mm cumulative air gap across bolted butt joints spikes magnetizing current past 10% of rated current and causes severe localized eddy heating and 24 Hz mechanical hammering.
-- **HV drying requirement**: Above 33–69 kV, cellulose insulation absorbs atmospheric humidity rapidly during site assembly and requires controlled heated vacuum dry-out and extended hot ester impregnation before energization (see {{p:id00300}}).
+- **Remote wilderness / pack-animal kits (10–250 kVA, ≤33 kV)**: Coated 0.6–0.8 mm IF-steel laminations ship in strapped **25–40 kg flat bundles** (balanced twin panniers for donkeys/mules, porters, ATV sleds, or light helicopters), paired with pre-wound vacuum-bagged coils, bolted sectional tank panels with Viton/fluorosilicone gaskets, and non-toxic natural ester in **20 L jerrycans**. Assemble inside a clean, dry tent or shed, seal the bolted tank, and perform a portable vacuum pull with warmed ester before energization.
+- **Truck, ISO container, and sub-transmission site kits (250 kVA – 50 MVA)**: Units ship flat-packed inside standard 20/40 ft ISO containers or as single-phase modular tanks and assemble on-site inside a humidity-controlled temporary shelter.
+- **Critical assembly rule (all classes)**: Field-assembled cores *must* use **step-lap interleaved mitered stacking**, **never simple bolted butt joints**. Even a 1–2 mm cumulative air gap across bolted butt joints spikes magnetizing current past 10% of rated current and causes severe localized eddy heating and 24/25 Hz mechanical hammering.
+- **HV drying requirement**: Above 33–69 kV, cellulose insulation absorbs atmospheric humidity rapidly during site assembly and requires controlled heated vacuum dry-out and extended hot ester impregnation before energization (see {{s:id03082}}).
 
 ## {{s:id05024}} — Maintenance
 

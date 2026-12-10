@@ -173,11 +173,11 @@
 
 #show: fm-pages
 #counter(page).update(1)
-#v(0.3in)
+#v(0.15in)
 #align(center, text(size: 14pt, tracking: 0.16em, upper[Contents]))
-#v(0.4in)
+#v(0.25in)
 #show outline.entry.where(level: 1): set text(weight: "bold")
-#show outline.entry: set par(first-line-indent: 0em, leading: 0.85em)
+#show outline.entry: set par(first-line-indent: 0em, leading: 0.80em)
 #outline(title: none, depth: 2, indent: 1.2em)
 
 // {{FRONT-MATTER}}

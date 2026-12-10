@@ -39,14 +39,6 @@ s2:id02021  Developing-Nation Electrification
 s2:id02022  Global Export and Sovereign Manufacturing
 s1:id02023  Path to Validation
 s1:id02024  Conclusion
-s1:id02025  Appendix A: Grid Cutover Plan—The River Diversion Method
-s2:id02026  Scope and Applicability
-s2:id02027  Conductors Are Frequency-Agnostic
-s2:id02028  The River Diversion Method
-s2:id02029  The Bus-Tie Rotary Converter
-s2:id02030  Section Sequencing
-s2:id02031  Outage Budget
-s2:id02032  Temporary Conductor Accounting
 
 p:id00600  12 Hz AC vs. All-DC Grids
 s1:id06001  Executive Summary
@@ -57,7 +49,7 @@ s1:id06005  Anatomy of a Power Transformer
 s2:id06006  The Core: Grain-Oriented Electrical Steel (GOES)
 s2:id06007  The Windings: Copper (or Aluminum)
 s2:id06008  The 12 / 12.5 Hz Advantage
-s2:id06009  Modular Construction: Single-Phase Banks & Step-Lap Site Assembly vs. Series-Stacked Units
+s2:id06009  Modular Construction: Building-Block Kits, Single-Phase Banks, and Why Series-Stacking Fails
 s1:id06010  The Conversion Device Comparison
 s2:id06011  AC-AC: The Passive Transformer
 s2:id06012  DC-DC: The Solid-State Transformer (SST)
@@ -148,6 +140,11 @@ s2:id03034  Other protection-stack elements
 s2:id03035  12 Hz and 12.5 Hz protection considerations
 s1:id03080  Electromagnetic, Core-Metallurgy, Transport, and Short-Circuit Reference Specification
 s2:id03081  Factory Acceptance Testing (IEEE C57.12.90 / IEC 60076) and Real LPT Manufacturing Bottlenecks
+s1:id03082  Modular Design, Disassembled Kits, and Field Transport (Pack Animal to Rail)
+s2:id03083  Why 12 / 12.5 Hz Modularity Works Where GOES Fails
+s2:id03084  Wilderness and Pack-Animal Kits (10–250 kVA Distribution)
+s2:id03085  Flatbed Truck, ISO Container, and Rail Building-Block Assembly (250 kVA – 100 MVA)
+s2:id03086  EHV Bulk Stations (≥100 MVA): 3+1 Single-Phase Banks and Cleanroom Site Assembly
 s1:id03036  Synergies with the 12 Hz architecture
 s2:id03037  Magnetostriction and acoustic emissions
 s2:id03038  Thermal mass and natural-convection cooling
@@ -265,7 +262,7 @@ s1:id05019  The Rotary Frequency Converter
 s2:id05020  The Inertia and Flywheel Bonus
 s1:id05021  Installation Procedures
 s2:id05022  Distribution-Class Transformer Installation
-s2:id05023  Field-Stacked Core Assembly (Sub-Transmission Class)
+s2:id05023  Field-Stacked Core Assembly (Wilderness Kits to Sub-Transmission Class)
 s1:id05024  Maintenance
 s2:id05025  Warning Signs That a Transformer Is Failing
 s1:id05026  Tools and Equipment
@@ -277,6 +274,18 @@ s1:id05031  The Global Opportunity
 s1:id05032  Summary
 
 d:id00900  Conclusion: The Sovereignty Question
+
+c:label:Appendix|App
+c:number:letter
+c:count:1
+c:id02025  Grid Cutover Plan: The River Diversion Method
+s1:id02026  Scope and Applicability
+s1:id02027  Conductors Are Frequency-Agnostic
+s1:id02028  The River Diversion Method
+s1:id02029  The Bus-Tie Rotary Converter
+s1:id02030  Section Sequencing
+s1:id02031  Outage Budget
+s1:id02032  Temporary Conductor Accounting
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

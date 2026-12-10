@@ -15,6 +15,7 @@ CHAPTERS := \
 	chapters/05-grid-transition-plan.md \
 	chapters/06-field-guide-electricians.md \
 	chapters/07-conclusion.md \
+	chapters/08a-appendix-a-grid-cutover.md \
 	chapters/08-standards-and-references.md
 
 BOOK_TYP := book.header.typ

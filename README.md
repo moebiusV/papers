@@ -1,6 +1,6 @@
 Technical whitepapers and policy briefs in the public interest.
 
-- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *When the Supply Chains Fail, Our Power Won't* (9 documents)
+- [12 Hz Power for Energy Security](papers/12hz-power-grid/) — *When the Supply Chains Fail, Our Power Won't* (10 documents)
 - [Vom Wagner zum Walther: Siegfried Entfesselt](papers/entfesselt/) — *When not Pretending to be Italian, how Similar are the Germanic languages really?* (23 documents)
 - [What the Viking Poets Knew](papers/viking-poets/) — *That AI Researchers Need To* (14 documents)
 
@@ -8,7 +8,7 @@ Technical whitepapers and policy briefs in the public interest.
 
 ## [12 Hz Power for Energy Security](papers/12hz-power-grid/)
 
-When the Supply Chains Fail, Our Power Won't (9 documents)
+When the Supply Chains Fail, Our Power Won't (10 documents)
 
 <small>Created: March 2026 · Updated: 2026-12-10</small>
 
