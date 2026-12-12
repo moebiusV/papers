@@ -299,15 +299,15 @@ Passive-only edge. The sub-panel is left out: legacy appliances are replaced by 
 
 | System | Replacement cost against the sub-panel | Extra cost v1 ($ million) | Break-even, chips only | Break-even, blockade |
 |:---|:---|:---|:---|:---|
-| America | 0.5x | 798794 | 4.6 % | 3.4 % |
-| America | 1x | 829394 | 4.8 % | 3.5 % |
-| America | 2x | 890594 | 5.2 % | 3.8 % |
-| Germany | 0.5x | 121233 | 2.2 % | 1.9 % |
-| Germany | 1x | 130458 | 2.4 % | 2.0 % |
-| Germany | 2x | 148908 | 2.7 % | 2.3 % |
-| Zambia | 0.5x | 2887 | 0.8 % | 0.5 % |
-| Zambia | 1x | 3337 | 0.9 % | 0.5 % |
-| Zambia | 2x | 4237 | 1.1 % | 0.7 % |
+| America | 0.5x | 798794 | 3.1 % | 2.5 % |
+| America | 1x | 829394 | 3.2 % | 2.6 % |
+| America | 2x | 890594 | 3.5 % | 2.8 % |
+| Germany | 0.5x | 121233 | 1.5 % | 1.3 % |
+| Germany | 1x | 130458 | 1.6 % | 1.4 % |
+| Germany | 2x | 148908 | 1.8 % | 1.6 % |
+| Zambia | 0.5x | 2887 | 0.5 % | 0.4 % |
+| Zambia | 1x | 3337 | 0.6 % | 0.4 % |
+| Zambia | 2x | 4237 | 0.8 % | 0.5 % |
 | Hong Kong | 0.5x | 13776 | never | 15.5 % |
 | Hong Kong | 1x | 14384 | never | 16.2 % |
 | Hong Kong | 2x | 15599 | never | 17.5 % |
@@ -319,49 +319,69 @@ Zambia's chips-only result if its ties had been built as silicon converters inst
 
 | Ties (MW) | Dependence | 3 years | 5 years |
 |:---|:---|:---|:---|
-| 500 | 0.25 | 3600 / 1749 | 9317 / 4526 |
-| 500 | 0.5 | 2400 / 549 | 6211 / 1420 |
-| 500 | 0.75 | 1200 / -651 | 3106 / -1686 |
-| 1000 | 0.25 | 2400 / 549 | 6211 / 1420 |
-| 1000 | 0.5 | 0 / -1851 | 0 / -4791 |
-| 1000 | 0.75 | -2400 / -4252 | -6211 / -11003 |
-| 1500 | 0.25 | 1200 / -651 | 3106 / -1686 |
-| 1500 | 0.5 | -2400 / -4252 | -6211 / -11003 |
-| 1500 | 0.75 | -6000 / -7852 | -15529 / -20320 |
+| 500 | 0.25 | 6125 / 2975 | 13176 / 6400 |
+| 500 | 0.5 | 4083 / 933 | 8784 / 2008 |
+| 500 | 0.75 | 2042 / -1108 | 4392 / -2384 |
+| 1000 | 0.25 | 4083 / 933 | 8784 / 2008 |
+| 1000 | 0.5 | 0 / -3150 | 0 / -6776 |
+| 1000 | 0.75 | -4083 / -7233 | -8784 / -15560 |
+| 1500 | 0.25 | 2042 / -1108 | 4392 / -2384 |
+| 1500 | 0.5 | -4083 / -7233 | -8784 / -15560 |
+| 1500 | 0.75 | -10209 / -13359 | -21960 / -28736 |
+
+The wait for silicon in an ordinary year, where capacity is short and waits for silicon run 2 times the waits for transformers (the author's premise: chips and valves take longer to come back than steel). Present grid: its HVDC corridors lose half their flow while a converter station waits 72 months for parts, two stations a bipole, failure rate 0.01 a year. 12 Hz grid: the customer inverter modules, 6 months; the ties are rotary and the backbone has no silicon. Cost in $ million a year:
+
+| System | Load dark, present (HVDC) | Load dark, 12 Hz (inverters) | Cost, present | Cost, 12 Hz |
+|:---|:---|:---|:---|:---|
+| America | 0.32 % | 0.31 % | 94084 | 88813 |
+| Germany | 0.63 % | 0.31 % | 29841 | 14394 |
+| Zambia | 2.72 % | 0.61 % | 762 | 172 |
+| Hong Kong | 0.00 % | 0.31 % | 0 | 1225 |
+| Japan | 0.00 % | 0.31 % | 0 | 12863 |
+
+Silicon back after one year (the first model) against 2 years (main), saving of 12 Hz in a 5-year chips-only embargo with the inverter sub-panel, $ million:
+
+| System | 1 year | 2 years |
+|:---|:---|:---|
+| America | -1282525 | -1905010 |
+| Germany | -118910 | -176623 |
+| Zambia | 7631 | 10792 |
+| Hong Kong | -25600 | -38025 |
+| Japan | -268798 | -399262 |
 
 Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is only the customer inverter sub-panels, because the ties are rotary converters with no silicon; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
 
 | System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |
 |:---|:---|:---|:---|:---|:---|:---|
-| America | silicon embargo (chips only) | 6.9 | -405797 | -1282525 | never / never | never / never |
+| America | silicon embargo (chips only) | 6.9 | -782795 | -1905010 | never / never | never / never |
 | America | steel and transformer embargo | 6.9 | -427750 | 215083 | never / 12.9 % | never / 8.2 % |
-| America | blockade (everything) | 6.9 | -833547 | -1067442 | never / never | never / never |
-| Germany | silicon embargo (chips only) | 10.1 | -37624 | -118910 | never / never | never / never |
+| America | blockade (everything) | 6.9 | -1210545 | -1689927 | never / never | never / never |
+| Germany | silicon embargo (chips only) | 10.1 | -72577 | -176623 | never / never | never / never |
 | Germany | steel and transformer embargo | 10.1 | -69325 | 34858 | never / 12.5 % | never / 9.6 % |
-| Germany | blockade (everything) | 10.1 | -106949 | -84051 | never / never | never / never |
-| Zambia | silicon embargo (chips only) | 1.9 | 2949 | 7631 | 3.8 % / 1.5 % | 2.8 % / 1.1 % |
+| Germany | blockade (everything) | 10.1 | -141902 | -141765 | never / never | never / never |
+| Zambia | silicon embargo (chips only) | 1.9 | 5017 | 10792 | 2.2 % / 1.0 % | 1.6 % / 0.8 % |
 | Zambia | steel and transformer embargo | 1.9 | 1449 | 8687 | 7.7 % / 1.3 % | 5.7 % / 0.9 % |
-| Zambia | blockade (everything) | 1.9 | 4398 | 16318 | 2.5 % / 0.7 % | 1.9 % / 0.5 % |
-| Hong Kong | silicon embargo (chips only) | 9.8 | -8100 | -25600 | never / never | never / never |
+| Zambia | blockade (everything) | 1.9 | 6466 | 19479 | 1.7 % / 0.6 % | 1.3 % / 0.4 % |
+| Hong Kong | silicon embargo (chips only) | 9.8 | -15625 | -38025 | never / never | never / never |
 | Hong Kong | steel and transformer embargo | 9.8 | -5900 | 2967 | never / 16.2 % | never / 12.6 % |
-| Hong Kong | blockade (everything) | 9.8 | -14000 | -22633 | never / never | never / never |
-| Japan | silicon embargo (chips only) | 5.2 | -85049 | -268798 | never / never | never / never |
+| Hong Kong | blockade (everything) | 9.8 | -21525 | -35058 | never / never | never / never |
+| Japan | silicon embargo (chips only) | 5.2 | -164062 | -399262 | never / never | never / never |
 | Japan | steel and transformer embargo | 5.2 | -61950 | 31150 | never / 24.2 % | never / 17.4 % |
-| Japan | blockade (everything) | 5.2 | -146999 | -237648 | never / never | never / never |
+| Japan | blockade (everything) | 5.2 | -226012 | -368112 | never / never | never / never |
 
 The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system has no silicon exposure at all). Saving per event, $ million:
 
 | System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |
 |:---|:---|:---|:---|:---|
-| America | silicon embargo (chips only) | 181446 | 573463 | 4.8 % |
+| America | silicon embargo (chips only) | 350016 | 851799 | 3.2 % |
 | America | steel and transformer embargo | -427750 | 215083 | 12.9 % |
-| America | blockade (everything) | -246304 | 788547 | 3.5 % |
-| Germany | silicon embargo (chips only) | 57550 | 181889 | 2.4 % |
+| America | blockade (everything) | -77734 | 1066882 | 2.6 % |
+| Germany | silicon embargo (chips only) | 111017 | 270170 | 1.6 % |
 | Germany | steel and transformer embargo | -69325 | 34858 | 12.5 % |
-| Germany | blockade (everything) | -11775 | 216747 | 2.0 % |
-| Zambia | silicon embargo (chips only) | 4800 | 12423 | 0.9 % |
+| Germany | blockade (everything) | 41692 | 305028 | 1.4 % |
+| Zambia | silicon embargo (chips only) | 8167 | 17568 | 0.6 % |
 | Zambia | steel and transformer embargo | 1449 | 8687 | 1.3 % |
-| Zambia | blockade (everything) | 6249 | 21110 | 0.5 % |
+| Zambia | blockade (everything) | 9616 | 26255 | 0.4 % |
 | Hong Kong | silicon embargo (chips only) | 0 | 0 | never |
 | Hong Kong | steel and transformer embargo | -5900 | 2967 | 16.2 % |
 | Hong Kong | blockade (everything) | -5900 | 2967 | 16.2 % |
@@ -373,7 +393,7 @@ The same embargoes with the customer inverter sub-panel left out (no legacy appl
 
 The attacks on the book's transformers are already worked out (Part IV). The same exercise on a long HVDC link is not meant to solve its weaknesses; it notes where the 12 Hz alternative is better placed and where it is not. Corridor: 2,000 MW over 1000 km, the model's middle case. HVDC is one +-500 kV bipole; the 12.5 Hz AC alternative is the cheapest compensated design of section 8b (3 circuits of about 1592 MW, one a spare).
 
-Counted from the model: one AC circuit is 80 % of the corridor's rating, but the spare circuit takes up the loss of any one, so a single hit loses no delivery; it takes 3 circuit hits to bring delivery below half. One hit on an HVDC station loses the whole bipole, or 50 % if only one pole is hit; two pole hits or one station hit cut it. Restoration, inferred inputs: a converter transformer or valve hall, 18 to 36 months from abroad; an AC tower or span, 0.25 to 1.0 month.
+Counted from the model: one AC circuit is 80 % of the corridor's rating, but the spare circuit takes up the loss of any one, so a single hit loses no delivery; it takes 3 circuit hits to bring delivery below half. One hit on an HVDC station loses the whole bipole, or 50 % if only one pole is hit; two pole hits or one station hit cut it. Restoration, inferred inputs: a converter transformer or valve hall, 18 to 36 months from abroad; an AC tower or span, 0.25 to 1.0 month; the silicon in the converter (valves and controls) 72 months, 2 times the transformer wait of its tier.
 
 | Attack | Against the HVDC link | Against the 12.5 Hz AC corridor | Who is better placed |
 |:---|:---|:---|:---|
@@ -395,28 +415,74 @@ Each row is a setting of the model that was run. The main case is the one the ta
 
 | Dimension | Settings run | Main case | Why the others were run | Where shown |
 |:---|:---|:---|:---|:---|
-| Transformer price of a 12 Hz unit | 2.41 times at every size (A); 1.4 times for 500 kVA and smaller, 2.41 above (B) | A, with B beside it | the book's own 500 kVA figures imply about 1.4 | five whole systems, scenario B |
-| Evaluation period | 30 and 60 years | both | the author's request | one unit; whole system; five systems |
-| Loading and energy price | 50 % at the low price; 70 % at the high price | both ends | sources give ranges, not a point | every table |
-| Cost basis | version 1 (sourced only); version 2 (with maintenance and spares, inferred) | both | the inferred part is shown separately | whole system; corridor; five systems |
-| Core steel | grain-oriented 60 Hz; IF steel 12 Hz; non-oriented 12 Hz and 60 Hz; IF steel 16.7 Hz | IF steel 12 Hz | cost and loss of each alternative | one unit |
-| Corridor length | 500, 1,000 and 2,000 km | all | cost depends strongly on length | corridor |
-| Corridor design | AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation; HVDC one bipole; HVDC two bipoles | the cheapest of each | the choice depends on length | corridor, with compensation and HVDC |
-| HVDC converter loss | 0.5 % and 1.0 % per station | both | the literature gives a range | converter-loss table |
-| Ties with neighbouring grids | rotary converters at the book's price and an inferred 3 % loss (main); silicon back-to-back converters at the MISO price (tested first, set aside) | rotary | the book's design is rotary; the first model wrongly priced silicon | table below and the Zambia table |
-| Silicon at the customer edge | inverter sub-panel for legacy appliances (main); sub-panel left out; passive-only edge with the replacement cost at half, equal and double the sub-panel | main | the chips-only result turns on it | resilience tables |
-| Silicon failure and spares | life 15 years (Zambia 7.5), 10 % spares; events of 3 and 5 years; silicon returning a year after imports | as stated | inferred; the break-even probability is shown instead of a guessed probability of an event | resilience tables |
-| Embargo type | chips only; steel and transformers only; everything | all three | supply chains break in several ways | resilience tables |
+| Transformer price of a 12 Hz unit | 2.41 times at every size (A); 1.4 times for 500 kVA and smaller, 2.41 above (B) | A, with B beside it | the book's own 500 kVA figures imply about 1.4 | 5 whole systems, scenario B |
+| Evaluation period | 30 years, 60 years | both | the author's request | every table |
+| Loading and energy price | 50 % and 70 % loading, each with its own price | both ends | sources give ranges, not a point | every table |
+| Cost basis | version 1 (sourced only); version 2 (maintenance 0.5-1.5 % a year, spares 5 %, 33.3 %, 2 %, 5 % of price) | both | the inferred part is shown separately | whole system; corridor; five systems |
+| Core steel and unit | GOES 60 Hz, IF 12 Hz, NOES 12 Hz, NOES 60 Hz, IF 16.7 Hz | IF 12 Hz | cost and loss of each alternative | one 50 MVA unit |
+| Corridor length | 500 km, 1000 km, 2000 km | all | cost depends strongly on length | corridor |
+| Corridor design | AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation up to 50 %; HVDC one bipole; HVDC two bipoles | the cheapest of each | the choice depends on length | corridor, with compensation and HVDC |
+| HVDC converter loss | 0.5 % and 1 % per station | both | the literature gives a range | converter-loss table |
+| Ties with neighbouring grids | rotary converters at $0.275 million per MW with 3 % loss (main); silicon back-to-back converters at the MISO price (tested first, set aside) | rotary | the book's design is rotary; the first model wrongly priced silicon | set-aside table below; Zambia table |
+| Silicon at the customer edge | inverter sub-panel for legacy appliances (8.75 % of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel | main | the chips-only result turns on it | resilience tables |
+| Silicon waits | silicon returns after imports in 1 year (first model) and 2 years (main); replacement waits 2 times the transformer wait of the tier | 2 years | the author: silicon waits are longer than transformer waits | silicon wait tables |
+| Silicon failure and spares | life 14 years (Zambia 7.1), 10 % spares; events of 3 and 5 years | as stated | inferred; the break-even probability is shown instead of a guessed probability of an event | resilience tables |
+| Embargo type | silicon embargo (chips only); steel and transformer embargo; blockade (everything) | all three | supply chains break in several ways | resilience tables |
 | Transformer failure and spares | 1 % a year (Zambia 3 %); no spares, 3 % spares, built locally at 12 Hz | all three | shows when spares cover the wait | transformer wait |
-| Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (for silicon ties) | table | the capacity is not sourced | Zambia table |
+| Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon) | table | the capacity is not sourced | Zambia table |
+| HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
+
+Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
+
+All cases run, by section, read from the results the script produced (424 rows):
+
+| Section | Cases |
+|:---|:---|
+| 1 core loss at 12 Hz, 1.4 T | 7 cases: IF 0.5 mm; IF 0.8 mm; NOES 0.35 mm (3% Si); NOES 0.50 mm (3% Si); NOES 0.65 mm (2% Si); GOES 0.27 mm 50/60 Hz 1.7 T; eddy ratio |
+| 2 one 50 MVA unit | 26 cases: no-load loss; GOES 60 Hz; IF 12 Hz; NOES 12 Hz; NOES 60 Hz; IF 16.7 Hz; GOES 60 Hz, $40/MWh, 50% loading; IF 12 Hz, $40/MWh, 50% loading; NOES 12 Hz, $40/MWh, 50% loading; NOES 60 Hz, $40/MWh, 50% loading; IF 16.7 Hz, $40/MWh, 50% loading; GOES 60 Hz, $40/MWh, 70% loading ... |
+| 2b total over 30 years against GOES at 60 Hz | 20 cases: $40/MWh, 50% loading: GOES 60 Hz; $40/MWh, 50% loading: IF 12 Hz; $40/MWh, 50% loading: NOES 12 Hz; $40/MWh, 50% loading: NOES 60 Hz; $40/MWh, 50% loading: IF 16.7 Hz; $40/MWh, 70% loading: GOES 60 Hz; $40/MWh, 70% loading: IF 12 Hz; $40/MWh, 70% loading: NOES 12 Hz; $40/MWh, 70% loading: NOES 60 Hz; $40/MWh, 70% loading: IF 16.7 Hz; $85/MWh, 50% loading: GOES 60 Hz; $85/MWh, 50% loading: IF 12 Hz ... |
+| 2b total over 60 years against GOES at 60 Hz | 20 cases: $40/MWh, 50% loading: GOES 60 Hz; $40/MWh, 50% loading: IF 12 Hz; $40/MWh, 50% loading: NOES 12 Hz; $40/MWh, 50% loading: NOES 60 Hz; $40/MWh, 50% loading: IF 16.7 Hz; $40/MWh, 70% loading: GOES 60 Hz; $40/MWh, 70% loading: IF 12 Hz; $40/MWh, 70% loading: NOES 12 Hz; $40/MWh, 70% loading: NOES 60 Hz; $40/MWh, 70% loading: IF 16.7 Hz; $85/MWh, 50% loading: GOES 60 Hz; $85/MWh, 50% loading: IF 12 Hz ... |
+| 3 windings and feeders | 6 cases: aluminum for the same resistance; feeder 100 kW, 500 m, 3 % loss: 400 V three-phase; feeder 100 kW, 500 m, 3 % loss: 575 V three-phase; feeder 100 kW, 500 m, 3 % loss: 240 V split-phase; feeder 100 kW, 500 m, 3 % loss: 120 V single-phase; 500 kVA unit |
+| 4 transmission, 500 km 500 kV | 5 cases: 50 Hz; 12.5 Hz; 60 Hz; 12 Hz; 16.7 Hz |
+| 5 compound bus | 3 cases: 10-50 kW; 10-50 kW, 20 homes; 100 kW (extrapolated, ESTIMATE) |
+| 6 pole units | 6 cases: four 25 kVA, 60 Hz; one 100 kVA, 60 Hz; one 100 kVA, 12 Hz compound; compound against four pole units; no-load loss; extra no-load loss over 30 years |
+| 7 system | 22 cases: power laws through the two sourced points; check: 25 kVA from the power law; peak 1000 MW, 50% loading: 500 MVA (transmission autotransformer); peak 1000 MW, 50% loading: 50 MVA (substation); peak 1000 MW, 50% loading: 500 kVA (distribution, pad-mount); peak 1000 MW, 50% loading: 100 kVA (distribution, pole); peak 1000 MW, 50% loading: 25 kVA (distribution, pole); peak 1000 MW, 50% loading: GOES 60 Hz; peak 1000 MW, 50% loading: IF 12 Hz; peak 1000 MW, 50% loading: NOES 12 Hz; peak 1000 MW, 50% loading: NOES 60 Hz; peak 1000 MW, 50% loading: IF 16.7 Hz ... |
+| 7b system total over 30 years | 20 cases: peak 1000 MW, $40/MWh, 50% loading: GOES 60 Hz; peak 1000 MW, $40/MWh, 50% loading: IF 12 Hz; peak 1000 MW, $40/MWh, 50% loading: NOES 12 Hz; peak 1000 MW, $40/MWh, 50% loading: NOES 60 Hz; peak 1000 MW, $40/MWh, 50% loading: IF 16.7 Hz; peak 1000 MW, $85/MWh, 50% loading: GOES 60 Hz; peak 1000 MW, $85/MWh, 50% loading: IF 12 Hz; peak 1000 MW, $85/MWh, 50% loading: NOES 12 Hz; peak 1000 MW, $85/MWh, 50% loading: NOES 60 Hz; peak 1000 MW, $85/MWh, 50% loading: IF 16.7 Hz; peak 1000 MW, $40/MWh, 70% loading: GOES 60 Hz; peak 1000 MW, $40/MWh, 70% loading: IF 12 Hz ... |
+| 7b system total over 60 years | 20 cases: peak 1000 MW, $40/MWh, 50% loading: GOES 60 Hz; peak 1000 MW, $40/MWh, 50% loading: IF 12 Hz; peak 1000 MW, $40/MWh, 50% loading: NOES 12 Hz; peak 1000 MW, $40/MWh, 50% loading: NOES 60 Hz; peak 1000 MW, $40/MWh, 50% loading: IF 16.7 Hz; peak 1000 MW, $85/MWh, 50% loading: GOES 60 Hz; peak 1000 MW, $85/MWh, 50% loading: IF 12 Hz; peak 1000 MW, $85/MWh, 50% loading: NOES 12 Hz; peak 1000 MW, $85/MWh, 50% loading: NOES 60 Hz; peak 1000 MW, $85/MWh, 50% loading: IF 16.7 Hz; peak 1000 MW, $40/MWh, 70% loading: GOES 60 Hz; peak 1000 MW, $40/MWh, 70% loading: IF 12 Hz ... |
+| 8 corridor 2000 MW, 500 km | 8 cases: 50 Hz; 60 Hz; 12.5 Hz; 12 Hz; 16.7 Hz; 12.5 Hz against 50 Hz; 12 Hz against 60 Hz; 16.7 Hz against 50 Hz |
+| 8 corridor 2000 MW, 1000 km | 8 cases: 50 Hz; 60 Hz; 12.5 Hz; 12 Hz; 16.7 Hz; 12.5 Hz against 50 Hz; 12 Hz against 60 Hz; 16.7 Hz against 50 Hz |
+| 8 corridor 2000 MW, 2000 km | 8 cases: 50 Hz; 60 Hz; 12.5 Hz; 12 Hz; 16.7 Hz; 12.5 Hz against 50 Hz; 12 Hz against 60 Hz; 16.7 Hz against 50 Hz |
+| 8 corridor terminal transformers | 4 cases: 50% loading, IF 12 Hz; 50% loading, IF 16.7 Hz; 70% loading, IF 12 Hz; 70% loading, IF 16.7 Hz |
+| 8b corridor 2000 MW, 500 km | 6 cases: 50 Hz AC, best series compensation; 60 Hz AC, best series compensation; 12.5 Hz AC, best series compensation; 12 Hz AC, best series compensation; 16.7 Hz AC, best series compensation; HVDC +-500 kV bipole |
+| 8b corridor 2000 MW, 1000 km | 6 cases: 50 Hz AC, best series compensation; 60 Hz AC, best series compensation; 12.5 Hz AC, best series compensation; 12 Hz AC, best series compensation; 16.7 Hz AC, best series compensation; HVDC +-500 kV bipole |
+| 8b corridor 2000 MW, 2000 km | 6 cases: 50 Hz AC, best series compensation; 60 Hz AC, best series compensation; 12.5 Hz AC, best series compensation; 12 Hz AC, best series compensation; 16.7 Hz AC, best series compensation; HVDC +-500 kV bipole |
+| 8b converter losses, one bipole | 8 cases: over 30 years, $40/MWh, 50% loading; over 30 years, $40/MWh, 70% loading; over 30 years, $85/MWh, 50% loading; over 30 years, $85/MWh, 70% loading; over 60 years, $40/MWh, 50% loading; over 60 years, $40/MWh, 70% loading; over 60 years, $85/MWh, 50% loading; over 60 years, $85/MWh, 70% loading |
+| TCO | 1 cases: inputs |
+| 9 system America | 4 cases: 30 years, $40/MWh, 50% loading; 30 years, $85/MWh, 70% loading; 60 years, $40/MWh, 50% loading; 60 years, $85/MWh, 70% loading |
+| 9 system Germany | 4 cases: 30 years, $86/MWh, 50% loading; 30 years, $170/MWh, 70% loading; 60 years, $86/MWh, 50% loading; 60 years, $170/MWh, 70% loading |
+| 9 system Zambia | 4 cases: 30 years, $25/MWh, 50% loading; 30 years, $40/MWh, 70% loading; 60 years, $25/MWh, 50% loading; 60 years, $40/MWh, 70% loading |
+| 9 system Hong Kong | 4 cases: 30 years, $120/MWh, 50% loading; 30 years, $180/MWh, 70% loading; 60 years, $120/MWh, 50% loading; 60 years, $180/MWh, 70% loading |
+| 9 system Japan | 4 cases: 30 years, $85/MWh, 50% loading; 30 years, $160/MWh, 70% loading; 60 years, $85/MWh, 50% loading; 60 years, $160/MWh, 70% loading |
+| 10 resilience America | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
+| 10 resilience Germany | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
+| 10 resilience Zambia | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
+| 10 resilience Hong Kong | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
+| 10 resilience Japan | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
+| 10 Zambia transformer wait | 3 cases: imported, no spares; imported, with 3 % spares; built locally at 12 Hz |
+| 10 transformer wait, ordinary year | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 10 Zambia tie sensitivity | 18 cases: 3 years, ties 500 MW, dependence 0.25; 3 years, ties 500 MW, dependence 0.5; 3 years, ties 500 MW, dependence 0.75; 3 years, ties 1000 MW, dependence 0.25; 3 years, ties 1000 MW, dependence 0.5; 3 years, ties 1000 MW, dependence 0.75; 3 years, ties 1500 MW, dependence 0.25; 3 years, ties 1500 MW, dependence 0.5; 3 years, ties 1500 MW, dependence 0.75; 5 years, ties 500 MW, dependence 0.25; 5 years, ties 500 MW, dependence 0.5; 5 years, ties 500 MW, dependence 0.75 ... |
+| 10 variant: ties as silicon converters | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 10 silicon wait, ordinary year | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 10 variant: silicon return lag | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
 
 | System | With sub-panel | Without sub-panel | Capital of silicon ties minus rotary |
 |:---|:---|:---|:---|
-| America | -1601038 | 254950 | -809 |
-| Germany | -710047 | -409249 | -923 |
-| Zambia | -4791 | 0 | -36 |
-| Hong Kong | -62171 | -36571 | -71 |
-| Japan | -268798 | 0 | +0 |
+| America | -2378116 | 378693 | -809 |
+| Germany | -1054675 | -607882 | -923 |
+| Zambia | -6776 | 0 | -36 |
+| Hong Kong | -92346 | -54321 | -71 |
+| Japan | -399262 | 0 | +0 |
 
