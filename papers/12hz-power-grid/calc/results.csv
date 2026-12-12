@@ -320,3 +320,11 @@ section,case,quantity,value,unit
 "8b corridor 2000 MW, 2000 km","12 Hz AC, best series compensation",compensation; circuits; MW per circuit; series capacitor MVAr per circuit; cost,20%; 3; 1036; 130; 15310-19038,$ million
 "8b corridor 2000 MW, 2000 km","16.7 Hz AC, best series compensation",compensation; circuits; MW per circuit; series capacitor MVAr per circuit; cost,45%; 3; 1083; 443; 15337-19065,$ million
 "8b corridor 2000 MW, 2000 km",HVDC +-500 kV bipole,one bipole; two bipoles (full N-1),4065-5308; 8130-10615,$ million
+"8b converter losses, one bipole","over 30 years, $40/MWh, 50% loading",cost of converter losses (two stations),105-210,$ million
+"8b converter losses, one bipole","over 30 years, $40/MWh, 70% loading",cost of converter losses (two stations),147-294,$ million
+"8b converter losses, one bipole","over 30 years, $85/MWh, 50% loading",cost of converter losses (two stations),223-447,$ million
+"8b converter losses, one bipole","over 30 years, $85/MWh, 70% loading",cost of converter losses (two stations),313-625,$ million
+"8b converter losses, one bipole","over 60 years, $40/MWh, 50% loading",cost of converter losses (two stations),210-420,$ million
+"8b converter losses, one bipole","over 60 years, $40/MWh, 70% loading",cost of converter losses (two stations),294-589,$ million
+"8b converter losses, one bipole","over 60 years, $85/MWh, 50% loading",cost of converter losses (two stations),447-894,$ million
+"8b converter losses, one bipole","over 60 years, $85/MWh, 70% loading",cost of converter losses (two stations),625-1251,$ million

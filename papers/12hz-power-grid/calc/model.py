@@ -325,6 +325,18 @@ for L in cor_len:
     best[(L, "HVDC1")] = hv1; best[(L, "HVDC2")] = hv2
     put("8b corridor %g MW, %g km" % (cor_P, L), "HVDC +-500 kV bipole", "one bipole; two bipoles (full N-1)", "%.0f-%.0f; %.0f-%.0f" % (hv1[0], hv1[1], hv2[0], hv2[1]), "$ million")
 
+# HVDC converter losses: converter station loss is 0.5-1 % of the rated power of the station (UKZN thesis, "Power losses in HVDC converter stations", review of the literature;
+# saved in review/research/sources).  Two stations per link, one link for one bipole.  The AC line's own losses and the HVDC line's are not compared here (not sourced).
+hvdc_loss = inp("HVDC converter station loss", (0.005, 0.010), "fraction of rated power, per station", "UKZN thesis on HVDC converter losses (literature review, 0.5-1 %)")
+hvdc_tco = {}
+for yrs in periods:
+    for price in eprice:
+        for Lq in loadings:
+            e = tuple(2 * hvdc_loss[i] * cor_P * Lq * 8.76 * price * yrs / 1000.0 for i in (0, 1))      # $ million (MW x h x $/MWh / 1e6)
+            e = tuple(2 * hvdc_loss[i] * cor_P * Lq * 8760.0 * price * yrs / 1e6 for i in (0, 1))
+            hvdc_tco[(yrs, price, Lq)] = e
+            put("8b converter losses, one bipole", "over %d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "cost of converter losses (two stations)", "%.0f-%.0f" % e, "$ million")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -407,6 +419,11 @@ def appendix():
         for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
             b = best[(Lc, fr)]
             L.append("| %g km | %g Hz | %.0f %% | %d | %.0f | %.0f-%.0f | %.0f-%.0f | %.0f-%.0f |" % (Lc, fr, 100 * b[6], b[2], b[3], b[1][0], b[1][1], h1[0], h1[1], h2[0], h2[1]))
+    L += [""]
+    L += ["The converter losses of the HVDC link are a running cost the capital figures leave out: 0.5 to 1 % of the rated power at each of the two stations. Cost of the losses of one bipole, $ million:", "",
+          "| Years | Energy price, loading | Converter losses |", "|:---|:---|:---|"]
+    for (yrs, price, Lq), e in sorted(hvdc_tco.items()):
+        L.append("| %d | $%g/MWh, %d%% | %.0f-%.0f |" % (yrs, price, Lq * 100, e[0], e[1]))
     L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))

@@ -140,3 +140,11 @@ D37 active  (2026-12-12, his words: "we don't need all tables in the book, but t
             one 50 MVA unit over 30 years, conductor metal and voltage, transmission limits), not every table; any comparison he asks for is
             produced by the script (first: the 30-year total of GOES at 60 Hz, NOES at 60 Hz, NOES at 12 Hz and IF steel at 12 Hz).
             Details tbd: which further tables, and the NOES-at-60-Hz inputs, still ASSUMPTION.
+
+D38 active  (2026-12-12, his words: "i want total system figures not just a single 50 MVA transformer; and do it for typical transformer sizes"; "i want whole
+            system pricing, based on typical systems, let's say, america, germany, zambia, hong kong, japan"; "we want tco here": "factor in cost of
+            inventory on hand to replace broken part, maintenance costs")  Appendix B prices whole systems (not single units) as TCO: purchase + losses +
+            maintenance + spares inventory, over 30 and 60 years, for the five systems.  Done so far: the transformer fleet per 1,000 MW by size
+            (section 7), the corridor with series compensation and HVDC (8, 8b), HVDC converter losses.  Details tbd: the five systems' peak loads, corridors
+            and prices; maintenance and spares inputs (sourced); HVDC reliability (his recollection that HVDC "broke down too often to be feasible in
+            Africa" was NOT found in the book or in the chronicle search; to be sourced or dropped).

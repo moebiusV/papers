@@ -169,3 +169,16 @@ The AC line of each frequency is built with the series compensation that makes i
 | 2000 km | 12 Hz | 20 % | 3 | 1036 | 15310-19038 | 4065-5308 | 8130-10615 |
 | 2000 km | 16.7 Hz | 45 % | 3 | 1083 | 15337-19065 | 4065-5308 | 8130-10615 |
 
+The converter losses of the HVDC link are a running cost the capital figures leave out: 0.5 to 1 % of the rated power at each of the two stations. Cost of the losses of one bipole, $ million:
+
+| Years | Energy price, loading | Converter losses |
+|:---|:---|:---|
+| 30 | $40/MWh, 50% | 105-210 |
+| 30 | $40/MWh, 70% | 147-294 |
+| 30 | $85/MWh, 50% | 223-447 |
+| 30 | $85/MWh, 70% | 313-625 |
+| 60 | $40/MWh, 50% | 210-420 |
+| 60 | $40/MWh, 70% | 294-589 |
+| 60 | $85/MWh, 50% | 447-894 |
+| 60 | $85/MWh, 70% | 625-1251 |
+
