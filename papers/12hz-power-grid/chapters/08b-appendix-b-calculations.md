@@ -295,6 +295,20 @@ The same wait for all five systems (failure rate 1 %, Zambia 3 %; the waits are 
 
 Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover.
 
+Zambia's chips-only result against its two inferred inputs: the capacity of its ties and the share of them that is imports it depends on. Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.
+
+| Ties (MW) | Dependence | 3 years | 5 years |
+|:---|:---|:---|:---|
+| 500 | 0.25 | 3600 / 1749 | 9317 / 4526 |
+| 500 | 0.5 | 2400 / 549 | 6211 / 1420 |
+| 500 | 0.75 | 1200 / -651 | 3106 / -1686 |
+| 1000 | 0.25 | 2400 / 549 | 6211 / 1420 |
+| 1000 | 0.5 | 0 / -1851 | 0 / -4791 |
+| 1000 | 0.75 | -2400 / -4252 | -6211 / -11003 |
+| 1500 | 0.25 | 1200 / -651 | 3106 / -1686 |
+| 1500 | 0.5 | -2400 / -4252 | -6211 / -11003 |
+| 1500 | 0.75 | -6000 / -7852 | -15529 / -20320 |
+
 Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
 
 | System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |

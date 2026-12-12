@@ -554,6 +554,21 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     zall[name] = row
     put("10 transformer wait, ordinary year", name, "$ million a year: imported no spares; imported with spares; built locally at 12 Hz; saving of 12 Hz over imported with spares", "%.0f; %.0f; %.0f; %.0f" % (row[0][2], row[1][2], row[2][2], row[1][2] - row[2][2]), "")
 
+# sensitivity of Zambia's chips-only result to its tie capacity and to the share of the ties that is imports it depends on (both INFERRED)
+zs = {}
+_n, _peak = "Zambia", 2204.0
+gdp_, twh_, hw_ = RES[_n]; voll_ = gdp_ / twh_ * voll_k; mean_ = twh_ * 1e6 / 8760.0
+hv_z = 1000.0 / _peak
+for D in D_events:
+    fsi_ = f_silicon(D, si_mult)
+    for tie_MW in (500.0, 1000.0, 1500.0):
+        for dep in (0.25, 0.5, 0.75):
+            e_b = mean_ * 8760.0 * hv_z * hv_reroute * fsi_ * (D + R_si)
+            e_t = mean_ * 8760.0 * (tie_MW / _peak * dep) * fsi_ * (D + R_si)
+            e_l = mean_ * 8760.0 * legacy * fsi_ * (D + R_si)
+            zs[(D, tie_MW, dep)] = ((e_b - e_t) * 1000.0 * voll_ / 1e6, (e_b - e_t - e_l) * 1000.0 * voll_ / 1e6)
+            put("10 Zambia tie sensitivity", "%g years, ties %g MW, dependence %g" % (D, tie_MW, dep), "chips-only saving of 12 Hz, $ million per event: without the inverter sub-panel; with it", "%.0f; %.0f" % zs[(D, tie_MW, dep)], "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -708,6 +723,12 @@ def appendix():
         r = zall[name]; so = sys_out[(name, 30, "low")]; sv = (r[1][2] - r[2][2]) * 30
         L.append("| %s | %.0f | %.0f | %.0f | %.0f | %.0f and %.0f | %s |" % (name, r[0][2], r[1][2], r[2][2], sv, so["total"][0], so["totalB"][0], "yes" if sv > so["total"][0] else ("with B" if sv > so["totalB"][0] else "no")))
     L += ["", "Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover."]
+    L += ["", "Zambia's chips-only result against its two inferred inputs: the capacity of its ties and the share of them that is imports it depends on. Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.", "",
+          "| Ties (MW) | Dependence | 3 years | 5 years |", "|:---|:---|:---|:---|"]
+    for tie_MW in (500.0, 1000.0, 1500.0):
+        for dep in (0.25, 0.5, 0.75):
+            a_, b_ = zs[(3.0, tie_MW, dep)], zs[(5.0, tie_MW, dep)]
+            L.append("| %g | %g | %.0f / %.0f | %.0f / %.0f |" % (tie_MW, dep, a_[0], a_[1], b_[0], b_[1]))
     L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
           "| System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |", "|:---|:---|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
