@@ -4,11 +4,11 @@ section,case,quantity,value,unit
 "1 core loss at 12 Hz, 1.4 T",IF 0.8 mm,eddy (classical),0.29,W/kg
 "1 core loss at 12 Hz, 1.4 T",IF 0.8 mm,total,0.69-0.89,W/kg
 "1 core loss at 12 Hz, 1.4 T",NOES 0.35 mm (3% Si),eddy (classical),0.016,W/kg
-"1 core loss at 12 Hz, 1.4 T",NOES 0.35 mm (3% Si),total,0.32-0.52,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.35 mm (3% Si),total,0.37-0.50,W/kg
 "1 core loss at 12 Hz, 1.4 T",NOES 0.50 mm (3% Si),eddy (classical),0.032,W/kg
-"1 core loss at 12 Hz, 1.4 T",NOES 0.50 mm (3% Si),total,0.33-0.53,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.50 mm (3% Si),total,0.39-0.52,W/kg
 "1 core loss at 12 Hz, 1.4 T",NOES 0.65 mm (2% Si),eddy (classical),0.085,W/kg
-"1 core loss at 12 Hz, 1.4 T",NOES 0.65 mm (2% Si),total,0.39-0.59,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.65 mm (2% Si),total,0.44-0.57,W/kg
 "1 core loss at 12 Hz, 1.4 T",GOES 0.27 mm 50/60 Hz 1.7 T,total,0.85,W/kg
 "1 core loss at 12 Hz, 1.4 T",eddy ratio,50 Hz against 12.5 Hz,16.0,times lower
 "1 core loss at 12 Hz, 1.4 T",eddy ratio,60 Hz against 12 Hz,25.0,times lower
@@ -24,64 +24,64 @@ section,case,quantity,value,unit
 2 one 50 MVA unit,IF 12 Hz,full-load loss,388,kW
 2 one 50 MVA unit,IF 12 Hz,efficiency at rated load,99.23,%
 2 one 50 MVA unit,IF 12 Hz,purchase price,3.00-5.20,$ million
-2 one 50 MVA unit,NOES 12 Hz,no-load loss,51,kW
-2 one 50 MVA unit,NOES 12 Hz,no-load loss against GOES,2.04,times
-2 one 50 MVA unit,NOES 12 Hz,full-load loss,361,kW
+2 one 50 MVA unit,NOES 12 Hz,no-load loss,53,kW
+2 one 50 MVA unit,NOES 12 Hz,no-load loss against GOES,2.14,times
+2 one 50 MVA unit,NOES 12 Hz,full-load loss,363,kW
 2 one 50 MVA unit,NOES 12 Hz,efficiency at rated load,99.28,%
 2 one 50 MVA unit,NOES 12 Hz,purchase price,3.04-5.35,$ million
-2 one 50 MVA unit,NOES 60 Hz,no-load loss,92,kW
-2 one 50 MVA unit,NOES 60 Hz,no-load loss against GOES,3.69,times
-2 one 50 MVA unit,NOES 60 Hz,full-load loss,272,kW
-2 one 50 MVA unit,NOES 60 Hz,efficiency at rated load,99.46,%
+2 one 50 MVA unit,NOES 60 Hz,no-load loss,102,kW
+2 one 50 MVA unit,NOES 60 Hz,no-load loss against GOES,4.08,times
+2 one 50 MVA unit,NOES 60 Hz,full-load loss,282,kW
+2 one 50 MVA unit,NOES 60 Hz,efficiency at rated load,99.44,%
 2 one 50 MVA unit,NOES 60 Hz,purchase price,1.08-2.18,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 50% loading",cost of losses over 30 years,0.92,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),2.1-3.1,$ million
 2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 50% loading",cost of losses over 30 years,2.04,$ million
 2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),5.0-7.2,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 50% loading",cost of losses over 30 years,1.69,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),4.7-7.0,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 50% loading",cost of losses over 30 years,1.8,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),2.9-4.0,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 50% loading",cost of losses over 30 years,1.72,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),4.8-7.1,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 50% loading",cost of losses over 30 years,1.93,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),3.0-4.1,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 70% loading",cost of losses over 30 years,1.49,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),2.7-3.7,$ million
 2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 70% loading",cost of losses over 30 years,3.02,$ million
 2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),6.0-8.2,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 70% loading",cost of losses over 30 years,2.67,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 70% loading",cost of losses over 30 years,2.7,$ million
 2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),5.7-8.0,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 70% loading",cost of losses over 30 years,2.37,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),3.4-4.6,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 70% loading",cost of losses over 30 years,2.5,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),3.6-4.7,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 50% loading",cost of losses over 30 years,2.21,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),3.4-4.4,$ million
 2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.9,$ million
 2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),7.9-10.1,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.05,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),7.1-9.4,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.33,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),5.4-6.5,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.13,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),7.2-9.5,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.64,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),5.7-6.8,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 70% loading",cost of losses over 30 years,3.57,$ million
 2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),4.8-5.8,$ million
 2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 70% loading",cost of losses over 30 years,7.25,$ million
 2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),10.3-12.5,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 70% loading",cost of losses over 30 years,6.4,$ million
-2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),9.4-11.7,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 70% loading",cost of losses over 30 years,5.69,$ million
-2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),6.8-7.9,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 70% loading",cost of losses over 30 years,6.48,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),9.5-11.8,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 70% loading",cost of losses over 30 years,6.0,$ million
+2 one 50 MVA unit,"NOES 60 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),7.1-8.2,$ million
 2b 30-year total against GOES at 60 Hz,"$50/MWh, 50% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",2.62 (+0.00),$ million
 2b 30-year total against GOES at 60 Hz,"$50/MWh, 50% loading: IF 12 Hz","total, and difference from GOES 60 Hz",6.14 (+3.52),$ million
-2b 30-year total against GOES at 60 Hz,"$50/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",5.88 (+3.26),$ million
-2b 30-year total against GOES at 60 Hz,"$50/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",3.43 (+0.81),$ million
+2b 30-year total against GOES at 60 Hz,"$50/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",5.91 (+3.29),$ million
+2b 30-year total against GOES at 60 Hz,"$50/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",3.56 (+0.94),$ million
 2b 30-year total against GOES at 60 Hz,"$50/MWh, 70% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",3.19 (+0.00),$ million
 2b 30-year total against GOES at 60 Hz,"$50/MWh, 70% loading: IF 12 Hz","total, and difference from GOES 60 Hz",7.12 (+3.93),$ million
-2b 30-year total against GOES at 60 Hz,"$50/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",6.86 (+3.67),$ million
-2b 30-year total against GOES at 60 Hz,"$50/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",4.00 (+0.81),$ million
+2b 30-year total against GOES at 60 Hz,"$50/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",6.89 (+3.70),$ million
+2b 30-year total against GOES at 60 Hz,"$50/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",4.13 (+0.94),$ million
 2b 30-year total against GOES at 60 Hz,"$120/MWh, 50% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",3.91 (+0.00),$ million
 2b 30-year total against GOES at 60 Hz,"$120/MWh, 50% loading: IF 12 Hz","total, and difference from GOES 60 Hz",9.00 (+5.10),$ million
-2b 30-year total against GOES at 60 Hz,"$120/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",8.24 (+4.34),$ million
-2b 30-year total against GOES at 60 Hz,"$120/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",5.96 (+2.05),$ million
+2b 30-year total against GOES at 60 Hz,"$120/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",8.32 (+4.41),$ million
+2b 30-year total against GOES at 60 Hz,"$120/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",6.27 (+2.36),$ million
 2b 30-year total against GOES at 60 Hz,"$120/MWh, 70% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",5.27 (+0.00),$ million
 2b 30-year total against GOES at 60 Hz,"$120/MWh, 70% loading: IF 12 Hz","total, and difference from GOES 60 Hz",11.35 (+6.08),$ million
-2b 30-year total against GOES at 60 Hz,"$120/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",10.59 (+5.32),$ million
-2b 30-year total against GOES at 60 Hz,"$120/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",7.32 (+2.05),$ million
+2b 30-year total against GOES at 60 Hz,"$120/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",10.67 (+5.40),$ million
+2b 30-year total against GOES at 60 Hz,"$120/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",7.63 (+2.36),$ million
 3 windings and feeders,aluminum for the same resistance,area ratio,1.64,times copper
 3 windings and feeders,aluminum for the same resistance,mass ratio,0.49,times copper
 3 windings and feeders,aluminum for the same resistance,metal cost ratio,0.12-0.22,times copper

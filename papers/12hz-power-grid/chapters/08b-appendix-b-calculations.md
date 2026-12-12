@@ -12,9 +12,9 @@ Total core loss is the hysteresis loss plus the classical eddy-current loss, *P*
 |:---|:---|:---|:---|
 | IF 0.5 mm | 0.113 | 0.40-0.60 | 0.51-0.71 |
 | IF 0.8 mm | 0.290 | 0.40-0.60 | 0.69-0.89 |
-| NOES 0.35 mm (3% Si) | 0.016 | 0.30-0.50 | 0.32-0.52 |
-| NOES 0.50 mm (3% Si) | 0.032 | 0.30-0.50 | 0.33-0.53 |
-| NOES 0.65 mm (2% Si) | 0.085 | 0.30-0.50 | 0.39-0.59 |
+| NOES 0.35 mm (3% Si) | 0.016 | 0.36-0.49 | 0.37-0.50 |
+| NOES 0.50 mm (3% Si) | 0.032 | 0.36-0.49 | 0.39-0.52 |
+| NOES 0.65 mm (2% Si) | 0.085 | 0.36-0.49 | 0.44-0.57 |
 
 The 0.27 mm grain-oriented sheet of a 60 Hz unit loses 0.85 W/kg at 1.7 T (Part IV). Against it the eddy term falls with the square of the frequency: 16 times from 50 Hz to 12.5 Hz and 25 times from 60 Hz to 12 Hz.
 
@@ -26,17 +26,17 @@ No-load loss is core mass times loss per kilogram (the book's Part IV table give
 |:---|:---|:---|:---|:---|
 | GOES 60 Hz | 25 | 205 | 99.59 % | 1.20-2.20 |
 | IF 12 Hz | 78 | 388 | 99.23 % | 3.00-5.20 |
-| NOES 12 Hz | 51 | 361 | 99.28 % | 3.04-5.35 |
-| NOES 60 Hz | 92 | 272 | 99.46 % | 1.08-2.18 |
+| NOES 12 Hz | 53 | 363 | 99.28 % | 3.04-5.35 |
+| NOES 60 Hz | 102 | 282 | 99.44 % | 1.08-2.18 |
 
 Total cost over 30 years (price at the middle of its range, plus the cost of the losses), and its difference from the GOES unit at 60 Hz, in $ million:
 
 | Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz |
 |:---|:---|:---|:---|:---|
-| $50/MWh, 50% | 2.6 (+0.0) | 6.1 (+3.5) | 5.9 (+3.3) | 3.4 (+0.8) |
-| $50/MWh, 70% | 3.2 (+0.0) | 7.1 (+3.9) | 6.9 (+3.7) | 4.0 (+0.8) |
-| $120/MWh, 50% | 3.9 (+0.0) | 9.0 (+5.1) | 8.2 (+4.3) | 6.0 (+2.1) |
-| $120/MWh, 70% | 5.3 (+0.0) | 11.4 (+6.1) | 10.6 (+5.3) | 7.3 (+2.1) |
+| $50/MWh, 50% | 2.6 (+0.0) | 6.1 (+3.5) | 5.9 (+3.3) | 3.6 (+0.9) |
+| $50/MWh, 70% | 3.2 (+0.0) | 7.1 (+3.9) | 6.9 (+3.7) | 4.1 (+0.9) |
+| $120/MWh, 50% | 3.9 (+0.0) | 9.0 (+5.1) | 8.3 (+4.4) | 6.3 (+2.4) |
+| $120/MWh, 70% | 5.3 (+0.0) | 11.4 (+6.1) | 10.7 (+5.4) | 7.6 (+2.4) |
 
 ## {{s:id02044}} — Conductor: Copper, Aluminum and Voltage
 
