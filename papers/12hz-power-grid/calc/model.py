@@ -57,6 +57,7 @@ d_cu, d_al = inp("density, copper", 8960.0, "kg/m3", "calc"), inp("density, alum
 loadings = inp("average loading", (0.5, 0.7), "fraction", "50 %: the point at which DOE tests liquid-immersed units (10 CFR 431.193; DOE final rule 2024); 70 %: upper case, within the 65-80 % that NEMA and Schneider report for heavily loaded units (DOE rule). NO source yet for the loading of 50 MVA substation units: ASSUMPTION")
 eprice   = inp("energy price", (40.0, 85.0), "$/MWh", "40: EIA wholesale average 2025, demand-weighted over 11 hubs (STEO Jan 2025; hubs range 30-55; composite was 80 in 2022); 85: EIA US industrial retail average 2025, 8.51 c/kWh (Electric Power Monthly Table 5.3). Sources in review/research/sources")
 years    = inp("evaluation period", 30, "years", "book")
+periods  = inp("evaluation periods compared", (30, 60), "years", "the author: 30 and 60 years (DOE gives a mean transformer life of 32 years and a maximum of 60; the book cites 114 years for a ".replace(" for a ","")+"Hadfield-era unit); undiscounted")
 feeder_P, feeder_L, feeder_f = inp("feeder power", 100e3, "W", "ASSUMPTION"), inp("feeder length", 500.0, "m", "ASSUMPTION"), inp("feeder loss fraction", 0.03, "fraction", "ASSUMPTION")
 line_V, line_L = inp("line voltage", 500e3, "V", "book (Part II)"), inp("line length", 500.0, "km", "book (Part II)")
 line_Lh = inp("line inductance", 1.0e-3, "H/km", "book (Part II)")
@@ -117,21 +118,24 @@ for n in units:
     put("2 one 50 MVA unit", n, "full-load loss", round(nl[n] + ll), "kW")
     put("2 one 50 MVA unit", n, "efficiency at rated load", "%.2f" % (100 * P / (P + nl[n] + ll)), "%")
     put("2 one 50 MVA unit", n, "purchase price", rng(*pr, fmt="%.2f"), "$ million")
-for price in eprice:
+for years in periods:
+  for price in eprice:
     for load in loadings:
         for n, (t, w, ll, pr) in units.items():
             e = (nl[n] + ll * load ** 2) * 8.76 * price * years / 1e6
             put("2 one 50 MVA unit", "%s, $%g/MWh, %d%% loading" % (n, price, load * 100), "cost of losses over %d years" % years, round(e, 2), "$ million")
-            put("2 one 50 MVA unit", "%s, $%g/MWh, %d%% loading" % (n, price, load * 100), "lifetime cost (price range + losses)", rng(pr[0] + e, pr[1] + e, "%.1f"), "$ million")
+            put("2 one 50 MVA unit", "%s, $%g/MWh, %d%% loading" % (n, price, load * 100), "lifetime cost over %d years (price range + losses)" % years, rng(pr[0] + e, pr[1] + e, "%.1f"), "$ million")
 
 # 30-year total (price at the middle of its range + cost of losses) of each option, and its difference from the GOES unit at 60 Hz
 cmp_rows = []
-for price in eprice:
+for years in periods:
+  for price in eprice:
     for load in loadings:
         tot = {n: sum(pr) / 2 + (nl[n] + ll * load ** 2) * 8.76 * price * years / 1e6 for n, (t_, w_, ll, pr) in units.items()}
         for n in units:
-            put("2b 30-year total against GOES at 60 Hz", "$%g/MWh, %d%% loading: %s" % (price, load * 100, n), "total, and difference from GOES 60 Hz", "%.2f (%+.2f)" % (tot[n], tot[n] - tot["GOES 60 Hz"]), "$ million")
-            cmp_rows.append((price, load, n, tot[n], tot[n] - tot["GOES 60 Hz"]))
+            put("2b total over %d years against GOES at 60 Hz" % years, "$%g/MWh, %d%% loading: %s" % (price, load * 100, n), "total, and difference from GOES 60 Hz", "%.2f (%+.2f)" % (tot[n], tot[n] - tot["GOES 60 Hz"]), "$ million")
+            cmp_rows.append((years, price, load, n, tot[n], tot[n] - tot["GOES 60 Hz"]))
+years = periods[0]
 # ---- 3. conductor: copper against aluminum -------------------------------------------------------------------------------------
 m_ratio = (rho_al / rho_cu) * (d_al / d_cu)
 put("3 windings and feeders", "aluminum for the same resistance", "area ratio", round(rho_al / rho_cu, 2), "times copper")
@@ -203,12 +207,13 @@ def appendix():
           "| Unit | No-load (kW) | Full-load (kW) | Efficiency | Price ($ million) |", "|:---|:---|:---|:---|:---|"]
     for n, (t_, w_, ll, pr) in units.items():
         L.append("| %s | %.0f | %.0f | %.2f %% | %.2f-%.2f |" % (n, nl[n], nl[n] + ll, 100 * 50000.0 / (50000.0 + nl[n] + ll), pr[0], pr[1]))
-    L += ["", "Total cost over %d years (price at the middle of its range, plus the cost of the losses), and its difference from the GOES unit at 60 Hz, in $ million:" % years, "",
-          "| Energy price, loading | " + " | ".join(units) + " |", "|:---|" + ":---|" * len(units)]
-    for price in eprice:
-        for load in loadings:
-            cells = ["%.1f (%+.1f)" % (tot_, d_) for (p_, l_, n_, tot_, d_) in cmp_rows if p_ == price and l_ == load]
-            L.append("| $%g/MWh, %d%% | " % (price, load * 100) + " | ".join(cells) + " |")
+    for yrs in periods:
+        L += ["", "Total cost over %d years (price at the middle of its range, plus the cost of the losses, undiscounted), and its difference from the GOES unit at 60 Hz, in $ million:" % yrs, "",
+              "| Energy price, loading | " + " | ".join(units) + " |", "|:---|" + ":---|" * len(units)]
+        for price in eprice:
+            for load in loadings:
+                cells = ["%.1f (%+.1f)" % (tot_, d_) for (y_, p_, l_, n_, tot_, d_) in cmp_rows if y_ == yrs and p_ == price and l_ == load]
+                L.append("| $%g/MWh, %d%% | " % (price, load * 100) + " | ".join(cells) + " |")
     L += [""]
     L += ["## {{s:id02044}} — Conductor: Copper, Aluminum and Voltage", "",
           "For a given power *P* carried a length *l* at a loss fraction *f*, the conductor mass is *M* = *n*ρ*D**l*²*P* / (*f**V*²cos²φ), with *n* conductors, so it falls as the square of the voltage. Aluminum for the same resistance has %.2f times the area and %.2f times the mass of copper, and %.2f to %.2f times its metal cost. A feeder of %g kW over %g m at %g %% loss needs:" % (rho_al/rho_cu, m_ratio, m_ratio*al_price[0]/cu_price[1], m_ratio*al_price[1]/cu_price[0], feeder_P/1e3, feeder_L, feeder_f*100), "",

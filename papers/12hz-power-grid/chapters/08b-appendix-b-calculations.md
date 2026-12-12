@@ -30,7 +30,7 @@ No-load loss is core mass times loss per kilogram (the book's Part IV table give
 | NOES 60 Hz | 102 | 282 | 99.44 % | 1.08-2.18 |
 | IF 16.7 Hz | 94 | 378 | 99.25 % | 2.63-4.58 |
 
-Total cost over 30 years (price at the middle of its range, plus the cost of the losses), and its difference from the GOES unit at 60 Hz, in $ million:
+Total cost over 30 years (price at the middle of its range, plus the cost of the losses, undiscounted), and its difference from the GOES unit at 60 Hz, in $ million:
 
 | Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
 |:---|:---|:---|:---|:---|:---|
@@ -38,6 +38,15 @@ Total cost over 30 years (price at the middle of its range, plus the cost of the
 | $40/MWh, 70% | 2.9 (+0.0) | 6.5 (+3.6) | 6.4 (+3.5) | 3.6 (+0.7) | 6.1 (+3.2) |
 | $85/MWh, 50% | 3.3 (+0.0) | 7.6 (+4.3) | 7.1 (+3.9) | 4.9 (+1.6) | 7.3 (+4.0) |
 | $85/MWh, 70% | 4.2 (+0.0) | 9.2 (+5.0) | 8.8 (+4.6) | 5.9 (+1.6) | 8.8 (+4.6) |
+
+Total cost over 60 years (price at the middle of its range, plus the cost of the losses, undiscounted), and its difference from the GOES unit at 60 Hz, in $ million:
+
+| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 3.2 (+0.0) | 7.4 (+4.2) | 6.9 (+3.8) | 4.7 (+1.5) | 7.1 (+3.9) |
+| $40/MWh, 70% | 4.1 (+0.0) | 8.9 (+4.9) | 8.5 (+4.4) | 5.6 (+1.5) | 8.5 (+4.4) |
+| $85/MWh, 50% | 4.8 (+0.0) | 11.0 (+6.2) | 10.0 (+5.2) | 8.2 (+3.4) | 11.0 (+6.2) |
+| $85/MWh, 70% | 6.8 (+0.0) | 14.4 (+7.6) | 13.4 (+6.6) | 10.1 (+3.4) | 14.0 (+7.3) |
 
 ## {{s:id02044}} — Conductor: Copper, Aluminum and Voltage
 
