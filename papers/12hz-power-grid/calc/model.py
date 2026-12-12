@@ -357,6 +357,88 @@ def fleet_extra(L_, n_, yrs):
     return m, s
 put("TCO", "inputs", "maintenance per year; spares: 60 Hz big, 12 Hz big (3+1), distribution; equipment", "%.1f%%; %.0f%%; %.0f%%; %.0f%%; %.0f%%" % (100 * om, 100 * sp_hv60, 100 * sp_hv12, 100 * sp_small, 100 * sp_eq), "")
 
+# ---- 9. five whole systems: fleet + corridors + dense areas + ties + customer edge, as total cost of ownership --------------------------------
+# Each system's inputs carry how they were got: SOURCED (a saved document), or INFERRED with the inference written out ("from memory" = from the assistant's
+# recollection, to be replaced by a source).  Every figure below is a difference: the system rebuilt for 12 / 12.5 Hz minus the same system at its present frequency.
+def best_ac(fr, Lkm):
+    c = []
+    for i in range(0, 11):
+        ks = ks_max * i / 10.0
+        cost, n, per, kc, q_sc, eq = cor2(fr, Lkm, ks)
+        c.append((sum(cost) / 2, eq))
+    return min(c)                                                       # (mid cost $ million, equipment $ million) per 2,000 MW
+def corridor_pair(Lkm, MW, price, Lq, yrs):
+    """12 Hz minus present frequency, v1 and v2, $ million, for MW of transfer over Lkm.  Both grids may use HVDC; the cheaper of AC and HVDC (two bipoles) is taken."""
+    k = MW / cor_P
+    out = []
+    for v2 in (False, True):
+        def tot(fr):
+            ac, eq = best_ac(fr, Lkm)
+            ac_t = ac + (om * ac * yrs + sp_eq * eq if v2 else 0.0)
+            hv = (2 * Lkm / km_mi * sum(hvdc_line) / 2 + 4 * hvdc_conv) / 1e6
+            hl = 2 * 2 * hvdc_loss[0] * 0 + sum(2 * hvdc_loss[i] * cor_P * Lq * 8760.0 * price * yrs / 1e6 for i in (0, 1)) / 2 * 2   # two bipoles: both losing, mid
+            hv_t = hv + hl + (om * hv * yrs + sp_eq * 4 * hvdc_conv / 1e6 if v2 else 0.0)
+            return min(ac_t, hv_t), ac_t, hv_t
+        base = tot(50.0)[0] * k; new = tot(12.5)[0] * k
+        out.append((new - base, tot(50.0)[1] * k, tot(12.5)[1] * k))
+    return out
+dense_vault_ft3 = inp("volume of a vault for one 500 kVA 60 Hz transformer", 100.0, "ft3", "INFERRED: DOE Table IV.28 starts at 200 ft3; a 500 kVA unit is about half that (from memory)")
+vault_200 = inp("vault installation cost at 200 ft3 (2022 dollars)", 94321.0, "$", "DOE final rule 2024, Table IV.28")
+vault_500 = inp("vault installation cost at 500 ft3 (2022 dollars)", 268964.0, "$", "DOE final rule 2024, Table IV.28")
+vault_exp = inp("vault cost exponent on volume", math.log(vault_500 / vault_200) / math.log(2.5), "none", "calc from the two DOE points: ln(268,964/94,321) / ln(500/200)")
+vol_ratio = inp("volume of a 12 Hz transformer against 60 Hz, same rating", sum((3.3, 3.9)) / 2, "times", "book Part I: core and copper 3.3 to 3.9 times as heavy; volume taken as proportional to mass (INFERRED)")
+vault_share = inp("share of dense-area 500 kVA units that sit in vaults", 0.25, "fraction", "INFERRED: network vaults are the cores of the largest cities; a quarter of dense-area pad units is a guess to be replaced")
+rect_hh = inp("rectifier share per household (compound 12-pulse bus)", (27.0, 108.0), "$", "book Part I ($28-$108 per household), as computed")
+inv_hh = inp("inverter sub-panel per household for legacy 50/60 Hz appliances", (300.0, 600.0), "$", "INFERRED from memory: a 2-3 kW pure-sine inverter and panel at retail; no source yet")
+tie_per_MW = inp("back-to-back converter station, per MW", hvdc_conv / 2000.0 / 1e6, "$ million per MW", "calc: MISO LCC station $479 million / 2,000 MW; one station per back-to-back tie")
+SYSTEMS = (
+ ("America", 759180.0, 60, 12.0, (40.0, 85.0), 136e6, 0.82, ((1361.0, 3100.0), (800.0, 37950.0)), 22800.0,
+  "peak: SOURCED EIA 2025 record; price: SOURCED EIA 2025 wholesale and industrial; households: INFERRED 340 million people / 2.5 per household (from memory); urban 0.82: INFERRED (UN, from memory); "
+  "corridors: PDCI 1,361 km 3,100 MW SOURCED, plus INFERRED 5 % of the peak (37,950 MW) moved over about 800 km in 345-765 kV paths; ties: INFERRED 3 % of the peak with Canada and Mexico"),
+ ("Germany", 75600.0, 50, 12.5, (86.0, 170.0), 41e6, 0.78, ((700.0, 4000.0), (500.0, 4000.0)), 26000.0,
+  "peak: SOURCED (netzprobe from SMARD 2025 maximum); price: INFERRED from memory (EUR 80/MWh 2025 wholesale and EUR 0.16/kWh industrial at 1.08 USD/EUR); households: INFERRED 83 million / 2.0; urban: INFERRED; "
+  "corridors: SuedLink 700 km 4,000 MW SOURCED, plus INFERRED two more north-south links of 2,000 MW at about 500 km; ties: INFERRED about 26 GW of cross-border capacity (from memory)"),
+ ("Zambia", 2204.0, 50, 12.5, (25.0, 40.0), 2.0e6, 0.46, ((400.0, 1000.0),), 1000.0,
+  "peak: SOURCED ZESCO 2025; price: INFERRED hydro-based cost, ERB tariff of roughly ZMW 0.7-0.9/kWh at about 25 ZMW per USD (from memory) -> $28-36/MWh, rounded to 25 and 40; households: INFERRED connected customers about 2 million (half of about 4 million households); urban: INFERRED UN; "
+  "corridor: INFERRED Kariba (16.5 S) to the Copperbelt (13.0 S) = 3.5 degrees x 111 km = about 390 km, 1,000 MW (Kariba North Bank is about 1,080 MW); ties: INFERRED SAPP exchanges about 45 % of the peak"),
+ ("Hong Kong", 8000.0, 50, 12.5, (120.0, 180.0), 2.7e6, 1.0, (), 2000.0,
+  "peak: INFERRED 7.5 million people x 5.5 MWh = 41 TWh a year, mean 4.7 GW, peak 1.7 x mean (Japan's ratio; Germany's is 1.43) = 8.0 GW; price: INFERRED average tariff about HK$1.4/kWh at 7.8 = $180/MWh, fuel-and-generation share two thirds = $120; "
+  "households: INFERRED 7.5 million / 2.8; no corridor (all paths under 50 km); ties: INFERRED the Daya Bay import, about 2,000 MW"),
+ ("Japan", 159160.0, 60, 12.0, (85.0, 160.0), 56e6, 0.92, (), 0.0,
+  "peak: SOURCED OCCTO FY2025 forecast; price: INFERRED JEPX about 12.5 yen/kWh and industrial about 24 yen/kWh at 150 yen per USD (from memory); households: INFERRED 124 million / 2.2; urban: INFERRED; "
+  "no corridor above 500 km found (the 50/60 Hz halves are joined by back-to-back converters, which stay in both cases); ties: none (isolated grid, SOURCED Wikipedia)"),
+)
+sys_out = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    inp("%s: peak load, households, urban share, ties" % name, (peak, hh, urban, ties), "MW, count, fraction, MW", how)
+    for yrs in periods:
+        for (price, Lq, tag) in ((pr_lo, loadings[0], "low"), (pr_hi, loadings[1], "high")):
+            sc = peak / 1000.0
+            tcos = lambda n: sys_tot[(Lq, n)][0] + (sys_tot[(Lq, n)][1] + sys_tot[(Lq, n)][2] * Lq ** 2) * 8.76 * price * yrs / 1e6
+            fl1 = sc * (tcos("IF 12 Hz") - tcos("GOES 60 Hz"))
+            m12, s12 = fleet_extra(Lq, "IF 12 Hz", yrs); m60, s60 = fleet_extra(Lq, "GOES 60 Hz", yrs)
+            fl2 = fl1 + sc * ((m12 + s12) - (m60 + s60))
+            cor1 = cor2_ = 0.0; corv = [0.0, 0.0]
+            for (Lkm, MW) in cors:
+                a, b = corridor_pair(Lkm, MW, price, Lq, yrs)
+                corv[0] += a[0]; corv[1] += b[0]
+            # dense areas: extra vault cost of the bigger 12 Hz units, 500 kVA tier only
+            n500 = cnt_of[(Lq, "500 kVA")] * sc
+            vault60 = vault_200 * (dense_vault_ft3 / 200.0) ** vault_exp / 1e6                 # $ million per unit
+            dense = n500 * urban * vault_share * vault60 * (vol_ratio ** vault_exp - 1.0)
+            # ties: one converter station per MW of tie, its losses, and (v2) maintenance and spares
+            tie_cap = ties * tie_per_MW
+            tie_loss = sum(hvdc_loss[i] * ties * Lq * 8760.0 * price * yrs / 1e6 for i in (0, 1)) / 2
+            tie1 = tie_cap + tie_loss
+            tie2 = tie1 + om * tie_cap * yrs + sp_eq * tie_cap
+            edge = hh * sum(rect_hh) / 2 / 1e6 + hh * sum(inv_hh) / 2 / 1e6
+            edge2 = edge + om * edge * 0.0                                # customer-side maintenance: not estimated (no source, no basis); stated, not guessed
+            v1 = fl1 + corv[0] + dense + tie1 + edge
+            v2 = fl2 + corv[1] + dense * (1 + om * yrs) + tie2 + edge2
+            sys_out[(name, yrs, tag)] = dict(fleet=(fl1, fl2), corr=tuple(corv), dense=dense, ties=(tie1, tie2), edge=edge, total=(v1, v2), price=price, load=Lq)
+            put("9 system %s" % name, "%d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "12 Hz minus present: fleet; corridors; dense areas; ties; customer edge; TOTAL v1; TOTAL v2 ($ million)",
+                "%.0f; %.0f; %.0f; %.0f; %.0f; %.0f; %.0f" % (fl1, corv[0], dense, tie1, edge, v1, v2), "")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -469,6 +551,15 @@ def appendix():
           "| Years | Energy price, loading | Converter losses |", "|:---|:---|:---|"]
     for (yrs, price, Lq), e in sorted(hvdc_tco.items()):
         L.append("| %d | $%g/MWh, %d%% | %.0f-%.0f |" % (yrs, price, Lq * 100, e[0], e[1]))
+    L += [""]
+    L += ["## {{s:id02050}} — Five Whole Systems", "",
+          "Each system is rebuilt for 12 or 12.5 Hz and compared with itself at its present frequency. The figure for each cost block is the difference, in $ million, over the period shown, undiscounted: positive means the 12 Hz system costs more. The blocks are the transformer fleet (section 7 scaled to the peak load), the long corridors (each built as the cheaper of AC and HVDC, section 8b; the corridor cost scales linearly with the power carried), the extra vault cost of the bigger transformers in dense areas (DOE vault costs), the converters at ties with neighbouring grids, and the customer edge (rectifier and inverter sub-panel per household). Version 1 has sourced inputs only in the cost of losses; version 2 adds maintenance and spares. How each input was obtained, sourced or inferred, is recorded in the inputs list of the generated results.", "",
+          "| System | Years | Case | Fleet | Corridors | Dense areas | Ties | Customer edge | Total v1 | Total v2 |", "|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        for yrs in periods:
+            for tag in ("low", "high"):
+                o = sys_out[(name, yrs, tag)]
+                L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["corr"][0], o["dense"], o["ties"][0], o["edge"], o["total"][0], o["total"][1]))
     L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))

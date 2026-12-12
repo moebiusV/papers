@@ -25,3 +25,12 @@ in heat and lightning, against 30-40 years for utility-run HVDC stations with cl
 Dense areas: city cables and vaults (the DOE rule prices vault installation; 12 Hz units are 3-4 times heavier), cable reach (charging falls with frequency).
 Edge transitions: ties to neighbouring grids at the other frequency (converters), the customer edge (the rectifier for 380 V DC, the inverter sub-panel per home),
 and the generator and load conversions.  Needs per system: households, share of load in dense areas, number and size of ties.
+
+## Update 2026-12-12 (late): the blanks filled by inference, per the author's rule
+The author: "inference is fine when nothing else is available, as long as you document and record HOW you inferred something."  Every system's inputs are in
+calc/model.py section 9 and in calc/results.md (inputs list), each with SOURCED or INFERRED and the working: Hong Kong's peak (population x use per head x
+peak/mean ratio), Zambia's corridor (latitude difference x 111 km), households (population / persons per household), urban shares, prices (from memory, to be
+sourced), the share of the peak moved over long corridors, the cross-border ties.  Results: Appendix B, Five Whole Systems.
+Open: the 12 Hz price factor 2.41 and no-load factor 3.12 come from the book's 50 MVA table and are applied to every size; the book's own 500 kVA figures
+(12 Hz $18,000-28,000 against imported $12,000-22,000) imply about 1.4 for small units, which would cut the distribution part of the fleet penalty.
+Not priced: the transition from the existing grid, appliance conversion, and every benefit (availability, local manufacture, resilience).

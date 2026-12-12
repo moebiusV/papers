@@ -219,3 +219,30 @@ The converter losses of the HVDC link are a running cost the capital figures lea
 | 60 | $85/MWh, 50% | 447-894 |
 | 60 | $85/MWh, 70% | 625-1251 |
 
+## {{s:id02050}} — Five Whole Systems
+
+Each system is rebuilt for 12 or 12.5 Hz and compared with itself at its present frequency. The figure for each cost block is the difference, in $ million, over the period shown, undiscounted: positive means the 12 Hz system costs more. The blocks are the transformer fleet (section 7 scaled to the peak load), the long corridors (each built as the cheaper of AC and HVDC, section 8b; the corridor cost scales linearly with the power carried), the extra vault cost of the bigger transformers in dense areas (DOE vault costs), the converters at ties with neighbouring grids, and the customer edge (rectifier and inverter sub-panel per household). Version 1 has sourced inputs only in the cost of losses; version 2 adds maintenance and spares. How each input was obtained, sourced or inferred, is recorded in the inputs list of the generated results.
+
+| System | Years | Case | Fleet | Corridors | Dense areas | Ties | Customer edge | Total v1 | Total v2 |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| America | 30 | $40/MWh, 50% | 702611 | 0 | 46538 | 6359 | 70380 | 825888 | 1073350 |
+| America | 30 | $85/MWh, 70% | 706760 | 0 | 33242 | 8134 | 70380 | 818516 | 995821 |
+| America | 60 | $40/MWh, 50% | 868140 | 0 | 46538 | 7258 | 70380 | 992317 | 1416503 |
+| America | 60 | $85/MWh, 70% | 1029890 | 0 | 33242 | 10808 | 70380 | 1144320 | 1448325 |
+| Germany | 30 | $86/MWh, 50% | 88923 | -55 | 4408 | 8431 | 21218 | 122924 | 149468 |
+| Germany | 30 | $170/MWh, 70% | 102558 | -162 | 3149 | 12325 | 21218 | 139087 | 158666 |
+| Germany | 60 | $86/MWh, 50% | 124363 | -55 | 4408 | 10634 | 21218 | 160567 | 206331 |
+| Germany | 60 | $170/MWh, 70% | 166913 | -162 | 3149 | 18424 | 21218 | 209541 | 243306 |
+| Zambia | 30 | $25/MWh, 50% | 1860 | -6 | 76 | 264 | 1035 | 3228 | 4005 |
+| Zambia | 30 | $40/MWh, 70% | 1555 | -6 | 54 | 295 | 1035 | 2933 | 3511 |
+| Zambia | 60 | $25/MWh, 50% | 2160 | -6 | 76 | 289 | 1035 | 3553 | 4890 |
+| Zambia | 60 | $40/MWh, 70% | 1997 | -6 | 54 | 350 | 1035 | 3429 | 4428 |
+| Hong Kong | 30 | $120/MWh, 50% | 10892 | 0 | 598 | 716 | 1397 | 13603 | 16391 |
+| Hong Kong | 30 | $180/MWh, 70% | 11253 | 0 | 427 | 976 | 1397 | 14053 | 16092 |
+| Hong Kong | 60 | $120/MWh, 50% | 16125 | 0 | 598 | 952 | 1397 | 19073 | 23881 |
+| Hong Kong | 60 | $180/MWh, 70% | 18464 | 0 | 427 | 1472 | 1397 | 21761 | 25284 |
+| Japan | 30 | $85/MWh, 50% | 186341 | 0 | 10946 | 0 | 28980 | 226268 | 278104 |
+| Japan | 30 | $160/MWh, 70% | 207944 | 0 | 7819 | 0 | 28980 | 244743 | 281769 |
+| Japan | 60 | $85/MWh, 50% | 260085 | 0 | 10946 | 0 | 28980 | 300011 | 388910 |
+| Japan | 60 | $160/MWh, 70% | 335461 | 0 | 7819 | 0 | 28980 | 372260 | 435759 |
+
