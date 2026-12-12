@@ -59,3 +59,16 @@ The steady-state stability limit of a line is *P* = *V*² / *X*, with reactance 
 | 60 Hz | 1326 | 23.18 % | 69 km |
 | 12 Hz | 6631 | 0.93 % | 346 km |
 
+## {{s:id02046}} — Pole Transformers against the Compound Transformer
+
+For twenty North American homes the 60 Hz design uses four 25 kVA pole transformers and the 12 Hz design one 100 kVA compound transformer with a rectifier. Retail prices of one unit, from the same seller, give the price of one 100 kVA unit against four 25 kVA units; the 12 Hz unit is priced at the 60 Hz unit times the 50 MVA price ratio of 2.41, plus the rectifier.
+
+| Item | Value |
+|:---|:---|
+| four 25 kVA, 60 Hz: price, retail | 31328-56128 $ |
+| one 100 kVA, 60 Hz: price, retail, and share of four | 13172-27707 (42%-49%) $ |
+| one 100 kVA, 12 Hz compound: price with rectifier | 32318-68973 $ (60 Hz price x 2.41 + rectifier) |
+| compound against four pole units: difference, same seller | +3% to +23%  |
+| no-load loss: four pole units; compound at 12 Hz | 400 W; 852 W (12 Hz x 3.12) |
+| extra no-load loss over 30 years: cost at the two energy prices | 4749-10091 $ |
+

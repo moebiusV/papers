@@ -152,6 +152,26 @@ put("5 compound bus", "10-50 kW", "cost", "%d-%d" % (sec2[0] + diodes[0] + fuse[
 put("5 compound bus", "10-50 kW, 20 homes", "per household", "%.0f-%.0f" % ((sec2[0] + diodes[0] + fuse[0]) / 20, (sec2[1] + diodes[1] + fuse[1]) / 20), "$")
 put("5 compound bus", "100 kW (extrapolated, ESTIMATE)", "cost", "%d" % (30 * 100 + 5 * 100 + 8 * 100), "$ ($30/kW + $5/kW + $8/kW)")
 
+# ---- 6. North America, 20 homes: four 25 kVA pole transformers against one 100 kVA 12 Hz compound transformer ---------------------
+# Retail prices of one unit, from the same seller, voltages only "close enough" (review/research/T5, sources/): they fix the price of
+# one 100 kVA 60 Hz unit against four 25 kVA units.  The 12 Hz price is that of the 60 Hz unit times the 50 MVA price ratio of section 2.
+P25  = inp("price, 25 kVA pole unit, retail", (7832.0, 14032.0), "$", "Beaver Electrical (Hitachi, 7200/14400 to 120/240 V; CAD?), Larson Electronics (14400/24940Y); T5")
+P100 = inp("price, 100 kVA pole unit, retail", (13172.0, 27707.0), "$", "same two sellers, same date; T5")
+nl25  = inp("no-load loss, 25 kVA pole unit", 100.0, "W", "Larson datasheet, typical (not guaranteed)")
+nl100 = inp("no-load loss, 100 kVA pole unit, 60 Hz", 273.0, "W", "Larson datasheet, typical (not guaranteed)")
+n_pole = inp("pole units replaced by one compound unit", 4, "units", "book (one per five homes, twenty homes)")
+price_ratio = (sum(units["IF 12 Hz"][3]) / sum(units["GOES 60 Hz"][3]))            # 12 Hz price over 60 Hz price, section 2 (2.4)
+nl_ratio = nl["IF 12 Hz"] / nl["GOES 60 Hz"]                                        # 12 Hz no-load over 60 Hz no-load, section 2 (3.1)
+four25 = tuple(n_pole * x for x in P25)
+comp12 = tuple(P100[i] * price_ratio + (550.0, 2150.0)[i] for i in (0, 1))   # rectifier $550-2,150 (book, section 5)
+put("6 pole units", "four 25 kVA, 60 Hz", "price, retail", rng(four25[0], four25[1], "%.0f"), "$")
+put("6 pole units", "one 100 kVA, 60 Hz", "price, retail, and share of four", "%s (%.0f%%-%.0f%%)" % (rng(P100[0], P100[1], "%.0f"), 100 * P100[0] / four25[0], 100 * P100[1] / four25[1]), "$")
+put("6 pole units", "one 100 kVA, 12 Hz compound", "price with rectifier", rng(comp12[0], comp12[1], "%.0f"), "$ (60 Hz price x %.2f + rectifier)" % price_ratio)
+put("6 pole units", "compound against four pole units", "difference, same seller", "%+.0f%% to %+.0f%%" % (100 * (comp12[0] / four25[0] - 1), 100 * (comp12[1] / four25[1] - 1)), "")
+nl_four = n_pole * nl25; nl_comp = nl100 * nl_ratio
+put("6 pole units", "no-load loss", "four pole units; compound at 12 Hz", "%.0f W; %.0f W" % (nl_four, nl_comp), "(12 Hz x %.2f)" % nl_ratio)
+put("6 pole units", "extra no-load loss over %d years" % years, "cost at the two energy prices", "%.0f-%.0f" % ((nl_comp - nl_four) * 8.76 / 1000 * eprice[0] * years, (nl_comp - nl_four) * 8.76 / 1000 * eprice[1] * years), "$")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -190,6 +210,12 @@ def appendix():
           "| Frequency | Stability limit (MW) | Ferranti rise | Cable critical length |", "|:---|:---|:---|:---|"]
     for fr in (50.0, 12.5, 60.0, 12.0):
         L.append("| %g Hz | %.0f | %.2f %% | %.0f km |" % (fr, (line_V ** 2 / (2 * math.pi * fr * line_Lh * line_L)) / 1e6, 16.1 * (fr / 50.0) ** 2, 83.0 * 50.0 / fr))
+    L += [""]
+    L += ["## {{s:id02046}} — Pole Transformers against the Compound Transformer", "",
+          "For twenty North American homes the 60 Hz design uses four 25 kVA pole transformers and the 12 Hz design one 100 kVA compound transformer with a rectifier. Retail prices of one unit, from the same seller, give the price of one 100 kVA unit against four 25 kVA units; the 12 Hz unit is priced at the 60 Hz unit times the 50 MVA price ratio of %.2f, plus the rectifier." % price_ratio, "",
+          "| Item | Value |", "|:---|:---|"]
+    for sec, case, q, v, u in rows:
+        if sec.startswith("6"): L.append("| %s: %s | %s %s |" % (case, q, v, u))
     L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))

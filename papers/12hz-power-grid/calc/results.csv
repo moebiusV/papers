@@ -111,3 +111,9 @@ section,case,quantity,value,unit
 5 compound bus,10-50 kW,cost,550-2150,$ (book items)
 5 compound bus,"10-50 kW, 20 homes",per household,28-108,$
 5 compound bus,"100 kW (extrapolated, ESTIMATE)",cost,4300,$ ($30/kW + $5/kW + $8/kW)
+6 pole units,"four 25 kVA, 60 Hz","price, retail",31328-56128,$
+6 pole units,"one 100 kVA, 60 Hz","price, retail, and share of four",13172-27707 (42%-49%),$
+6 pole units,"one 100 kVA, 12 Hz compound",price with rectifier,32318-68973,$ (60 Hz price x 2.41 + rectifier)
+6 pole units,compound against four pole units,"difference, same seller",+3% to +23%,
+6 pole units,no-load loss,four pole units; compound at 12 Hz,400 W; 852 W,(12 Hz x 3.12)
+6 pole units,extra no-load loss over 30 years,cost at the two energy prices,4749-10091,$
