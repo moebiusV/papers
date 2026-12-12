@@ -124,3 +124,12 @@ R7 standing (2026-12-12, Part II change 11, his words: "if isn't replacing a36; 
     headed "Why Raw Structural A36 Plate Fails", and the A36 aging-cost figure ($500K-$1M+) are offered as `cut` chunks in their Parts.
     Scope settled (his words, 2026-12-12: "anywhere in the book, a36 is not the topic"): R7 holds across the whole book, not only this paragraph.
     Of the 14 mentions (Part I 1, II 4, III 1, IV 2, VI 6) at most two stay, each only as the steel dismissed for magnetic aging; the rest are cut chunks.
+
+STATE at pause (2026-12-12 night)
+  Done and committed: Foreword (7/7), Part I (10/10), Part II (39/39).  Part II follow-up (review/02-white-paper.followup.json, 2 changes:
+  the lifetime-cost table with NOES and no A36, and the A36 section reworded) is open in a winmore window, undecided.
+  To do next: (1) the two Part II follow-up changes; (2) Part I follow-up: take out "in the same pit" (hydro generator; unsupported) and
+  change "about three times the no-load loss" to the 2-4 range with a pointer to the lifetime cost (D36); (3) Part III onward in book order,
+  with the A36 cuts (R7), the slop words (R6), the lifetime-cost and efficiency chain (D36), and the Part II/III distribution lead-time
+  conflict ("12-18+ month queue" against "weeks to months"); (4) T2 mill count, T3 NOES (notes done, no counted mill list), T4 grid-cost
+  model (corridor first; denominator source still missing); (5) bibliography pass with [n] markers; (6) Step C principles.
