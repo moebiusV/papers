@@ -757,6 +757,17 @@ def appendix():
                 o = sys_out[(name, yrs, tag)]
                 L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["fleetB"][0], o["totalB"][0], o["totalB"][1]))
     L += [""]
+    L += ["Passive-only edge in the whole-system totals. The inverter sub-panel is left out and legacy appliances are replaced by 380 V DC ones at a cost per household equal to %g, %g and %g times the sub-panel it replaces (midpoint $%.0f; the replacement cost is not sourced, so the multiples show how much it matters). Everything else is as in the tables above, so at 1 time the totals differ from the main case only in what the edge is called, and the gain is in the embargo tables, where this edge has no silicon exposure. Differences from the present-frequency system, $ million:" % (0.5, 1.0, 2.0, sum(inv_hh) / 2), "",
+          "| System | Years | Case | Replacement | Total v1, A | Total v2, A | Total v1, B | Total v2, B |", "|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]
+        for yrs in periods:
+            for tag in ("low", "high"):
+                o = sys_out[(name, yrs, tag)]
+                for mult in (0.5, 1.0, 2.0):
+                    d_ = hh_ * (mult - 1.0) * sum(inv_hh) / 2 / 1e6
+                    L.append("| %s | %d | $%g/MWh, %d%% | %gx | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, mult, o["total"][0] + d_, o["total"][1] + d_, o["totalB"][0] + d_, o["totalB"][1] + d_))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally but loses its silicon ties and the customer inverters. Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -839,7 +850,7 @@ def appendix():
      ("Corridor design", "AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation up to %g %%; HVDC one bipole; HVDC two bipoles" % (100 * ks_max), "the cheapest of each", "the choice depends on length", "8b", "corridor, with compensation and HVDC"),
      ("HVDC converter loss", " and ".join("%g %%" % (100 * x) for x in hvdc_loss) + " per station", "both", "the literature gives a range", "8b", "converter-loss table"),
      ("Ties with neighbouring grids", "rotary converters at $%g million per MW with %g %% loss (main); silicon back-to-back converters at the MISO price (tested first, set aside)" % (tie_per_MW, 100 * rot_loss), "rotary", "the book's design is rotary; the first model wrongly priced silicon", "10", "set-aside table below; Zambia table"),
-     ("Silicon at the customer edge", "inverter sub-panel for legacy appliances (%g %% of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel" % (100 * legacy), "main", "the chips-only result turns on it", "10", "resilience tables"),
+     ("Silicon at the customer edge", "inverter sub-panel for legacy appliances (%g %% of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel" % (100 * legacy), "main", "the chips-only result turns on it", "10", "resilience tables; passive-only edge in the whole-system totals"),
      ("Silicon waits", "silicon returns after imports in 1 year (first model) and %g years (main); replacement waits %g times the transformer wait of the tier" % (R_si, si_factor), "%g years" % R_si, "the author: silicon waits are longer than transformer waits", "10", "silicon wait tables"),
      ("Silicon failure and spares", "life %g years (Zambia %g), %g %% spares; events of %s years" % (round(1 / lam_si), round(1 / (lam_si * si_mult), 1), 100 * si_spares, " and ".join("%g" % d for d in D_events)), "as stated", "inferred; the break-even probability is shown instead of a guessed probability of an event", "10", "resilience tables"),
      ("Embargo type", "; ".join(s[0] for s in SCEN), "all three", "supply chains break in several ways", "10", "resilience tables"),
