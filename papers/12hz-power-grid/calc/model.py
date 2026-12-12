@@ -398,7 +398,8 @@ vol_ratio = inp("volume of a 12 Hz transformer against 60 Hz, same rating", sum(
 vault_share = inp("share of dense-area 500 kVA units that sit in vaults", 0.25, "fraction", "INFERRED: network vaults are the cores of the largest cities; a quarter of dense-area pad units is a guess to be replaced")
 rect_hh = inp("rectifier share per household (compound 12-pulse bus)", (27.0, 108.0), "$", "book Part I ($28-$108 per household), as computed")
 inv_hh = inp("inverter sub-panel per household for legacy 50/60 Hz appliances", (300.0, 600.0), "$", "INFERRED from memory: a 2-3 kW pure-sine inverter and panel at retail; no source yet")
-tie_per_MW = inp("back-to-back converter station, per MW", hvdc_conv / 2000.0 / 1e6, "$ million per MW", "calc: MISO LCC station $479 million / 2,000 MW; one station per back-to-back tie")
+tie_per_MW = inp("rotary frequency converter at a tie, per MW (midpoint)", (0.05 + 0.5) / 2, "$ million per MW", "book Part III: $50,000-$500,000+ per MW-class tie, midpoint; the book makes its ties rotary (Appendix A, The Bus-Tie Rotary Converter); until 2026-12-12 the model wrongly priced them as HVDC back-to-back stations ($0.24 million per MW, MISO)")
+rot_loss = inp("rotary tie loss", 0.03, "fraction of the power passed", "INFERRED: a synchronous motor and a generator, each about 98.5 % efficient at large sizes (from memory), 1 - 0.985^2 = 3 %")
 SYSTEMS = (
  ("America", 759180.0, 60, 12.0, (40.0, 85.0), 136e6, 0.82, ((1361.0, 3100.0), (800.0, 37950.0)), 22800.0,
   "peak: SOURCED EIA 2025 record; price: SOURCED EIA 2025 wholesale and industrial; households: INFERRED 340 million people / 2.5 per household (from memory); urban 0.82: INFERRED (UN, from memory); "
@@ -436,7 +437,7 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             dense = n500 * urban * vault_share * vault60 * (vol_ratio ** vault_exp - 1.0)
             # ties: one converter station per MW of tie, its losses, and (v2) maintenance and spares
             tie_cap = ties * tie_per_MW
-            tie_loss = sum(hvdc_loss[i] * ties * Lq * 8760.0 * price * yrs / 1e6 for i in (0, 1)) / 2
+            tie_loss = rot_loss * ties * Lq * 8760.0 * price * yrs / 1e6
             tie1 = tie_cap + tie_loss
             tie2 = tie1 + om * tie_cap * yrs + sp_eq * tie_cap
             edge = hh * sum(rect_hh) / 2 / 1e6 + hh * sum(inv_hh) / 2 / 1e6
@@ -519,8 +520,8 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             f12 = 0.0 if trf_ok else tier_unserved(name, mult, D, True, Lq)
             fsi = f_silicon(D, smult) if si_cut else 0.0
             e_base = mean_MW * 8760.0 * (fb * D + hv_share * hv_reroute * fsi * (D + R_si))
-            e_12 = mean_MW * 8760.0 * (f12 * D + (tie_share * tie_dep + legacy) * fsi * (D + R_si))
-            e_12n = mean_MW * 8760.0 * (f12 * D + (tie_share * tie_dep) * fsi * (D + R_si))
+            e_12 = mean_MW * 8760.0 * (f12 * D + legacy * fsi * (D + R_si))
+            e_12n = mean_MW * 8760.0 * (f12 * D)
             benefit_n = (e_base - e_12n) * 1000.0 * voll / 1e6
             benefit = (e_base - e_12) * 1000.0 * voll / 1e6
             res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, e_base=e_base, e_12=e_12, benefit=benefit, benefit_n=benefit_n)
@@ -723,13 +724,13 @@ def appendix():
         r = zall[name]; so = sys_out[(name, 30, "low")]; sv = (r[1][2] - r[2][2]) * 30
         L.append("| %s | %.0f | %.0f | %.0f | %.0f | %.0f and %.0f | %s |" % (name, r[0][2], r[1][2], r[2][2], sv, so["total"][0], so["totalB"][0], "yes" if sv > so["total"][0] else ("with B" if sv > so["totalB"][0] else "no")))
     L += ["", "Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover."]
-    L += ["", "Zambia's chips-only result against its two inferred inputs: the capacity of its ties and the share of them that is imports it depends on. Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.", "",
+    L += ["", "Zambia's chips-only result if its ties had been built as silicon converters instead of the book's rotary sets, against the capacity of the ties and the share of them that is imports it depends on (this table is kept to show how much the design choice is worth). Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.", "",
           "| Ties (MW) | Dependence | 3 years | 5 years |", "|:---|:---|:---|:---|"]
     for tie_MW in (500.0, 1000.0, 1500.0):
         for dep in (0.25, 0.5, 0.75):
             a_, b_ = zs[(3.0, tie_MW, dep)], zs[(5.0, tie_MW, dep)]
             L.append("| %g | %g | %.0f / %.0f | %.0f / %.0f |" % (tie_MW, dep, a_[0], a_[1], b_[0], b_[1]))
-    L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
+    L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is only the customer inverter sub-panels, because the ties are rotary converters with no silicon; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
           "| System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |", "|:---|:---|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         so = sys_out[(name, 30, "low")]
@@ -737,7 +738,7 @@ def appendix():
             o3, o5 = res_out[(name, sc_name, 3.0)], res_out[(name, sc_name, 5.0)]
             def be(x, o): return ("%.1f %%" % (100 * x / (30 * o["benefit"]))) if o["benefit"] > 0 else "never"
             L.append("| %s | %s | %.1f | %.0f | %.0f | %s / %s | %s / %s |" % (name, sc_name, o3["voll"], o3["benefit"], o5["benefit"], be(so["total"][0], o3), be(so["total"][0], o5), be(so["totalB"][0], o3), be(so["totalB"][0], o5)))
-    L += ["", "The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system's silicon is its ties only). Saving per event, $ million:", "",
+    L += ["", "The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system has no silicon exposure at all). Saving per event, $ million:", "",
           "| System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |", "|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         so = sys_out[(name, 30, "low")]

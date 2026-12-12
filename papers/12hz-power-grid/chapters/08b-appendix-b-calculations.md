@@ -225,22 +225,22 @@ Each system is rebuilt for 12 or 12.5 Hz and compared with itself at its present
 
 | System | Years | Case | Fleet | Corridors | Dense areas | Ties | Customer edge | Total v1 | Total v2 |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| America | 30 | $40/MWh, 50% | 702611 | 0 | 46538 | 6359 | 70380 | 825888 | 1073350 |
-| America | 30 | $85/MWh, 70% | 706760 | 0 | 33242 | 8134 | 70380 | 818516 | 995821 |
-| America | 60 | $40/MWh, 50% | 868140 | 0 | 46538 | 7258 | 70380 | 992317 | 1416503 |
-| America | 60 | $85/MWh, 70% | 1029890 | 0 | 33242 | 10808 | 70380 | 1144320 | 1448325 |
-| Germany | 30 | $86/MWh, 50% | 88923 | -55 | 4408 | 8431 | 21218 | 122924 | 149468 |
-| Germany | 30 | $170/MWh, 70% | 102558 | -162 | 3149 | 12325 | 21218 | 139087 | 158666 |
-| Germany | 60 | $86/MWh, 50% | 124363 | -55 | 4408 | 10634 | 21218 | 160567 | 206331 |
-| Germany | 60 | $170/MWh, 70% | 166913 | -162 | 3149 | 18424 | 21218 | 209541 | 243306 |
-| Zambia | 30 | $25/MWh, 50% | 1860 | -6 | 76 | 264 | 1035 | 3228 | 4005 |
-| Zambia | 30 | $40/MWh, 70% | 1555 | -6 | 54 | 295 | 1035 | 2933 | 3511 |
-| Zambia | 60 | $25/MWh, 50% | 2160 | -6 | 76 | 289 | 1035 | 3553 | 4890 |
-| Zambia | 60 | $40/MWh, 70% | 1997 | -6 | 54 | 350 | 1035 | 3429 | 4428 |
-| Hong Kong | 30 | $120/MWh, 50% | 10892 | 0 | 598 | 716 | 1397 | 13603 | 16391 |
-| Hong Kong | 30 | $180/MWh, 70% | 11253 | 0 | 427 | 976 | 1397 | 14053 | 16092 |
-| Hong Kong | 60 | $120/MWh, 50% | 16125 | 0 | 598 | 952 | 1397 | 19073 | 23881 |
-| Hong Kong | 60 | $180/MWh, 70% | 18464 | 0 | 427 | 1472 | 1397 | 21761 | 25284 |
+| America | 30 | $40/MWh, 50% | 702611 | 0 | 46538 | 9865 | 70380 | 829394 | 1077139 |
+| America | 30 | $85/MWh, 70% | 706760 | 0 | 33242 | 16965 | 70380 | 827347 | 1004935 |
+| America | 60 | $40/MWh, 50% | 868140 | 0 | 46538 | 13460 | 70380 | 998519 | 1423231 |
+| America | 60 | $85/MWh, 70% | 1029890 | 0 | 33242 | 27661 | 70380 | 1161173 | 1465703 |
+| Germany | 30 | $86/MWh, 50% | 88923 | -55 | 4408 | 15964 | 21218 | 130458 | 157325 |
+| Germany | 30 | $170/MWh, 70% | 102558 | -162 | 3149 | 31543 | 21218 | 158305 | 178207 |
+| Germany | 60 | $86/MWh, 50% | 124363 | -55 | 4408 | 24779 | 21218 | 174712 | 221075 |
+| Germany | 60 | $170/MWh, 70% | 166913 | -162 | 3149 | 55936 | 21218 | 247054 | 281419 |
+| Zambia | 30 | $25/MWh, 50% | 1860 | -6 | 76 | 374 | 1035 | 3337 | 4127 |
+| Zambia | 30 | $40/MWh, 70% | 1555 | -6 | 54 | 496 | 1035 | 3134 | 3724 |
+| Zambia | 60 | $25/MWh, 50% | 2160 | -6 | 76 | 472 | 1035 | 3736 | 5097 |
+| Zambia | 60 | $40/MWh, 70% | 1997 | -6 | 54 | 717 | 1035 | 3796 | 4817 |
+| Hong Kong | 30 | $120/MWh, 50% | 10892 | 0 | 598 | 1496 | 1397 | 14384 | 17196 |
+| Hong Kong | 30 | $180/MWh, 70% | 11253 | 0 | 427 | 2537 | 1397 | 15614 | 17678 |
+| Hong Kong | 60 | $120/MWh, 50% | 16125 | 0 | 598 | 2442 | 1397 | 20563 | 25417 |
+| Hong Kong | 60 | $180/MWh, 70% | 18464 | 0 | 427 | 4524 | 1397 | 24812 | 28382 |
 | Japan | 30 | $85/MWh, 50% | 186341 | 0 | 10946 | 0 | 28980 | 226268 | 278104 |
 | Japan | 30 | $160/MWh, 70% | 207944 | 0 | 7819 | 0 | 28980 | 244743 | 281769 |
 | Japan | 60 | $85/MWh, 50% | 260085 | 0 | 10946 | 0 | 28980 | 300011 | 388910 |
@@ -250,22 +250,22 @@ Scenario B: the same systems with a 12 Hz distribution unit (500 kVA and smaller
 
 | System | Years | Case | Fleet, A | Fleet, B | Total v1, B | Total v2, B |
 |:---|:---|:---|:---|:---|:---|:---|
-| America | 30 | $40/MWh, 50% | 702611 | 400970 | 524248 | 675185 |
-| America | 30 | $85/MWh, 70% | 706760 | 491302 | 603058 | 711417 |
-| America | 60 | $40/MWh, 50% | 868140 | 566500 | 690676 | 927845 |
-| America | 60 | $85/MWh, 70% | 1029890 | 814433 | 928863 | 1099283 |
-| Germany | 30 | $86/MWh, 50% | 88923 | 58885 | 92886 | 109819 |
-| Germany | 30 | $170/MWh, 70% | 102558 | 81102 | 117632 | 130345 |
-| Germany | 60 | $86/MWh, 50% | 124363 | 94325 | 130529 | 157669 |
-| Germany | 60 | $170/MWh, 70% | 166913 | 145458 | 188086 | 208548 |
-| Zambia | 30 | $25/MWh, 50% | 1860 | 984 | 2352 | 2849 |
-| Zambia | 30 | $40/MWh, 70% | 1555 | 930 | 2307 | 2685 |
-| Zambia | 60 | $25/MWh, 50% | 2160 | 1284 | 2677 | 3472 |
-| Zambia | 60 | $40/MWh, 70% | 1997 | 1371 | 2804 | 3414 |
-| Hong Kong | 30 | $120/MWh, 50% | 10892 | 7714 | 10425 | 12195 |
-| Hong Kong | 30 | $180/MWh, 70% | 11253 | 8983 | 11783 | 13095 |
-| Hong Kong | 60 | $120/MWh, 50% | 16125 | 12947 | 15894 | 18732 |
-| Hong Kong | 60 | $180/MWh, 70% | 18464 | 16194 | 19490 | 21606 |
+| America | 30 | $40/MWh, 50% | 702611 | 400970 | 527753 | 678974 |
+| America | 30 | $85/MWh, 70% | 706760 | 491302 | 611889 | 720531 |
+| America | 60 | $40/MWh, 50% | 868140 | 566500 | 696878 | 934573 |
+| America | 60 | $85/MWh, 70% | 1029890 | 814433 | 945715 | 1116662 |
+| Germany | 30 | $86/MWh, 50% | 88923 | 58885 | 100420 | 117675 |
+| Germany | 30 | $170/MWh, 70% | 102558 | 81102 | 136850 | 149886 |
+| Germany | 60 | $86/MWh, 50% | 124363 | 94325 | 144674 | 172414 |
+| Germany | 60 | $170/MWh, 70% | 166913 | 145458 | 225598 | 246661 |
+| Zambia | 30 | $25/MWh, 50% | 1860 | 984 | 2462 | 2971 |
+| Zambia | 30 | $40/MWh, 70% | 1555 | 930 | 2508 | 2898 |
+| Zambia | 60 | $25/MWh, 50% | 2160 | 1284 | 2861 | 3678 |
+| Zambia | 60 | $40/MWh, 70% | 1997 | 1371 | 3170 | 3804 |
+| Hong Kong | 30 | $120/MWh, 50% | 10892 | 7714 | 11205 | 13000 |
+| Hong Kong | 30 | $180/MWh, 70% | 11253 | 8983 | 13344 | 14681 |
+| Hong Kong | 60 | $120/MWh, 50% | 16125 | 12947 | 17384 | 20268 |
+| Hong Kong | 60 | $180/MWh, 70% | 18464 | 16194 | 22541 | 24704 |
 | Japan | 30 | $85/MWh, 50% | 186341 | 123103 | 163029 | 194629 |
 | Japan | 30 | $160/MWh, 70% | 207944 | 162774 | 199573 | 222144 |
 | Japan | 60 | $85/MWh, 50% | 260085 | 196846 | 236773 | 286465 |
@@ -287,15 +287,15 @@ The same wait for all five systems (failure rate 1 %, Zambia 3 %; the waits are 
 
 | System | Imported, no spares | Imported, 3 % spares | Built locally at 12 Hz | Saving over 30 years | Extra cost v1, A and B, 30 years | Repays? |
 |:---|:---|:---|:---|:---|:---|:---|
-| America | 478500 | 0 | 142583 | -4277500 | 825888 and 524248 | no |
-| Germany | 77550 | 0 | 23108 | -693250 | 122924 and 92886 | no |
-| Zambia | 1386 | 672 | 413 | 7770 | 3228 and 2352 | yes |
-| Hong Kong | 6600 | 0 | 1967 | -59000 | 13603 and 10425 | no |
+| America | 478500 | 0 | 142583 | -4277500 | 829394 and 527753 | no |
+| Germany | 77550 | 0 | 23108 | -693250 | 130458 and 100420 | no |
+| Zambia | 1386 | 672 | 413 | 7770 | 3337 and 2462 | yes |
+| Hong Kong | 6600 | 0 | 1967 | -59000 | 14384 and 11205 | no |
 | Japan | 69300 | 0 | 20650 | -619500 | 226268 and 163029 | no |
 
 Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover.
 
-Zambia's chips-only result against its two inferred inputs: the capacity of its ties and the share of them that is imports it depends on. Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.
+Zambia's chips-only result if its ties had been built as silicon converters instead of the book's rotary sets, against the capacity of the ties and the share of them that is imports it depends on (this table is kept to show how much the design choice is worth). Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.
 
 | Ties (MW) | Dependence | 3 years | 5 years |
 |:---|:---|:---|:---|
@@ -309,42 +309,42 @@ Zambia's chips-only result against its two inferred inputs: the capacity of its 
 | 1500 | 0.5 | -2400 / -4252 | -6211 / -11003 |
 | 1500 | 0.75 | -6000 / -7852 | -15529 / -20320 |
 
-Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
+Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is only the customer inverter sub-panels, because the ties are rotary converters with no silicon; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
 
 | System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |
 |:---|:---|:---|:---|:---|:---|:---|
-| America | silicon embargo (chips only) | 6.9 | -506576 | -1601038 | never / never | never / never |
-| America | steel and transformer embargo | 6.9 | -427750 | 215083 | never / 12.8 % | never / 8.1 % |
-| America | blockade (everything) | 6.9 | -934326 | -1385955 | never / never | never / never |
-| Germany | silicon embargo (chips only) | 10.1 | -224662 | -710047 | never / never | never / never |
-| Germany | steel and transformer embargo | 10.1 | -69325 | 34858 | never / 11.8 % | never / 8.9 % |
-| Germany | blockade (everything) | 10.1 | -293987 | -675189 | never / never | never / never |
-| Zambia | silicon embargo (chips only) | 1.9 | -1851 | -4791 | never / never | never / never |
-| Zambia | steel and transformer embargo | 1.9 | 1449 | 8687 | 7.4 % / 1.2 % | 5.4 % / 0.9 % |
-| Zambia | blockade (everything) | 1.9 | -403 | 3896 | never / 2.8 % | never / 2.0 % |
-| Hong Kong | silicon embargo (chips only) | 9.8 | -19671 | -62171 | never / never | never / never |
-| Hong Kong | steel and transformer embargo | 9.8 | -5900 | 2967 | never / 15.3 % | never / 11.7 % |
-| Hong Kong | blockade (everything) | 9.8 | -25571 | -59204 | never / never | never / never |
+| America | silicon embargo (chips only) | 6.9 | -405797 | -1282525 | never / never | never / never |
+| America | steel and transformer embargo | 6.9 | -427750 | 215083 | never / 12.9 % | never / 8.2 % |
+| America | blockade (everything) | 6.9 | -833547 | -1067442 | never / never | never / never |
+| Germany | silicon embargo (chips only) | 10.1 | -37624 | -118910 | never / never | never / never |
+| Germany | steel and transformer embargo | 10.1 | -69325 | 34858 | never / 12.5 % | never / 9.6 % |
+| Germany | blockade (everything) | 10.1 | -106949 | -84051 | never / never | never / never |
+| Zambia | silicon embargo (chips only) | 1.9 | 2949 | 7631 | 3.8 % / 1.5 % | 2.8 % / 1.1 % |
+| Zambia | steel and transformer embargo | 1.9 | 1449 | 8687 | 7.7 % / 1.3 % | 5.7 % / 0.9 % |
+| Zambia | blockade (everything) | 1.9 | 4398 | 16318 | 2.5 % / 0.7 % | 1.9 % / 0.5 % |
+| Hong Kong | silicon embargo (chips only) | 9.8 | -8100 | -25600 | never / never | never / never |
+| Hong Kong | steel and transformer embargo | 9.8 | -5900 | 2967 | never / 16.2 % | never / 12.6 % |
+| Hong Kong | blockade (everything) | 9.8 | -14000 | -22633 | never / never | never / never |
 | Japan | silicon embargo (chips only) | 5.2 | -85049 | -268798 | never / never | never / never |
 | Japan | steel and transformer embargo | 5.2 | -61950 | 31150 | never / 24.2 % | never / 17.4 % |
 | Japan | blockade (everything) | 5.2 | -146999 | -237648 | never / never | never / never |
 
-The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system's silicon is its ties only). Saving per event, $ million:
+The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system has no silicon exposure at all). Saving per event, $ million:
 
 | System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |
 |:---|:---|:---|:---|:---|
-| America | silicon embargo (chips only) | 80667 | 254950 | 10.8 % |
-| America | steel and transformer embargo | -427750 | 215083 | 12.8 % |
-| America | blockade (everything) | -347083 | 470034 | 5.9 % |
-| Germany | silicon embargo (chips only) | -129488 | -409249 | never |
-| Germany | steel and transformer embargo | -69325 | 34858 | 11.8 % |
-| Germany | blockade (everything) | -198813 | -374391 | never |
-| Zambia | silicon embargo (chips only) | 0 | 0 | never |
-| Zambia | steel and transformer embargo | 1449 | 8687 | 1.2 % |
-| Zambia | blockade (everything) | 1449 | 8687 | 1.2 % |
-| Hong Kong | silicon embargo (chips only) | -11571 | -36571 | never |
-| Hong Kong | steel and transformer embargo | -5900 | 2967 | 15.3 % |
-| Hong Kong | blockade (everything) | -17471 | -33605 | never |
+| America | silicon embargo (chips only) | 181446 | 573463 | 4.8 % |
+| America | steel and transformer embargo | -427750 | 215083 | 12.9 % |
+| America | blockade (everything) | -246304 | 788547 | 3.5 % |
+| Germany | silicon embargo (chips only) | 57550 | 181889 | 2.4 % |
+| Germany | steel and transformer embargo | -69325 | 34858 | 12.5 % |
+| Germany | blockade (everything) | -11775 | 216747 | 2.0 % |
+| Zambia | silicon embargo (chips only) | 4800 | 12423 | 0.9 % |
+| Zambia | steel and transformer embargo | 1449 | 8687 | 1.3 % |
+| Zambia | blockade (everything) | 6249 | 21110 | 0.5 % |
+| Hong Kong | silicon embargo (chips only) | 0 | 0 | never |
+| Hong Kong | steel and transformer embargo | -5900 | 2967 | 16.2 % |
+| Hong Kong | blockade (everything) | -5900 | 2967 | 16.2 % |
 | Japan | silicon embargo (chips only) | 0 | 0 | never |
 | Japan | steel and transformer embargo | -61950 | 31150 | 24.2 % |
 | Japan | blockade (everything) | -61950 | 31150 | 24.2 % |
