@@ -105,3 +105,22 @@ D35 active  (2026-12-12, Part I review) The 6-month end of "6-18 months" is drop
             times with none; none in compute.py).  Use 12-18 months for producing a new 330-750 kV unit (Ukrainian government via
             DIIS, 2026) and 36 months or more for an order placed today (DOE 2024), each with its circumstance.  Revises D24; every
             later Part's "6-18 months" gets the same correction when reached.
+
+R6 standing (2026-12-12, Part I, his words: "honest account and plainly are also slop"): the words and phrases "stated plainly",
+    "plainly", "honest accounting", "honest account", "realistic accounting" are slop wherever they appear: cut them or say the thing
+    itself.  Grep every Part for them (and "frankly", "candidly", "to be clear") and offer each as a `tone` chunk.
+
+D36 active  (2026-12-12, Part II change 1, his words: "as long as the cost analysis is accurate, we aren't hiding it.")  The book carries a
+            lifecycle cost comparison of the 12 Hz unit against a GOES unit, accurate and in plain view: first cost (about 2.4 times,
+            $3.0-5.2 M against $1.2-2.2 M at 50 MVA), extra losses (388 kW against 205 kW full load; 99.23 % against 99.59 %; about
+            0.75-1.0 GWh a year; $1.1-3.7 M over 30 years undiscounted on my assumed 50-70 % loading and $50-120/MWh, to be replaced by
+            sourced assumptions), set against availability (2.5-4 years in the queue against months).  "About three times the no-load
+            loss" is the midpoint of a range of about 2 to 4 (0.51-0.89 W/kg).  Placed in Part III's efficiency chain with a pointer in
+            Part I.  Details tbd: the loading profile and energy price to use.
+
+R7 standing (2026-12-12, Part II change 11, his words: "if isn't replacing a36; a36 is only to be mentioned once or twice as being dismissed due
+    to magnetic aging, if it is mentioned in the book at all.")  IF steel is not presented as a replacement for A36.  A36 appears once or
+    twice in the whole book, only as dismissed because it ages magnetically, or not at all.  Every other A36 mention, the section
+    headed "Why Raw Structural A36 Plate Fails", and the A36 aging-cost figure ($500K-$1M+) are offered as `cut` chunks in their Parts.
+    Scope settled (his words, 2026-12-12: "anywhere in the book, a36 is not the topic"): R7 holds across the whole book, not only this paragraph.
+    Of the 14 mentions (Part I 1, II 4, III 1, IV 2, VI 6) at most two stay, each only as the steel dismissed for magnetic aging; the rest are cut chunks.

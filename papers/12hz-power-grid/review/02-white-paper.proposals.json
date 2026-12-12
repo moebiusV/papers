@@ -1,0 +1,396 @@
+{
+ "edits": [
+  {
+   "id": "q1",
+   "category": "figure",
+   "find": "matching 50 Hz GOES core loss without a single GOES or specialty NOES mill. Alongside",
+   "replace": "matching 50 Hz GOES core loss per kilogram without a single GOES or specialty NOES mill. Alongside",
+   "why": "Your D27: 'matches per kilogram' wherever the match is claimed."
+  },
+  {
+   "id": "q2",
+   "category": "fact",
+   "find": "approximately **thirteen mills across roughly ten nations**",
+   "replace": "about **a dozen mills across roughly ten nations**",
+   "why": "Your D33. The list that follows names China (several mills), Japan (2), Korea, Germany, Russia, the US, India, Poland, the Czech Republic and Brazil. I can place mills in the first nine but not in India, Poland or the Czech Republic; the counted list is task T2."
+  },
+  {
+   "id": "q3",
+   "category": "defect",
+   "find": "hospital, factory, data center, or urban substation",
+   "replace": "hospital, factory, data centre, or urban substation",
+   "why": "Canadian spelling. The rest of the book gets one mechanical spelling pass later, offered after you have seen three examples."
+  },
+  {
+   "id": "q4",
+   "category": "fact",
+   "find": "Imports supply ~80% of U.S. power transformers and ~50% of distribution units",
+   "replace": "Imports supplied over 80% of the large power transformers (above 60 MVA) the United States bought in 2019, and about 50% of distribution units",
+   "why": "The 80% is the Department of Energy's 82% of new units over 60 MVA in 2019, not all power transformers in service; the base is now in the sentence (your rule that a ratio names its base).",
+   "source": "US DOE, Large Power Transformer Resilience (2024)"
+  },
+  {
+   "id": "q5",
+   "category": "defect",
+   "find": "**EEI Spare Transformer Equipment Program (STEP)**; provide valuable tactical buffers",
+   "replace": "**EEI Spare Transformer Equipment Program (STEP)** provide valuable tactical buffers",
+   "why": "A semicolon left where a dash was swapped out; it broke the sentence."
+  },
+  {
+   "id": "q6",
+   "category": "fact",
+   "find": "every new factory competes for the same ~13 GOES mills",
+   "replace": "every new factory competes for the same dozen or so GOES mills",
+   "why": "Your D33."
+  },
+  {
+   "id": "q7",
+   "category": "defect",
+   "find": "the Caribbean; wherever British practice dominated",
+   "replace": "the Caribbean, wherever British practice dominated",
+   "why": "Another broken sentence from the dash swap."
+  },
+  {
+   "id": "q8",
+   "category": "fact",
+   "find": "permitting commodity mild steel;",
+   "replace": "permitting commodity sheet steel;",
+   "why": "'Mild steel' contradicts the chapter's own argument: A36 mild steel ages magnetically, IF sheet does not."
+  },
+  {
+   "id": "q9",
+   "category": "gap",
+   "find": "while providing a more favorable commodity-steel operating point than 16.7 Hz.",
+   "replace": "while providing a more favourable commodity-steel operating point than 16.7 Hz: the eddy-current loss in a given thickness of core steel is lower than at 16.7 Hz by a factor of 1.8 at 12.5 Hz and 1.9 at 12 Hz, and that margin is what lets plain commodity steel do the work of the specialty alloy.",
+   "why": "Answers 'why not 16.7 Hz, which reuses every Bahnstrom device' with a number, and matches the Foreword's wording. Eddy loss goes as the square of frequency: (16.7/12.5)^2 = 1.78, (16.7/12)^2 = 1.94.",
+   "source": "review/figures/compute.py section 5"
+  },
+  {
+   "id": "q10",
+   "category": "figure",
+   "find": "**4.17\u20135\u00d7 higher steady-state angular stability limit**",
+   "replace": "**4\u20135\u00d7 higher steady-state angular stability limit**",
+   "why": "12.5 Hz is paired with 50 Hz (4 times) and 12 Hz with 60 Hz (5 times); 4.17 compares 12 Hz with 50 Hz, a pairing the book never uses."
+  },
+  {
+   "id": "q11",
+   "category": "figure",
+   "find": "steady-state stability jumps from **~796 MW at 50 Hz** to **~3,316 MW at 12 Hz** (5\u00d7 versus 60 Hz) without series capacitor banks or intermediate switching stations.",
+   "replace": "the steady-state stability limit rises from **about 1,592 MW at 50 Hz to about 6,366 MW at 12.5 Hz** (4 times), and from **about 1,326 MW at 60 Hz to about 6,631 MW at 12 Hz** (5 times), without series capacitor banks or intermediate switching stations.",
+   "why": "Your D30. P = V1*V2/X with V = 500 kV and X = 2*pi*f*L*l = 157.1 ohm at 50 Hz gives 1,592 MW; the book's 796 is exactly half, and 3,316 likewise. Both pairings are shown with their bases.",
+   "source": "review/figures/compute.py section 7"
+  },
+  {
+   "id": "q12",
+   "category": "figure",
+   "find": "**17\u201325\u00d7 lower Ferranti voltage rise**",
+   "replace": "**16\u201325\u00d7 lower Ferranti voltage rise**",
+   "why": "Your D30: the ratios are 16 (50 to 12.5 Hz) and 25 (60 to 12 Hz); 17 was never a pairing."
+  },
+  {
+   "id": "q13",
+   "category": "figure",
+   "find": "Ferranti rise collapses from **16.1% at 50 Hz to 0.82% at 12 Hz**, eliminating",
+   "replace": "Ferranti rise collapses from **16.1% at 50 Hz to 1.0% at 12.5 Hz** (16 times lower), and from **23% at 60 Hz to 0.93% at 12 Hz** (25 times lower), eliminating",
+   "why": "Your D30. 0.82 % is not what the formula gives (0.93 % at 12 Hz, 1.01 % at 12.5 Hz); the rise scales as f squared, so 16.1 x (60/50)^2 = 23.2 % at 60 Hz.",
+   "source": "review/figures/compute.py section 7"
+  },
+  {
+   "id": "q14",
+   "category": "figure",
+   "find": "**4.17\u20135\u00d7 longer AC underground and submarine cable reach**",
+   "replace": "**4\u20135\u00d7 longer AC underground and submarine cable reach**",
+   "why": "Same pairing as above."
+  },
+  {
+   "id": "q15",
+   "category": "figure",
+   "find": "from **~83 km at 50 Hz to ~345 km at 12 Hz**",
+   "replace": "from **about 83 km at 50 Hz to about 330 km at 12.5 Hz** (and from about 69 km at 60 Hz to about 345 km at 12 Hz)",
+   "why": "Critical length goes as 1/f: 83 x 4 = 332 km at 12.5 Hz, and 83 x 50/60 = 69 km at 60 Hz, 345 km at 12 Hz. Both pairings are stated. The 83 km base itself needs a source at the bibliography pass."
+  },
+  {
+   "id": "q16",
+   "category": "tone",
+   "find": "- **Honest accounting of skin effect & shunt compensation**:",
+   "replace": "- **Skin effect and shunt compensation**:",
+   "why": "Your R6: 'honest accounting' is slop."
+  },
+  {
+   "id": "q17",
+   "category": "figure",
+   "find": "(so raw core steel costs ~0.7\u20131.2\u00d7 the GOES core cost (roughly parity) while tank, ester fluid, and longer copper turns raise total finished unit cost to ~1.6\u20132.4\u00d7 a 60 Hz GOES unit in steady-state pricing)",
+   "replace": "(so raw core steel costs about 0.5\u20131.4\u00d7 the GOES core cost at the prices above, while tank, ester fluid, and longer copper turns raise the finished 50 MVA unit to about 2.4 times a 60 Hz GOES unit: $3.0\u2013$5.2 million against $1.2\u2013$2.2 million, from the table in {{p:id00300}})",
+   "why": "Your D26: one cost figure, with its circumstance, used in both places. 3.5 x $800 / $6,000 = 0.47 and 4.0 x $1,050 / $3,000 = 1.4 give the steel ratio; 1.6-2.4 had no working and Part IV's own table gives 2.4 for a 50 MVA unit. For a 500 kVA unit the book's prices show 1.3 to 1.5 (below).",
+   "source": "review/figures/compute.py section 6"
+  },
+  {
+   "id": "q18",
+   "category": "figure",
+   "find": "**aging-immune `DC06` IF sheet delivers 0.56\u20130.89 W/kg at 12 Hz, 1.4 T, matching 50 Hz GOES loss density over a full 40-year life without needing a single GOES or NOES specialty mill!**",
+   "replace": "**aging-immune `DC06` IF sheet delivers 0.51\u20130.89 W/kg (0.5\u20130.8 mm sheet) at 12 Hz, 1.4 T, matching 50 Hz GOES per kilogram over a full 40-year life without a single GOES or NOES specialty mill.** Non-oriented electrical steel would lower the eddy term further, but at 12 Hz that term is 0.11\u20130.29 W/kg of the 0.51\u20130.89 total, so the extra $350\u2013$1,400 per tonne buys little.",
+   "why": "Your D28 and D27; the exclamation mark is out. The NOES sentence is a gap I found: the book never says why not NOES. 0.113 to 0.290 W/kg is the classical eddy loss at 0.5 to 0.8 mm; $350 to $1,400 is NOES ($1,400-$2,200/t) minus IF ($800-$1,050/t) at the extremes. Reword or drop it freely.",
+   "source": "review/figures/compute.py section 1"
+  },
+  {
+   "id": "q19",
+   "category": "defect",
+   "find": "At the distribution tier, raising neighborhood feeder voltages",
+   "replace": "At the distribution tier, raising neighbourhood feeder voltages",
+   "why": "Canadian spelling."
+  },
+  {
+   "id": "q20",
+   "category": "figure",
+   "find": "and by **~25\u00d7** compared to North American 120 V single-phase drops. Combined",
+   "replace": "and by **about 23\u00d7** ((575/120)\u00b2 = 23) compared to North American 120 V single-phase drops carrying the same power in the same conductor. Combined",
+   "why": "(575/120)^2 is 22.96, not 25, and the comparison only holds for the same power and conductor; the base is now in the sentence."
+  },
+  {
+   "id": "q21",
+   "category": "fact",
+   "find": "rendering the steel **completely immune to magnetic aging**. Coercivity drops",
+   "replace": "so the steel **does not age magnetically**. Coercivity drops",
+   "why": "'Completely immune' says less than the reason before it; the mechanism (stabilised chemistry) is the claim."
+  },
+  {
+   "id": "q22",
+   "category": "figure",
+   "find": "0.6\u20130.8 mm varnish- or phosphate-coated laminations achieve **0.56\u20130.89 W/kg total core loss at 12 Hz, 1.4 T**, directly matching 50 Hz GOES!",
+   "replace": "0.5\u20130.8 mm varnish- or phosphate-coated laminations achieve **0.51\u20130.89 W/kg total core loss at 12 Hz, 1.4 T**, matching 50 Hz GOES per kilogram.",
+   "why": "Your D28: the sheet range is 0.5-0.8 mm throughout (the heading says so), and the lower bound falls to 0.51 with 0.5 mm sheet."
+  },
+  {
+   "id": "q23",
+   "category": "tone",
+   "find": "**Realistic Factory Timelines and 500 kVA Unit Economics**: A local distribution-transformer workshop can be commissioned in **6\u20139 months** because it draws on ordinary automotive/appliance sheet steel rather than the 12\u201318+ month GOES queue. Accounting honestly for real 12 Hz material quantities (~2,000",
+   "replace": "**Factory Timelines and 500 kVA Unit Economics**: A local distribution-transformer workshop can be commissioned in **6\u20139 months** because it draws on ordinary automotive/appliance sheet steel and does not wait in the GOES queue. From the material quantities of a 12 Hz unit (~2,000",
+   "why": "Your R6 ('realistic', 'accounting honestly'). Also 'the 12-18+ month GOES queue' contradicts Part III, which says distribution units arrive in weeks to months while the multi-year queue is for large units; no source was given. I have dropped the number rather than pick a side; this conflict is in the ledger as open."
+  },
+  {
+   "id": "q24",
+   "category": "fact",
+   "find": "but delivered in **days to weeks instead of months to years**, with 100% domestic fabrication",
+   "replace": "but delivered in **days to weeks instead of the weeks to months an imported unit takes**, with 100% domestic fabrication",
+   "why": "Same circumstance as Part I (your R5). Part III gives weeks to months for distribution units; 'months to years' is the large-unit queue."
+  },
+  {
+   "id": "q25",
+   "category": "tone",
+   "find": "Rather than making fragile claims of zero semiconductors anywhere in the system, the architecture **eliminates high-power cleanroom semiconductors (MW-scale HVDC/SST valves) from the backbone power path**, confining electronics to low-power, multi-sourced, easily stocked protection/control relays and distributed edge inverters.",
+   "replace": "The transformation path of the backbone needs **no MW-scale power electronics (no HVDC or solid-state-transformer valves)**; electronics are confined to low-power, multi-sourced, easily stocked protection and control relays, the frequency converters at the ties with 50/60 Hz grids, and the inverters at solar and battery sites.",
+   "why": "'Rather than making fragile claims' argues with a critic nobody has met, and the book's own converters and inverters were not listed. Now the same claim as Part I, stated once, positively."
+  },
+  {
+   "id": "q26",
+   "category": "tone",
+   "find": "**The flywheel effect (realistic energy accounting)**:",
+   "replace": "**The flywheel effect**:",
+   "why": "Your R6."
+  },
+  {
+   "id": "q27",
+   "category": "defect",
+   "find": "*not* minutes of energy storage! Multi-second",
+   "replace": "*not* minutes of energy storage. Multi-second",
+   "why": "Exclamation mark out of a technical sentence."
+  },
+  {
+   "id": "q28",
+   "category": "tone",
+   "find": "**Losses: the full accounting.**",
+   "replace": "**Losses.**",
+   "why": "Your R6 family."
+  },
+  {
+   "id": "q29",
+   "category": "fact",
+   "find": "whose pole count is a multiple of 4 converts directly to 12.5 Hz at the **exact same shaft RPM with zero turbine runner replacement.**",
+   "replace": "whose pole count is a multiple of 8 (so that a quarter of the poles is still a whole even number) is replaced by a generator of one quarter the poles at the **exact same shaft RPM, with zero turbine runner replacement.**",
+   "why": "Speed = 120 f / poles: a quarter of the frequency needs a quarter of the poles, and a pole count is even, so the old count must be a multiple of 8 (12 poles would need 3). All three examples that follow (16, 32, 56) are multiples of 8 already."
+  },
+  {
+   "id": "q30",
+   "category": "fact",
+   "find": "Only the generator stator/rotor poles change (during a routine major rewind/overhaul, ~$20\u2013$50M per 100+ MW unit, 12\u201318 months); the dam",
+   "replace": "Only the generator changes (a new stator and rotor wound for the same shaft and speed, during a scheduled major overhaul, ~$20\u2013$50M per 100+ MW unit, 12\u201318 months); the dam",
+   "why": "A quarter of the poles at the same voltage carries four times the flux per pole, so this is a new machine, not a rewind. The $20-$50M and 12-18 months are the book's, with no source yet. A QUESTION FOR YOU, and it touches Part I: in Part I I wrote 'in the same pit'. I cannot support that: the yoke of the new generator is deeper, so it may not fit the old stator pit. I would take 'in the same pit' out of Part I (a small follow-up change) unless you know the hydro designers' view."
+  },
+  {
+   "id": "q31",
+   "category": "fact",
+   "find": "hydro units whose pole counts are multiples of 5, such as 20 poles at 360 RPM \u2192 4 poles at 360 RPM,",
+   "replace": "hydro units whose pole counts are multiples of 10, such as 20 poles at 360 RPM \u2192 4 poles at 360 RPM,",
+   "why": "Same reasoning: a fifth of the poles must be a whole even number, so multiples of 10."
+  },
+  {
+   "id": "q32",
+   "category": "fact",
+   "find": "sanctions-proof raw materials;",
+   "replace": "raw materials available in every region;",
+   "why": "'Sanctions-proof' is a claim about politics the sentence cannot back; the useful fact is the geography of the materials."
+  },
+  {
+   "id": "q33",
+   "category": "fact",
+   "find": "eliminates lithium supply-chain dependencies, thermal runaway risk, and cobalt/nickel sourcing concerns.",
+   "replace": "removes lithium, cobalt and nickel from the supply chain and carries a much lower thermal-runaway risk.",
+   "why": "'Eliminates thermal runaway risk' is false as written: sodium-ion cells can still fail thermally, at a lower rate."
+  },
+  {
+   "id": "q34",
+   "category": "figure",
+   "find": "and **~25\u00d7** versus North American 120 V drops.",
+   "replace": "and **about 23\u00d7** versus North American 120 V drops (same power, same conductor).",
+   "why": "Same arithmetic as the earlier chunk, (575/120)^2 = 23."
+  },
+  {
+   "id": "q35",
+   "category": "tone",
+   "find": "peak-to-peak ripple = **only 3.45% (~1.0% RMS) at 144 Hz (12 Hz) or 150 Hz (12.5 Hz)**! Even with \u20138% feeder voltage drop, the bus stays at **340\u2013352 V DC**, dead center inside **ETSI EN 300 132-3-1 (260\u2013400 V DC)** with zero overvoltage risk!",
+   "replace": "peak-to-peak ripple = **3.45% (~1.0% RMS) at 144 Hz (12 Hz) or 150 Hz (12.5 Hz)**. Even with \u20138% feeder voltage drop, the bus stays at **340\u2013352 V DC**, well inside **ETSI EN 300 132-3-1 (260\u2013400 V DC)**, and at no load the 382.5 V peak sits 17.5 V below the 400 V ceiling.",
+   "why": "Two exclamation marks out. 'Zero overvoltage risk' is replaced by the margin itself, which is a number a reader can check. (0.92 x 369.5 = 340, 0.92 x 382.5 = 352.)"
+  },
+  {
+   "id": "q36",
+   "category": "fact",
+   "find": "galvanic isolation allows safe center-tapped (\u00b1190 V to earth) or grounded DC distribution with **IEC 62423 Type B RCDs**, and",
+   "replace": "galvanic isolation allows a centre-tapped (\u00b1190 V to earth) or earth-free DC distribution, monitored for earth faults by an insulation monitor and DC-capable residual-current sensing (worked out in {{p:id00500}}), and",
+   "why": "A Type B RCD is a device for AC circuits (it also senses smooth DC leakage on them); it is not the protection of a DC supply, where insulation monitoring and DC residual-current sensing do that work. 'Safe' is dropped, since Part VI is where the DC hazard is worked out. I am sure of the first half; you may know a different practice, so tell me."
+  },
+  {
+   "id": "q37",
+   "category": "figure",
+   "find": "totals **$550\u2013$2,250 for a 10\u201350 kW compound bus**, just **$30\u2013$115 per household** across a twenty-household compound!",
+   "replace": "totals **$550\u2013$2,150 for a 10\u201350 kW compound bus**, just **$28\u2013$108 per household** across a twenty-household compound. At the 100 kW end of the range, at the same dollars per kilowatt, the total is about $4,300 (an estimate), or about $140 for each of 30 buildings.",
+   "why": "Your D30 and D31. $300+$100+$150 = $550 and $1,500+$250+$400 = $2,150, not $2,250; divided by twenty, $28 to $108. The 100 kW end: second secondary at $30/kW = $3,000, diodes about $500, fusing and enclosure about $800 = $4,300; /30 buildings = $143. It is my extrapolation and says so.",
+   "source": "review/figures/FIGURES.md, Decided"
+  },
+  {
+   "id": "q38",
+   "category": "defect",
+   "find": "(completely flicker-free at 144/150 Hz!)",
+   "replace": "(flicker-free at 144/150 Hz)",
+   "why": "Exclamation mark and an intensifier out."
+  },
+  {
+   "id": "q39",
+   "category": "defect",
+   "find": "to prevent DC contact arcing!)",
+   "replace": "to prevent DC contact arcing)",
+   "why": "Exclamation mark out of a safety instruction."
+  },
+  {
+   "id": "q40",
+   "category": "fact",
+   "find": "(the 60 Hz HV ferroresonant transformer saturates and catches fire immediately)",
+   "replace": "(the 60 Hz HV ferroresonant transformer saturates and overheats)",
+   "why": "'Catches fire immediately' is an overstatement; saturation draws heavy current and overheats, and the supply's protection should trip first."
+  },
+  {
+   "id": "q41",
+   "category": "xref",
+   "find": "(full load-compatibility table in {{s:id05011}})",
+   "replace": "(full load-compatibility table in {{s:id05012}})",
+   "why": "id05011 is 'Why Individual Pole-Mount Transformers Shrink to Compound Substations'; the load table is id05012, 'Load Compatibility and Fire-Hazard Equipment'."
+  },
+  {
+   "id": "q42",
+   "category": "fact",
+   "find": "four explicit low-frequency design rules proven across 114 years of 16.7 Hz Bahnstrom operation",
+   "replace": "four explicit low-frequency design rules drawn from 114 years of 16.7 Hz Bahnstrom operation",
+   "why": "'Proven' overreached: Bahnstrom runs at 16.7 Hz, and two of the four rules (the 24/25 Hz restraint and the 60 Hz harmonic problem) are specific to 12 Hz."
+  },
+  {
+   "id": "q43",
+   "category": "gap",
+   "find": "A one-time knowledge-transfer engagement with European Bahnstrom",
+   "replace": "**Clearing time.** Counted in cycles, a 2 to 4 cycle trip takes 167 to 333 ms at 12 Hz against 33 to 67 ms at 60 Hz, and the energy released in a fault grows with the time it burns. Relay and breaker specifications are therefore written in milliseconds, and the target clearing time and the tank pressure-relief rating that goes with it are set in Phase 0.\n\nA one-time knowledge-transfer engagement with European Bahnstrom",
+   "why": "A gap I found: relays count cycles, and a cycle is five times longer at 12 Hz, so clearing time and fault energy are the first thing a protection engineer will ask about. It states the arithmetic and sends the target to Phase 0; I have not invented a number. (2 cycles = 166.7 ms, 4 cycles = 333 ms at 12 Hz.)"
+  },
+  {
+   "id": "q44",
+   "category": "fact",
+   "find": "All 12 / 12.5 Hz AC and 380 V DC consumer circuits mandate **IEC 62423 Type B (flux-gate/Hall) RCDs**.",
+   "replace": "All 12 / 12.5 Hz AC consumer circuits use **IEC 62423 Type B (flux-gate/Hall) RCDs**, type-tested at 12 Hz in Phase 0; the 380 V DC circuits use insulation monitoring and DC residual-current sensing ({{p:id00500}}).",
+   "why": "Same correction as the compound-bus chunk, made where the rule is stated. The 12 Hz type test is added because no RCD is rated for 12 Hz today."
+  },
+  {
+   "id": "q45",
+   "category": "fact",
+   "find": "because it removes the transformer procurement bottleneck entirely.",
+   "replace": "because it takes the GOES queue out of the transformer supply chain.",
+   "why": "'Entirely' overreached; the factory still has to be built. The queue is what is removed."
+  },
+  {
+   "id": "q46",
+   "category": "fact",
+   "find": "A damaged 12 / 12.5 Hz ester transformer recovers in days (refill) to weeks (regional rewind) rather than waiting 2\u20134 years for an imported GOES replacement.",
+   "replace": "A damaged 12 / 12.5 Hz ester transformer returns to service in days where it is repaired in place (a refill), in weeks by regional rewind, and, if it is destroyed, by a replacement built in the regional workshop rather than one that waits 2.5 to 4 years in the queue for an imported GOES unit.",
+   "why": "Your D23 and R5: each recovery time now says its case. 2.5 to 4 years is Part I's figure for a new large unit."
+  },
+  {
+   "id": "q47",
+   "category": "fact",
+   "find": "Training time: two weeks for installers, three to six months for winders.",
+   "replace": "Training time: two to four weeks for installers, three to six months for winders.",
+   "why": "Your D32."
+  },
+  {
+   "id": "q48",
+   "category": "tone",
+   "find": "draw from the existing pool of electricians, diesel mechanics, and welders: a pool that outnumbers university-educated power electronics engineers by approximately 500:1 in most African countries.",
+   "replace": "draw from the existing pool of electricians, diesel mechanics, and welders, far more numerous than the power-electronics engineers a converter-based grid would need.",
+   "why": "The 500:1 has no source and reads as a comparison against African engineers; the claim is only that the trades are the larger pool. If you have the source, keep the number."
+  },
+  {
+   "id": "q49",
+   "category": "tone",
+   "find": "No factory-trained commissioning engineers. No foreign specialists. The 12 Hz backbone's transformer winding and installation can be taught through the same practical, community-based skill transfer that scaled Pakistan's solar deployment. The cognitive demands are comparable: mechanical aptitude, procedural discipline, and hands-on practice, not oscilloscope waveform interpretation or control loop tuning.",
+   "replace": "They worked without factory-trained commissioning engineers or foreign specialists. Transformer winding and installation can be passed on the same way, through apprenticeship in the trade and a short formal course; both ask for mechanical aptitude, procedural discipline and practice.",
+   "why": "The old last sentence put Pakistan's technicians below 'oscilloscope waveform interpretation', and transformer winding is a harder trade than panel installation, so 'the cognitive demands are comparable' undersold it. The Pakistan example stays; the staccato fragments go."
+  },
+  {
+   "id": "q50",
+   "category": "tone",
+   "find": "restructures that market outright, replacing a concentrated specialty-steel bottleneck with a distributed supply chain that any industrial economy can participate in.",
+   "replace": "opens that market to every industrial economy, replacing a concentrated specialty-steel bottleneck with a distributed supply chain.",
+   "why": "'Restructures outright' is a claim about a $50 billion market with nothing behind it; the sentence now says what the design does."
+  },
+  {
+   "id": "q51",
+   "category": "fact",
+   "find": "The underlying physics are settled and low-frequency AC grid engineering is proven at 16.7 Hz over 114 years.",
+   "replace": "The underlying physics are established, and low-frequency AC grid engineering has 114 years of service at 16.7 Hz; what Phase 0 measures is the loss of the IF-steel core and the 12 Hz devices themselves.",
+   "why": "'Settled' sat beside a validation programme whose point is to measure the core loss; the new sentence says what is known and what is measured, and is the stronger for it."
+  },
+  {
+   "id": "q52",
+   "category": "figure",
+   "find": "The global transformer shortage is not a temporary supply-chain disruption. It is a structural chokehold: every nation building or expanding grid capacity depends on roughly thirteen foreign mills",
+   "replace": "The global transformer shortage is a structural chokehold, not a passing supply-chain disruption: every nation building or expanding grid capacity depends on about a dozen mills abroad",
+   "why": "Your D33, and the 'not X. It is Y.' pair joined into one sentence."
+  },
+  {
+   "id": "q53",
+   "category": "figure",
+   "find": "completely immune to magnetic aging, and delivering 0.56\u20130.89 W/kg core loss at 1.4 T without a single GOES or NOES specialty mill.",
+   "replace": "which does not age magnetically, and delivering 0.51\u20130.89 W/kg core loss at 12 Hz and 1.4 T, matching 50 Hz GOES per kilogram, without a single GOES or NOES specialty mill.",
+   "why": "Your D27 and D28, as in the body of the chapter."
+  },
+  {
+   "id": "q54",
+   "category": "figure",
+   "find": "unlocks 4.17\u20135\u00d7 higher angular stability, 17\u201325\u00d7 lower Ferranti rise, and >4\u00d7 longer XLPE cable reach.",
+   "replace": "unlocks 4\u20135\u00d7 higher angular stability, 16\u201325\u00d7 lower Ferranti rise, and 4\u20135\u00d7 longer XLPE cable reach.",
+   "why": "Your D30; the bases are in the body."
+  },
+  {
+   "id": "q55",
+   "category": "tone",
+   "find": "The technology is not speculative. It combines 114 years of proven low-frequency AC grid practice",
+   "replace": "The technology combines 114 years of low-frequency AC grid practice",
+   "why": "'Is not speculative' answers an objection in the reader's head; the Phase 0 sentence that follows already says what is still to be shown."
+  }
+ ]
+}
