@@ -28,15 +28,16 @@ No-load loss is core mass times loss per kilogram (the book's Part IV table give
 | IF 12 Hz | 78 | 388 | 99.23 % | 3.00-5.20 |
 | NOES 12 Hz | 53 | 363 | 99.28 % | 3.04-5.35 |
 | NOES 60 Hz | 102 | 282 | 99.44 % | 1.08-2.18 |
+| IF 16.7 Hz | 94 | 378 | 99.25 % | 2.63-4.58 |
 
 Total cost over 30 years (price at the middle of its range, plus the cost of the losses), and its difference from the GOES unit at 60 Hz, in $ million:
 
-| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz |
-|:---|:---|:---|:---|:---|
-| $40/MWh, 50% | 2.4 (+0.0) | 5.7 (+3.3) | 5.6 (+3.1) | 3.2 (+0.7) |
-| $40/MWh, 70% | 2.9 (+0.0) | 6.5 (+3.6) | 6.4 (+3.5) | 3.6 (+0.7) |
-| $85/MWh, 50% | 3.3 (+0.0) | 7.6 (+4.3) | 7.1 (+3.9) | 4.9 (+1.6) |
-| $85/MWh, 70% | 4.2 (+0.0) | 9.2 (+5.0) | 8.8 (+4.6) | 5.9 (+1.6) |
+| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 2.4 (+0.0) | 5.7 (+3.3) | 5.6 (+3.1) | 3.2 (+0.7) | 5.3 (+2.9) |
+| $40/MWh, 70% | 2.9 (+0.0) | 6.5 (+3.6) | 6.4 (+3.5) | 3.6 (+0.7) | 6.1 (+3.2) |
+| $85/MWh, 50% | 3.3 (+0.0) | 7.6 (+4.3) | 7.1 (+3.9) | 4.9 (+1.6) | 7.3 (+4.0) |
+| $85/MWh, 70% | 4.2 (+0.0) | 9.2 (+5.0) | 8.8 (+4.6) | 5.9 (+1.6) | 8.8 (+4.6) |
 
 ## {{s:id02044}} — Conductor: Copper, Aluminum and Voltage
 
@@ -58,6 +59,7 @@ The steady-state stability limit of a line is *P* = *V*² / *X*, with reactance 
 | 12.5 Hz | 6366 | 1.01 % | 332 km |
 | 60 Hz | 1326 | 23.18 % | 69 km |
 | 12 Hz | 6631 | 0.93 % | 346 km |
+| 16.7 Hz | 4765 | 1.80 % | 249 km |
 
 ## {{s:id02046}} — Pole Transformers against the Compound Transformer
 

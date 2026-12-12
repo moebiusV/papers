@@ -92,10 +92,22 @@ units = {   # name: (core t, W/kg mid, load kW, price range $M)
 n60_t = core_t_g * (1.7 / noes60_B) ** 0.75
 units["NOES 60 Hz"] = (n60_t, sum(noes60_wkg) / 2, ll_goes,
     (price_goes[0] - core_t_g * steel_goes[1] / 1e6 + n60_t * steel_noes[0] / 1e6, price_goes[1] - core_t_g * steel_goes[0] / 1e6 + n60_t * steel_noes[1] / 1e6))
+# 16.7 Hz (the Bahnstrom frequency), IF steel at 1.4 T: the same unit built for 16.7 Hz instead of 12 Hz.
+# Core mass goes as (1/(f B))^0.75 (this exponent reproduces the book's 3.5-4.0 times for 60 Hz GOES at 1.7 T to 12 Hz IF at 1.4 T: (5 x 1.7/1.4)^0.75 = 3.9);
+# core loss per kg: hysteresis as f, eddy as f squared; load loss and price are INTERPOLATED in log f between the 60 Hz GOES unit and the 12 Hz IF unit (ASSUMPTION).
+f16 = inp("frequency, Bahnstrom", 16.7, "Hz", "book (Part II)")
+mexp = inp("core mass exponent", 0.75, "none", "calc: reproduces the book's 3.5-4.0 times at 12 Hz")
+t16 = core_t * (12.0 / f16) ** mexp
+w16 = sum((mid(hyst_IF) * (f16 / 12.0) + eddy(d_, rho_IF, D_IF, f16)) * .5 for d_ in (.5e-3, .8e-3))
+frac16 = math.log(60.0 / f16) / math.log(60.0 / 12.0)
+ll16 = ll_goes + (ll_if - ll_goes) * frac16
+pr16 = tuple(price_goes[i] + (price_if[i] - price_goes[i]) * frac16 for i in (0, 1))
+units["IF 16.7 Hz"] = (t16, w16, ll16, pr16)
 # the book's own no-load figures (78 kW, 25 kW) are used for GOES and IF so that the tables agree with Part IV; NOES is scaled from IF
 nl = {"GOES 60 Hz": 25.0, "IF 12 Hz": 78.0}
 nl["NOES 12 Hz"] = nl["IF 12 Hz"] * units["NOES 12 Hz"][1] / units["IF 12 Hz"][1]
 nl["NOES 60 Hz"] = n60_t * sum(noes60_wkg) / 2
+nl["IF 16.7 Hz"] = nl["IF 12 Hz"] * (t16 * w16) / (core_t * units["IF 12 Hz"][1])
 put("2 one 50 MVA unit", "no-load loss", "GOES (book)", nl["GOES 60 Hz"], "kW")
 for n in units:
     t, w, ll, pr = units[n]
@@ -136,14 +148,14 @@ put("3 windings and feeders", "500 kVA unit", "copper winding metal", "%.0f-%.0f
 put("3 windings and feeders", "500 kVA unit", "same winding in aluminum", "%.0f-%.0f" % (650 * m_ratio * al_price[0], 800 * m_ratio * al_price[1]), "$")
 
 # ---- 4. transmission ---------------------------------------------------------------------------------------------------------
-for fr in (50.0, 12.5, 60.0, 12.0):
+for fr in (50.0, 12.5, 60.0, 12.0, 16.7):
     X = 2 * math.pi * fr * line_Lh * line_L
     P = (line_V ** 2 / X) / 1e6
     put("4 transmission, 500 km 500 kV", "%g Hz" % fr, "stability limit", round(P), "MW")
 # Ferranti rise scales as f squared, anchored on the book's 16.1 % at 50 Hz
-for fr in (50.0, 12.5, 60.0, 12.0):
+for fr in (50.0, 12.5, 60.0, 12.0, 16.7):
     put("4 transmission, 500 km 500 kV", "%g Hz" % fr, "Ferranti rise", round(16.1 * (fr / 50.0) ** 2, 2), "% (16.1 % at 50 Hz, book)")
-for fr in (50.0, 12.5, 60.0, 12.0):
+for fr in (50.0, 12.5, 60.0, 12.0, 16.7):
     put("4 transmission, 500 km 500 kV", "%g Hz" % fr, "cable critical length", round(83.0 * 50.0 / fr), "km (83 km at 50 Hz, book)")
 
 # ---- 5. compound 12-pulse bus (book's itemised cost) --------------------------------------------------------------------------
@@ -208,7 +220,7 @@ def appendix():
     L += ["## {{s:id02045}} — Transmission Limits", "",
           "The steady-state stability limit of a line is *P* = *V*² / *X*, with reactance *X* = 2π*fLl*; the Ferranti rise at the open end goes as *f*² (anchored on 16.1 %% at 50 Hz for the line below); the critical length of a cable goes as 1/*f* (anchored on 83 km at 50 Hz). For a %g km, %g kV line with %g mH/km:" % (line_L, line_V/1e3, line_Lh*1e3), "",
           "| Frequency | Stability limit (MW) | Ferranti rise | Cable critical length |", "|:---|:---|:---|:---|"]
-    for fr in (50.0, 12.5, 60.0, 12.0):
+    for fr in (50.0, 12.5, 60.0, 12.0, 16.7):
         L.append("| %g Hz | %.0f | %.2f %% | %.0f km |" % (fr, (line_V ** 2 / (2 * math.pi * fr * line_Lh * line_L)) / 1e6, 16.1 * (fr / 50.0) ** 2, 83.0 * 50.0 / fr))
     L += [""]
     L += ["## {{s:id02046}} — Pole Transformers against the Compound Transformer", "",
