@@ -303,6 +303,26 @@ Supply chains break in several ways, so three embargoes are priced: chips only (
 | Japan | steel and transformer embargo | 5.2 | -61950 | 31150 | never / 24.2 % | never / 17.4 % |
 | Japan | blockade (everything) | 5.2 | -146999 | -237648 | never / never | never / never |
 
+The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system's silicon is its ties only). Saving per event, $ million:
+
+| System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |
+|:---|:---|:---|:---|:---|
+| America | silicon embargo (chips only) | 80667 | 254950 | 10.8 % |
+| America | steel and transformer embargo | -427750 | 215083 | 12.8 % |
+| America | blockade (everything) | -347083 | 470034 | 5.9 % |
+| Germany | silicon embargo (chips only) | -129488 | -409249 | never |
+| Germany | steel and transformer embargo | -69325 | 34858 | 11.8 % |
+| Germany | blockade (everything) | -198813 | -374391 | never |
+| Zambia | silicon embargo (chips only) | 0 | 0 | never |
+| Zambia | steel and transformer embargo | 1449 | 8687 | 1.2 % |
+| Zambia | blockade (everything) | 1449 | 8687 | 1.2 % |
+| Hong Kong | silicon embargo (chips only) | -11571 | -36571 | never |
+| Hong Kong | steel and transformer embargo | -5900 | 2967 | 15.3 % |
+| Hong Kong | blockade (everything) | -17471 | -33605 | never |
+| Japan | silicon embargo (chips only) | 0 | 0 | never |
+| Japan | steel and transformer embargo | -61950 | 31150 | 24.2 % |
+| Japan | blockade (everything) | -61950 | 31150 | 24.2 % |
+
 ## {{s:id02052}} — Wargaming the HVDC Corridor
 
 The attacks on the book's transformers are already worked out (Part IV). The same exercise on a long HVDC link is not meant to solve its weaknesses; it notes where the 12 Hz alternative is better placed and where it is not. Corridor: 2,000 MW over 1000 km, the model's middle case. HVDC is one +-500 kV bipole; the 12.5 Hz AC alternative is the cheapest compensated design of section 8b (3 circuits of about 1592 MW, one a spare).

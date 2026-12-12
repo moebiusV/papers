@@ -520,8 +520,10 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             fsi = f_silicon(D, smult) if si_cut else 0.0
             e_base = mean_MW * 8760.0 * (fb * D + hv_share * hv_reroute * fsi * (D + R_si))
             e_12 = mean_MW * 8760.0 * (f12 * D + (tie_share * tie_dep + legacy) * fsi * (D + R_si))
+            e_12n = mean_MW * 8760.0 * (f12 * D + (tie_share * tie_dep) * fsi * (D + R_si))
+            benefit_n = (e_base - e_12n) * 1000.0 * voll / 1e6
             benefit = (e_base - e_12) * 1000.0 * voll / 1e6
-            res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, e_base=e_base, e_12=e_12, benefit=benefit)
+            res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, e_base=e_base, e_12=e_12, benefit=benefit, benefit_n=benefit_n)
             put("10 resilience %s" % name, "%s, %g years" % (sc_name, D), "VOLL $/kWh; transformer unserved fraction, imported / local; silicon failed fraction; energy not served GWh, present / 12 Hz; saving of the 12 Hz system, $ million per event",
                 "%.1f; %.3f / %.3f; %.2f; %.0f / %.0f; %.0f" % (voll, fb, f12, fsi, e_base / 1000.0, e_12 / 1000.0, benefit), "")
 # ---- the transformer wait in Zambia, in an ordinary year (no event): failed units wait for a replacement ------------------------------------------------------
@@ -694,6 +696,14 @@ def appendix():
             o3, o5 = res_out[(name, sc_name, 3.0)], res_out[(name, sc_name, 5.0)]
             def be(x, o): return ("%.1f %%" % (100 * x / (30 * o["benefit"]))) if o["benefit"] > 0 else "never"
             L.append("| %s | %s | %.1f | %.0f | %.0f | %s / %s | %s / %s |" % (name, sc_name, o3["voll"], o3["benefit"], o5["benefit"], be(so["total"][0], o3), be(so["total"][0], o5), be(so["totalB"][0], o3), be(so["totalB"][0], o5)))
+    L += ["", "The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system's silicon is its ties only). Saving per event, $ million:", "",
+          "| System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |", "|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        so = sys_out[(name, 30, "low")]
+        for (sc_name, _a, _b) in SCEN:
+            o3, o5 = res_out[(name, sc_name, 3.0)], res_out[(name, sc_name, 5.0)]
+            be5 = ("%.1f %%" % (100 * so["total"][0] / (30 * o5["benefit_n"]))) if o5["benefit_n"] > 0 else "never"
+            L.append("| %s | %s | %.0f | %.0f | %s |" % (name, sc_name, o3["benefit_n"], o5["benefit_n"], be5))
     L += [""]
     L += ["## {{s:id02052}} — Wargaming the HVDC Corridor", "",
           "The attacks on the book's transformers are already worked out (Part IV). The same exercise on a long HVDC link is not meant to solve its weaknesses; it notes where the 12 Hz alternative is better placed and where it is not. Corridor: 2,000 MW over %g km, the model's middle case. HVDC is one +-500 kV bipole; the 12.5 Hz AC alternative is the cheapest compensated design of section 8b (%d circuits of about %.0f MW, one a spare)." % (wg_L, n12, per12), "",
