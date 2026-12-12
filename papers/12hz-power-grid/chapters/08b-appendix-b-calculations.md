@@ -283,6 +283,18 @@ Zambia in an ordinary year, with a failure rate of 3 % (three times the fleet av
 | imported, with 3 % spares | 2.40 % | 345 | 672 | 20160 |
 | built locally at 12 Hz | 1.47 % | 212 | 413 | 12390 |
 
+The same wait for all five systems (failure rate 1 %, Zambia 3 %; the waits are the book's and the DOE's, the same everywhere, which flatters countries with a home transformer industry; the value of lost load is each country's GDP per kWh). Cost in $ million a year, and the saving of 12 Hz, built locally, over imported units with spares, over 30 years against the extra cost of the 12 Hz system (total v1, scenario A and B, low case):
+
+| System | Imported, no spares | Imported, 3 % spares | Built locally at 12 Hz | Saving over 30 years | Extra cost v1, A and B, 30 years | Repays? |
+|:---|:---|:---|:---|:---|:---|:---|
+| America | 478500 | 0 | 142583 | -4277500 | 825888 and 524248 | no |
+| Germany | 77550 | 0 | 23108 | -693250 | 122924 and 92886 | no |
+| Zambia | 1386 | 672 | 413 | 7770 | 3228 and 2352 | yes |
+| Hong Kong | 6600 | 0 | 1967 | -59000 | 13603 and 10425 | no |
+| Japan | 69300 | 0 | 20650 | -619500 | 226268 and 163029 | no |
+
+Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover.
+
 Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
 
 | System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |
