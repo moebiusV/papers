@@ -246,3 +246,28 @@ Each system is rebuilt for 12 or 12.5 Hz and compared with itself at its present
 | Japan | 60 | $85/MWh, 50% | 260085 | 0 | 10946 | 0 | 28980 | 300011 | 388910 |
 | Japan | 60 | $160/MWh, 70% | 335461 | 0 | 7819 | 0 | 28980 | 372260 | 435759 |
 
+Scenario B: the same systems with a 12 Hz distribution unit (500 kVA and smaller) priced at 1.4 times its 60 Hz unit, the ratio the book's own 500 kVA figures give (the other sizes keep the 50 MVA ratio; losses unchanged). Differences in $ million; fleet and totals:
+
+| System | Years | Case | Fleet, A | Fleet, B | Total v1, B | Total v2, B |
+|:---|:---|:---|:---|:---|:---|:---|
+| America | 30 | $40/MWh, 50% | 702611 | 400970 | 524248 | 675185 |
+| America | 30 | $85/MWh, 70% | 706760 | 491302 | 603058 | 711417 |
+| America | 60 | $40/MWh, 50% | 868140 | 566500 | 690676 | 927845 |
+| America | 60 | $85/MWh, 70% | 1029890 | 814433 | 928863 | 1099283 |
+| Germany | 30 | $86/MWh, 50% | 88923 | 58885 | 92886 | 109819 |
+| Germany | 30 | $170/MWh, 70% | 102558 | 81102 | 117632 | 130345 |
+| Germany | 60 | $86/MWh, 50% | 124363 | 94325 | 130529 | 157669 |
+| Germany | 60 | $170/MWh, 70% | 166913 | 145458 | 188086 | 208548 |
+| Zambia | 30 | $25/MWh, 50% | 1860 | 984 | 2352 | 2849 |
+| Zambia | 30 | $40/MWh, 70% | 1555 | 930 | 2307 | 2685 |
+| Zambia | 60 | $25/MWh, 50% | 2160 | 1284 | 2677 | 3472 |
+| Zambia | 60 | $40/MWh, 70% | 1997 | 1371 | 2804 | 3414 |
+| Hong Kong | 30 | $120/MWh, 50% | 10892 | 7714 | 10425 | 12195 |
+| Hong Kong | 30 | $180/MWh, 70% | 11253 | 8983 | 11783 | 13095 |
+| Hong Kong | 60 | $120/MWh, 50% | 16125 | 12947 | 15894 | 18732 |
+| Hong Kong | 60 | $180/MWh, 70% | 18464 | 16194 | 19490 | 21606 |
+| Japan | 30 | $85/MWh, 50% | 186341 | 123103 | 163029 | 194629 |
+| Japan | 30 | $160/MWh, 70% | 207944 | 162774 | 199573 | 222144 |
+| Japan | 60 | $85/MWh, 50% | 260085 | 196846 | 236773 | 286465 |
+| Japan | 60 | $160/MWh, 70% | 335461 | 290291 | 327090 | 362584 |
+

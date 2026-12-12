@@ -208,7 +208,14 @@ put("7 system", "power laws through the two sourced points", "price, no-load, fu
 u25 = goes_unit(25.0)
 put("7 system", "check: 25 kVA from the power law", "price, no-load W, full-load W (retail unit: $%.0f-%.0f, 100 W, 294 W)" % P25, "%.0f, %.0f, %.0f" % (u25[0], u25[1] * 1000, u25[2] * 1000), "")
 opt_f = {n: (sum(units[n][3]) / sum(units["GOES 60 Hz"][3]), nl[n] / nl["GOES 60 Hz"], units[n][2] / units["GOES 60 Hz"][2]) for n in units}
-sys_rows = []; sys_tot = {}; cnt_of = {}
+small_pf = inp("price of a 12 Hz distribution unit (500 kVA and smaller) against 60 Hz, scenario B", 1.4, "times", "book Part I: 500 kVA at 12 Hz $18,000-28,000 against imported $12,000-22,000, midpoints 23,000 / 17,000 = 1.35, rounded 1.4 (the author, 2026-12-12)")
+def pfs(n, kva, scen):
+    """price factor of option n at size kva; scenario B uses small_pf for distribution units, scaled for the other 12 Hz options"""
+    pf = opt_f[n][0]
+    if scen == "B" and kva <= 500.0 and pf > 1.0 and n in ("IF 12 Hz", "NOES 12 Hz", "IF 16.7 Hz"):
+        return 1.0 + (pf - 1.0) * (small_pf - 1.0) / (opt_f["IF 12 Hz"][0] - 1.0)
+    return pf
+sys_rows = []; sys_tot = {}; cnt_of = {}; sys_totB = {}
 for L in loadings:
     cnt = {}
     for (nm, kva, what), sh in zip(SIZES, tier_share):
@@ -223,6 +230,7 @@ for L in loadings:
         nlk = sum(cnt[nm] * goes_unit(kva)[1] * nf_ for nm, kva, what in SIZES)
         llk = sum(cnt[nm] * goes_unit(kva)[2] * lf_ for nm, kva, what in SIZES)
         sys_tot[(L, n)] = (purchase, nlk, llk)
+        sys_totB[(L, n)] = (sum(cnt[nm] * goes_unit(kva)[0] * pfs(n, kva, "B") for nm, kva, what in SIZES) / 1e6, nlk, llk)
         put("7 system", "peak %g MW, %d%% loading: %s" % (peak_MW, L * 100, n), "purchase $ million; no-load kW; load loss kW at full load", "%.0f; %.0f; %.0f" % (purchase, nlk, llk), "")
         for yrs in periods:
             for price in eprice:
@@ -346,11 +354,11 @@ sp_hv12 = inp("spares held, 12 Hz and 16.7 Hz transformers of 50 MVA and above",
 sp_small = inp("spares held, distribution transformers", 0.02, "fraction of purchase price", "ASSUMPTION")
 sp_eq = inp("spares held, converters, reactors and capacitors", 0.05, "fraction of equipment price", "ASSUMPTION")
 om = sum(om_rate) / 2
-def fleet_extra(L_, n_, yrs):
+def fleet_extra(L_, n_, yrs, scen="A"):
     """maintenance over yrs years plus the spares inventory, $ million, for the 1,000 MW fleet at loading L_, option n_"""
-    pf_ = opt_f[n_][0]; m = 0.0; s = 0.0
+    m = 0.0; s = 0.0
     for nm, kva, what in SIZES:
-        cost = cnt_of[(L_, nm)] * goes_unit(kva)[0] * pf_ / 1e6
+        cost = cnt_of[(L_, nm)] * goes_unit(kva)[0] * pfs(n_, kva, scen) / 1e6
         m += om * cost * yrs
         big = kva >= 50e3
         s += cost * ((sp_hv60 if n_ in ("GOES 60 Hz", "NOES 60 Hz") else sp_hv12) if big else sp_small)
@@ -433,9 +441,15 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             tie2 = tie1 + om * tie_cap * yrs + sp_eq * tie_cap
             edge = hh * sum(rect_hh) / 2 / 1e6 + hh * sum(inv_hh) / 2 / 1e6
             edge2 = edge + om * edge * 0.0                                # customer-side maintenance: not estimated (no source, no basis); stated, not guessed
+            tcosB = lambda n: sys_totB[(Lq, n)][0] + (sys_totB[(Lq, n)][1] + sys_totB[(Lq, n)][2] * Lq ** 2) * 8.76 * price * yrs / 1e6
+            fl1B = sc * (tcosB("IF 12 Hz") - tcosB("GOES 60 Hz"))
+            m12B, s12B = fleet_extra(Lq, "IF 12 Hz", yrs, "B")
+            fl2B = fl1B + sc * ((m12B + s12B) - (m60 + s60))
+            rest1 = corv[0] + dense + tie1 + edge; rest2 = corv[1] + dense * (1 + om * yrs) + tie2 + edge2
+            v1B, v2B = fl1B + rest1, fl2B + rest2
             v1 = fl1 + corv[0] + dense + tie1 + edge
             v2 = fl2 + corv[1] + dense * (1 + om * yrs) + tie2 + edge2
-            sys_out[(name, yrs, tag)] = dict(fleet=(fl1, fl2), corr=tuple(corv), dense=dense, ties=(tie1, tie2), edge=edge, total=(v1, v2), price=price, load=Lq)
+            sys_out[(name, yrs, tag)] = dict(fleet=(fl1, fl2), corr=tuple(corv), dense=dense, ties=(tie1, tie2), edge=edge, total=(v1, v2), totalB=(v1B, v2B), fleetB=(fl1B, fl2B), price=price, load=Lq)
             put("9 system %s" % name, "%d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "12 Hz minus present: fleet; corridors; dense areas; ties; customer edge; TOTAL v1; TOTAL v2 ($ million)",
                 "%.0f; %.0f; %.0f; %.0f; %.0f; %.0f; %.0f" % (fl1, corv[0], dense, tie1, edge, v1, v2), "")
 
@@ -560,6 +574,14 @@ def appendix():
             for tag in ("low", "high"):
                 o = sys_out[(name, yrs, tag)]
                 L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["corr"][0], o["dense"], o["ties"][0], o["edge"], o["total"][0], o["total"][1]))
+    L += [""]
+    L += ["Scenario B: the same systems with a 12 Hz distribution unit (500 kVA and smaller) priced at %.1f times its 60 Hz unit, the ratio the book's own 500 kVA figures give (the other sizes keep the 50 MVA ratio; losses unchanged). Differences in $ million; fleet and totals:" % small_pf, "",
+          "| System | Years | Case | Fleet, A | Fleet, B | Total v1, B | Total v2, B |", "|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        for yrs in periods:
+            for tag in ("low", "high"):
+                o = sys_out[(name, yrs, tag)]
+                L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["fleetB"][0], o["totalB"][0], o["totalB"][1]))
     L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))
