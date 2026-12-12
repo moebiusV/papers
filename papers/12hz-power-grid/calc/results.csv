@@ -197,3 +197,65 @@ section,case,quantity,value,unit
 6 pole units,compound against four pole units,"difference, same seller",+3% to +23%,
 6 pole units,no-load loss,four pole units; compound at 12 Hz,400 W; 852 W,(12 Hz x 3.12)
 6 pole units,extra no-load loss over 30 years,cost at the two energy prices,4749-10091,$
+7 system,power laws through the two sourced points,"price, no-load, full-load loss exponents","0.71, 0.73, 0.82",
+7 system,check: 25 kVA from the power law,"price, no-load W, full-load W (retail unit: $7832-14032, 100 W, 294 W)","7624, 100, 355",
+7 system,"peak 1000 MW, 50% loading: 500 MVA (transmission autotransformer)","units, GOES 60 Hz unit price, no-load kW","4, $8746283, 133.29",
+7 system,"peak 1000 MW, 50% loading: 50 MVA (substation)","units, GOES 60 Hz unit price, no-load kW","42, $1700000, 25.00",
+7 system,"peak 1000 MW, 50% loading: 500 kVA (distribution, pad-mount)","units, GOES 60 Hz unit price, no-load kW","2105, $64224, 0.88",
+7 system,"peak 1000 MW, 50% loading: 100 kVA (distribution, pole)","units, GOES 60 Hz unit price, no-load kW","6316, $20440, 0.27",
+7 system,"peak 1000 MW, 50% loading: 25 kVA (distribution, pole)","units, GOES 60 Hz unit price, no-load kW","16842, $7624, 0.10",
+7 system,"peak 1000 MW, 50% loading: GOES 60 Hz",purchase $ million; no-load kW; load loss kW at full load,501; 6868; 34235,
+7 system,"peak 1000 MW, 50% loading: IF 12 Hz",purchase $ million; no-load kW; load loss kW at full load,1209; 21429; 58960,
+7 system,"peak 1000 MW, 50% loading: NOES 12 Hz",purchase $ million; no-load kW; load loss kW at full load,1236; 14688; 58960,
+7 system,"peak 1000 MW, 50% loading: NOES 60 Hz",purchase $ million; no-load kW; load loss kW at full load,480; 28025; 34235,
+7 system,"peak 1000 MW, 50% loading: IF 16.7 Hz",purchase $ million; no-load kW; load loss kW at full load,1063; 25897; 53882,
+7 system,"peak 1000 MW, 70% loading: 500 MVA (transmission autotransformer)","units, GOES 60 Hz unit price, no-load kW","3, $8746283, 133.29",
+7 system,"peak 1000 MW, 70% loading: 50 MVA (substation)","units, GOES 60 Hz unit price, no-load kW","30, $1700000, 25.00",
+7 system,"peak 1000 MW, 70% loading: 500 kVA (distribution, pad-mount)","units, GOES 60 Hz unit price, no-load kW","1504, $64224, 0.88",
+7 system,"peak 1000 MW, 70% loading: 100 kVA (distribution, pole)","units, GOES 60 Hz unit price, no-load kW","4511, $20440, 0.27",
+7 system,"peak 1000 MW, 70% loading: 25 kVA (distribution, pole)","units, GOES 60 Hz unit price, no-load kW","12030, $7624, 0.10",
+7 system,"peak 1000 MW, 70% loading: GOES 60 Hz",purchase $ million; no-load kW; load loss kW at full load,358; 4906; 24453,
+7 system,"peak 1000 MW, 70% loading: IF 12 Hz",purchase $ million; no-load kW; load loss kW at full load,863; 15306; 42114,
+7 system,"peak 1000 MW, 70% loading: NOES 12 Hz",purchase $ million; no-load kW; load loss kW at full load,883; 10491; 42114,
+7 system,"peak 1000 MW, 70% loading: NOES 60 Hz",purchase $ million; no-load kW; load loss kW at full load,343; 20018; 24453,
+7 system,"peak 1000 MW, 70% loading: IF 16.7 Hz",purchase $ million; no-load kW; load loss kW at full load,759; 18498; 38487,
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 50% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",663 (+0),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 50% loading: IF 12 Hz","total, and difference from GOES 60 Hz",1589 (+925),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",1545 (+882),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",865 (+202),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 50% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",1477 (+814),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 50% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",846 (+0),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 50% loading: IF 12 Hz","total, and difference from GOES 60 Hz",2016 (+1171),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",1893 (+1047),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",1297 (+452),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 50% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",1943 (+1097),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 50% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",825 (+0),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 50% loading: IF 12 Hz","total, and difference from GOES 60 Hz",1969 (+1144),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",1854 (+1029),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",1249 (+424),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 50% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",1891 (+1066),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 50% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",1190 (+0),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 50% loading: IF 12 Hz","total, and difference from GOES 60 Hz",2824 (+1634),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 50% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",2550 (+1360),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 50% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",2115 (+924),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 50% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",2822 (+1632),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 70% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",535 (+0),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 70% loading: IF 12 Hz","total, and difference from GOES 60 Hz",1241 (+706),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",1210 (+674),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",679 (+144),$ million
+7b system total over 30 years,"peak 1000 MW, $40/MWh, 70% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",1152 (+617),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 70% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",735 (+0),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 70% loading: IF 12 Hz","total, and difference from GOES 60 Hz",1666 (+931),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",1578 (+843),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",1058 (+323),$ million
+7b system total over 30 years,"peak 1000 MW, $85/MWh, 70% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",1594 (+859),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 70% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",713 (+0),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 70% loading: IF 12 Hz","total, and difference from GOES 60 Hz",1619 (+906),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",1537 (+824),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",1016 (+303),$ million
+7b system total over 60 years,"peak 1000 MW, $40/MWh, 70% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",1545 (+832),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: GOES 60 Hz","total, and difference from GOES 60 Hz",1112 (+0),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: IF 12 Hz","total, and difference from GOES 60 Hz",2469 (+1357),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",2273 (+1161),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",1773 (+660),$ million
+7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",2428 (+1316),$ million

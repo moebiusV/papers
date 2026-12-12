@@ -188,6 +188,53 @@ nl_four = n_pole * nl25; nl_comp = nl100 * nl_ratio
 put("6 pole units", "no-load loss", "four pole units; compound at 12 Hz", "%.0f W; %.0f W" % (nl_four, nl_comp), "(12 Hz x %.2f)" % nl_ratio)
 put("6 pole units", "extra no-load loss over %d years" % years, "cost at the two energy prices", "%.0f-%.0f" % ((nl_comp - nl_four) * 8.76 / 1000 * eprice[0] * years, (nl_comp - nl_four) * 8.76 / 1000 * eprice[1] * years), "$")
 
+# ---- 7. a whole system: every transformer needed per 1,000 MW of peak load, by typical size -----------------------------------------
+# Unit prices and losses at each size come from two sourced points on one power law: the 100 kVA retail unit (section 6) and the 50 MVA unit (section 2).
+# The 25 kVA retail unit is then a CHECK, not an input.  Each 12 Hz option is the GOES unit times its section 2 factors for price, no-load loss and load loss.
+peak_MW = inp("system peak load (reference system)", 1000.0, "MW", "choice: results scale linearly")
+pf_sys  = inp("power factor at the transformers", 0.95, "none", "ASSUMPTION")
+SIZES = (("500 MVA", 500e3, "transmission autotransformer"), ("50 MVA", 50e3, "substation"), ("500 kVA", 500.0, "distribution, pad-mount"),
+         ("100 kVA", 100.0, "distribution, pole"), ("25 kVA", 25.0, "distribution, pole"))
+tier_share = inp("share of the peak served through each size (500 MVA, 50 MVA, 500 kVA, 100 kVA, 25 kVA)", (1.0, 1.0, 0.5, 0.3, 0.2), "fraction",
+                 "ASSUMPTION: every MW crosses a transmission and a substation transformer; the distribution tier is split among three sizes. No source yet")
+# every MW passes through ONE unit of each of the first two sizes and one distribution unit: (1.0, 1.0) then 0.5 + 0.3 + 0.2 = 1.0
+pr_100k = sum(P100) / 2; pr_50M = sum(units["GOES 60 Hz"][3]) / 2 * 1e6
+a_pr = math.log(pr_50M / pr_100k) / math.log(50e3 / 100.0)
+nl_50M = nl["GOES 60 Hz"] * 1000.0; b_nl = math.log(nl_50M / nl100) / math.log(50e3 / 100.0)
+ll_50M = units["GOES 60 Hz"][2] * 1000.0; ll_100k = 1105.0; c_ll = math.log(ll_50M / ll_100k) / math.log(50e3 / 100.0)
+inp("full-load loss, 100 kVA pole unit, 60 Hz", ll_100k, "W", "Larson datasheet, typical (not guaranteed)")
+def goes_unit(kva): return (pr_100k * (kva / 100.0) ** a_pr, nl100 * (kva / 100.0) ** b_nl / 1000.0, ll_100k * (kva / 100.0) ** c_ll / 1000.0)   # $, kW, kW
+put("7 system", "power laws through the two sourced points", "price, no-load, full-load loss exponents", "%.2f, %.2f, %.2f" % (a_pr, b_nl, c_ll), "")
+u25 = goes_unit(25.0)
+put("7 system", "check: 25 kVA from the power law", "price, no-load W, full-load W (retail unit: $%.0f-%.0f, 100 W, 294 W)" % P25, "%.0f, %.0f, %.0f" % (u25[0], u25[1] * 1000, u25[2] * 1000), "")
+opt_f = {n: (sum(units[n][3]) / sum(units["GOES 60 Hz"][3]), nl[n] / nl["GOES 60 Hz"], units[n][2] / units["GOES 60 Hz"][2]) for n in units}
+sys_rows = []; sys_tot = {}
+for L in loadings:
+    cnt = {}
+    for (nm, kva, what), sh in zip(SIZES, tier_share):
+        cnt[nm] = peak_MW * 1000.0 * sh / (pf_sys * L) / kva      # units of that size
+    for nm, kva, what in SIZES:
+        g = goes_unit(kva)
+        put("7 system", "peak %g MW, %d%% loading: %s (%s)" % (peak_MW, L * 100, nm, what), "units, GOES 60 Hz unit price, no-load kW", "%.0f, $%.0f, %.2f" % (cnt[nm], g[0], g[1]), "")
+    for n in units:
+        pf_, nf_, lf_ = opt_f[n]
+        purchase = sum(cnt[nm] * goes_unit(kva)[0] * pf_ for nm, kva, what in SIZES) / 1e6
+        nlk = sum(cnt[nm] * goes_unit(kva)[1] * nf_ for nm, kva, what in SIZES)
+        llk = sum(cnt[nm] * goes_unit(kva)[2] * lf_ for nm, kva, what in SIZES)
+        sys_tot[(L, n)] = (purchase, nlk, llk)
+        put("7 system", "peak %g MW, %d%% loading: %s" % (peak_MW, L * 100, n), "purchase $ million; no-load kW; load loss kW at full load", "%.0f; %.0f; %.0f" % (purchase, nlk, llk), "")
+        for yrs in periods:
+            for price in eprice:
+                tot = purchase + (nlk + llk * L ** 2) * 8.76 * price * yrs / 1e6
+                sys_rows.append((L, yrs, price, n, purchase, tot))
+for L in loadings:
+    for yrs in periods:
+        for price in eprice:
+            base = [r for r in sys_rows if r[0] == L and r[1] == yrs and r[2] == price and r[3] == "GOES 60 Hz"][0][5]
+            for n in units:
+                r = [r for r in sys_rows if r[0] == L and r[1] == yrs and r[2] == price and r[3] == n][0]
+                put("7b system total over %d years" % yrs, "peak %g MW, $%g/MWh, %d%% loading: %s" % (peak_MW, price, L * 100, n), "total, and difference from GOES 60 Hz", "%.0f (%+.0f)" % (r[5], r[5] - base), "$ million")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -234,6 +281,22 @@ def appendix():
     for sec, case, q, v, u in rows:
         if sec.startswith("6"): L.append("| %s: %s | %s %s |" % (case, q, v, u))
     L += [""]
+    L += ["## {{s:id02047}} — A Whole System: Every Transformer per 1,000 MW of Peak Load", "",
+          "A system is the sum of its transformers, so this section counts them. For %g MW of peak load every megawatt crosses one transmission transformer (500 MVA), one substation transformer (50 MVA) and one distribution transformer (500 kVA, 100 kVA or 25 kVA, split by the shares in the inputs). The number of units of a size is the peak load through that size, divided by the power factor and the loading, divided by the size. The price, no-load loss and load loss of a 60 Hz GOES unit of each size lie on a power law through two sourced points (a 100 kVA retail unit and the 50 MVA unit of the first section); each 12 Hz option multiplies them by its factors from the first section. Totals are $ million, undiscounted, with the difference from the 60 Hz GOES system in brackets." % peak_MW, ""]
+    for Lq in loadings:
+        L += ["Loading %d %%:" % (Lq * 100), "", "| Size | Units | GOES 60 Hz unit price ($) | no-load per unit (kW) |", "|:---|:---|:---|:---|"]
+        for sec, case, q, v, u in rows:
+            if sec == "7 system" and case.startswith("peak %g MW, %d%% loading:" % (peak_MW, Lq * 100)) and "(" in case and q.startswith("units"):
+                L.append("| %s | %s |" % (case.split(": ", 1)[1], " | ".join(x.strip() for x in v.split(",")[:3]).replace("$", "$")))
+        L += [""]
+    for yrs in periods:
+        L += ["System total over %d years, $ million:" % yrs, "", "| Energy price, loading | " + " | ".join(units) + " |", "|:---|" + ":---|" * len(units)]
+        for price in eprice:
+            for Lq in loadings:
+                base = [r for r in sys_rows if r[0] == Lq and r[1] == yrs and r[2] == price and r[3] == "GOES 60 Hz"][0][5]
+                cells = ["%.0f (%+.0f)" % (r[5], r[5] - base) for n in units for r in sys_rows if r[0] == Lq and r[1] == yrs and r[2] == price and r[3] == n]
+                L.append("| $%g/MWh, %d%% | " % (price, Lq * 100) + " | ".join(cells) + " |")
+        L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))
 if "--appendix" in sys.argv: appendix(); print("wrote chapters/08b-appendix-b-calculations.md")
@@ -243,7 +306,7 @@ with open(os.path.join(HERE, "results.csv.tmp"), "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["section", "case", "quantity", "value", "unit"]); w.writerows(rows)
 os.replace(os.path.join(HERE, "results.csv.tmp"), os.path.join(HERE, "results.csv"))
 out = ["# Calculation tables", "", "Generated by calc/model.py; do not edit.  Inputs first, results below.", "", "## Inputs", "", "| Input | Value | Unit | Source |", "|:---|:---|:---|:---|"]
-fmt = lambda v: ("%.3g-%.3g" % v) if isinstance(v, tuple) else str(v)
+fmt = lambda v: "-".join("%.3g" % x for x in v) if isinstance(v, tuple) else str(v)
 for k, (v, u, s) in IN.items(): out.append("| %s | %s | %s | %s |" % (k, fmt(v), u, s))
 sec = None
 for s, c, q, v, u in rows:

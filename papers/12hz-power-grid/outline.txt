@@ -293,6 +293,7 @@ s1:id02043  One 50 MVA Unit over Thirty Years
 s1:id02044  Conductor: Copper, Aluminum and Voltage
 s1:id02045  Transmission Limits
 s1:id02046  Pole Transformers against the Compound Transformer
+s1:id02047  A Whole System: Every Transformer per 1,000 MW of Peak Load
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

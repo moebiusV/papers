@@ -83,3 +83,45 @@ For twenty North American homes the 60 Hz design uses four 25 kVA pole transform
 | no-load loss: four pole units; compound at 12 Hz | 400 W; 852 W (12 Hz x 3.12) |
 | extra no-load loss over 30 years: cost at the two energy prices | 4749-10091 $ |
 
+## {{s:id02047}} — A Whole System: Every Transformer per 1,000 MW of Peak Load
+
+A system is the sum of its transformers, so this section counts them. For 1000 MW of peak load every megawatt crosses one transmission transformer (500 MVA), one substation transformer (50 MVA) and one distribution transformer (500 kVA, 100 kVA or 25 kVA, split by the shares in the inputs). The number of units of a size is the peak load through that size, divided by the power factor and the loading, divided by the size. The price, no-load loss and load loss of a 60 Hz GOES unit of each size lie on a power law through two sourced points (a 100 kVA retail unit and the 50 MVA unit of the first section); each 12 Hz option multiplies them by its factors from the first section. Totals are $ million, undiscounted, with the difference from the 60 Hz GOES system in brackets.
+
+Loading 50 %:
+
+| Size | Units | GOES 60 Hz unit price ($) | no-load per unit (kW) |
+|:---|:---|:---|:---|
+| 500 MVA (transmission autotransformer) | 4 | $8746283 | 133.29 |
+| 50 MVA (substation) | 42 | $1700000 | 25.00 |
+| 500 kVA (distribution, pad-mount) | 2105 | $64224 | 0.88 |
+| 100 kVA (distribution, pole) | 6316 | $20440 | 0.27 |
+| 25 kVA (distribution, pole) | 16842 | $7624 | 0.10 |
+
+Loading 70 %:
+
+| Size | Units | GOES 60 Hz unit price ($) | no-load per unit (kW) |
+|:---|:---|:---|:---|
+| 500 MVA (transmission autotransformer) | 3 | $8746283 | 133.29 |
+| 50 MVA (substation) | 30 | $1700000 | 25.00 |
+| 500 kVA (distribution, pad-mount) | 1504 | $64224 | 0.88 |
+| 100 kVA (distribution, pole) | 4511 | $20440 | 0.27 |
+| 25 kVA (distribution, pole) | 12030 | $7624 | 0.10 |
+
+System total over 30 years, $ million:
+
+| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 663 (+0) | 1589 (+925) | 1545 (+882) | 865 (+202) | 1477 (+814) |
+| $40/MWh, 70% | 535 (+0) | 1241 (+706) | 1210 (+674) | 679 (+144) | 1152 (+617) |
+| $85/MWh, 50% | 846 (+0) | 2016 (+1171) | 1893 (+1047) | 1297 (+452) | 1943 (+1097) |
+| $85/MWh, 70% | 735 (+0) | 1666 (+931) | 1578 (+843) | 1058 (+323) | 1594 (+859) |
+
+System total over 60 years, $ million:
+
+| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 825 (+0) | 1969 (+1144) | 1854 (+1029) | 1249 (+424) | 1891 (+1066) |
+| $40/MWh, 70% | 713 (+0) | 1619 (+906) | 1537 (+824) | 1016 (+303) | 1545 (+832) |
+| $85/MWh, 50% | 1190 (+0) | 2824 (+1634) | 2550 (+1360) | 2115 (+924) | 2822 (+1632) |
+| $85/MWh, 70% | 1112 (+0) | 2469 (+1357) | 2273 (+1161) | 1773 (+660) | 2428 (+1316) |
+
