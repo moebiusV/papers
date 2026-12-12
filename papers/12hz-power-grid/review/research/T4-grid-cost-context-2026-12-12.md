@@ -39,3 +39,17 @@ service-entrance transformer eliminated, (3) speed of sourcing, building and rep
 region at a time.  NO NUMBER was ever put on the net: it was argued, not computed.  The book keeps only the line-loss ratios (2.07x against
 400 V, about 23x against 120 V) and one sentence in Part II ("distribution copper savings help offset the heavier transformer mass").
 Still to compute: copper mass of a feeder at equal loss (goes as 1/V2) against the extra transformer cost, per kilometre and per household.
+
+## Computed (2026-12-12): copper saved at equal loss against the extra transformer cost (review/figures/copper.py, copper.out)
+Equal-loss copper mass M = n x rho x d x L^2 x P / (f x V^2 x pf^2), so it goes as 1/V^2.  Inputs are my ASSUMPTIONS except the book's
+copper price ($8-10/kg) and its 500 kVA prices ($18-28k local 12 Hz, $12-22k imported 50/60 Hz).
+- Street feeder, 100 kW over 500 m at 3 % loss: 400 V three-phase 2,668 kg of copper; 575 V 1,291 kg; saving 1,377 kg = $11,000-13,800
+  (metal only).  Against a 120 V single-phase drop the saving is 16.5 t, but nobody would build that drop; the fair base is 400 V.
+- Inside the compound, 30 kW over 150 m: 380 V DC saves only 24 kg ($190-240) against 400 V three-phase.
+- Extra cost of a 100 kVA 12 Hz compound transformer: purchase -$800 to +$3,200 (at the book's $/kVA, linear in size: estimate), plus
+  extra no-load loss 420 W (assuming a 0.2 % GOES unit and 3.1 times that) = $5,500-13,200 over 30 years at $50-120/MWh.
+- Net per compound: copper saved $11,200-14,000 against extra transformer $5,500-16,400; per household (20) saved $560-700, extra
+  $276-822.  So the feeder copper roughly offsets the extra transformer in this case, within a wide uncertainty.
+Not counted: installed cable, trench and pole cost (the metal is only part of it); the eliminated service-entrance transformers; thermal
+limits (a feeder is often ampacity-limited, not loss-limited); the GOES transformers the baseline also needs; any feeder shorter or longer
+than 500 m (the saving goes as L squared, so a 250 m feeder saves a quarter).
