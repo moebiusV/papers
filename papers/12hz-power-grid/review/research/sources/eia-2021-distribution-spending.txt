@@ -1,0 +1,52 @@
+URL: https://www.eia.gov/todayinenergy/detail.php?id=48136
+TITLE: Major utilities’ spending on the electric distribution system continues to increase - U.S. Energy Information Administration (EIA)
+
+Skip to sub-navigation
+Statistics
+Analysis
+Tools
+Education
+News
+Today in Energy
+Skip to page content
+RECENT ARTICLES
+BROWSE BY TAG
+PRICES
+ARCHIVE
+ABOUT
+GLOSSARY FAQS
+MAY 27, 2021
+Major utilities’ spending on the electric distribution system continues to increase
+Source: Graph created by EIA, based on data from Federal Energy Regulatory Commission (FERC) Financial Reports, as accessed by Ventyx Velocity Suite
+Annual spending on electricity distribution systems by major U.S. utilities continues to increase. Utilities spent $57.4 billion on electric distribution in 2019, 6% more than the previous year and 64% more than they spent in 2000 after adjusting for inflation. More than half of utility distribution spending in 2019 went toward capital investment ($31.4 billion) as utilities worked to replace, modernize, and expand existing infrastructure. Another $14.6 billion paid for operations and maintenance (O&M), and $11.5 billion went to customer expenses, which include advertising, billing, and customer service.
+Distribution is the final stage in delivering electricity to consumers. The distribution system connects to the high-voltage transmission system, lowers the transmission voltage, and carries the electricity to homes and businesses on distribution lines. The electricity distribution system includes neighborhood power lines, poles and towers, line transformers, meters that measure customer electricity use, and station equipment that lowers the voltage from the long-distance transmission system.
+In 2019, most of the $31.4 billion distribution system capital investment (40%) was spent on power lines, both underground (23% of investment) and overhead (17% of investment). Distribution lines are added or expanded to accommodate new neighborhood development or higher electricity flows as sales increase.
+Operations and maintenance of overhead lines cost $7.3 billion and made up the bulk of O&M expenses in 2019. Vegetation management and tree trimming; animal protection; line testing for strength, temperature, voltage and frequency; and repairs due to storms or faults accounted for much of this expense.
+Source: Graph created by EIA, based on data from Annual Electric Power Industry Report; Federal Energy Regulatory Commission (FERC) Financial Reports, as accessed by Ventyx Velocity Suite
+Distribution spending has outpaced growth in both the number of electric customers and in retail electricity sales because much of the increased distribution spending in the last 20 years has been on projects that are not directly related to customer growth or increased sales. These projects include replacing aging equipment, modernizing and upgrading maintenance and billing technology, and fortifying distribution structures against weather-related damage.
+Principal contributor: Lori Aniti
+Tags: electricity, distribution, utility
+MORE RECENT ARTICLES ›
+About EIA
+Open Data
+Legacy
+Contact Us
+U.S. Energy Information Administration
+1000 Independence Ave., SW
+Washington, DC 20585
+Policies
+Privacy/Security
+Copyright & Reuse
+Accessibility
+Information Quality
+Freedom of Information Act (FOIA)
+Related Sites
+usa.gov
+U.S. Department of Energy
+Stay Connected
+Facebook
+X
+Youtube
+LinkedIn
+Email Updates
+RSS Feeds
