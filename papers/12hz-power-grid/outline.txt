@@ -295,6 +295,7 @@ s1:id02045  Transmission Limits
 s1:id02046  Pole Transformers against the Compound Transformer
 s1:id02047  A Whole System: Every Transformer per 1,000 MW of Peak Load
 s1:id02048  A Transmission Corridor: Circuits, Reactors and Terminal Transformers
+s1:id02049  The Corridor with Series Compensation and with HVDC
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

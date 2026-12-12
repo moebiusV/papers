@@ -284,6 +284,47 @@ for L_ in loadings:
         put("8 corridor terminal transformers", "%d%% loading, %s" % (L_ * 100, n_), "units; extra purchase over GOES 60 Hz ($ million); MISO 500/345 kV cross-check for the GOES set ($ million)",
             "%d; %.0f; %.0f" % (nunits, nunits * g500 * (opt_f[n_][0] - 1) / 1e6, nunits * 500.0 * xfmr_500_cost / 1e6), "")
 
+# ---- 8b. the corridor again, with series compensation of the AC line and with HVDC as the alternative ----------------------------------
+# Series capacitor: Black & Veatch for WECC (2014 dollars) $10,350/MVAr at 500 kV, escalated to MISO's 2024 prices by the ratio of the two sources' shunt-reactor prices
+# ($24,806 / $20,700), the one item both list.  HVDC: MISO, +-500 kV bipole 2,000 MW, line $2.5-3.5 million per mile, line-commutated converter $479 million per end.
+sc_bv  = inp("series capacitor, 500 kV (2014 dollars)", 10350.0, "$/MVAr", "Black & Veatch, Capital Costs for Transmission and Substations (WECC, 2014), Table 3-4")
+rx_bv  = inp("shunt reactor, 500 kV (2014 dollars)", 20700.0, "$/MVAr", "same table")
+sc_now = inp("series capacitor, escalated to MISO 2024 prices", sc_bv * reactor_cost / rx_bv, "$/MVAr", "calc: B&V price x (MISO reactor / B&V reactor)")
+ks_max = inp("largest series compensation of a line", 0.5, "fraction of line reactance", "ASSUMPTION (50-70 % is common on long 500 kV lines; no source yet)")
+hvdc_line = inp("HVDC +-500 kV bipole line", (2.5e6, 3.5e6), "$/mile", "MISO Table 4.1-4, range over states, incl. 30 % contingency and 7.5 % AFUDC")
+hvdc_conv = inp("HVDC +-500 kV converter station, LCC, one end, 2,000 MW", 479e6, "$", "MISO Table 4.2-3")
+def cor2(fr, L, ks):
+    X = 2 * math.pi * fr * line_Lh * L
+    p_stab = line_V ** 2 / (X * (1 - ks)) / 1e6 * math.sin(math.radians(ang_lim))
+    per = min(p_stab, th_lim)
+    n = math.ceil(cor_P / per) + N1
+    beta_l = 2 * math.pi * fr * L * 1000.0 / c_light
+    lim = math.acos(1 / (1 + rise_lim))
+    kc = max(0.0, 1 - (lim / beta_l) ** 2) if beta_l > lim else 0.0
+    C = 1.0 / ((line_Lh / 1000.0) * c_light ** 2)
+    Q = 2 * math.pi * fr * C * line_V ** 2 * L * 1000.0 / 1e6
+    q_sc = per ** 2 * ks * X / (line_V ** 2) if ks else 0.0                    # MVAr of series capacitor per circuit at its rating: P^2 Xc / V^2
+    q_sc = (per * 1e6) ** 2 * ks * X / line_V ** 2 / 1e6
+    lines = tuple(n * L / km_mi * x / 1e6 for x in line_mi_cost)
+    cost = tuple(lines[i] + n * kc * Q * reactor_cost / 1e6 + n * q_sc * sc_now / 1e6 for i in (0, 1))
+    return cost, n, per, kc, q_sc
+best = {}
+for L in cor_len:
+    for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
+        cands = []
+        for i in range(0, 11):
+            ks = ks_max * i / 10.0
+            cost, n, per, kc, q_sc = cor2(fr, L, ks)
+            cands.append((sum(cost) / 2, cost, n, per, kc, q_sc, ks))
+        bst = min(cands)
+        best[(L, fr)] = bst
+        put("8b corridor %g MW, %g km" % (cor_P, L), "%g Hz AC, best series compensation" % fr, "compensation; circuits; MW per circuit; series capacitor MVAr per circuit; cost",
+            "%.0f%%; %d; %.0f; %.0f; %.0f-%.0f" % (100 * bst[6], bst[2], bst[3], bst[5], bst[1][0], bst[1][1]), "$ million")
+    hv1 = tuple((L / km_mi * x + 2 * hvdc_conv) / 1e6 for x in hvdc_line)
+    hv2 = tuple((2 * L / km_mi * x + 4 * hvdc_conv) / 1e6 for x in hvdc_line)
+    best[(L, "HVDC1")] = hv1; best[(L, "HVDC2")] = hv2
+    put("8b corridor %g MW, %g km" % (cor_P, L), "HVDC +-500 kV bipole", "one bipole; two bipoles (full N-1)", "%.0f-%.0f; %.0f-%.0f" % (hv1[0], hv1[1], hv2[0], hv2[1]), "$ million")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -357,6 +398,15 @@ def appendix():
                 b = cor_rows[(Lc, 50.0 if fr != 12.0 else 60.0)]
                 sv = "%.0f-%.0f" % (b[6][0] + b[5] - lines[0] - react, b[6][1] + b[5] - lines[1] - react)
             L.append("| %g km | %g Hz | %.0f | %d | %.0f %% | %.0f-%.0f | %s |" % (Lc, fr, per, n, 100 * kc, lines[0] + react, lines[1] + react, sv))
+    L += [""]
+    L += ["## {{s:id02049}} — The Corridor with Series Compensation and with HVDC", "",
+          "The AC line of each frequency is built with the series compensation that makes it cheapest, up to the largest the inputs allow. The series capacitor is sized to carry the circuit's rating: *P*² *X*c / *V*². HVDC is a ±500 kV bipole of %g MW, with a line-commutated converter at each end, from MISO's prices; it is the same at any frequency, and is shown with one bipole and with two (full N-1). All costs are lines, reactors, capacitors and converters in $ million." % cor_P, "",
+          "| Length | AC at | Compensation | Circuits | MW per circuit | AC cost | HVDC, one bipole | HVDC, two bipoles |", "|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for Lc in cor_len:
+        h1, h2 = best[(Lc, "HVDC1")], best[(Lc, "HVDC2")]
+        for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
+            b = best[(Lc, fr)]
+            L.append("| %g km | %g Hz | %.0f %% | %d | %.0f | %.0f-%.0f | %.0f-%.0f | %.0f-%.0f |" % (Lc, fr, 100 * b[6], b[2], b[3], b[1][0], b[1][1], h1[0], h1[1], h2[0], h2[1]))
     L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))

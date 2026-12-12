@@ -147,3 +147,25 @@ A 2000 MW corridor, with one circuit in reserve, is built for each frequency. Th
 | 2000 km | 12 Hz | 829 | 4 | 62 % | 20407-25378 | 51644-64071 |
 | 2000 km | 16.7 Hz | 596 | 5 | 80 % | 25534-31748 | 36117-44817 |
 
+## {{s:id02049}} — The Corridor with Series Compensation and with HVDC
+
+The AC line of each frequency is built with the series compensation that makes it cheapest, up to the largest the inputs allow. The series capacitor is sized to carry the circuit's rating: *P*² *X*c / *V*². HVDC is a ±500 kV bipole of 2000 MW, with a line-commutated converter at each end, from MISO's prices; it is the same at any frequency, and is shown with one bipole and with two (full N-1). All costs are lines, reactors, capacitors and converters in $ million.
+
+| Length | AC at | Compensation | Circuits | MW per circuit | AC cost | HVDC, one bipole | HVDC, two bipoles |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| 500 km | 50 Hz | 25 % | 3 | 1061 | 3849-4781 | 1735-2045 | 3469-4091 |
+| 500 km | 60 Hz | 35 % | 3 | 1020 | 3861-4793 | 1735-2045 | 3469-4091 |
+| 500 km | 12.5 Hz | 0 % | 3 | 1732 | 3821-4753 | 1735-2045 | 3469-4091 |
+| 500 km | 12 Hz | 0 % | 3 | 1732 | 3821-4753 | 1735-2045 | 3469-4091 |
+| 500 km | 16.7 Hz | 0 % | 3 | 1732 | 3821-4753 | 1735-2045 | 3469-4091 |
+| 1000 km | 50 Hz | 45 % | 4 | 723 | 10284-12770 | 2511-3133 | 5023-6266 |
+| 1000 km | 60 Hz | 35 % | 5 | 510 | 12869-15976 | 2511-3133 | 5023-6266 |
+| 1000 km | 12.5 Hz | 0 % | 3 | 1592 | 7643-9507 | 2511-3133 | 5023-6266 |
+| 1000 km | 12 Hz | 0 % | 3 | 1658 | 7643-9507 | 2511-3133 | 5023-6266 |
+| 1000 km | 16.7 Hz | 0 % | 3 | 1191 | 7648-9512 | 2511-3133 | 5023-6266 |
+| 2000 km | 50 Hz | 45 % | 7 | 362 | 35976-44676 | 4065-5308 | 8130-10615 |
+| 2000 km | 60 Hz | 45 % | 8 | 301 | 41184-51126 | 4065-5308 | 8130-10615 |
+| 2000 km | 12.5 Hz | 25 % | 3 | 1061 | 15313-19042 | 4065-5308 | 8130-10615 |
+| 2000 km | 12 Hz | 20 % | 3 | 1036 | 15310-19038 | 4065-5308 | 8130-10615 |
+| 2000 km | 16.7 Hz | 45 % | 3 | 1083 | 15337-19065 | 4065-5308 | 8130-10615 |
+
