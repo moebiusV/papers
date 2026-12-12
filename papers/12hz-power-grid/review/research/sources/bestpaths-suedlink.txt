@@ -1,0 +1,91 @@
+URL: https://www.bestpaths-project.eu/en/interconnectors/suedlink
+TITLE: SuedLink: Germany's 700 km underground HVDC corridor
+
+BEST PATHS
+POWER LINKS
+HVDC
+TECHNOLOGIES
+GUIDES
+GLOSSARY
+Home
+Power links
+SuedLink
+UNDER CONSTRUCTION · HVDC · UNDERGROUND
+SUEDLINK
+Two buried DC cables meant to carry northern German wind power to the industrial south, fully permitted in October 2025.
++
+Route drawn between the landing points; outlines: Natural Earth.
+ROUTE
+within Germany
+FROM
+Brunsbüttel / Wilster, Schleswig-Holstein
+TO
+Großgartach (Leingarten), Baden-Württemberg
+LENGTH
+700 km
+CAPACITY
+4,000 MW
+VOLTAGE
+525 kV
+TYPE
+HVDC · VSC · underground cable
+STATUS
+Under construction (checked September 2026)
+EXPECTED
+2028
+OPERATORS
+TenneT, TransnetBW
+BUILT BY
+Siemens Energy (Brunsbüttel–Großgartach converters); Hitachi Energy (Wilster–Bergrheinfeld converters)
+Near Glückstadt, SuedLink will pass under the Elbe in a 5.5 km tunnel. Further south, between Bad Friedrichshall and Leingarten, 16 km of it will run through a working salt mine owned by Südwestdeutsche Salzwerke. Those two sections, described by the Bundesnetzagentur, give a sense of how far the planners have gone to keep this line out of sight.
+SuedLink is two direct-current connections in one corridor. One runs from Brunsbüttel in Schleswig-Holstein to Großgartach, in Leingarten, near Heilbronn in Baden-Württemberg. The other runs from Wilster, also in Schleswig-Holstein, to Bergrheinfeld in Bavaria. Each carries 2 GW at 525 kV, and together they span about 700 km. TenneT builds the northern part and TransnetBW the southern.
+The reason is Germany’s split geography. SuedLink connects the wind-rich north with Bavaria and Baden-Württemberg in the south, where much of the country’s industrial demand sits. The congestion that builds up between the two is explained in the grid congestion guide.
+The decision to bury it shaped everything that followed. In 2015 the federal government gave underground cables priority over overhead lines for new DC links, despite the much higher cost. The planning, already well advanced for pylons, had to be redone. A Bundestag research paper records that TenneT and TransnetBW put the cost of the whole project at about €10 billion. The converters are voltage-source designs: Siemens Energy supplies the Brunsbüttel–Großgartach link and Hitachi Energy the Wilster–Bergrheinfeld link.
+Early construction approvals were granted from December 2022, and construction officially began on 11 September 2023, according to TenneT. On 10 October 2025 the Bundesnetzagentur approved the last section, about 76 km from the Hesse–Thuringia boundary to Henneberg on the Thuringia–Bavaria border, through the Werra valley. With that, the whole route was permitted.
+The final planning approval was published on 8 November 2025. Grid connection is due in 2028, thirteen years after the switch to underground cable.
+SOURCES
+Milestone: SuedLink power line fully approved – Bundesnetzagentur
+SuedLink – TenneT
+Wind power line SuedLink to be equipped with Siemens Energy HVDC technology – Siemens Energy
+SuedLink DC4 – Hitachi Energy
+WD 5-3000-136/24 – Wissenschaftliche Dienste des Deutschen Bundestages
+Page updated 18 July 2026
+AGAINST THE OTHER LINKS
+7th longest of the 54 links with a published length; the longest is Tyrrhenian Link at 970 km.
+1st largest by capacity of 60.
+Other links from the same countries: Baltic Cable, Bornholm Energy Island, Hansa PowerBridge, Kontek, Kriegers Flak Combined Grid Solution, NordLink.
+SUEDLINK IN BRIEF
+How long is SuedLink?
+How much power can SuedLink carry?
+When will SuedLink be finished?
+Which countries will SuedLink connect?
+Who is behind SuedLink?
+Who built SuedLink?
+BACKGROUND READING
+GUIDE
+GRID CONGESTION: WHY EUROPE PAYS BILLIONS TO MOVE POWER IT ALREADY HAS
+DIRECT CURRENT
+HVDC TRANSMISSION EXPLAINED: THE CABLE, THE CONVERTER STATION AND WHY DC WINS
+NEARBY LINKS
+ALEGRO
+Belgium to Germany · 1,000 MW · In service
+TARCHON INTERCONNECTOR
+Great Britain to Germany · 1,400 MW · Planned
+COBRACABLE
+Netherlands to Denmark · 700 MW · In service
+NEUCONNECT
+Great Britain to Germany · 1,400 MW · Under construction
+ALL POWER LINKS ON THE MAP
+PREVIOUS LINK
+SKAGERRAK 1–4
+NEXT LINK
+SWEPOL
+BEST PATHS
+Europe's power grid, explained: the links that carry electricity between countries, and the technology behind them.
+Power links
+HVDC
+Technologies
+Guides
+Glossary
+The BEST PATHS project
+About
