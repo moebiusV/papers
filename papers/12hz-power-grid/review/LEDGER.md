@@ -99,3 +99,9 @@ D34 active  Metcalf research (T1) is done before Part I's review.
 Standing rule from this form (his words, all four comments):
 R5  Every figure states its circumstances and carries its calculation; the same quantity may take different values in different
     contexts, and the context must be at hand in the sentence.  There is no single number to pick where the contexts differ.
+
+D35 active  (2026-12-12, Part I review) The 6-month end of "6-18 months" is dropped: his words, "if sources only go 12-18 months,
+            go with that. if we calculated 6 months somehow, show that work."  No calculation exists (Part IV states 6-18 months four
+            times with none; none in compute.py).  Use 12-18 months for producing a new 330-750 kV unit (Ukrainian government via
+            DIIS, 2026) and 36 months or more for an order placed today (DOE 2024), each with its circumstance.  Revises D24; every
+            later Part's "6-18 months" gets the same correction when reached.
