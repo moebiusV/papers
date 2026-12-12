@@ -125,6 +125,26 @@ System total over 60 years, $ million:
 | $85/MWh, 50% | 1190 (+0) | 2824 (+1634) | 2550 (+1360) | 2115 (+924) | 2822 (+1632) |
 | $85/MWh, 70% | 1112 (+0) | 2469 (+1357) | 2273 (+1161) | 1773 (+660) | 2428 (+1316) |
 
+The same system with maintenance and a spares inventory added (their inputs are assumptions, marked in the inputs). Maintenance is 1.0 % of the purchase price a year; spares are held as a share of the purchase price (60 Hz units of 50 MVA and above 5 %, 12 Hz and 16.7 Hz units of 50 MVA and above 33 %, the three single-phase tanks plus one spare of the book, distribution units 2 %). Totals in $ million, undiscounted, difference from the 60 Hz GOES system in brackets:
+
+System total with maintenance and spares over 30 years:
+
+| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 827 (+0) | 2057 (+1231) | 2024 (+1197) | 1022 (+195) | 1889 (+1063) |
+| $40/MWh, 70% | 652 (+0) | 1576 (+924) | 1552 (+900) | 791 (+139) | 1447 (+794) |
+| $85/MWh, 50% | 1009 (+0) | 2485 (+1476) | 2372 (+1363) | 1454 (+445) | 2355 (+1346) |
+| $85/MWh, 70% | 852 (+0) | 2001 (+1149) | 1920 (+1068) | 1170 (+318) | 1888 (+1036) |
+
+System total with maintenance and spares over 60 years:
+
+| Energy price, loading | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | NOES 60 Hz | IF 16.7 Hz |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 1139 (+0) | 2800 (+1661) | 2704 (+1565) | 1550 (+411) | 2622 (+1483) |
+| $40/MWh, 70% | 937 (+0) | 2213 (+1275) | 2144 (+1207) | 1231 (+294) | 2067 (+1130) |
+| $85/MWh, 50% | 1504 (+0) | 3656 (+2151) | 3400 (+1896) | 2416 (+911) | 3553 (+2049) |
+| $85/MWh, 70% | 1337 (+0) | 3063 (+1726) | 2880 (+1544) | 1988 (+651) | 2951 (+1614) |
+
 ## {{s:id02048}} — A Transmission Corridor: Circuits, Reactors and Terminal Transformers
 
 A 2000 MW corridor, with one circuit in reserve, is built for each frequency. The number of circuits is the transfer divided by the power one circuit carries, the smaller of the thermal limit and the stability limit at the angle limit (*V*² / *X*, sin of the angle, with *X* = 2π*fLl*). The open-end voltage rise is 1/cos(*βl*) − 1 with *β* = 2π*f*/*c*, and shunt reactors are sized to hold it to the limit in the inputs. Line and reactor prices are MISO's. The first number is the cost of the lines and reactors in $ million, the second the saving against the line at the grid's present frequency (50 Hz for 12.5 and 16.7 Hz, 60 Hz for 12 Hz).
@@ -168,6 +188,23 @@ The AC line of each frequency is built with the series compensation that makes i
 | 2000 km | 12.5 Hz | 25 % | 3 | 1061 | 15313-19042 | 4065-5308 | 8130-10615 |
 | 2000 km | 12 Hz | 20 % | 3 | 1036 | 15310-19038 | 4065-5308 | 8130-10615 |
 | 2000 km | 16.7 Hz | 45 % | 3 | 1083 | 15337-19065 | 4065-5308 | 8130-10615 |
+
+The corridor as a total cost of ownership, in two versions: version 1 is capital cost plus the cost of HVDC converter losses (every input sourced); version 2 adds maintenance (1.0 % of capital cost a year) and spares (5 % of the price of converters, reactors and capacitors), whose inputs are assumptions. Mid-range of the cost ranges, $ million; energy price and loading are the two extremes of the inputs. AC line losses are not included on either side.
+
+| Length | Years | Energy price, loading | AC 50 Hz, v1 | AC 12.5 Hz, v1 | HVDC one bipole, v1 | AC 50 Hz, v2 | AC 12.5 Hz, v2 | HVDC one bipole, v2 |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 500 km | 30 | $40/MWh, 50% | 4315 | 4287 | 2048 | 5611 | 5574 | 2663 |
+| 500 km | 30 | $85/MWh, 70% | 4315 | 4287 | 2359 | 5611 | 5574 | 2974 |
+| 500 km | 60 | $40/MWh, 50% | 4315 | 4287 | 2205 | 6906 | 6860 | 3387 |
+| 500 km | 60 | $85/MWh, 70% | 4315 | 4287 | 2828 | 6906 | 6860 | 4010 |
+| 1000 km | 30 | $40/MWh, 50% | 11527 | 8575 | 2980 | 14990 | 11147 | 3874 |
+| 1000 km | 30 | $85/MWh, 70% | 11527 | 8575 | 3291 | 14990 | 11147 | 4186 |
+| 1000 km | 60 | $40/MWh, 50% | 11527 | 8575 | 3137 | 18448 | 13720 | 4879 |
+| 1000 km | 60 | $85/MWh, 70% | 11527 | 8575 | 3760 | 18448 | 13720 | 5501 |
+| 2000 km | 30 | $40/MWh, 50% | 40326 | 17178 | 4844 | 52439 | 22332 | 6298 |
+| 2000 km | 30 | $85/MWh, 70% | 40326 | 17178 | 5155 | 52439 | 22332 | 6609 |
+| 2000 km | 60 | $40/MWh, 50% | 40326 | 17178 | 5002 | 64537 | 27485 | 7861 |
+| 2000 km | 60 | $85/MWh, 70% | 40326 | 17178 | 5624 | 64537 | 27485 | 8484 |
 
 The converter losses of the HVDC link are a running cost the capital figures leave out: 0.5 to 1 % of the rated power at each of the two stations. Cost of the losses of one bipole, $ million:
 

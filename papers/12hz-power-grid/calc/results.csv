@@ -328,3 +328,4 @@ section,case,quantity,value,unit
 "8b converter losses, one bipole","over 60 years, $40/MWh, 70% loading",cost of converter losses (two stations),294-589,$ million
 "8b converter losses, one bipole","over 60 years, $85/MWh, 50% loading",cost of converter losses (two stations),447-894,$ million
 "8b converter losses, one bipole","over 60 years, $85/MWh, 70% loading",cost of converter losses (two stations),625-1251,$ million
+TCO,inputs,"maintenance per year; spares: 60 Hz big, 12 Hz big (3+1), distribution; equipment",1.0%; 5%; 33%; 2%; 5%,

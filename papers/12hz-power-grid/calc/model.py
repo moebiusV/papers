@@ -208,12 +208,13 @@ put("7 system", "power laws through the two sourced points", "price, no-load, fu
 u25 = goes_unit(25.0)
 put("7 system", "check: 25 kVA from the power law", "price, no-load W, full-load W (retail unit: $%.0f-%.0f, 100 W, 294 W)" % P25, "%.0f, %.0f, %.0f" % (u25[0], u25[1] * 1000, u25[2] * 1000), "")
 opt_f = {n: (sum(units[n][3]) / sum(units["GOES 60 Hz"][3]), nl[n] / nl["GOES 60 Hz"], units[n][2] / units["GOES 60 Hz"][2]) for n in units}
-sys_rows = []; sys_tot = {}
+sys_rows = []; sys_tot = {}; cnt_of = {}
 for L in loadings:
     cnt = {}
     for (nm, kva, what), sh in zip(SIZES, tier_share):
         cnt[nm] = peak_MW * 1000.0 * sh / (pf_sys * L) / kva      # units of that size
     for nm, kva, what in SIZES:
+        cnt_of[(L, nm)] = cnt[nm]
         g = goes_unit(kva)
         put("7 system", "peak %g MW, %d%% loading: %s (%s)" % (peak_MW, L * 100, nm, what), "units, GOES 60 Hz unit price, no-load kW", "%.0f, $%.0f, %.2f" % (cnt[nm], g[0], g[1]), "")
     for n in units:
@@ -306,16 +307,17 @@ def cor2(fr, L, ks):
     q_sc = per ** 2 * ks * X / (line_V ** 2) if ks else 0.0                    # MVAr of series capacitor per circuit at its rating: P^2 Xc / V^2
     q_sc = (per * 1e6) ** 2 * ks * X / line_V ** 2 / 1e6
     lines = tuple(n * L / km_mi * x / 1e6 for x in line_mi_cost)
-    cost = tuple(lines[i] + n * kc * Q * reactor_cost / 1e6 + n * q_sc * sc_now / 1e6 for i in (0, 1))
-    return cost, n, per, kc, q_sc
+    eq = n * kc * Q * reactor_cost / 1e6 + n * q_sc * sc_now / 1e6
+    cost = tuple(lines[i] + eq for i in (0, 1))
+    return cost, n, per, kc, q_sc, eq
 best = {}
 for L in cor_len:
     for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
         cands = []
         for i in range(0, 11):
             ks = ks_max * i / 10.0
-            cost, n, per, kc, q_sc = cor2(fr, L, ks)
-            cands.append((sum(cost) / 2, cost, n, per, kc, q_sc, ks))
+            cost, n, per, kc, q_sc, eq = cor2(fr, L, ks)
+            cands.append((sum(cost) / 2, cost, n, per, kc, q_sc, ks, eq))
         bst = min(cands)
         best[(L, fr)] = bst
         put("8b corridor %g MW, %g km" % (cor_P, L), "%g Hz AC, best series compensation" % fr, "compensation; circuits; MW per circuit; series capacitor MVAr per circuit; cost",
@@ -336,6 +338,24 @@ for yrs in periods:
             e = tuple(2 * hvdc_loss[i] * cor_P * Lq * 8760.0 * price * yrs / 1e6 for i in (0, 1))
             hvdc_tco[(yrs, price, Lq)] = e
             put("8b converter losses, one bipole", "over %d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "cost of converter losses (two stations)", "%.0f-%.0f" % e, "$ million")
+
+# ---- TCO in two versions: (1) purchase + losses, every input sourced;  (2) version 1 + maintenance + spares inventory, whose inputs are ASSUMPTIONS ----------
+om_rate = inp("maintenance, per year", (0.005, 0.015), "fraction of purchase price", "ASSUMPTION (no source yet); midpoint used")
+sp_hv60 = inp("spares held, 60 Hz transformers of 50 MVA and above", 0.05, "fraction of purchase price", "ASSUMPTION (the DOE report gives US spares as 116 % of the units at critical substations, not as a fleet share)")
+sp_hv12 = inp("spares held, 12 Hz and 16.7 Hz transformers of 50 MVA and above", 1.0 / 3.0, "fraction of purchase price", "book, Part IV: three single-phase tanks plus one spare (3+1)")
+sp_small = inp("spares held, distribution transformers", 0.02, "fraction of purchase price", "ASSUMPTION")
+sp_eq = inp("spares held, converters, reactors and capacitors", 0.05, "fraction of equipment price", "ASSUMPTION")
+om = sum(om_rate) / 2
+def fleet_extra(L_, n_, yrs):
+    """maintenance over yrs years plus the spares inventory, $ million, for the 1,000 MW fleet at loading L_, option n_"""
+    pf_ = opt_f[n_][0]; m = 0.0; s = 0.0
+    for nm, kva, what in SIZES:
+        cost = cnt_of[(L_, nm)] * goes_unit(kva)[0] * pf_ / 1e6
+        m += om * cost * yrs
+        big = kva >= 50e3
+        s += cost * ((sp_hv60 if n_ in ("GOES 60 Hz", "NOES 60 Hz") else sp_hv12) if big else sp_small)
+    return m, s
+put("TCO", "inputs", "maintenance per year; spares: 60 Hz big, 12 Hz big (3+1), distribution; equipment", "%.1f%%; %.0f%%; %.0f%%; %.0f%%; %.0f%%" % (100 * om, 100 * sp_hv60, 100 * sp_hv12, 100 * sp_small, 100 * sp_eq), "")
 
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
@@ -399,6 +419,19 @@ def appendix():
                 cells = ["%.0f (%+.0f)" % (r[5], r[5] - base) for n in units for r in sys_rows if r[0] == Lq and r[1] == yrs and r[2] == price and r[3] == n]
                 L.append("| $%g/MWh, %d%% | " % (price, Lq * 100) + " | ".join(cells) + " |")
         L += [""]
+    L += ["The same system with maintenance and a spares inventory added (their inputs are assumptions, marked in the inputs). Maintenance is %.1f %% of the purchase price a year; spares are held as a share of the purchase price (60 Hz units of 50 MVA and above %.0f %%, 12 Hz and 16.7 Hz units of 50 MVA and above %.0f %%, the three single-phase tanks plus one spare of the book, distribution units %.0f %%). Totals in $ million, undiscounted, difference from the 60 Hz GOES system in brackets:" % (100 * om, 100 * sp_hv60, 100 * sp_hv12, 100 * sp_small), ""]
+    for yrs in periods:
+        L += ["System total with maintenance and spares over %d years:" % yrs, "", "| Energy price, loading | " + " | ".join(units) + " |", "|:---|" + ":---|" * len(units)]
+        for price in eprice:
+            for Lq in loadings:
+                vals = {}
+                for n in units:
+                    r = [r for r in sys_rows if r[0] == Lq and r[1] == yrs and r[2] == price and r[3] == n][0]
+                    m, s = fleet_extra(Lq, n, yrs)
+                    vals[n] = r[5] + m + s
+                base = vals["GOES 60 Hz"]
+                L.append("| $%g/MWh, %d%% | " % (price, Lq * 100) + " | ".join("%.0f (%+.0f)" % (vals[n], vals[n] - base) for n in units) + " |")
+        L += [""]
     L += ["## {{s:id02048}} — A Transmission Corridor: Circuits, Reactors and Terminal Transformers", "",
           "A %g MW corridor, with one circuit in reserve, is built for each frequency. The number of circuits is the transfer divided by the power one circuit carries, the smaller of the thermal limit and the stability limit at the angle limit (*V*² / *X*, sin of the angle, with *X* = 2π*fLl*). The open-end voltage rise is 1/cos(*βl*) − 1 with *β* = 2π*f*/*c*, and shunt reactors are sized to hold it to the limit in the inputs. Line and reactor prices are MISO's. The first number is the cost of the lines and reactors in $ million, the second the saving against the line at the grid's present frequency (50 Hz for 12.5 and 16.7 Hz, 60 Hz for 12 Hz)." % cor_P, "",
           "| Length | Frequency | MW per circuit | Circuits | Reactor share of charging | Lines and reactors ($ million) | Saving ($ million) |", "|:---|:---|:---|:---|:---|:---|:---|"]
@@ -419,6 +452,18 @@ def appendix():
         for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
             b = best[(Lc, fr)]
             L.append("| %g km | %g Hz | %.0f %% | %d | %.0f | %.0f-%.0f | %.0f-%.0f | %.0f-%.0f |" % (Lc, fr, 100 * b[6], b[2], b[3], b[1][0], b[1][1], h1[0], h1[1], h2[0], h2[1]))
+    L += [""]
+    L += ["The corridor as a total cost of ownership, in two versions: version 1 is capital cost plus the cost of HVDC converter losses (every input sourced); version 2 adds maintenance (%.1f %% of capital cost a year) and spares (%.0f %% of the price of converters, reactors and capacitors), whose inputs are assumptions. Mid-range of the cost ranges, $ million; energy price and loading are the two extremes of the inputs. AC line losses are not included on either side." % (100 * om, 100 * sp_eq), "",
+          "| Length | Years | Energy price, loading | AC 50 Hz, v1 | AC 12.5 Hz, v1 | HVDC one bipole, v1 | AC 50 Hz, v2 | AC 12.5 Hz, v2 | HVDC one bipole, v2 |", "|:---|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for Lc in cor_len:
+        for yrs in periods:
+            for price, Lq in ((eprice[0], loadings[0]), (eprice[1], loadings[1])):
+                a50, a12, hv = best[(Lc, 50.0)], best[(Lc, 12.5)], best[(Lc, "HVDC1")]
+                hl = sum(hvdc_tco[(yrs, price, Lq)]) / 2
+                v1 = (sum(a50[1]) / 2, sum(a12[1]) / 2, sum(hv) / 2 + hl)
+                conv = 2 * hvdc_conv / 1e6
+                v2 = (v1[0] + om * sum(a50[1]) / 2 * yrs + sp_eq * a50[7], v1[1] + om * sum(a12[1]) / 2 * yrs + sp_eq * a12[7], v1[2] + om * sum(hv) / 2 * yrs + sp_eq * conv)
+                L.append("| %g km | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f |" % ((Lc, yrs, price, Lq * 100) + v1 + v2))
     L += [""]
     L += ["The converter losses of the HVDC link are a running cost the capital figures leave out: 0.5 to 1 % of the rated power at each of the two stations. Cost of the losses of one bipole, $ million:", "",
           "| Years | Energy price, loading | Converter losses |", "|:---|:---|:---|"]
