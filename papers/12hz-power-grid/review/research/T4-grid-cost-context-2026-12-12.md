@@ -27,3 +27,15 @@ cable reach (330 km against 83 km), less line loss only where skin effect matter
 Added by 12 Hz: transformers about 2.4 times the price and about 2 to 4 times the no-load loss (D36), converters at every tie, new
 vacuum breakers and larger CTs, generators for non-hydro plant (none possible above 750 rpm: the book's own limit), rotary or static converters
 for thermal plant, inverter sub-panels for legacy appliances, the transition itself.
+
+## Found in the chronicle database (2026-12-12): the earlier discussion of the offset
+Thread 231, "Power grid redesign at 12Hz" (March 2026; messages 244-275): the author's own words, message 258: "core material cost ... specify
+it is transformers that are 1.5x more, but much much faster and easier to source, build and repair, while allowing replacement with
+cheaper noes/goes systems. however, that is just the transformers, what about all the copper saved in the wiring?  the natural evolution,
+convert a bit at a time, definitely a good feature."  Then message 272: the copper savings and the electrical transmission efficiency
+improvements are to be mentioned.  The assistant's notes in that session (messages 259-268): the 1.5x is the core material only (five times
+the iron at a quarter of the price per tonne); the offset is (1) copper saved by distributing at 600 V, since I2R goes as 1/V2, (2) the
+service-entrance transformer eliminated, (3) speed of sourcing, building and repair, (4) transmission efficiency, (5) conversion one
+region at a time.  NO NUMBER was ever put on the net: it was argued, not computed.  The book keeps only the line-loss ratios (2.07x against
+400 V, about 23x against 120 V) and one sentence in Part II ("distribution copper savings help offset the heavier transformer mass").
+Still to compute: copper mass of a feeder at equal loss (goes as 1/V2) against the extra transformer cost, per kilometre and per household.
