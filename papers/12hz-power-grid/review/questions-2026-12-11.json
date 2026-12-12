@@ -1,0 +1,341 @@
+{
+ "title": "12 Hz book review: the questions that are yours",
+ "intro": "Every question has my recommendation marked, and a comment box under it for a rebuttal. Answers save as you go; nothing is changed until you submit, and nothing in the book is edited until the review tool is ready and you have accepted each change. Keys: j k move, 1-9 choose, Space ticks, i writes in a box (Esc leaves it), s submits, q q cancels.",
+ "questions": [
+  {
+   "type": "note",
+   "text": "The book",
+   "heading": true
+  },
+  {
+   "id": "order",
+   "type": "radio",
+   "prompt": "Which chapter first, once the review tool is ready?",
+   "options": [
+    {
+     "value": "book",
+     "label": "Book order, Foreword first (recommended)",
+     "help": "Foreword, I, II, III, IV, V with Appendix A, VI with the references, Conclusion."
+    },
+    {
+     "value": "iv-first",
+     "label": "Part IV first",
+     "help": "Its cuts and the split decide what the other Parts cite, so they would be settled before the rest."
+    }
+   ],
+   "comment": true,
+   "other": true
+  },
+  {
+   "id": "split4",
+   "type": "radio",
+   "prompt": "Part IV is 30,300 words, about three Parts in one (dielectric fluid; core, protection and transport; hostile action, tropics, cold, cost, military). Split it?",
+   "options": [
+    {
+     "value": "split",
+     "label": "Split into three Parts, core steel first (recommended)",
+     "help": "Renumbers the Parts and needs new outline ids; the book's own subject, the IF-steel core, comes up front."
+    },
+    {
+     "value": "cut",
+     "label": "Do not split; cut the duplicated 8,000 to 10,000 words only"
+    },
+    {
+     "value": "later",
+     "label": "Not now"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "sidebar",
+   "type": "radio",
+   "prompt": "Part V's Munich / Barcelona / LibreOffice material (about 600 words, repeated five times, the least checkable facts in the book) and the missing precedents (Ontario 25 to 60 Hz, Southern California 1948, Japan):",
+   "options": [
+    {
+     "value": "sidebar",
+     "label": "One short sidebar, and put the grid precedents in the main text (recommended)"
+    },
+    {
+     "value": "cut",
+     "label": "Cut it, add the grid precedents"
+    },
+    {
+     "value": "keep",
+     "label": "Leave it as it is"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "adv6",
+   "type": "radio",
+   "prompt": "Part VI is a trade manual and stays one. Its advocacy passages (why AC and not DC, Kariba, solar kits, 'global opportunity') are about a third of it:",
+   "options": [
+    {
+     "value": "chunks",
+     "label": "Offer them to you one by one as cut chunks (recommended)"
+    },
+    {
+     "value": "keep",
+     "label": "Keep them all"
+    },
+    {
+     "value": "move",
+     "label": "Move them to Part III, where the argument lives"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "x40",
+   "type": "radio",
+   "prompt": "The '6 to 18 months down to 1 to 14 days, 40 times faster' headline rests on a baseline that Metcalf contradicts (about 27 days, no fire) and is never derived. The ratio from the stated ranges is 13 to 540 times.",
+   "options": [
+    {
+     "value": "derive",
+     "label": "Replace it with the derived range and a like-for-like baseline (recommended)"
+    },
+    {
+     "value": "keep+",
+     "label": "Keep '40 times' and add the derivation beside it"
+    },
+    {
+     "value": "keep",
+     "label": "Leave it"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "metcalf",
+   "type": "radio",
+   "prompt": "The Foreword's second malfunction ('oil ignited, substations went up in smoke, months of downtime'; Metcalf 2013 and Moore County 2022) is wrong on the record (no fire; no customer lost power at Metcalf; Moore County about 45,000 customers for four to five days).",
+   "options": [
+    {
+     "value": "correct",
+     "label": "Keep it as the opening example and correct what happened (recommended)",
+     "help": "The story stays the anecdote; the facts get sources."
+    },
+    {
+     "value": "swap",
+     "label": "Replace the example with a different one"
+    },
+    {
+     "value": "leave",
+     "label": "Leave it as it is"
+    }
+   ],
+   "comment": true,
+   "other": true
+  },
+  {
+   "id": "spelling",
+   "type": "radio",
+   "prompt": "One spelling form throughout (now defence 51 / defense 45, metres beside meters, aluminum mostly):",
+   "options": [
+    {
+     "value": "ca",
+     "label": "Canadian: defence, metre, litre, aluminum, neighbour, colour (recommended: the book's defence case is Canadian)"
+    },
+    {
+     "value": "us",
+     "label": "American: defense, meter, liter, aluminum, neighbor, color"
+    },
+    {
+     "value": "mixed",
+     "label": "Leave as it is"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "sources",
+   "type": "radio",
+   "prompt": "Sources for the claims at risk only (Metcalf, mill count, lead times, IF-steel loss, Kariba, PAYG and the rest), not the whole book:",
+   "options": [
+    {
+     "value": "footnote",
+     "label": "Named footnotes, as in viking-poets"
+    },
+    {
+     "value": "biblio",
+     "label": "A numbered bibliography with the source named in the text, e.g. [7] (recommended: it suits a spec)"
+    },
+    {
+     "value": "inline",
+     "label": "A short source in parentheses at the claim"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "How we work together",
+   "heading": true
+  },
+  {
+   "id": "ledger",
+   "type": "radio",
+   "prompt": "A standing-rules ledger: a ruling you make once ('never X', 'always Y') is applied to every later chapter without asking again, and feeds the principles at the end.",
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes (recommended)"
+    },
+    {
+     "value": "no",
+     "label": "No, ask each time"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "figures",
+   "type": "radio",
+   "prompt": "Before Part I, a question form with the canonical figures (recovery times, efficiencies, masses, prices, lead times, compound size, training, phases), so every Part is made to agree with numbers you have set:",
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes (recommended); kept as FIGURES.md in the book directory"
+    },
+    {
+     "value": "no",
+     "label": "No, I will fix them as they come up"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "marks",
+   "type": "radio",
+   "prompt": "Who starts each chapter?",
+   "options": [
+    {
+     "value": "both",
+     "label": "I propose everywhere, and you mark extra things with a, s, K as you read (recommended)"
+    },
+    {
+     "value": "me",
+     "label": "I propose everywhere; you do not mark"
+    },
+    {
+     "value": "you",
+     "label": "You read and mark first; I propose only where you marked (slower; your voice stays most yours)"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "principles",
+   "type": "radio",
+   "prompt": "Where the principles from your differences are kept, after your confirmation of each:",
+   "options": [
+    {
+     "value": "three",
+     "label": "EDITING-PRINCIPLES.md in papers-for-publication, a short pointer in its CLAUDE.md, and feedback memories (recommended)"
+    },
+    {
+     "value": "claude",
+     "label": "Only in papers-for-publication/CLAUDE.md"
+    },
+    {
+     "value": "global",
+     "label": "In the global ~/claude/CLAUDE.md so every project follows them"
+    },
+    {
+     "value": "memory",
+     "label": "Only as memories"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "push",
+   "type": "radio",
+   "prompt": "The winless work is on a new local branch, proposal-review, built on fix-viewer-lookup (which is level with origin and seven commits ahead of main). Pushing it is outward-facing:",
+   "options": [
+    {
+     "value": "local",
+     "label": "Local only until you say (recommended)"
+    },
+    {
+     "value": "push",
+     "label": "Push the branch to origin when the tests are green"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "Keys: three modes, one editor",
+   "heading": true
+  },
+  {
+   "type": "note",
+   "text": "Today the editor has NORMAL, INSERT and VISUAL; the question form has its own keys (j k, 1 to 9, Space ticks, i or Enter writes, s submits, q q cancels); the model review has y q c Y Enter Esc, where Esc cancels. The new review overlay and ANNOTATE box follow what you chose: n next, Enter accept, Space comment, d drop, c own wording, o switch panes, a add a note, Enter ends a box, Shift-Enter newline, Esc always back to NORMAL.",
+   "heading": false
+  },
+  {
+   "id": "formkeys",
+   "type": "radio",
+   "prompt": "Should the question form follow the same modal rules?",
+   "options": [
+    {
+     "value": "align",
+     "label": "Yes (recommended): Esc always leaves a text box; Enter ends it, Shift-Enter newline; n and N, j and k move; a adds a comment on the question; :w or s submits, :q cancels (q q still works)"
+    },
+    {
+     "value": "asis",
+     "label": "Leave the form as it is"
+    }
+   ],
+   "comment": true,
+   "other": true
+  },
+  {
+   "id": "oldreview",
+   "type": "radio",
+   "prompt": "The shipped model review (gr, then y q c Y Enter Esc, where Esc cancels) :",
+   "options": [
+    {
+     "value": "keep",
+     "label": "Keep it exactly as it is; only the new proposal review uses the new keys (recommended: nothing shipped breaks)"
+    },
+    {
+     "value": "move",
+     "label": "Move it to the new keys too, so there is one review; cancel becomes :review cancel"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "modeline",
+   "type": "radio",
+   "prompt": "The bar names the mode in all three: NORMAL, INSERT, VISUAL, ANNOTATE, FORM, with the review tag and pane focus beside it (REVIEW 12/87 [pane]):",
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes (recommended)"
+    },
+    {
+     "value": "no",
+     "label": "Only where it is not obvious"
+    }
+   ],
+   "comment": true
+  },
+  {
+   "id": "keys",
+   "type": "text",
+   "prompt": "Any key or behaviour you want different or added (for the editor, the form or the review)?",
+   "placeholder": "free text"
+  },
+  {
+   "id": "anything",
+   "type": "text",
+   "prompt": "Anything else I should know before I start?",
+   "placeholder": "free text"
+  }
+ ]
+}

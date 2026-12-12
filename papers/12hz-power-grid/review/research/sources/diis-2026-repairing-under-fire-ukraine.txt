@@ -1,0 +1,144 @@
+URL: https://www.diis.dk/en/research/repairing-fire-recovery-chain-constraints-on-ukraines-energy-resilience
+TITLE: Repairing under fire - recovery chain constraints on Ukraine’s energy resilience | DIIS
+
+Skip to main content
+Dansk
+Servicemenu
+Find us
+Search
+RESEARCH
+EXPERTS
+EVENTS
+ABOUT DIIS
+LIBRARY
+Breadcrumb
+Home
+Dive into DIIS publications
+Repairing under fire - recovery chain constraints on Ukraine’s energy resilience
+DIIS POLICY BRIEF
+8 July 2026
+Repairing under fire - recovery chain constraints on Ukraine’s energy resilience
+Izabela Surwillo
+Illustration © ADA_photo via Shutterstock
+The 2025–2026 winter points to growing structural constraints on Ukraine’s energy system resilience. The key question is whether damaged infrastructure can be restored faster than Russia can disable it. This depends on the full recovery chain – from procurement to installation, commissioning and protection. Air defence and operational adaptation remain central, but delays across this chain increasingly constrain recovery under sustained attack.
+KEY FINDINGS
+Ukraine’s energy system is still operating thanks to domestic adaptation, inherited redundancy and international support, but cumulative damage and depleted stocks are narrowing its resilience margins.
+Sustained attack on the full recovery chain is becoming an increasing constraint on system resilience.
+Recovery is constrained by scarce equipment, long production and procurement, compatibility problems, wartime logistics, and personnel shortages.
+INTRODUCTION
+Ukraine’s energy system has continued to operate despite sustained and evolving attacks on generation, transmission and fuel infrastructure. Since 2022 it has avoided systemic collapse through a combination of inherited Soviet-era infrastructure that proved oversized after the post-Soviet decline in demand; operational adaptation; reduced consumption; rapid repair; and extensive international support. However, the winter of 2025–2026 suggests that these foundations are under growing strain, as repeated attacks — including on repaired assets — have eroded resilience buffers and depleted equipment stocks.
+Since October 2025 Russian attacks have damaged more than 9 GW of thermal, combined heat and power, and hydropower generation capacity.[i] More than 4 GW had been restored by early April 2026.[ii] By late June, repairs were continuing, with government planning focused on restoring around 6 GW before the 2026–2027 heating season.[iii] The damaged capacity was equivalent to approximately half of the 18 GW severe winter peak demand benchmark.[iv] These figures exclude damage to transmission and distribution infrastructure – including substations, transformers and power lines – which continues to constrain system recovery.
+Ukraine’s energy resilience depends on the interaction between protection, system operation, and recovery capacity. While air defence effectiveness, generation availability and network configuration remain decisive, sustained attacks make the performance of the full recovery chain an increasing constraint on system resilience.
+Air defence and passive protection reduce successful strikes; operators mitigate disruption through rerouting, imports, and demand management; and the recovery chain – from procurement and manufacturing to delivery, installation, commissioning, and protection – determines how quickly damaged infrastructure returns to operation. Resilience erodes under prolonged attrition when restoration cannot keep pace with repeated damage. Air defence, decentralised generation and imports remain essential, but must be assessed alongside the institutional, industrial, logistical and workforce constraints shaping recovery.
+Operational measures – including imports, demand restrictions, rerouting, and prioritisation of critical consumers – have all helped stabilise the system under constrained capacity. However, these measures remain partial buffers; they can manage short-term deficits but cannot replace damaged infrastructure or resolve recovery chain bottlenecks.
+STRUCTURAL FOUNDATIONS OF RESILIENCE
+Ukraine’s energy system entered the war shaped by its Soviet legacy, which proved both a vulnerability and a source of resilience. The country inherited a dense, interconnected electricity network and diverse generation assets designed for much higher industrial demand and long-distance flows. After the collapse of the USSR and subsequent fall in demand, this structural oversizing effectively functioned as spare capacity.
+Since 2022 this redundancy has been a critical wartime asset. Damage to substations or transmission lines could often be mitigated by rerouting electricity flows, preventing local disruptions from escalating into systemic failure. The concentration of generation in large nuclear and thermal units also provided predictable baseload supply and frequency support. However, it simultaneously created high-value targets and dependence on critical transmission nodes. This vulnerability became clear during the November 2022 blackout, when strikes on transmission infrastructure destabilised the grid and emergency protection disconnected all operating nuclear units, prolonging system restoration.[v]
+Ukraine also retained a highly skilled domestic workforce of engineers and technicians capable of carrying out complex repairs under wartime conditions. This expertise remains a core source of resilience, although engineers, installation teams, and commissioning specialists are increasingly scarce.
+Rapid operational adaptation reinforced this resilience. Following the full-scale invasion, Ukraine operated temporarily in island mode before accelerating synchronisation with the European electricity system in March 2022. This provided access to emergency support and helped stabilise system operation under crisis conditions.
+However, cumulative damage has progressively eroded these buffers. Spare capacity, equipment stocks, network redundancy, and availability of skilled personnel have all come under increasing strain. The same system features that absorbed the initial shocks must now be continuously restored, protected and replenished under repeated attack.
+SCALE AND PERSISTENCE OF ATTACKS
+The pressure on Ukraine’s energy system reflects both the scale and the persistence of Russian attacks. During the first four years of the war Russia carried out at least 64 massive attacks on energy infrastructure, using approximately 12,700 attack UAVs and 2,900 missiles.[vi] The concentration of generation in large, centralised units increased their value as targets, while reliance on transmission infrastructure made substations and high-voltage nodes critical points of failure. Russia’s longstanding knowledge of Ukraine’s energy system may also have facilitated highly targeted strikes on key facilities.
+Major attacks often involve dozens or hundreds of missiles and drones targeting generation, substations and fuel infrastructure. Despite improved interception rates, a significant number of weapons continue to reach their targets, while frequent local attacks create further cumulative damage, particularly in frontline and border regions.[vii]
+Targeting patterns have also evolved. Early attacks focused on generation and fuel logistics, followed by systematic strikes on transmission infrastructure, particularly substations and high-voltage nodes, where limited damage could trigger widespread outages. This demonstrated that grid integrity, rather than generation capacity alone, was often decisive for maintaining supply. By 2024–2025 attacks had expanded to thermal generation, hydropower, gas infrastructure and, especially in frontline regions, distribution networks and regional substations. Damage to lower-voltage networks could cause prolonged local outages even where generation and transmission assets remained operational, while continued drone activity often delayed repairs.
+Russia’s targeting has therefore not followed a stable pattern; it has shifted between generation, transmission, gas infrastructure, and regional/distribution assets. This uncertainty complicates recovery planning because future equipment needs cannot be predicted simply from previous attack patterns, while long procurement cycles limit the ability to adjust quickly.
+By the end of winter 2025–2026, official assessments indicated that damage remained continuous, repair capacity was constrained, and available equipment did not fully cover rapid restoration or emergency reserve needs, particularly for extra-high-voltage substations.[viii] Repeated attacks are therefore not only degrading infrastructure but also increasing pressure on the recovery chain itself.
+CUMULATIVE DAMAGE AND RECOVERY CHAIN CONSTRAINTS
+In the initial phase of the war, Ukraine’s ability to restore damaged infrastructure was supported by existing equipment stocks and rapid international procurement. Ukrainian transmission system operator (TSO) Ukrenergo drew on transformers retained from earlier upgrades and pre-war inventories, allowing critical substations to be restored faster than through new production alone. It screened more than four hundred manufacturers in more than forty countries. Supported by approximately USD 1.5 billion in public and international financing, more than 150 large autotransformers were ordered. These efforts were critical to stabilising the system in 2022–2024.
+However, many replacement units have since been installed and exposed to renewed attack, while earlier equipment and material stocks have been depleted. Domestic manufacturing capacity has also been affected by the war, with facilities damaged or located in occupied territories, increasing reliance on external suppliers.[ix]
+The challenge extends across a broad range of equipment. An April 2026 government non-paper identified the need for high-voltage transformers and autotransformers, circuit breakers and other switching equipment, current and voltage transformers, switchgear, cables, and auxiliary components.[x] In the railway sector, the same assessment reported that the frequency of strikes on traction substations exceeded the manufacturing and delivery timelines for replacement transformers, many of which required custom production because of traction voltage standards. Maintaining system functionality therefore requires continuous repair and replacement across multiple equipment categories.
+Large power transformers illustrate the constraint most clearly. They are often custom-designed for specific substations and cannot be readily substituted. An April 2026 government non-paper identified production cycles of 12–18 months for high-voltage transformers and autotransformers, especially at 330–750 kV.[xi] The 750 kV level is particularly vulnerable; unlike equipment at more widely-used European voltage levels, these units are specific to the post-Soviet grid and there are few readily interchangeable alternatives. Replacement is constrained by compatibility requirements, a limited supplier base, long production cycles and complex logistics.
+These pressures are reinforced by global transformer shortages. Delivery times for large custom-built units can extend to several years for orders not secured in advance, reflecting limited manufacturing capacity and bottlenecks in inputs such as grain-oriented electrical steel and copper.[xii]
+Manufacturing, moreover, is only one stage of the recovery chain. Donor approvals, tendering, contract negotiations, regulatory procedures, transport, installation and commissioning can add several months before equipment becomes operational. Supplier concentration creates further delays where spare parts, servicing or commissioning must be provided by original manufacturers or certified representatives, some of which no longer maintain service capacity in Ukraine or are reluctant to deploy personnel to a war zone. Ageing equipment also creates compatibility and obsolescence problems. In some cases replacing an entire system may be easier than sourcing discontinued parts but requires greater financing and more extensive engineering work.
+Recovery is also constrained by the availability of engineers, installation teams, drivers, and manufacturer-certified technicians. Equipment delivered to a warehouse does not restore system functionality until it has been transported, installed, tested, commissioned and protected. The constraint is therefore not manufacturing lead time alone, but the duration and reliability of the entire recovery chain.
+PROCUREMENT AND EXTERNAL SUPPORT
+International support has been critical to sustaining Ukraine’s energy system. By February 2026 the EU Civil Protection Mechanism had offered more than 11,200 generators and more than 7,200 transformers to Ukraine.[xiii] Alongside bilateral support, this assistance has enabled emergency power supply, repairs and equipment replacement.
+However, public reporting does not consistently distinguish between standardised equipment and complex transmission-level assets, making it difficult to assess how closely aggregate delivery volumes match the most acute needs. In the first half of 2025 the Ministry of Energy approved 195 support requests, of which 158 were processed through the Energy Support Fund Secretariat.[xiv] The remainder were withdrawn or could not be financed because of limited resources or donor earmarking. The Secretariat also identified market lead times as a determining factor in delivery schedules.
+Practitioners report that approval, tendering, contracting and delivery can take six to eight months. During the early years of the war these delays were partly absorbed by domestic equipment and material stocks. As those stocks have been depleted, assistance requested for urgent needs may no longer arrive on an emergency timescale.
+POLICY IMPLICATIONS
+The evidence suggests that aggregate support volumes alone do not determine Ukraine’s energy resilience. The central policy challenge is to reduce the time between damage and restored functionality across the recovery chain.
+First, protection should be integrated into restoration planning. Air defence remains essential, while passive measures – including shielding, dispersal, and hardened substation configurations – can limit repeat damage to assets with long replacement cycles. In the case of high-value equipment, shelter design, financing, materials and construction should be prepared alongside procurement. Donor mechanisms should therefore be able to finance physical protection as part of equipment replacement rather than as a separate need.
+Second, procurement should prioritise components that determine recovery speed, particularly high- and extra-high-voltage transformers, autotransformers, breakers, switchgear and integrated substation systems. Where required, contracts for complex equipment should encompass compatible components, installation, testing, commissioning, technical support and spare parts – not manufacture and delivery alone. Delivery alone does not restore system functionality.
+Third, procurement mechanisms should shorten delivery times while remaining flexible under changing attack patterns. Early reservation of production capacity, framework contracts, pre-qualified suppliers and simplified emergency procedures could reduce delays. Strategic stocks of standardised components and repair materials in EU states bordering Ukraine could support recurrent urgent needs, while rolling assessments and flexible allocation of donor funds would allow priorities to change as Russian targeting shifts.
+Fourth, support mechanisms should permit resilience-enhancing modernisation rather than defaulting to like-for-like replacement. Restoring ageing or obsolete equipment in its previous configuration can reproduce known vulnerabilities and dependence on scarce spare parts or single suppliers. Where justified, whole-system replacement and more interoperable equipment may offer greater long-term resilience despite higher initial costs.
+Fifth, distributed generation should be accompanied by investment in distribution networks, storage, protection and control systems, and local islanding capability. Additional decentralised capacity will not ensure local resilience if it cannot operate safely during wider grid disruption.
+Finally, recovery planning must account for shortages of skilled engineers, installation teams, and manufacturer-certified technicians. Where necessary, procurement packages should include arrangements for the personnel, security, transport, accommodation and technical support required for installation and commissioning. 
+Continued integration with European energy systems will remain an important operational buffer, but cannot substitute for the capacity to restore, modernise and protect Ukraine’s domestic infrastructure under sustained attack.
+This brief draws on public sources and consultations with practitioners in Ukraine’s energy sector conducted in 2025–2026. Respondents are anonymised for professional and security reasons.
+[i] DiXi Group. ‘Summer Electricity Outlook 2026’. 22 June 2026. https://dixigroup.org/en/analytic/summer-electricity-outlook-2026/ 
+[ii] Alyona Kyrychenko. ‘Ukrainian energy workers restore more than 4 GW of generation after Russian attacks’. Ukrainska Pravda. 4 April 2026. https://www.pravda.com.ua/eng/news/2026/04/04/8028745/ 
+[iii] DiXi Group. ‘Summer Electricity Outlook 2026’.
+[iv] Maria Tril. ‘Ukraine’s power demand hits 18 GW amid system capacity of just 11 GW, Zelenskyy says’. Euromaidan Press. 16 January 2026. https://euromaidanpress.com/2026/01/16/ukraines-power-demand-hits-18-gw-amid-system-capacity-of-just-11-gw-zelenskyy-says/
+[v] Verkhovna Rada of Ukraine. ‘Комісія направила запити стосовно ситуації з блекаутом 2022 року’ [‘The commission sent inquiries regarding the 2022 blackout’]. 12 November 2024. https://www.rada.gov.ua/documents/tskVRU/tsk_energy/dijal_tsk_energy/256126.html
+[vi] DiXi Group. 2026. ‘Over four years of full-scale war, Russia has launched more than 60 massive attacks on Ukraine’s energy sector’. https://dixigroup.org/en/over-four-years-of-full-scale-war-russia-has-launched-more-than-60-massive-attacks-on-ukraines-energy-sector/ 
+[vii] DiXi Group. ‘Information on massive strikes on Ukraine’s critical infrastructure’. Dataset covering 11 September 2022–16 April 2026, https://energy-map.info/en/datasets/12f3148d-841a-478d-b9ed-72bf0764b286
+[viii] ‘Ukraine: Immediate Energy and Utilities Restoration and Repair Needs’. Government of Ukraine non-paper. 10 April 2026, pp. 3–4, hosted by the Ukrainian Business Council. https://ubc.net/wp-content/uploads/2026/04/Non-paper_needs_10.04.2026.pdf 
+[ix] Switchgear Magazine. ‘Ukraine requires millions for grid repairs’. 24 Feb 2026. https://switchgear-magazine.com/news/business/ukraine-requires-millions-for-grid-repairs/
+[x] Ukraine: Immediate Energy and Utilities Restoration and Repair Needs, pp. 4, 9–10.
+[xi] Ukraine: Immediate Energy and Utilities Restoration and Repair Needs. Annex, section 1.1
+[xii] Wood Mackenzie. ‘Making the Connection: Meeting the Electric T&D Supply Chain Challenge’. Executive Summary, September 2025. https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf; Financial Times. ‘World’s largest transformer maker warns of supply crunch’. 2 November 2024. https://www.ft.com/content/a0fa2e61-b684-42b7-bd12-6b9d7c28285c 
+[xiii] European Commission, Directorate-General for European Civil Protection and Humanitarian Aid Operations. ‘Commissioner Lahbib visits Ukraine to reiterate EU support’. 12 February 2026. https://civil-protection-humanitarian-aid.ec.europa.eu/news-stories/news/commissioner-lahbib-visits-ukraine-reiterate-eu-support-2026-02-12_en 
+[xiv] Energy Community Secretariat 2025. ‘Ukraine Energy Support Fund: Half-Year Report 2025’. Vienna: Energy Community Secretariat. https://euneighbourseast.eu/news/publications/ukraine-energy-support-fund-report-january-june-2025/
+Share on Bluesky
+Share on LinkedIn
+Share on Facebook
+Share on X
+Mail this page
+Print this page
+Copy this page URL
+REGIONS
+Ukraine
+You might also like:
+Finance that fits the farmers
+DIIS BLOG
+Food No Get Enemy
+DIIS BLOG
+Maritime security in the Gulf of Guinea. Changing threats at sea call for action on land
+DIIS POLICY BRIEF
+Keeping time
+DIIS WORKING PAPER
+Gender barriers persist in Ukrainian military education
+DIIS POLICY BRIEF
+DIIS EXPERTS
+Izabela Surwillo
+GLOBAL DEVELOPMENT AND GREEN TRANSITIONS
+Centre Coordinator, Senior Researcher
++45 9132 5430
+izsu@diis.dk
+Repairing under fire
+Recovery chain constraints on Ukraine’s energy resilience
+Izabela Surwillo
+Download (pdf, 680.6 KB)
+DIIS Centre for Ukraine Research
+Newsletter
+Receive new research, articles, and invitations to seminars in your inbox - every week.
+Subscribe to DIIS's newsletter
+Newsletter
+Danish Institute for International Studies
+Stockholmsgade 45
+2100 Copenhagen O
+Denmark
++45 3269 8787
+diis@diis.dk
+CVR-nr. 34462674
+EAN-nr. 5798 00000 9509
+Opening Hours
+DIIS will be closed from 24 December – 3 January (inclusive)
+Monday: 9-16
+Tuesday: 9-16 (Library)
+Wednesday: 9-16
+Thursday: 9-16 (Library)
+Friday: 9-15
+Short cuts
+Research
+Events
+Find expert
+About DIIS
+Contact
+DIIS Data Protection Policy
+Tilgængelighedserklæring
+Whistleblower scheme
+Follow DIIS
+LinkedIn
+Bluesky
+YouTube

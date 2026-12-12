@@ -69,3 +69,33 @@ P?  When he states a reason, the sentence carries the whole reason, not only the
 
 Tooling note: a proposal that holds several edits needs `review reply N --edit K`; the inline diff
 (red deletions, green insertions, Myers' algorithm) is in winmore from 2026-12-12.
+
+## Figures form, 2026-12-12 (answers: review/figures-answers-2026-12-12.json; working: review/figures/)
+
+D23 active  Recovery claim: drop the multiple ("40x") everywhere; state 1-14 days and the two real incidents (Metcalf, Moore County).
+D24 active  Lead time: "6-18 months everywhere", BUT his comment rules: "each figure is circumstantial; make the figures accurate,
+            and state under what circumstances."  Parts I and II cite 2.5-4 years for a new large unit, so each figure must carry
+            the circumstance it holds in (new large unit ordered from scratch; replacement of a destroyed unit; ...); to settle with him
+            chapter by chapter, with sources.
+D25 active  Mass: 3.5-4.0 (Part II) chosen; comment: "show the calculations, use the accurate number for the context and make
+            sure the context is at hand."  Note 3.5-4.0 matches the CORE STEEL mass (105 t / 28 t = 3.75 in the Part IV table); the
+            active part is 3.3 to 3.9 and the installed unit about 3.2: each is stated with its context and its working.
+D26 active  Cost: leave as is, but "figure out the true figure and use it in both places, or if the figures differ, give enough
+            context to justify it."  The 5-10 % and 8-12 % are both the ester fluid's share of the new unit (computed 6-17 %,
+            centre about 10 %); the unit itself is 2.4 times a GOES unit.  Both with their context.
+D27 active  The no-load loss is said in Parts I and II: matches per kilogram; the unit has about three times the no-load loss.
+D28 active  Core loss: keep the sheet at 0.5-0.8 mm and recompute (lower bound falls); "make the numbers fit the calculations and
+            specifications."  Recomputed: 0.51 W/kg (0.5 mm) to 0.89 W/kg (0.8 mm), by thickness in FIGURES.md.
+D29 active  Efficiency: "figure out the accurate value and use it": per size, from the table (99.23 % at 50 MVA, 99.35 % at 100 MVA),
+            not a class range of 99-99.5 %; where a class range stays, it is cited to the table.
+D30 active  All five arithmetic corrections applied: stability 1,592 and 6,631 MW and ratio 4-5; Ferranti 0.93 % (1.0 % at 12.5 Hz);
+            16-25 times; compound cost $550-$2,150 and $28-$108 per household (for 10-50 kW); say once 474 V AC peak, 472.4 V DC bus.
+D31 active  Compound: 10-30 buildings, 10-100 kW; Part II's cost re-worked for 100 kW (my extrapolation at the book's own $ per kW,
+            shown in FIGURES.md, flagged as an estimate).
+D32 active  Installer training 2-4 weeks, winders 3-6 months, everywhere.
+D33 active  GOES mills: "about a dozen" everywhere now; research a counted list (task T2).
+D34 active  Metcalf research (T1) is done before Part I's review.
+
+Standing rule from this form (his words, all four comments):
+R5  Every figure states its circumstances and carries its calculation; the same quantity may take different values in different
+    contexts, and the context must be at hand in the sentence.  There is no single number to pick where the contexts differ.

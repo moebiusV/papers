@@ -1,0 +1,190 @@
+{
+ "title": "Canonical figures for the 12 Hz book",
+ "intro": "Proposed values with their working (review/figures/FIGURES.md). Nothing is changed in the chapters until you answer.",
+ "questions": [
+  {
+   "type": "note",
+   "text": "Every number below was recomputed; the working is in review/figures/compute.py and the table in review/figures/FIGURES.md. The first option of each question is my proposal. Where the book disagrees with itself, I say where.",
+   "heading": false
+  },
+  {
+   "type": "note",
+   "text": "The headline claims",
+   "heading": true
+  },
+  {
+   "id": "recovery",
+   "type": "radio",
+   "prompt": "1. The recovery claim (6-18 months to 1-14 days, \"40x\"). The arithmetic: 6-18 months against 1-14 days is 13x to 550x, and 40x is a year against nine days. But Metcalf took about 27 days and Moore County about 4 days (with large equipment replaced), so against a unit that is repaired or swapped from a spare, 1-14 days is only about 2 to 4 times better; the large multiples hold only for a unit destroyed with no spare. What should the book say?",
+   "options": [
+    "Keep 6-18 months to 1-14 days but name the baseline (a unit destroyed with no spare), and add the real incidents beside it: Metcalf 27 days, Moore County about 4 days. No single multiple (recommended)",
+    "Keep \"40x\" as it stands, derive it once in Part IV (a year against nine days) and name the baseline",
+    "Drop the multiple everywhere; state 1-14 days and the two incidents",
+    "Use the like-for-like ratio (about 2 to 27 times, centre near 4) as the headline"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "leadtime",
+   "type": "radio",
+   "prompt": "2. The baseline lead time for a large power transformer that is destroyed with no spare. Parts I and II say 2.5 to 4 years (market surveys: 128 weeks average, 2.8-4.0 years for the largest step-up units); Part IV says 6-18 months in six places; the Foreword said three years.",
+   "options": [
+    "2.5 to 4 years for large units everywhere; 6-18 months only if a source is found for medium units (recommended)",
+    "6-18 months everywhere",
+    "Two figures: 6-18 months up to 100 MVA, 2.5-4 years above (I cannot verify the split, it needs a source)"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "What the 12 Hz transformer costs",
+   "heading": true
+  },
+  {
+   "id": "mass",
+   "type": "radio",
+   "prompt": "3. Mass against a 60 Hz GOES unit. The scaling law gives 3.3 times (60 to 12 Hz, equal flux), 3.9 times with flux falling from 1.7 to 1.4 T; the book's own table gives core 3.75, core and copper 3.3, the whole installed unit about 3.2 (2.6 to 3.9). Part IV says 3.4-4.5 in seven places; the 4.5 is not supported by its own table.",
+   "options": [
+    "3.3 to 3.9 times for the active part (core and copper), about 3.2 times installed; Parts II and VI changed to match (recommended)",
+    "Keep Part IV's 3.4-4.5 everywhere (the 4.5 stays unsupported)",
+    "3.5 to 4.0 as in Part II"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "cost",
+   "type": "radio",
+   "prompt": "4. First cost. The table gives $3.0-5.2 M against $1.2-2.2 M at 50 MVA: 2.4 times. The \"5-10 %\" in Part IV's summary and \"8-12 %\" in its cost section are the ester fluid alone (6 to 17 % of the new unit), not the premium.",
+   "options": [
+    "Say 2.4 times the built cost, of which the ester is 6-17 %, and remove \"5-10 %\" (recommended)",
+    "Keep the percentages and add 2.4 times beside them",
+    "Leave as is"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "noload",
+   "type": "radio",
+   "prompt": "5. The no-load loss. The book says the IF core \"matches GOES\", true per kilogram; per unit the no-load loss is 78 kW against 25 kW (3.1 times) at 50 MVA. Say it in the front matter?",
+   "options": [
+    "Yes: in Parts I and II say \"matches per kilogram; the unit has about three times the no-load loss\" (recommended)",
+    "Only in Part IV, where the table is",
+    "No"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "Core, efficiency and sheet",
+   "heading": true
+  },
+  {
+   "id": "coreloss",
+   "type": "radio",
+   "prompt": "6. Core loss and sheet thickness. Computed: eddy 0.16 (0.6 mm) to 0.29 W/kg (0.8 mm), hysteresis 0.40-0.60, total 0.56 to 0.89 W/kg. Part IV's table says 0.65-0.85; Parts I, II, VI say a sheet of 0.5-0.8 mm, while every calculation uses 0.6-0.8 mm (0.5 mm would give 0.11 W/kg eddy).",
+   "options": [
+    "0.56-0.89 W/kg at 0.6-0.8 mm everywhere; the table's 0.65-0.85 becomes the design point inside it (recommended)",
+    "Keep 0.65-0.85 as the headline and 0.56-0.89 as the computed bounds, both labelled",
+    "Keep 0.5-0.8 mm and recompute (the lower bound falls)"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "eff",
+   "type": "radio",
+   "prompt": "7. Efficiency at rated load, from the book's own table: 99.23 % at 50 MVA, 99.35 % for the 100 MVA unit, against 99.59 % for the 60 Hz GOES unit. Part III says 99.5 % and 99.2-99.5 %.",
+   "options": [
+    "99.2 to 99.35 % for the 12 Hz unit and 99.6 % for GOES; remove 99.5 % (recommended)",
+    "Keep Part III's 99-99.5 % as a class range and cite the table for the exact values"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "Corrections that are arithmetic, not choices",
+   "heading": true
+  },
+  {
+   "id": "fixes",
+   "type": "checkbox",
+   "prompt": "8. Tick each correction to apply (I will propose each as a change with its working).",
+   "options": [
+    "Stability limit 796 and 3,316 MW become 1,592 and 6,631 MW (the book halved P = V^2/X); ratio 4.17-5 times becomes 4-5 times for the real pairs (II 63, III)",
+    "Ferranti rise at 12 Hz 0.82 % becomes 0.93 % (1.0 % at 12.5 Hz) (II 64)",
+    "\"17-25 times\" becomes \"16-25 times\" (16 from 50 to 12.5 Hz, 25 from 60 to 12 Hz)",
+    "Compound-bus cost $550-$2,250 becomes $550-$2,150, and $30-$115 per household becomes $28-$108 (II 125, III 256)",
+    "Say once that 474 V is the AC peak and 472.4 V the DC bus after two diode drops"
+   ],
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "Sizes, training, counts",
+   "heading": true
+  },
+  {
+   "id": "compound",
+   "type": "radio",
+   "prompt": "9. The compound (shared 12-pulse transformer). Part II: 20 households, 10-50 kW. Parts III and VI: 10-30 buildings, 10-100 kW.",
+   "options": [
+    "20 households (10 to 30 buildings), 10-50 kW; Parts III and VI changed to match (recommended)",
+    "10-30 buildings, 10-100 kW, and Part II's cost re-worked for 100 kW"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "training",
+   "type": "radio",
+   "prompt": "10. Installer training. Parts I, II, III and VI say 2-4 weeks (winders 3-6 months); Part III also says 1-2 weeks, Part II says two weeks.",
+   "options": [
+    "2-4 weeks installers, 3-6 months winders everywhere (recommended)",
+    "Keep the shorter figures where the task is a narrower one (say which)"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "mills",
+   "type": "radio",
+   "prompt": "11. The number of GOES mills. The Foreword, I, II and the Conclusion say thirteen, Part VI says a dozen; Part II's list names ten countries but I cannot count it to 13, and from memory I can place mills in China, Japan, Korea, Germany, Russia, the US, France, Italy and Brazil but not in India, Poland or the Czech Republic. I have not checked a source.",
+   "options": [
+    "Say \"about a dozen\" everywhere now, and let me research a counted list (task T2) (recommended)",
+    "Keep thirteen",
+    "Research first and decide after"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "type": "note",
+   "text": "Order of work",
+   "heading": true
+  },
+  {
+   "id": "t1",
+   "type": "radio",
+   "prompt": "12. The rest of the Metcalf research (why it was fixed fast; places that were not so well prepared) is not done: the facts so far are in review/research/. When?",
+   "options": [
+    "Before Part I's review, since Part I carries the claim (recommended)",
+    "Alongside Part I, as I go",
+    "After the Parts are reviewed"
+   ],
+   "required": true,
+   "comment": true
+  },
+  {
+   "id": "more",
+   "type": "text",
+   "prompt": "13. A figure I missed, or anything you want changed in this list?",
+   "placeholder": "free text"
+  }
+ ]
+}
