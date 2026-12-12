@@ -724,6 +724,15 @@ def appendix():
         r = zall[name]; so = sys_out[(name, 30, "low")]; sv = (r[1][2] - r[2][2]) * 30
         L.append("| %s | %.0f | %.0f | %.0f | %.0f | %.0f and %.0f | %s |" % (name, r[0][2], r[1][2], r[2][2], sv, so["total"][0], so["totalB"][0], "yes" if sv > so["total"][0] else ("with B" if sv > so["totalB"][0] else "no")))
     L += ["", "Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover."]
+    L += ["", "Passive-only edge. The sub-panel is left out: legacy appliances are replaced by 380 V DC ones, so the 12 Hz grid has no silicon at the edge beyond passive diode bridges and no exposure in an embargo. The replacement cost per household is not sourced; the model takes it equal to the inverter sub-panel it replaces ($%.0f midpoint) and shows half and double. The first column is the extra cost of the 12 Hz system, total v1, scenario A, low case, 30 years, adjusted; the break-even is the yearly probability of a 5-year event at which the saving repays it." % (sum(inv_hh) / 2), "",
+          "| System | Replacement cost against the sub-panel | Extra cost v1 ($ million) | Break-even, chips only | Break-even, blockade |", "|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        so = sys_out[(name, 30, "low")]; hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]
+        for mult in (0.5, 1.0, 2.0):
+            adj = so["total"][0] + hh_ * (mult - 1.0) * sum(inv_hh) / 2 / 1e6
+            bc, bb = res_out[(name, "silicon embargo (chips only)", 5.0)]["benefit_n"], res_out[(name, "blockade (everything)", 5.0)]["benefit_n"]
+            f_ = lambda b: ("%.1f %%" % (100 * adj / (30 * b))) if b > 0 else "never"
+            L.append("| %s | %gx | %.0f | %s | %s |" % (name, mult, adj, f_(bc), f_(bb)))
     L += ["", "Zambia's chips-only result if its ties had been built as silicon converters instead of the book's rotary sets, against the capacity of the ties and the share of them that is imports it depends on (this table is kept to show how much the design choice is worth). Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.", "",
           "| Ties (MW) | Dependence | 3 years | 5 years |", "|:---|:---|:---|:---|"]
     for tie_MW in (500.0, 1000.0, 1500.0):

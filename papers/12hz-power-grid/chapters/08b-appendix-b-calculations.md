@@ -295,6 +295,26 @@ The same wait for all five systems (failure rate 1 %, Zambia 3 %; the waits are 
 
 Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover.
 
+Passive-only edge. The sub-panel is left out: legacy appliances are replaced by 380 V DC ones, so the 12 Hz grid has no silicon at the edge beyond passive diode bridges and no exposure in an embargo. The replacement cost per household is not sourced; the model takes it equal to the inverter sub-panel it replaces ($450 midpoint) and shows half and double. The first column is the extra cost of the 12 Hz system, total v1, scenario A, low case, 30 years, adjusted; the break-even is the yearly probability of a 5-year event at which the saving repays it.
+
+| System | Replacement cost against the sub-panel | Extra cost v1 ($ million) | Break-even, chips only | Break-even, blockade |
+|:---|:---|:---|:---|:---|
+| America | 0.5x | 798794 | 4.6 % | 3.4 % |
+| America | 1x | 829394 | 4.8 % | 3.5 % |
+| America | 2x | 890594 | 5.2 % | 3.8 % |
+| Germany | 0.5x | 121233 | 2.2 % | 1.9 % |
+| Germany | 1x | 130458 | 2.4 % | 2.0 % |
+| Germany | 2x | 148908 | 2.7 % | 2.3 % |
+| Zambia | 0.5x | 2887 | 0.8 % | 0.5 % |
+| Zambia | 1x | 3337 | 0.9 % | 0.5 % |
+| Zambia | 2x | 4237 | 1.1 % | 0.7 % |
+| Hong Kong | 0.5x | 13776 | never | 15.5 % |
+| Hong Kong | 1x | 14384 | never | 16.2 % |
+| Hong Kong | 2x | 15599 | never | 17.5 % |
+| Japan | 0.5x | 213668 | never | 22.9 % |
+| Japan | 1x | 226268 | never | 24.2 % |
+| Japan | 2x | 251468 | never | 26.9 % |
+
 Zambia's chips-only result if its ties had been built as silicon converters instead of the book's rotary sets, against the capacity of the ties and the share of them that is imports it depends on (this table is kept to show how much the design choice is worth). Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.
 
 | Ties (MW) | Dependence | 3 years | 5 years |
