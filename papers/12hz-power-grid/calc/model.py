@@ -29,6 +29,9 @@ price_goes = inp("price, GOES 50 MVA", (1.2, 2.2), "$ million", "book (Part IV t
 price_if   = inp("price, 12 Hz IF 50 MVA", (3.0, 5.2), "$ million", "book (Part IV table)")
 steel_if   = inp("price, IF sheet", (800.0, 1050.0), "$/t", "book (Part II)")
 steel_noes = inp("price, NOES", (1400.0, 2200.0), "$/t", "book (Part II)")
+steel_goes = inp("price, GOES", (3000.0, 6000.0), "$/t", "book (Part II)")
+noes60_wkg = inp("core loss, NOES 60 Hz 1.5 T", 3.0, "W/kg", "ASSUMPTION (from memory of 0.35 mm grades; needs a source)")
+noes60_B   = inp("operating flux, NOES at 60 Hz", 1.5, "T", "ASSUMPTION")
 cu_price = inp("price, copper", (8.0, 10.0), "$/kg", "book (Part II)")
 al_price = inp("price, aluminum", (2.5, 3.5), "$/kg", "book (Part II)")
 rho_cu, rho_al = inp("resistivity, copper", 1.72e-8, "ohm m", "calc (annealed Cu 20 C)"), inp("resistivity, aluminum", 2.82e-8, "ohm m", "calc (Al 20 C)")
@@ -68,9 +71,13 @@ units = {   # name: (core t, W/kg mid, load kW, price range $M)
     "NOES 12 Hz":  (core_t, (mid(core["NOES 0.50 mm (3% Si)"]) + mid(core["NOES 0.65 mm (2% Si)"])) / 2, ll_if,
                     (price_if[0] + core_t * (steel_noes[0] - steel_if[1]) / 1e6, price_if[1] + core_t * (steel_noes[1] - steel_if[0]) / 1e6)),
 }
+n60_t = core_t_g * (1.7 / noes60_B) ** 0.75
+units["NOES 60 Hz"] = (n60_t, noes60_wkg, ll_goes,
+    (price_goes[0] - core_t_g * steel_goes[1] / 1e6 + n60_t * steel_noes[0] / 1e6, price_goes[1] - core_t_g * steel_goes[0] / 1e6 + n60_t * steel_noes[1] / 1e6))
 # the book's own no-load figures (78 kW, 25 kW) are used for GOES and IF so that the tables agree with Part IV; NOES is scaled from IF
 nl = {"GOES 60 Hz": 25.0, "IF 12 Hz": 78.0}
 nl["NOES 12 Hz"] = nl["IF 12 Hz"] * units["NOES 12 Hz"][1] / units["IF 12 Hz"][1]
+nl["NOES 60 Hz"] = n60_t * noes60_wkg
 put("2 one 50 MVA unit", "no-load loss", "GOES (book)", nl["GOES 60 Hz"], "kW")
 for n in units:
     t, w, ll, pr = units[n]
@@ -87,6 +94,14 @@ for price in eprice:
             put("2 one 50 MVA unit", "%s, $%g/MWh, %d%% loading" % (n, price, load * 100), "cost of losses over %d years" % years, round(e, 2), "$ million")
             put("2 one 50 MVA unit", "%s, $%g/MWh, %d%% loading" % (n, price, load * 100), "lifetime cost (price range + losses)", rng(pr[0] + e, pr[1] + e, "%.1f"), "$ million")
 
+# 30-year total (price at the middle of its range + cost of losses) of each option, and its difference from the GOES unit at 60 Hz
+cmp_rows = []
+for price in eprice:
+    for load in loadings:
+        tot = {n: sum(pr) / 2 + (nl[n] + ll * load ** 2) * 8.76 * price * years / 1e6 for n, (t_, w_, ll, pr) in units.items()}
+        for n in units:
+            put("2b 30-year total against GOES at 60 Hz", "$%g/MWh, %d%% loading: %s" % (price, load * 100, n), "total, and difference from GOES 60 Hz", "%.2f (%+.2f)" % (tot[n], tot[n] - tot["GOES 60 Hz"]), "$ million")
+            cmp_rows.append((price, load, n, tot[n], tot[n] - tot["GOES 60 Hz"]))
 # ---- 3. conductor: copper against aluminum -------------------------------------------------------------------------------------
 m_ratio = (rho_al / rho_cu) * (d_al / d_cu)
 put("3 windings and feeders", "aluminum for the same resistance", "area ratio", round(rho_al / rho_cu, 2), "times copper")
@@ -118,6 +133,49 @@ sec2, diodes, fuse = (300, 1500), (100, 250), (150, 400)
 put("5 compound bus", "10-50 kW", "cost", "%d-%d" % (sec2[0] + diodes[0] + fuse[0], sec2[1] + diodes[1] + fuse[1]), "$ (book items)")
 put("5 compound bus", "10-50 kW, 20 homes", "per household", "%.0f-%.0f" % ((sec2[0] + diodes[0] + fuse[0]) / 20, (sec2[1] + diodes[1] + fuse[1]) / 20), "$")
 put("5 compound bus", "100 kW (extrapolated, ESTIMATE)", "cost", "%d" % (30 * 100 + 5 * 100 + 8 * 100), "$ ($30/kW + $5/kW + $8/kW)")
+
+# ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
+def appendix():
+    L = []
+    L += ["# {{c:id02040}} — Calculations: Showing the Work", "",
+          "## {{s:id02041}} — How to Read This Appendix", "",
+          "Every calculated figure in this volume comes from one script, `calc/model.py`, which keeps each input with its source and regenerates these pages. An input marked ASSUMPTION is ours and awaits a source; the others come from the chapters or from a named outside source. Change an input and every result follows.", ""]
+    L += ["## {{s:id02042}} — Core Loss per Kilogram", "",
+          "Total core loss is the hysteresis loss plus the classical eddy-current loss, *P*_e = π²*f*²*B*²*d*² / (6ρ*D*), with frequency *f*, peak flux *B*, sheet thickness *d*, resistivity ρ and density *D*. At 12 Hz and 1.4 T:", "",
+          "| Sheet | Eddy loss (W/kg) | Hysteresis (W/kg) | Total (W/kg) |", "|:---|:---|:---|:---|"]
+    for name, (lo, hi) in core.items():
+        h = hyst_IF if name.startswith("IF") else hyst_NO
+        e = lo - h[0]
+        L.append("| %s | %.3f | %.2f-%.2f | %.2f-%.2f |" % (name, e, h[0], h[1], lo, hi))
+    L += ["", "The 0.27 mm grain-oriented sheet of a 60 Hz unit loses %.2f W/kg at 1.7 T (Part IV). Against it the eddy term falls with the square of the frequency: %.0f times from 50 Hz to 12.5 Hz and %.0f times from 60 Hz to 12 Hz." % (goes_wkg, (50/12.5)**2, (60/12)**2), ""]
+    L += ["## {{s:id02043}} — One 50 MVA Unit over Thirty Years", "",
+          "No-load loss is core mass times loss per kilogram (the book's Part IV table gives 25 kW for the GOES unit and 78 kW for the IF-sheet unit; the other two are scaled from them by loss per kilogram and core mass). Full-load loss adds %d kW (GOES) or %d kW (12 Hz) of winding loss. Losses over %d years use the energy prices and loadings below; the winding loss goes as the square of the loading." % (ll_goes, ll_if, years), "",
+          "| Unit | No-load (kW) | Full-load (kW) | Efficiency | Price ($ million) |", "|:---|:---|:---|:---|:---|"]
+    for n, (t_, w_, ll, pr) in units.items():
+        L.append("| %s | %.0f | %.0f | %.2f %% | %.2f-%.2f |" % (n, nl[n], nl[n] + ll, 100 * 50000.0 / (50000.0 + nl[n] + ll), pr[0], pr[1]))
+    L += ["", "Total cost over %d years (price at the middle of its range, plus the cost of the losses), and its difference from the GOES unit at 60 Hz, in $ million:" % years, "",
+          "| Energy price, loading | " + " | ".join(units) + " |", "|:---|" + ":---|" * len(units)]
+    for price in eprice:
+        for load in loadings:
+            cells = ["%.1f (%+.1f)" % (tot_, d_) for (p_, l_, n_, tot_, d_) in cmp_rows if p_ == price and l_ == load]
+            L.append("| $%g/MWh, %d%% | " % (price, load * 100) + " | ".join(cells) + " |")
+    L += [""]
+    L += ["## {{s:id02044}} — Conductor: Copper, Aluminum and Voltage", "",
+          "For a given power *P* carried a length *l* at a loss fraction *f*, the conductor mass is *M* = *n*ρ*D**l*²*P* / (*f**V*²cos²φ), with *n* conductors, so it falls as the square of the voltage. Aluminum for the same resistance has %.2f times the area and %.2f times the mass of copper, and %.2f to %.2f times its metal cost. A feeder of %g kW over %g m at %g %% loss needs:" % (rho_al/rho_cu, m_ratio, m_ratio*al_price[0]/cu_price[1], m_ratio*al_price[1]/cu_price[0], feeder_P/1e3, feeder_L, feeder_f*100), "",
+          "| Supply | Copper | Aluminum |", "|:---|:---|:---|"]
+    for case, n, V, pf in (("400 V three-phase", 3, 400.0, .95), ("575 V three-phase", 3, 575.0, .95), ("240 V split-phase", 2, 240.0, 1.0)):
+        mc = mass(n, V, feeder_L, feeder_P, feeder_f, pf, rho_cu, d_cu); ma = mass(n, V, feeder_L, feeder_P, feeder_f, pf, rho_al, d_al)
+        L.append("| %s | %.0f kg, $%.0f-%.0f | %.0f kg, $%.0f-%.0f |" % (case, mc, mc*cu_price[0], mc*cu_price[1], ma, ma*al_price[0], ma*al_price[1]))
+    L += [""]
+    L += ["## {{s:id02045}} — Transmission Limits", "",
+          "The steady-state stability limit of a line is *P* = *V*² / *X*, with reactance *X* = 2π*fLl*; the Ferranti rise at the open end goes as *f*² (anchored on 16.1 %% at 50 Hz for the line below); the critical length of a cable goes as 1/*f* (anchored on 83 km at 50 Hz). For a %g km, %g kV line with %g mH/km:" % (line_L, line_V/1e3, line_Lh*1e3), "",
+          "| Frequency | Stability limit (MW) | Ferranti rise | Cable critical length |", "|:---|:---|:---|:---|"]
+    for fr in (50.0, 12.5, 60.0, 12.0):
+        L.append("| %g Hz | %.0f | %.2f %% | %.0f km |" % (fr, (line_V ** 2 / (2 * math.pi * fr * line_Lh * line_L)) / 1e6, 16.1 * (fr / 50.0) ** 2, 83.0 * 50.0 / fr))
+    L += [""]
+    with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
+    os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))
+if "--appendix" in sys.argv: appendix(); print("wrote chapters/08b-appendix-b-calculations.md")
 
 # ---- output ------------------------------------------------------------------------------------------------------------------
 with open(os.path.join(HERE, "results.csv.tmp"), "w", newline="") as fh:

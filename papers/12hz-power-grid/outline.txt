@@ -286,6 +286,12 @@ s1:id02029  The Bus-Tie Rotary Converter
 s1:id02030  Section Sequencing
 s1:id02031  Outage Budget
 s1:id02032  Temporary Conductor Accounting
+c:id02040  Calculations: Showing the Work
+s1:id02041  How to Read This Appendix
+s1:id02042  Core Loss per Kilogram
+s1:id02043  One 50 MVA Unit over Thirty Years
+s1:id02044  Conductor: Copper, Aluminum and Voltage
+s1:id02045  Transmission Limits
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards
