@@ -34,3 +34,11 @@ sourced), the share of the peak moved over long corridors, the cross-border ties
 Open: the 12 Hz price factor 2.41 and no-load factor 3.12 come from the book's 50 MVA table and are applied to every size; the book's own 500 kVA figures
 (12 Hz $18,000-28,000 against imported $12,000-22,000) imply about 1.4 for small units, which would cut the distribution part of the fleet penalty.
 Not priced: the transition from the existing grid, appliance conversion, and every benefit (availability, local manufacture, resilience).
+
+## Zambia interconnectors (looked up 2026-12-12)
+- SAPP's interconnector page (sapp.co.zw/interconnectors) is a map with no figures; Wikipedia's SAPP page gives no capacities.  AfDB's completion report for the
+  Mozambique-Zambia 400 kV project could not be opened (the server returned an HTML page, not the PDF); not pursued past that.
+- SOURCED (Enerdata, news item on the Zambian government's statement, 2026): the Zambia-Tanzania-Kenya line, 500 MW, 2,300 km, about USD 1.2 billion, targeted
+  for the second quarter of 2029; it is NOT built, so it is not in the model.
+- Existing ties stay INFERRED at 1,000 MW (Kariba shared with Zimbabwe, DRC, Namibia, Botswana, Malawi, Tanzania links, from memory; no sourced capacity).
+  The model's Zambian chips-only result of zero is a cancellation of two inferred shares (corridor 1,000 MW x 0.5 and ties 1,000 MW x 0.5), not a finding.
