@@ -297,6 +297,8 @@ s1:id02047  A Whole System: Every Transformer per 1,000 MW of Peak Load
 s1:id02048  A Transmission Corridor: Circuits, Reactors and Terminal Transformers
 s1:id02049  The Corridor with Series Compensation and with HVDC
 s1:id02050  Five Whole Systems
+s1:id02051  Resilience and the Transformer Wait
+s1:id02052  Wargaming the HVDC Corridor
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

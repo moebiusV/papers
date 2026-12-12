@@ -271,3 +271,55 @@ Scenario B: the same systems with a 12 Hz distribution unit (500 kVA and smaller
 | Japan | 60 | $85/MWh, 50% | 260085 | 196846 | 236773 | 286465 |
 | Japan | 60 | $160/MWh, 70% | 335461 | 290291 | 327090 | 362584 |
 
+## {{s:id02051}} — Resilience and the Transformer Wait
+
+Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally but loses its silicon ties and the customer inverters. Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
+
+Zambia in an ordinary year, with a failure rate of 3 % (three times the fleet average):
+
+| Replacement | Load dark on average | Energy not served (GWh a year) | Cost ($ million a year) | 30 years ($ million) |
+|:---|:---|:---|:---|:---|
+| imported, no spares | 4.95 % | 711 | 1386 | 41580 |
+| imported, with 3 % spares | 2.40 % | 345 | 672 | 20160 |
+| built locally at 12 Hz | 1.47 % | 212 | 413 | 12390 |
+
+Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
+
+| System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |
+|:---|:---|:---|:---|:---|:---|:---|
+| America | silicon embargo (chips only) | 6.9 | -506576 | -1601038 | never / never | never / never |
+| America | steel and transformer embargo | 6.9 | -427750 | 215083 | never / 12.8 % | never / 8.1 % |
+| America | blockade (everything) | 6.9 | -934326 | -1385955 | never / never | never / never |
+| Germany | silicon embargo (chips only) | 10.1 | -224662 | -710047 | never / never | never / never |
+| Germany | steel and transformer embargo | 10.1 | -69325 | 34858 | never / 11.8 % | never / 8.9 % |
+| Germany | blockade (everything) | 10.1 | -293987 | -675189 | never / never | never / never |
+| Zambia | silicon embargo (chips only) | 1.9 | -1851 | -4791 | never / never | never / never |
+| Zambia | steel and transformer embargo | 1.9 | 1449 | 8687 | 7.4 % / 1.2 % | 5.4 % / 0.9 % |
+| Zambia | blockade (everything) | 1.9 | -403 | 3896 | never / 2.8 % | never / 2.0 % |
+| Hong Kong | silicon embargo (chips only) | 9.8 | -19671 | -62171 | never / never | never / never |
+| Hong Kong | steel and transformer embargo | 9.8 | -5900 | 2967 | never / 15.3 % | never / 11.7 % |
+| Hong Kong | blockade (everything) | 9.8 | -25571 | -59204 | never / never | never / never |
+| Japan | silicon embargo (chips only) | 5.2 | -85049 | -268798 | never / never | never / never |
+| Japan | steel and transformer embargo | 5.2 | -61950 | 31150 | never / 24.2 % | never / 17.4 % |
+| Japan | blockade (everything) | 5.2 | -146999 | -237648 | never / never | never / never |
+
+## {{s:id02052}} — Wargaming the HVDC Corridor
+
+The attacks on the book's transformers are already worked out (Part IV). The same exercise on a long HVDC link is not meant to solve its weaknesses; it notes where the 12 Hz alternative is better placed and where it is not. Corridor: 2,000 MW over 1000 km, the model's middle case. HVDC is one +-500 kV bipole; the 12.5 Hz AC alternative is the cheapest compensated design of section 8b (3 circuits of about 1592 MW, one a spare).
+
+Counted from the model: one AC circuit is 80 % of the corridor's rating, but the spare circuit takes up the loss of any one, so a single hit loses no delivery; it takes 3 circuit hits to bring delivery below half. One hit on an HVDC station loses the whole bipole, or 50 % if only one pole is hit; two pole hits or one station hit cut it. Restoration, inferred inputs: a converter transformer or valve hall, 18 to 36 months from abroad; an AC tower or span, 0.25 to 1.0 month.
+
+| Attack | Against the HVDC link | Against the 12.5 Hz AC corridor | Who is better placed |
+|:---|:---|:---|:---|
+| Rifle or bomb at a converter station | One site carries all 2,000 MW; hit the valve hall or a converter transformer and the flow is gone for the replacement time above | The end substations carry everything, as the converter stations do, but they hold several standard transformers that the book already hardens and rebuilds locally, so no one hit takes the flow | 12 Hz |
+| Rifle at a tower or conductor | Few, tall structures; repair is quick but each tower carries both poles | Many towers, one circuit each; any one loss is covered by the spare | 12 Hz for continuity, HVDC for fewer structures to guard |
+| Drone or sniper at the transformers (Metcalf) | The converter transformers are special-order, one per pole | Standard units, a rebuilt unit in months from local steel (book Part IV) | 12 Hz |
+| Embargo of chips (GPU style) | Valves, controls and spares are silicon; a converter that fails is not replaced; the link decays as parts die | No silicon in the transformation path; relays and meters are silicon in both and cancel | 12 Hz |
+| Cyberattack on firmware or the control system | Converter controls are software at both ends and have been the subject of published attacks (inferred; no source yet) | The line and transformers have no firmware; the protection relays do, as in any grid | 12 Hz on the path, equal on the relays |
+| Electromagnetic pulse or severe geomagnetic storm | Solid-state valves and control electronics are the exposed parts | Quasi-DC currents saturate transformer cores in both; a 12 Hz core is no better protected, but it has no electronics to lose | Not settled; inferred, no source yet |
+| Loss of a spare-parts supplier | A handful of vendors build converters; the link waits on them | Standard transformer and line parts; a dozen mills for the steel | 12 Hz |
+| Quick rerouting after a hit | Power is controlled in milliseconds, and a bipole survives on one pole | AC flows follow the network and may overload the remaining circuits | HVDC |
+| Number of structures to guard per MW | One line of two conductors | About 3 lines of three conductors | HVDC |
+
+In balance: HVDC is better at steering power and at a smaller footprint, and costs less in capital (section 8b). The 12 Hz corridor is better where the attacker's aim is the longest outage: it has no single target that carries the whole flow, and what it needs to rebuild is steel, copper and bolts that can be had at home, where a converter needs silicon and a foreign factory. How the corridor ranks in an attack depends on which of these the attacker picks, and the 12 Hz corridor's advantage grows with the share of the attack that goes after silicon and imports.
+

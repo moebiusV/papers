@@ -453,6 +453,103 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             put("9 system %s" % name, "%d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "12 Hz minus present: fleet; corridors; dense areas; ties; customer edge; TOTAL v1; TOTAL v2 ($ million)",
                 "%.0f; %.0f; %.0f; %.0f; %.0f; %.0f; %.0f" % (fl1, corv[0], dense, tie1, edge, v1, v2), "")
 
+# ---- 10. resilience: a supply-chain breakdown or war, silicon first to go and last to come back; and the transformer wait ----------------------------------------
+# An EVENT cuts imports and silicon (power electronics and relays) for D years; silicon returns one year after the imports (R).  Costs are the energy not served times a
+# value of lost load.  Every input is INFERRED (the how is written in its source field); the event probability is NOT assumed: the result is the annual probability at
+# which the 12 Hz system's saving in an event pays for its extra cost (break-even), and the expected saving at 1, 3 and 5 % a year.
+D_events = inp("event durations compared", (3.0, 5.0), "years", "INFERRED: 3 = a supply-chain breakdown, 5 = a long war or blockade")
+R_si = inp("silicon returns after imports", 1.0, "years", "INFERRED: the author's premise that silicon circuits are the first to go and the last to come back")
+fail = inp("transformer failure rate, fleet average", 0.01, "per year", "INFERRED from memory: utility surveys give about 0.5-2 % a year; 1 % taken")
+fail_mult = inp("failure rate multiplier, Zambia", 3.0, "times", "INFERRED: lightning, overloads and poor maintenance (the book's Uganda case); no source")
+outage_share = inp("share of a failed unit's load that goes dark (transmission, substation, distribution)", (0.2, 0.4, 1.0), "fraction", "INFERRED: N-1 planning covers most failures at high voltage, none at distribution")
+wait_base = inp("replacement wait, imported (500 MVA, 50 MVA, distribution)", (36.0, 24.0, 3.0), "months", "500 MVA: SOURCED DOE 2024 (36 months or more); 50 MVA: SOURCED DIIS 12-18 months production + INFERRED 6-8 months procurement; distribution: INFERRED from the book's 'weeks to months'")
+wait_loc = inp("replacement wait, built locally at 12 Hz (500 MVA, 50 MVA, distribution)", (12.0, 7.5, 0.5), "months", "book: workshop in 6-9 months (50 MVA, midpoint); distribution days to weeks; 500 MVA as 3+1 single-phase modules, INFERRED 12 months")
+spares_cov = inp("fleet share held as spares, imported grid", 0.03, "fraction of units", "INFERRED: consistent with the 2-5 % spares of the TCO")
+hv_reroute = inp("share of an HVDC corridor's flow lost when its converters fail", 0.5, "fraction", "INFERRED: half can be rerouted over the AC network")
+tie_dep = inp("share of tie capacity that is imports the system depends on", 0.5, "fraction", "INFERRED")
+legacy = inp("share of the peak served through customer inverter sub-panels at 12 Hz", 0.0875, "fraction", "INFERRED: households 35 % of load x one quarter legacy 50/60 Hz appliances")
+RES = {  # name: (GDP $ billion, consumption TWh, how)
+ "America": (29000.0, 4200.0, "GDP INFERRED from memory ($29 trillion); consumption INFERRED from memory (4,200 TWh)"),
+ "Germany": (4700.0, 465.8, "GDP INFERRED from memory ($4.7 trillion); consumption SOURCED (netzprobe, SMARD 2025)"),
+ "Zambia":  (28.0, 14.36, "GDP INFERRED from memory ($28 billion); generation SOURCED (ERB 2025, 14,360 GWh)"),
+ "Hong Kong": (400.0, 41.0, "GDP INFERRED from memory ($400 billion); consumption INFERRED (7.5 million x 5.5 MWh)"),
+ "Japan":   (4200.0, 805.9, "GDP INFERRED from memory ($4.2 trillion); consumption SOURCED (Wikipedia, 2024)"),
+}
+voll_k = inp("value of lost load as a multiple of GDP per kWh", 1.0, "times", "INFERRED: an outage of the whole economy loses about GDP per kWh; partial outages lose less per kWh, deep ones more")
+SIZEMAP = {"500 MVA": 0, "50 MVA": 1, "500 kVA": 2, "100 kVA": 2, "25 kVA": 2}
+def tier_unserved(sysname, mult, D, local, Lq):
+    """average fraction of the load unserved over D years from failed transformers, summed over the three tiers"""
+    tot = 0.0
+    for tier in (0, 1, 2):
+        N = sum(cnt_of[(Lq, nm)] for nm in SIZEMAP if SIZEMAP[nm] == tier)
+        lam = fail * mult
+        if local:
+            f = lam * wait_loc[tier] / 12.0
+        else:
+            steps = 200; f = 0.0
+            for i in range(steps):
+                tt = (i + 0.5) * D / steps
+                f += max(0.0, lam * tt - spares_cov) / steps
+        tot += outage_share[tier] * min(1.0, f)
+    return min(1.0, tot)
+lam_si = inp("failure rate of silicon equipment (converters, relays, inverters)", 0.07, "per year", "INFERRED: a 15-year life; the author's premise: silicon is first to go (nothing new arrives) and last to come back")
+si_mult = inp("silicon failure multiplier, Zambia", 2.0, "times", "INFERRED: heat, dust and lightning (the book's Uganda case: 5-10 years there against 15-20 under climate control)")
+si_spares = inp("silicon equipment held as spares", 0.10, "fraction of units", "INFERRED: redundant valve levels and a stock of modules")
+SCEN = (("silicon embargo (chips only)", True, True), ("steel and transformer embargo", False, False), ("blockade (everything)", False, True))
+def f_silicon(D, mult):
+    """average fraction of silicon equipment failed over D + R years from the start of the embargo, with spares"""
+    T = D + R_si; steps = 200; f = 0.0
+    for i in range(steps):
+        tt = (i + 0.5) * T / steps
+        f += min(1.0, max(0.0, lam_si * mult * tt - si_spares)) / steps
+    return f
+res_out = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    gdp, twh, hw = RES[name]
+    voll = gdp * 1e9 / (twh * 1e9) * voll_k
+    mean_MW = twh * 1e6 / 8760.0
+    mult = fail_mult if name == "Zambia" else 1.0
+    smult = si_mult if name == "Zambia" else 1.0
+    hv_share = sum(MW for (Lkm, MW) in cors) / peak
+    tie_share = ties / peak
+    for (sc_name, trf_ok, si_cut) in SCEN:
+        for D in D_events:
+            Lq = loadings[0]
+            fb = 0.0 if trf_ok else tier_unserved(name, mult, D, False, Lq)
+            f12 = 0.0 if trf_ok else tier_unserved(name, mult, D, True, Lq)
+            fsi = f_silicon(D, smult) if si_cut else 0.0
+            e_base = mean_MW * 8760.0 * (fb * D + hv_share * hv_reroute * fsi * (D + R_si))
+            e_12 = mean_MW * 8760.0 * (f12 * D + (tie_share * tie_dep + legacy) * fsi * (D + R_si))
+            benefit = (e_base - e_12) * 1000.0 * voll / 1e6
+            res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, e_base=e_base, e_12=e_12, benefit=benefit)
+            put("10 resilience %s" % name, "%s, %g years" % (sc_name, D), "VOLL $/kWh; transformer unserved fraction, imported / local; silicon failed fraction; energy not served GWh, present / 12 Hz; saving of the 12 Hz system, $ million per event",
+                "%.1f; %.3f / %.3f; %.2f; %.0f / %.0f; %.0f" % (voll, fb, f12, fsi, e_base / 1000.0, e_12 / 1000.0, benefit), "")
+# ---- the transformer wait in Zambia, in an ordinary year (no event): failed units wait for a replacement ------------------------------------------------------
+zw = {}
+gdp, twh, hw = RES["Zambia"]; voll_z = gdp / twh * voll_k; mean_z = twh * 1e6 / 8760.0
+Lq = loadings[0]
+for mode, waits, spc in (("imported, no spares", wait_base, 0.0), ("imported, with %.0f %% spares" % (100 * spares_cov), wait_base, spares_cov), ("built locally at 12 Hz", wait_loc, 0.0)):
+    cost = 0.0
+    for tier in (0, 1, 2):
+        lam = fail * fail_mult
+        f = max(0.0, lam * waits[tier] / 12.0 - spc)                        # fraction of the tier waiting at any time, beyond the spares
+        cost += outage_share[tier] * f                                      # fraction of the load dark, on average
+    gwh = cost * mean_z * 8760.0 / 1000.0                                  # GWh not served a year
+    zw[mode] = (cost, gwh, gwh * 1e6 * voll_z / 1e6)                       # fraction, GWh, $ million a year
+    put("10 Zambia transformer wait", mode, "load dark on average; energy not served GWh a year; cost $ million a year at VOLL %.1f $/kWh" % voll_z, "%.4f; %.0f; %.0f" % zw[mode], "")
+
+# ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
+wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
+wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
+wg_trf_lead = inp("replacement time, HVDC converter transformer or valve hall, imported", (18.0, 36.0), "months", "INFERRED from the 24-48 month queue for large power transformers (DOE 2024) and the custom design of converter transformers; valves add silicon; no direct source")
+wg_tower = inp("replacement time, one AC tower or one span", (0.25, 1.0), "months", "INFERRED: a lattice tower is steel angle and bolts; utility emergency restoration towers are used in days (from memory); no source")
+wg_half = inp("delivery below which the corridor counts as cut", 0.5, "fraction of 2,000 MW", "INFERRED")
+b12 = best[(wg_L, 12.5)]; n12, per12 = b12[2], b12[3]
+hits_ac = n12 - math.ceil(wg_half * cor_P / per12) + 1
+put("11 wargame", "12.5 Hz AC corridor, %g km" % wg_L, "circuits; MW per circuit; one circuit hit loses (share of the corridor); circuit hits to drop below half", "%d; %.0f; %.0f %%; %d" % (n12, per12, 100 * per12 / cor_P, hits_ac), "")
+put("11 wargame", "HVDC bipole", "converter-station hits to cut it; pole hits to cut it; one hit loses", "1; 2; %.0f %% (pole) or 100 %% (station)" % (100 * wg_pole), "")
+put("11 wargame", "restoration", "HVDC converter transformer (months); AC tower or span (months)", "%.0f-%.0f; %.2f-%.1f" % (wg_trf_lead + wg_tower), "")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -582,6 +679,36 @@ def appendix():
             for tag in ("low", "high"):
                 o = sys_out[(name, yrs, tag)]
                 L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["fleetB"][0], o["totalB"][0], o["totalB"][1]))
+    L += [""]
+    L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
+          "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally but loses its silicon ties and the customer inverters. Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
+          "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
+          "| Replacement | Load dark on average | Energy not served (GWh a year) | Cost ($ million a year) | 30 years ($ million) |", "|:---|:---|:---|:---|:---|"]
+    for mode, (fr_, gw_, c_) in zw.items():
+        L.append("| %s | %.2f %% | %.0f | %.0f | %.0f |" % (mode, 100 * fr_, gw_, c_, c_ * 30))
+    L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is the converters at its ties and the customer inverters; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
+          "| System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |", "|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        so = sys_out[(name, 30, "low")]
+        for (sc_name, _a, _b) in SCEN:
+            o3, o5 = res_out[(name, sc_name, 3.0)], res_out[(name, sc_name, 5.0)]
+            def be(x, o): return ("%.1f %%" % (100 * x / (30 * o["benefit"]))) if o["benefit"] > 0 else "never"
+            L.append("| %s | %s | %.1f | %.0f | %.0f | %s / %s | %s / %s |" % (name, sc_name, o3["voll"], o3["benefit"], o5["benefit"], be(so["total"][0], o3), be(so["total"][0], o5), be(so["totalB"][0], o3), be(so["totalB"][0], o5)))
+    L += [""]
+    L += ["## {{s:id02052}} — Wargaming the HVDC Corridor", "",
+          "The attacks on the book's transformers are already worked out (Part IV). The same exercise on a long HVDC link is not meant to solve its weaknesses; it notes where the 12 Hz alternative is better placed and where it is not. Corridor: 2,000 MW over %g km, the model's middle case. HVDC is one +-500 kV bipole; the 12.5 Hz AC alternative is the cheapest compensated design of section 8b (%d circuits of about %.0f MW, one a spare)." % (wg_L, n12, per12), "",
+          "Counted from the model: one AC circuit is %.0f %% of the corridor's rating, but the spare circuit takes up the loss of any one, so a single hit loses no delivery; it takes %d circuit hits to bring delivery below half. One hit on an HVDC station loses the whole bipole, or %.0f %% if only one pole is hit; two pole hits or one station hit cut it. Restoration, inferred inputs: a converter transformer or valve hall, %.0f to %.0f months from abroad; an AC tower or span, %.2f to %.1f month." % (100 * per12 / cor_P, hits_ac, 100 * wg_pole, wg_trf_lead[0], wg_trf_lead[1], wg_tower[0], wg_tower[1]), "",
+          "| Attack | Against the HVDC link | Against the 12.5 Hz AC corridor | Who is better placed |", "|:---|:---|:---|:---|",
+          "| Rifle or bomb at a converter station | One site carries all 2,000 MW; hit the valve hall or a converter transformer and the flow is gone for the replacement time above | The end substations carry everything, as the converter stations do, but they hold several standard transformers that the book already hardens and rebuilds locally, so no one hit takes the flow | 12 Hz |",
+          "| Rifle at a tower or conductor | Few, tall structures; repair is quick but each tower carries both poles | Many towers, one circuit each; any one loss is covered by the spare | 12 Hz for continuity, HVDC for fewer structures to guard |",
+          "| Drone or sniper at the transformers (Metcalf) | The converter transformers are special-order, one per pole | Standard units, a rebuilt unit in months from local steel (book Part IV) | 12 Hz |",
+          "| Embargo of chips (GPU style) | Valves, controls and spares are silicon; a converter that fails is not replaced; the link decays as parts die | No silicon in the transformation path; relays and meters are silicon in both and cancel | 12 Hz |",
+          "| Cyberattack on firmware or the control system | Converter controls are software at both ends and have been the subject of published attacks (inferred; no source yet) | The line and transformers have no firmware; the protection relays do, as in any grid | 12 Hz on the path, equal on the relays |",
+          "| Electromagnetic pulse or severe geomagnetic storm | Solid-state valves and control electronics are the exposed parts | Quasi-DC currents saturate transformer cores in both; a 12 Hz core is no better protected, but it has no electronics to lose | Not settled; inferred, no source yet |",
+          "| Loss of a spare-parts supplier | A handful of vendors build converters; the link waits on them | Standard transformer and line parts; a dozen mills for the steel | 12 Hz |",
+          "| Quick rerouting after a hit | Power is controlled in milliseconds, and a bipole survives on one pole | AC flows follow the network and may overload the remaining circuits | HVDC |",
+          "| Number of structures to guard per MW | One line of two conductors | About %d lines of three conductors | HVDC |" % n12, "",
+          "In balance: HVDC is better at steering power and at a smaller footprint, and costs less in capital (section 8b). The 12 Hz corridor is better where the attacker's aim is the longest outage: it has no single target that carries the whole flow, and what it needs to rebuild is steel, copper and bolts that can be had at home, where a converter needs silicon and a foreign factory. How the corridor ranks in an attack depends on which of these the attacker picks, and the 12 Hz corridor's advantage grows with the share of the attack that goes after silicon and imports."]
     L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))
