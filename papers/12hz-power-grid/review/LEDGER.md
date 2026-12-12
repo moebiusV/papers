@@ -1,0 +1,71 @@
+# Decisions ledger: the 12 Hz book review
+
+Every ruling the author makes, in his words, dated, with its status.  Any entry can be revised
+(add a line under it; never delete one) and every rule has exceptions; an exception is noted on
+the rule it bends.  Status: active / revised / exception noted.
+
+## Decisions from the question form, 2026-12-11 (answers in answers-2026-12-11.json)
+
+D1  active  Chapter order: book order, Foreword first.
+D2  active  Part IV is NOT split into three Parts: "a part may have sections, so split it into
+            three sections within the part."  No renumbering of Parts.
+D3  active  Part V's Munich / Barcelona / LibreOffice material is not cut.  Examine the
+            repetitions; keep only the mentions that matter; the option to keep just those is his.
+            See R1.
+D4  active  Part VI advocacy passages are offered as chunks, one by one.
+D5  active  "40x faster": if it can be justified, keep it; if not, drop it.  Look for a better
+            example; examine why Metcalf was fixed so fast and compare other places that are not
+            so fortunate or prepared.  (Research task: see T1.)
+D6  active  Metcalf / Moore County stay as the opening example, with what happened corrected,
+            and a mention of what COULD have happened if things had been slightly different.
+D7  active  Spelling: Canadian (defence, metre, litre, aluminum, neighbour, colour).
+D8  active  Sources: a numbered bibliography, the source named in the text as [n].
+D9  active  Standing-rules ledger: yes, as long as previous decisions are always easy to see and
+            revise.  "There are always exceptions to a rule."  (This file.)
+D10 active  FIGURES.md and a form before Part I: yes; "you will be the one to calculate and
+            determine them as best you can."
+D11 active  Who starts a chapter: both; I propose everywhere, he marks extra as he reads.
+D12 active  The principles from his differences are kept GLOBALLY ("just as the voice for viking
+            poets should be global"): in the global CLAUDE.md, with his confirmation of each.
+            (Also: move the viking-poets house voice there.)
+D13 active  The winless branch is pushed to origin when the tests are green.
+D14 active  Question-form keys follow the editor's modal rules, and more: see MODES.md (FORM).
+D15 active  The shipped model review moves to the new keys; one review.  Cancel is :review cancel.
+D16 active  The bar names the mode: NORMAL INSERT VISUAL ANNOTATE FORM REVIEW.
+D17 active  He wants to see the unified manpage/spec before the keys are built.
+D18 active  The modes are to be consistent and easy for an experienced vi user; differ only in
+            the ways that are least astonishing.
+
+## Standing rules
+
+R1  Repetition must pull its weight.  Cut a repeat unless it is needed for pedagogical or
+    rhetorical reasons; offer each cut as a chunk so he can keep the mentions that matter.
+R2  Named examples and anecdotes stay (Carignan memo header, Kabira / Ericsson, Metcalf).
+R3  Front and back matter in the house voice; the middle Parts stay in specification voice.
+R4  I determine the canonical figures and show the working.
+
+## Research tasks (kept, with sources, under review/research/)
+
+T1  Metcalf (April 2013): the actual restoration, what was done in the days after, and why it
+    was fast; compare Moore County (December 2022) and other incidents where a lost transformer
+    took long, and what made the difference (spares, preparation, mutual-aid pools).
+
+## Foreword review, 2026-12-12 (review/00-foreword.proposals.json, decisions in its .state.json; committed 65c0661)
+
+All seven changes accepted (nine edits).  His differences and the rulings he stated:
+D19 active  "A trap in our own design" is out: do not talk the design down.  Say what is accurate (the fifth malfunction
+            is not happening today) and present the fix as the point.  (Change 4; house voice, takes the win.)
+D20 active  Give the reasons, all of them.  He added to "why 12 / 12.5 Hz rather than 16.7 Hz": the exact 5:1 and 4:1
+            ratios, eddy loss lower again than at 16.7 Hz, and the cheaper steel it enables.  (Change 5.)
+D21 active  A ratio must say what it is measured from.  "Sixteen to twenty-five times" now reads "sixteen times from
+            50 Hz and twenty-five times from 60 Hz"; the 1.8 / 1.9 times against 16.7 Hz is stated beside it.  (Change 5.)
+D22 active  Metcalf and Moore County replaced with what happened (see research/T1-...md).  "About four weeks" still
+            rests on one secondary source: find a primary one.  The "hot afternoon" illustration was accepted.
+
+Candidate principles for Step C (not yet his rules; evidence: D19 to D21):
+P?  Never describe the book's own design as a weakness in the front matter; state the finding and the fix.
+P?  Every ratio or percentage names its base; every comparison names what it is compared with.
+P?  When he states a reason, the sentence carries the whole reason, not only the part I chose.
+
+Tooling note: a proposal that holds several edits needs `review reply N --edit K`; the inline diff
+(red deletions, green insertions, Myers' algorithm) is in winmore from 2026-12-12.

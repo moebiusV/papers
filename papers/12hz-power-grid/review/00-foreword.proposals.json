@@ -1,0 +1,69 @@
+{
+ "edits": [
+  {
+   "id": "f1",
+   "category": "tone",
+   "find": "Not an abstract optimization problem on a whiteboard, and not a policy committee looking for a slogan. Something breaks,",
+   "replace": "Something breaks,",
+   "why": "Two negatives set up a contrast the next sentence does not need, the staccato 'not X, and not Y' shape the house voice avoids. The paragraph says what it means without them."
+  },
+  {
+   "id": "f2",
+   "category": "fact",
+   "find": "The second is a one-dollar rifle round. At the Metcalf substation in California in 2013, and again in Moore County, North Carolina in 2022, gunmen shot holes in transformer radiator fins from outside the fence. Mineral oil drained out, windings overheated, oil ignited, and substations built to last forty years went up in smoke in minutes. Months of downtime from a box of hunting ammunition.",
+   "replace": "The second is a rifle round. In the early hours of 16 April 2013, gunmen fired for about nineteen minutes from outside the fence of the Metcalf substation near San Jose, California. Seventeen transformers were damaged and some 52,000 US gallons (200,000 litres) of oil drained out. Nothing burned, and the operator rerouted power around the damaged yards, so no customer lost service; but the repair took about four weeks and cost US$15.4 million. A congressman said afterwards that under slightly different conditions there could have been serious power outages or worse: a hot afternoon, a plant down for maintenance, and there would have been no slack to reroute into. In December 2022, gunfire at two substations in Moore County, North Carolina, did cut power, to about 45,000 customers, and it was more than four days before Duke Energy had every one of them back on.",
+   "why": "The old paragraph was wrong on four counts: at Metcalf the oil did not ignite, nobody lost power, the shooting was about 19 minutes and 17 transformers, and it was not 'months'; Moore County was out four to five days. The 'what could have happened' sentence is your D6; the quotation is Rep. Waxman's, the hot-afternoon illustration is mine and is yours to cut or reword. VERIFY before accepting: '27 days' comes from one secondary summary (PG&E's own deck gives the $15.4 million and 'No outages' but no duration), so I wrote 'about four weeks'.",
+   "source": "PG&E incident deck, CPUC SB GT&S 0276158; Wikipedia 2013 Metcalf attack; Duke Energy release 2022-12-08. review/research/T1-metcalf-moore-county-2026-12-12.md"
+  },
+  {
+   "id": "f3",
+   "category": "fact",
+   "find": "Drop grid frequency to 12 Hz, wire a five-dollar single-phase bridge onto a 335 V line-to-neutral tap, and every",
+   "replace": "Wire a five-dollar single-phase bridge onto a 335 V line-to-neutral tap of the new 12 Hz grid, and every",
+   "why": "The 474 V peak is 335 V times the square root of two; it follows from the voltage, not from the frequency, so 'drop grid frequency to 12 Hz' made the frequency look like the cause."
+  },
+  {
+   "id": "f4",
+   "category": "defect",
+   "find": "None of these malfunctions is theoretical. Every one of them is happening right now. And every one of them has a first-principles fix built from materials and physics that already exist.",
+   "replace": "The first four are not theoretical: they are happening now. The fifth is a trap in our own design, and we put it here because the design has to meet it. Each has a first-principles fix built from materials and physics that already exist.",
+   "why": "The fifth malfunction exists only in the proposed system, so 'every one of them is happening right now' was not true of it. Your five-malfunction structure is kept; the sentence now says honestly which four are happening and which one we found ourselves."
+  },
+  {
+   "id": "f5",
+   "category": "gap",
+   "find": "Drop transmission frequency by four or five times: to **12 Hz** for 60 Hz regions, or **12.5 Hz** for 50 Hz regions.",
+   "replace": "Drop transmission frequency by four or five times: to **12 Hz** for 60 Hz regions, or **12.5 Hz** for 50 Hz regions. We chose those two rather than the railways' 16.7 Hz because they divide today's frequencies by exactly five and four, which keeps every converter and every tie a clean whole-number ratio.",
+   "why": "A reader who has just met the 16.7 Hz railways will ask why not use that, and the Foreword never says. This is my inference of your reason from the 5:1 and 4:1 ratios elsewhere in the book (Appendix A); drop it if the reason is different, or reword it in your words."
+  },
+  {
+   "id": "f6",
+   "category": "fact",
+   "find": "has proven low-frequency transmission, switchgear, tap changers, protection, and frequency converters for 114 years. Stepping down to 12 or 12.5 Hz cuts core eddy-current losses by sixteen to twenty-five times.",
+   "replace": "has run low-frequency transmission, switchgear, tap changers, protection, and frequency converters in service for 114 years. Stepping down to 12 or 12.5 Hz cuts the eddy-current loss in a given thickness of core steel by sixteen to twenty-five times.",
+   "why": "Two narrowings. 'Proven' overreaches: the railways are a single-phase traction network, not a national three-phase grid, so 'has run in service' is what we can show. And the sixteen to twenty-five times is a ratio at equal sheet thickness and resistivity (it is the square of the frequency ratio), which the sentence now says."
+  },
+  {
+   "id": "f7",
+   "category": "gap",
+   "find": "the exact sheet steel stamped into car body panels and washing machines at ordinary mills worldwide.",
+   "replace": "the exact sheet steel stamped into car body panels and washing machines at ordinary mills worldwide. The price is weight: a core that runs at a fifth of the frequency needs more steel and copper for the same power, three to four and a half times the mass of a grain-oriented unit, which {{p:id00300}} meets by building and shipping the unit in modules.",
+   "why": "The Foreword gave the win and left out the cost, and a utility engineer will look for the cost first. The 3.4 to 4.5 times is Part IV's own figure (its weight section); stating it here, in house voice, is a strength, not a hedge. The Part token {{p:id00300}} is the transformer Part, as in your table.",
+   "source": "Part IV, weight section (3.4 to 4.5 times)"
+  },
+  {
+   "id": "f8",
+   "category": "fact",
+   "find": "Fill those tanks with hermetically sealed canola or rapeseed natural ester, add mechanical float switches and isolation valves on every radiator bank, and a rifle round stops being a strategic weapon. The oil doesn't ignite. You close two valves, weld the fin, top up the fluid, and put the unit back on line in days instead of waiting a year for a ship.",
+   "replace": "Fill those tanks with hermetically sealed canola or rapeseed natural ester, add mechanical float switches and isolation valves on every radiator bank, and a rifle round costs you a radiator bank, not a transformer. You close two valves, weld the fin, top up the fluid, and put the unit back on line in days, where Metcalf took weeks.",
+   "why": "'The oil doesn't ignite' is dropped: Metcalf's mineral oil did not ignite either, so it was no difference, and Part IV itself qualifies the claim at an arc. 'Instead of waiting a year for a ship' no longer fits the facts (Moore County got large equipment in days); the real comparison is days against Metcalf's weeks. 'Days' is the book's own recovery claim, which the figures pass will fix."
+  },
+  {
+   "id": "f9",
+   "category": "fact",
+   "find": "with zero active control chips in the path.",
+   "replace": "with no active control chips in the rectifier path.",
+   "why": "'In the path' is too wide: the book itself puts converters at every tie and an inverter at solar and batteries. The claim that holds is the rectifier path from the transformer to the 380 V bus."
+  }
+ ]
+}

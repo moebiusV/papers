@@ -1,0 +1,125 @@
+URL: https://en.wikipedia.org/wiki/2013_Metcalf_sniper_attack
+TITLE: 2013 Metcalf sniper attack - Wikipedia
+
+Jump to content
+Main menu
+Search
+Donate
+Create account
+Log in
+Contents hide
+(Top)
+Precursor publications
+Assault
+Toggle Assault subsection
+Preparation
+Timeline
+Sophistication of attack
+Aftermath
+Investigation
+See also
+References
+2013 Metcalf sniper attack
+2 languages
+Article
+Talk
+Read
+Edit
+View history
+Save
+Tools
+Appearance hide
+Text
+Small
+Standard
+Large
+Width
+Standard
+Wide
+Color
+Automatic
+Light
+Dark
+Coordinates: 37.2205°N 121.7439°W
+From Wikipedia, the free encyclopedia
+2013 Metcalf sniper attack
+Duration: 4 minutes and 1 second.
+4:01
+CCTV footage (attacks begin around 1:54)
+Location 37.2205°N 121.7439°W
+Coyote, California, US
+Date April 16, 2013
+12:58 – 1:50 a.m. (PDT)
+Target PG&E Metcalf Transmission Substation
+Attack type Sabotage
+Weapon 7.62×39mm rifles
+Victims PG&E, AT&T
+On April 16, 2013, an attack was carried out on Pacific Gas and Electric Company's Metcalf transmission substation in Coyote, California, near the border of San Jose. The attack, in which gunmen fired on 17 electrical transformers, resulted in more than $15 million worth of equipment damage, but it had little impact on the station's electrical power supply.[1][2][3]
+Precursor publicationsedit
+In 2012, the National Research Council of the National Academies of Sciences, Engineering, and Medicine published a declassified report prepared in 2007 for the United States Department of Homeland Security that highlighted the vulnerability of the national electric grid from damage to high voltage transformers.[4]
+Assaultedit
+On the morning of April 16, 2013, a team of riflemen opened fire on the Metcalf Transmission Substation, severely damaging 17 transformers.[5][6][7]
+Preparationedit
+Prior to the attack, a series of fiber-optic telecommunications cables operated by AT&T were cut by the culprits. Additionally, following the attack, investigators found small piles of rocks near to where the shots had been fired, the type of formations that can be used to scout firing positions.[8][9]
+Timelineedit
+12:58 a.m. – AT&T fiber-optic telecommunications cables were cut not far from U.S. Route 101 just outside south San Jose.
+1:07 a.m. – Some customers of Level 3 Communications, an Internet service provider, lost service. Cables in its vault near the Metcalf substation were also cut.
+1:31 a.m. – A surveillance camera pointed along a chain-link fence around the substation recorded a streak of light that investigators from the Santa Clara County Sheriff's office think was a signal from a waved flashlight. It was followed by the muzzle flash of rifles and sparks from bullets hitting the fence.
+1:37 a.m. – PG&E received an alarm from motion sensors at the substation, possibly from bullets grazing the fence.
+1:41 a.m. – Santa Clara County Sheriff's department received a 911 call about gunfire, sent by an engineer at a nearby power plant that still had phone service.
+1:45 a.m. – The first bank of transformers, riddled with bullet holes and having leaked 52,000 US gallons (200,000 L; 43,000 imp gal) of oil, overheated, whereupon PG&E's control center about 90 miles (140 km) north received an equipment-failure alarm.
+1:50 a.m. – Another apparent flashlight signal, caught on film, marked the end of the attack. More than 100 expended 7.62×39mm cases were later found at the site.
+1:51 a.m. – Law-enforcement officers arrived, but found everything quiet. Unable to get past the locked fence and seeing nothing suspicious, they left.
+3:15 a.m. – A PG&E worker arrived to survey the damage.[8]
+Sophistication of attackedit
+Former Chairman of the Federal Energy Regulatory Commission Jon Wellinghoff stated that military experts informed him that the assault looked like a "professional job", noting that no fingerprints were discovered on the empty casings.[8] While Wellinghoff described the attack as "the most significant incident of domestic terrorism involving the grid that has ever occurred", a spokesman for the Federal Bureau of Investigation stated that they did not believe a terrorist organization was responsible.[10]
+Henry Waxman, a ranking member of the United States House Committee on Energy and Commerce, stated that the attack was "an unprecedented and sophisticated attack on an electric grid substation with military-style weapons. Communications were disrupted. The attack inflicted substantial damage. It took weeks to replace the damaged parts. Under slightly different conditions, there could have been serious power outages or worse."[9]
+Aftermathedit
+Seventeen transformers were seriously damaged, requiring over $15 million worth of repairs. To avert a black-out, energy grid officials had to reroute power from nearby Silicon Valley-based power plants.[2][11] While some nearby neighborhoods temporarily lost power, 'the big users weren't even aware Metcalf had happened", according to an expert from the Electric Power Research Institute.[1]
+Both PG&E, the company which operated the transformers, and AT&T offered $250,000 rewards for any information leading to the arrest and conviction of the perpetrators of the attack.[7][12]
+In June 2014, PG&E announced that it intended to spend $100 million over a three-year span on upgrading security at substations throughout its territory, including the Metcalf location.[13]
+A July 2014 report from the Congressional Research Service titled Physical Security of the U.S. Power Grid: High-Voltage Transformer Substations repeatedly cited the attack and noted that, "... in the wake of the Metcalf incident, the FERC has ordered the imposition of mandatory physical security standards (for substations) in 2014."[14][15]
+Investigationedit
+In October 2015, it was reported that the Department of Homeland Security had found indications that the attack may have been committed by "an insider".[16] In April 2014, PG&E offered a $250,000 reward for the capture and conviction of the suspects responsible.[17] As of 2026, no arrests have been made.[18]
+See alsoedit
+Electrical grid security in the United States
+Metcalf Energy Center
+Moore County substation attack
+Referencesedit
+Koerth-Baker, Maggie (August 13, 2018). "Hacking the Electric Grid Is Damned Hard". FiveThirtyEight. Archived from the original on August 13, 2018. Retrieved August 13, 2018.
+"Sniper Attack On Calif. Power Station Raises Terrorism Fears". NPR. February 5, 2014. Archived from the original on May 10, 2015. Retrieved April 3, 2018.
+Serrano, Richard; Halper, Evan (February 11, 2014). "Sophisticated but low-tech power grid attack baffles authorities". Los Angeles Times. Archived from the original on May 7, 2014. Retrieved January 9, 2018.
+"Terrorism and the Electric Power Delivery System". National Research Council. November 14, 2014. Archived from the original on January 31, 2016. Retrieved January 25, 2016.
+"Snipers Coordinated an Attack on the Power Grid, but Why?". The Atlantic. February 5, 2014. Archived from the original on March 15, 2017. Retrieved March 10, 2017.
+"U.S. Power Grid Vulnerable to Attack: Congressional Research Service". Bloomberg. July 8, 2014. Archived from the original on July 13, 2014.
+"PG&E Offers $250,000 Reward in San Jose Substation Attack". CBS San Francisco. April 10, 2014. Archived from the original on May 18, 2014. Retrieved May 29, 2014.
+"Assault on California Power Station Raises Alarm on Potential for Terrorism". The Wall Street Journal. February 5, 2014. Archived from the original on October 26, 2014. Retrieved March 14, 2017.
+"'Military-Style' Raid on California Power Station Spooks U.S." Foreign Policy. December 27, 2013. Archived from the original on July 5, 2014.
+"Sniper Attack On Calif. Power Station Raises Terrorism Fears". NPR. June 4, 2021. Archived from the original on August 6, 2020. Retrieved August 1, 2020.
+"Following Attack on PG&E Substation, Bill Requires California Utilities to Beef Up Security". NBC Bay Area. March 10, 2014. Archived from the original on May 29, 2014. Retrieved May 29, 2014.
+"$250,000 Reward Offered in Vandalism of San Jose AT&T Wires". CBS SF Bay Area. April 17, 2013. Archived from the original on May 29, 2014. Retrieved May 29, 2014.
+"PG&E upgrading substation security after San Jose sniper attack". San Jose Mercury News. June 18, 2014. Archived from the original on July 25, 2014. Retrieved July 17, 2014.
+"Physical Security of the U.S. Power Grid: High-Voltage Transformer Substations" (PDF). Congressional Research Service. June 17, 2014. Archived (PDF) from the original on July 25, 2014. Retrieved July 17, 2014.
+"Keeping the electric grid safe from attack". The Hill. October 8, 2014. Archived from the original on October 11, 2014. Retrieved October 18, 2014.
+"Sniper attack on California power grid may have been 'an insider,' DHS says". CNN Money. October 17, 2015. Archived from the original on August 29, 2020. Retrieved August 3, 2020.
+"PG&E Offers $250,000 Reward In San Jose Substation Attack". CBS News. April 10, 2014. Retrieved February 11, 2026.
+Jamali, Lily (April 13, 2023). "Are utility companies — and the government — ready for the next attack on the grid?". Marketplace. Minnesota Public Radio. Retrieved February 11, 2026.
+show
+vte
+Pacific Gas and Electric Company
+Portals:
+California
+Crime
+Categories: 2013 crimes in CaliforniaActs of sabotageApril 2013 crimes in the United StatesAttacks in the United States in 2013Attacks on electrical infrastructure in the United StatesCrimes in the San Francisco Bay AreaEnergy in the San Francisco Bay AreaPacific Gas and Electric CompanySniper attacks in the United StatesUnsolved crimes in the United States
+This page was last edited on 31 October 2026, at 23:09 (UTC). Page was rendered with Parsoid.
+Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy. Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc., a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
