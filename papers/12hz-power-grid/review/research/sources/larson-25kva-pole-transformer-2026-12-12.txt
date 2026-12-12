@@ -1,0 +1,170 @@
+URL: https://www.larsonelectronics.com/product/310432/25-kva-overhead-distribution-transformer-pole-mount-24940y-14400-grounded-wye-primary-120-240v-secondary-mineral-oil-onan-copper-light-grey
+TITLE: Larson Electronics - 25 KVA Overhead Distribution Transformer, Pole Mount, 24940Y/14400 Grounded Wye Primary, 120/240V Secondary, Mineral Oil/ONAN, Copper, Light Grey
+
+Company Information
+Browse Categories
+Lighting
+Power Distribution & Transformers
+Masts & Towers
+Hunting & Boating
+Solar Systems
+Cameras & Surveillance
+Ventilation & Cooling
+Vehicle Equipment
+1-877-668-1273
+sales@larsonelectronics.com
+(Military/Intl Sales - 214-997-2381)
+View Cart
+(0)
+Login
+ABOUT US
+CUSTOMER SERVICE
+DISTRIBUTORS
+TESTIMONIALS
+MY ACCOUNT
+NEWS
+ARTICLES
+AI
+25 KVA Overhead Distribution Transformer, Pole Mount, 24940Y/14400 Grounded Wye Primary, 120/240V Secondary, Mineral Oil/ONAN, Copper, Light Grey
+Hover to zoom
+Part #: MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1
+Price: $14,031.77
+Quantity Add to Cart
+Request Quote
+Documents:
+Submittal Manual SpecSheet Shipping Time Map
+Images:
+HigResPic1 HigResPic2 HigResPic3 HigResPic4 HigResPic5 HigResPic6
+Videos:
+Video1
+Specifications / Additional Information
+MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1 Pole Mount Overhead Transformer Ratings
+Transformer Type: Overhead Distribution Transformer, Conventional Type Meets/Exceeds DOE 2016 Efficiency Ratings
+Transformer Configuration: Liquid Filled Pole Mounted Meets/Exceeds CSA Efficiency Ratings
+Transformer Polarity Type: Subtractive Complies with ANSI / IEEE C57 12.00
+Phase: Single Phase Complies with ANSI / IEEE C57 12.10
+Capacity: 25 KVA Complies with ANSI / IEEE C57 12.30
+Primary Voltage: 24940Y/14400 Complies with ANSI / IEEE C57 12.31
+Primary Voltage Switch: N/A Complies with ANSI / IEEE C57 12.35
+Primary Voltage Class: 25 kV Class Complies with ANSI / IEEE C57.12.90
+Primary Phasor: Grounded Wye Complies with ANSI / IEEE C62.11
+Primary BIL: 125 kV Complies with ANSI / IEEE C62.22
+Low Frequency Test Voltage (Dry, 1 min.): 70 kV
+Complies with NEMA TP-1 2002
+Low Frequency Test Voltage (Wet, 10 Sec.): 60 kV
+Complies with CAN / CSA C233.1-87
+Secondary Voltage: 120/240V (L-N-L) Complies with ANSI / IEEE C2
+Secondary Voltage Class: 1.2 kV Class Complies with ANSI / IEEE C37.47
+Secondary Phasor: Dual Windings, Single Phase Complies with ANSI Z535.4
+Secondary BIL: 30 KV Complies with ASTM D3487
+Frequency: 60 Hz Complies with ASTM D6871
+Temperature Rise: 65°C Complies with 10 CFR Part 431
+Maximum Short Circuit Capacity: 40 times the nominal current
+Complies with CAN / CSA C802.1-13
+Maximum Partial Discharge Magnitude: ≤ 100 µV
+Complies with CSA C2.2:06
+Maximum Partial Discharge Level Increase Of 1 Hour: ≤ 30 µV
+Complies with CAN / CSA C50
+Maximum Radio Interference Voltage RIV (NEMA 107: 1 MHz @ +105% Vnom.): 100 µV
+  Insulation Rating: Class E Insulation - 120°C, 248°F
+Forced Air (Fans): None
+Cooling Class: ONAN; Self-Cooled
+Tap Changer: 5-Position Tap Changer w/ External Operating Handle
+Tap Qty: (0) FCAN Above, (4) FCBN Below
+Tap %: 2.5% Features:
+Tap Changer Switch Location: Middle of Tank Body, Left of Mounting Provisions Non-PCB Insulating Fluid
+Impedance: 1.0-4.5% Typical, 1.2-6.0% Target Lifting Lugs Included
+Primary Connection Type: Live Bushing Lug Corrosion Resistant Cover Band
+Primary Termination: Wet Processed High Voltage Porcelain Bushing, ANSI 70 Light Grey
+Primary Connection Qty: (2) Efficiency: 98.95% (98.44% min.)
+Primary Frequency Test Voltage (Dry, 1 min.): 42 kV
+Based on transformer operating at 50% of nameplate base kVA.
+Primary Frequency Test Voltage (Wet, 10 sec.): 36 kV
+
+Primary  Minimum Creepage Distance: 18.3 inches
+  Primary Conductor Size: 8 AWG Solid - 2 AWG Wire
+  Primary Lightning Arrestors: N/A
+Primary Lightning Mounting Provision: Mounting Provisions for Installing Lightning Arrestors on H1 & H2 Primary Terminals
+Primary Lightning Arrestors Voltage Rating: N/A Load Losses Based on 85°C Reference Temp.
+Primary Lightning Arrestors MCOV Rating: N/A No Load Loss (in watts): +/- 100W
+Secondary Connection Type: Live Bushing Lug Full Load Loss (in watts): +/- 294W
+Secondary Connections: Threaded Stud Terminals Total Load Loss (in watts): +/- 394W
+Secondary Connection Qty: (3) Note: Losses offered are typical only, not guaranteed
+Secondary Conductor Size: 2 AWG Slid to 350 MCM -19H
+  Secondary Neutral Connection: Secondary X2 Neutral Grounded to Tank via 1/2”-13 UNC Tapped Hole, 7/16” Deep Bung & Copper Ground Strap
+Terminals: Tin Plated Primary and Secondary - Accepts Copper or Aluminum Connections
+Grounding Provisions: (1) Lug w/ Grounding Strap, Tank Grounding Lug Labeling:
+Transformer Protection: N/A Externally Stencilled (Painted) KVA Rating
+Load Break Switch: N/A Externally Stencilled (Painted) Voltage Rating
+Efficiency Standard(s): Meets DOE 2016 Standards, Meets CSA Standards Meets ANSI/IEEE Standards External Non-PCB Label
+K-Factor Rating (Harmonic Mitigation): K-1 (Standard) External Barcode Label
+Pulse Drive Rating: N/A Stainless Steel Riveted Nameplate
+Insulation Fluid: Mineral Oil, Type II, Non-PCB Fluid
+Fluid Capacity*: 11 Gallons Factory Tests:
+Fluid Weight*: 99.21 lbs Winding Resistance Test
+Liquid Level Indicator: Internal In-Tank Oil Level Line Insulation Resistance Test
+Temperature Indicator: N/A Voltage Ratio Error Test
+Pressure/Vacuum Indicator: N/A Short-circuit Impedance Test
+Pressure Relief Device: Included, Automatic Action No-load Loss (Wattage) Test
+Fault Indicator: N/A Load Loss (Wattage) Test
+Oil Level Marking: Internal Induced Voltage Withstand Test
+Fill Valve: N/A (Tank Filled via Removable Lid) Separate Source Voltage Withstand Test
+Drain Valve: 1/2" NPT Port w/ Removable Bolt Pressure Integrity Test
+Winding Material: Copper Polarity Test
+Coil Winding Mode Two 120V (60V) sections and one primary section in "Low-High-Low" configuration Excitation Current Test
+Ambient Temperature Rating: 40°C
+Ambient Operating Temperature Range: -40°C to +40°C (-50°F to +104°F)
+
+Wind Speed Rating: 62 mph
+  Average Relative Humidity: 79%
+  Precipitation: 78.7 inch/Year
+  Solar Radiation: 60.78 W/ft2
+  Climate: Tropical
+  Seismic Conditions: ≤ 0.5 g Horizontal, ≤ 0.4 g Vertical, 15.7 inch/s Speed, 11.8 inch/s Displacement
+  Sound Level: 48 dBA (Complies To NEMA TR-1)
+Elevation Level: 6,600ft Above Sea Level (2,000m)
+Core Material: Cold Rolled Grain Oriented Silicon Steel Shipping:
+Magnetic Flux Density: 1.95 Tesla
+Shipped on pallet on open flatbed
+Nameplate Material: Stainless Steel
+Palletized on Wooden Pallet w/ Skid Pockets
+Tank Material: Coated Steel Pallet Skid Facing Outward Sides of Truck
+Housing Material: Coated Steel w/ Corrosion Resistant Cover Band, Removable Top Cover Note: For low quantity purchases, enclosed truck can be requested
+Hardware Material: Stainless Steel Hardware Note: Crated shipping in lieu of palletizing can be done upon request for an additional fee
+Tank Welding Type: Continuous By Resistance, MIG-MAG
+
+Paint Type: Weatherproof and UV Resistant Epoxy Coating and Undercoating
+Total Paint Thickness: ≥ 120 μm
+
+Finish Color: Munsell™ 5BG 7.0/0.4 Light Grey (ANSI #70)
+Mounting: Double Hanger Bracket
+Mounting: Pole Mount via Hangar Brackets
+Lifting Lugs: Included
+Dimensions*: 21.65''-W x 24.8''-D x 40.16''-H Special Orders - Special Requirements
+Tank Diameter*: 17.72'' OD Contact us for special requirements
+Pole Mount Bracket Spacing: 11'' 
+Toll Free: 1-877-668-1273
+Dry Weight*: 198.41 lbs Intl: 1-903-270-1187
+Total Weight (Liquid Filled)*: 470 lbs Fax: 1-903-765-7664
+*Please note that numbers are approximate and subject to change E-mail: sales@larsonelectronics.com
+
+Larson Electronics LLC manufactures a wide variety of products, including custom built to spec designs. The pictures displayed for this unit are a general representation of form factor for the product line and may not accurately represent this exact configuration in every detail due to custom builds and changes between similar products in our standard catalog. The specifics for this configuration are listed in the specification table and supporting documentation (CAD files, Dimensional Drawing, Name Plate Diagram, Wiring Diagram, etc.). This means that specific details (receptacles, plugs, wires, connections, mounting brackets, external finishes, etc.) may not be accurately represented in images vs specifications. Please review specifications and do not order based solely on images.
+Product Overview
+25 KVA Overhead Distribution Transformer, Pole Mount, 24940Y/14400 Grounded Wye Primary, 120/240V Secondary, Mineral Oil/ONAN, Copper, Light Grey
+The MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1 Overhead Distribution Pole Mounted Transformer from Larson Electronics offers powerful, reliable and efficient power distribution in outdoor and public locations. The low operating costs, low heat emissions and low cost of ownership makes this transformer ideal for a wide range of applications and businesses. This power distribution system is designed for overhead, pole mount installations and use.
+*PLEASE NOTE: ANY FREE SHIPPING OFFERS DO NOT APPLY TO POWER DISTRIBUTION PANELS, TRANSFORMERS, OR SUBSTATIONS*
+Transformer Features: With a transformer rating of 25 KVA, the industrial transformer features a primary voltage of 24940Y/14400 Grounded Wye and a secondary voltage of single-phase 120/240V (L-N-L). This transformer connects to a three phase electrical grid system to provide single phase low voltage power for indoor distribution. This pole mount transformer features porcelain high-voltage, dual bushings on the primary side and three bushings on the secondary side. Equipped with copper windings and a grain oriented steel core, this overhead distribution transformer consists of one coil and two core loops. Tin plated terminals on the primary and secondary side accepts copper or copper connections.
+The MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1 is air cooled and does not have fans or mounting provision for fans. This unit features a 65°C temperature rise for reduced heat waste, increased reliability and longer life. The combination of low temperature rise and high efficiency makes this unit suitable for use in electrical rooms, air conditioned spaces in buildings, underground vaults and similar locations, in addition to outdoor areas.
+Insulation Fluid: The MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1 features mineral oil insulation fluid. Internal marking is available for proper oil level monitoring. We offer transformers with FR-3 oil fluid, if needed.
+Gauges: There are no gauges on this transformer. We can add liquid level, temperature and pressure/vacuum gauges at an additional cost. Standard liquid level, temperature and pressure/vacuum gauges are analog, manual reading types.
+Pressure Relief Device: An automatic pressure relief device is included with this transformer.
+Rapid Rise Relay: There are no rapid rise relays on the unit. This safety component is designed for protection when a rapid increase in tank pressure occurs. The relay is suitable for detecting sudden pressure fluctuations above predetermined safe limits.
+Surge arresters: This system is not equipped with lightning arresters. Mounting provisions for installing customer provided lightning arrestors on the H1 and H2 primary terminals are included for installing arresters in-field.
+Valves: The MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1 is not equipped with fill or drain valves. The transformer can be filled via removing the top lid. A drain port w/ bolt plug is equipped.
+Protection Fuses: This transformer does not contain fuses or circuit breakers. For units without protection fuses, up stream protection is provided. We recommend provisions for protection fuses when possible, as blown fuses may require more frequent oil changes.
+Mount: The heavy-duty enclosure makes the unit suitable for and outdoor applications. Equipped with hangar brackets and lifting lugs, this overhead power distribution system can be mounted on poles.
+Benefits: The MT-UPM-R7-1P-GMF-25KVA-SLZ-BB-D6-BM-CZ-1ZZ-M1 heavy-duty transformer offers many benefits to consumers. This transformer provides owners with significant energy savings, as well as offering environmental benefits. Higher efficiency not only extends the life of the transformer, but also turns into cost savings for owners in the form of lower energy bills and decreased cost of ownership.
+We offer completely self protected (CSP) pole mount overhead transformers at an additional cost.
+Applications: General purposes, industrial sites, electrical rooms, public locations, manufacturing facilities, steel plants, offshore, commercial, military, processing plants, electric power distribution, utilities, public locations and more.
+Larson Electronics is a manufacturer and as such can build stationary and portable transformer systems to your specifications. Although we carry several models of power distribution transformer systems, we can deliver custom ordered units almost as quickly as our prebuilt units. If this model does not meet your needs, please contact us at 1-877-668-1273 or sales@larsonelectronics.com to discuss your specific requirements.
+Home | Contact Us | Return/Cancellation Policy | Privacy Policy | Security Policy | Copyright © 2026. All Rights Reserved
