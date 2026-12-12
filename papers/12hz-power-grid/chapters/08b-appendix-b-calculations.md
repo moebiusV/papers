@@ -125,3 +125,25 @@ System total over 60 years, $ million:
 | $85/MWh, 50% | 1190 (+0) | 2824 (+1634) | 2550 (+1360) | 2115 (+924) | 2822 (+1632) |
 | $85/MWh, 70% | 1112 (+0) | 2469 (+1357) | 2273 (+1161) | 1773 (+660) | 2428 (+1316) |
 
+## {{s:id02048}} — A Transmission Corridor: Circuits, Reactors and Terminal Transformers
+
+A 2000 MW corridor, with one circuit in reserve, is built for each frequency. The number of circuits is the transfer divided by the power one circuit carries, the smaller of the thermal limit and the stability limit at the angle limit (*V*² / *X*, sin of the angle, with *X* = 2π*fLl*). The open-end voltage rise is 1/cos(*βl*) − 1 with *β* = 2π*f*/*c*, and shunt reactors are sized to hold it to the limit in the inputs. Line and reactor prices are MISO's. The first number is the cost of the lines and reactors in $ million, the second the saving against the line at the grid's present frequency (50 Hz for 12.5 and 16.7 Hz, 60 Hz for 12 Hz).
+
+| Length | Frequency | MW per circuit | Circuits | Reactor share of charging | Lines and reactors ($ million) | Saving ($ million) |
+|:---|:---|:---|:---|:---|:---|:---|
+| 500 km | 50 Hz | 796 | 4 | 65 % | 5123-6366 |  |
+| 500 km | 60 Hz | 663 | 5 | 76 % | 6418-7972 |  |
+| 500 km | 12.5 Hz | 1732 | 3 | 0 % | 3821-4753 | 1302-1613 |
+| 500 km | 12 Hz | 1732 | 3 | 0 % | 3821-4753 | 2597-3218 |
+| 500 km | 16.7 Hz | 1732 | 3 | 0 % | 3821-4753 | 1302-1613 |
+| 1000 km | 50 Hz | 398 | 7 | 91 % | 17972-22321 |  |
+| 1000 km | 60 Hz | 332 | 8 | 94 % | 20576-25547 |  |
+| 1000 km | 12.5 Hz | 1592 | 3 | 0 % | 7643-9507 | 10329-12814 |
+| 1000 km | 12 Hz | 1658 | 3 | 0 % | 7643-9507 | 12934-16040 |
+| 1000 km | 16.7 Hz | 1191 | 3 | 22 % | 7648-9512 | 10324-12810 |
+| 2000 km | 50 Hz | 199 | 12 | 98 % | 61652-76565 |  |
+| 2000 km | 60 Hz | 166 | 14 | 98 % | 72051-89449 |  |
+| 2000 km | 12.5 Hz | 796 | 4 | 65 % | 20409-25380 | 41243-51185 |
+| 2000 km | 12 Hz | 829 | 4 | 62 % | 20407-25378 | 51644-64071 |
+| 2000 km | 16.7 Hz | 596 | 5 | 80 % | 25534-31748 | 36117-44817 |
+

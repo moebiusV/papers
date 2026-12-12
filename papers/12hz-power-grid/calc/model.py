@@ -235,6 +235,55 @@ for L in loadings:
                 r = [r for r in sys_rows if r[0] == L and r[1] == yrs and r[2] == price and r[3] == n][0]
                 put("7b system total over %d years" % yrs, "peak %g MW, $%g/MWh, %d%% loading: %s" % (peak_MW, price, L * 100, n), "total, and difference from GOES 60 Hz", "%.0f (%+.0f)" % (r[5], r[5] - base), "$ million")
 
+# ---- 8. a transmission corridor: circuits, reactors and terminal transformers by frequency ------------------------------------------
+# Line and equipment prices are MISO's Transmission Cost Estimation Guide for MTEP24 (saved in review/research/sources): exploratory 500 kV single-circuit line
+# $4.1-5.1 million per mile (incl. 30 % contingency and 7.5 % AFUDC), shunt reactor at 500 kV $24,806/MVAr, 500/345 kV transformer $9,336/MVA installed.
+# Everything else is calculated: line capacitance from L and the speed of light (L C = 1/c^2), the open-end voltage rise 1/cos(beta l) - 1, the reactor size that
+# holds it to the limit below, and the number of circuits from the angle limit.  Frequency changes none of the line's metal, only these numbers.
+c_light = inp("speed of light (wave speed on an overhead line)", 299792458.0, "m/s", "physics")
+cor_P   = inp("corridor transfer", 2000.0, "MW", "choice (the corridor of the book's Part II)")
+cor_len = inp("corridor lengths", (500.0, 1000.0, 2000.0), "km", "choice")
+ang_lim = inp("angle limit across the line", 30.0, "degrees", "ASSUMPTION (a common planning limit; no source yet)")
+th_lim  = inp("thermal limit of one 500 kV circuit", 1732.0, "MW", "ASSUMPTION (3,000 A; no source yet)")
+rise_lim = inp("open-end voltage rise allowed without reactors", 0.05, "fraction", "ASSUMPTION")
+line_mi_cost = inp("500 kV single-circuit line", (4.1e6, 5.1e6), "$/mile", "MISO Table 4.1-1, incl. 30 % contingency and 7.5 % AFUDC")
+reactor_cost = inp("shunt reactor, 500 kV", 24806.0, "$/MVAr", "MISO Table 2.3-8")
+xfmr_500_cost = inp("transformer 500/345 kV, installed", 9336.0, "$/MVA", "MISO Table 2.3-7 (used only as a cross-check of section 7)")
+N1 = inp("circuits kept in reserve (N-1)", 1, "circuits", "choice: the corridor still delivers its power with one circuit out")
+km_mi = 1.609344
+def cor(fr, L):
+    X = 2 * math.pi * fr * line_Lh * L                       # ohm, whole line
+    p_stab = line_V ** 2 / X / 1e6 * math.sin(math.radians(ang_lim))   # MW per circuit at the angle limit
+    per = min(p_stab, th_lim)
+    n = math.ceil(cor_P / per) + N1
+    beta_l = 2 * math.pi * fr * L * 1000.0 / c_light
+    rise = 1 / math.cos(beta_l) - 1 if beta_l < math.pi / 2 else float("inf")
+    kcomp = max(0.0, 1 - (math.acos(1 / (1 + rise_lim)) / beta_l) ** 2) if beta_l > math.acos(1 / (1 + rise_lim)) else 0.0
+    C = 1 / (line_Lh * c_light ** 2 / 1000.0 ** 2 * 1e0) if False else 1.0 / ((line_Lh / 1000.0) * c_light ** 2)    # F per metre
+    Q = 2 * math.pi * fr * C * line_V ** 2 * L * 1000.0 / 1e6     # MVAr of charging per circuit
+    return per, n, rise, kcomp, Q
+cor_rows = {}
+for L in cor_len:
+    for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
+        per, n, rise, kc, Q = cor(fr, L)
+        react = n * kc * Q * reactor_cost / 1e6                                        # $ million
+        lines = tuple(n * L / km_mi * x / 1e6 for x in line_mi_cost)                   # $ million
+        cor_rows[(L, fr)] = (per, n, rise, kc, Q, react, lines)
+        put("8 corridor %g MW, %g km" % (cor_P, L), "%g Hz" % fr, "MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit",
+            "%.0f; %d; %s; %.0f%%; %.0f" % (per, n, ("%.0f%%" % (100 * rise)) if rise != float("inf") else "unstable", 100 * kc, Q), "")
+        put("8 corridor %g MW, %g km" % (cor_P, L), "%g Hz" % fr, "line + reactors ($ million)", "%.0f-%.0f" % (lines[0] + react, lines[1] + react), "$ million")
+    for fr in (12.5, 12.0, 16.7):
+        base = 50.0 if fr != 12.0 else 60.0
+        a, b = cor_rows[(L, fr)], cor_rows[(L, base)]
+        put("8 corridor %g MW, %g km" % (cor_P, L), "%g Hz against %g Hz" % (fr, base), "line + reactors saved ($ million)", "%.0f-%.0f" % (b[6][0] + b[5] - a[6][0] - a[5], b[6][1] + b[5] - a[6][1] - a[5]), "$ million")
+# terminal transformers of the corridor: both ends, 500 MVA units at the section 7 loading; 12 Hz extra purchase from the section 7 price factor
+for L_ in loadings:
+    nunits = 2 * math.ceil(cor_P * 1000.0 / (pf_sys * L_) / 500e3)
+    g500 = goes_unit(500e3)[0]
+    for n_ in ("IF 12 Hz", "IF 16.7 Hz"):
+        put("8 corridor terminal transformers", "%d%% loading, %s" % (L_ * 100, n_), "units; extra purchase over GOES 60 Hz ($ million); MISO 500/345 kV cross-check for the GOES set ($ million)",
+            "%d; %.0f; %.0f" % (nunits, nunits * g500 * (opt_f[n_][0] - 1) / 1e6, nunits * 500.0 * xfmr_500_cost / 1e6), "")
+
 # ---- the appendix of the book (worked calculations, generated) ------------------------------------------------------------------
 def appendix():
     L = []
@@ -297,6 +346,18 @@ def appendix():
                 cells = ["%.0f (%+.0f)" % (r[5], r[5] - base) for n in units for r in sys_rows if r[0] == Lq and r[1] == yrs and r[2] == price and r[3] == n]
                 L.append("| $%g/MWh, %d%% | " % (price, Lq * 100) + " | ".join(cells) + " |")
         L += [""]
+    L += ["## {{s:id02048}} — A Transmission Corridor: Circuits, Reactors and Terminal Transformers", "",
+          "A %g MW corridor, with one circuit in reserve, is built for each frequency. The number of circuits is the transfer divided by the power one circuit carries, the smaller of the thermal limit and the stability limit at the angle limit (*V*² / *X*, sin of the angle, with *X* = 2π*fLl*). The open-end voltage rise is 1/cos(*βl*) − 1 with *β* = 2π*f*/*c*, and shunt reactors are sized to hold it to the limit in the inputs. Line and reactor prices are MISO's. The first number is the cost of the lines and reactors in $ million, the second the saving against the line at the grid's present frequency (50 Hz for 12.5 and 16.7 Hz, 60 Hz for 12 Hz)." % cor_P, "",
+          "| Length | Frequency | MW per circuit | Circuits | Reactor share of charging | Lines and reactors ($ million) | Saving ($ million) |", "|:---|:---|:---|:---|:---|:---|:---|"]
+    for Lc in cor_len:
+        for fr in (50.0, 60.0, 12.5, 12.0, 16.7):
+            per, n, rise, kc, Q, react, lines = cor_rows[(Lc, fr)]
+            sv = ""
+            if fr in (12.5, 12.0, 16.7):
+                b = cor_rows[(Lc, 50.0 if fr != 12.0 else 60.0)]
+                sv = "%.0f-%.0f" % (b[6][0] + b[5] - lines[0] - react, b[6][1] + b[5] - lines[1] - react)
+            L.append("| %g km | %g Hz | %.0f | %d | %.0f %% | %.0f-%.0f | %s |" % (Lc, fr, per, n, 100 * kc, lines[0] + react, lines[1] + react, sv))
+    L += [""]
     with open(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), "w") as fh: fh.write("\n".join(L) + "\n")
     os.replace(os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md.tmp"), os.path.join(HERE, "..", "chapters", "08b-appendix-b-calculations.md"))
 if "--appendix" in sys.argv: appendix(); print("wrote chapters/08b-appendix-b-calculations.md")

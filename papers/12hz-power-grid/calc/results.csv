@@ -259,3 +259,46 @@ section,case,quantity,value,unit
 7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: NOES 12 Hz","total, and difference from GOES 60 Hz",2273 (+1161),$ million
 7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: NOES 60 Hz","total, and difference from GOES 60 Hz",1773 (+660),$ million
 7b system total over 60 years,"peak 1000 MW, $85/MWh, 70% loading: IF 16.7 Hz","total, and difference from GOES 60 Hz",2428 (+1316),$ million
+"8 corridor 2000 MW, 500 km",50 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,796; 4; 15%; 65%; 437,
+"8 corridor 2000 MW, 500 km",50 Hz,line + reactors ($ million),5123-6366,$ million
+"8 corridor 2000 MW, 500 km",60 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,663; 5; 24%; 76%; 524,
+"8 corridor 2000 MW, 500 km",60 Hz,line + reactors ($ million),6418-7972,$ million
+"8 corridor 2000 MW, 500 km",12.5 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,1732; 3; 1%; 0%; 109,
+"8 corridor 2000 MW, 500 km",12.5 Hz,line + reactors ($ million),3821-4753,$ million
+"8 corridor 2000 MW, 500 km",12 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,1732; 3; 1%; 0%; 105,
+"8 corridor 2000 MW, 500 km",12 Hz,line + reactors ($ million),3821-4753,$ million
+"8 corridor 2000 MW, 500 km",16.7 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,1732; 3; 2%; 0%; 146,
+"8 corridor 2000 MW, 500 km",16.7 Hz,line + reactors ($ million),3821-4753,$ million
+"8 corridor 2000 MW, 500 km",12.5 Hz against 50 Hz,line + reactors saved ($ million),1302-1613,$ million
+"8 corridor 2000 MW, 500 km",12 Hz against 60 Hz,line + reactors saved ($ million),2597-3218,$ million
+"8 corridor 2000 MW, 500 km",16.7 Hz against 50 Hz,line + reactors saved ($ million),1302-1613,$ million
+"8 corridor 2000 MW, 1000 km",50 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,398; 7; 100%; 91%; 874,
+"8 corridor 2000 MW, 1000 km",50 Hz,line + reactors ($ million),17972-22321,$ million
+"8 corridor 2000 MW, 1000 km",60 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,332; 8; 224%; 94%; 1049,
+"8 corridor 2000 MW, 1000 km",60 Hz,line + reactors ($ million),20576-25547,$ million
+"8 corridor 2000 MW, 1000 km",12.5 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,1592; 3; 4%; 0%; 218,
+"8 corridor 2000 MW, 1000 km",12.5 Hz,line + reactors ($ million),7643-9507,$ million
+"8 corridor 2000 MW, 1000 km",12 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,1658; 3; 3%; 0%; 210,
+"8 corridor 2000 MW, 1000 km",12 Hz,line + reactors ($ million),7643-9507,$ million
+"8 corridor 2000 MW, 1000 km",16.7 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,1191; 3; 6%; 22%; 292,
+"8 corridor 2000 MW, 1000 km",16.7 Hz,line + reactors ($ million),7648-9512,$ million
+"8 corridor 2000 MW, 1000 km",12.5 Hz against 50 Hz,line + reactors saved ($ million),10329-12814,$ million
+"8 corridor 2000 MW, 1000 km",12 Hz against 60 Hz,line + reactors saved ($ million),12934-16040,$ million
+"8 corridor 2000 MW, 1000 km",16.7 Hz against 50 Hz,line + reactors saved ($ million),10324-12810,$ million
+"8 corridor 2000 MW, 2000 km",50 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,199; 12; unstable; 98%; 1748,
+"8 corridor 2000 MW, 2000 km",50 Hz,line + reactors ($ million),61652-76565,$ million
+"8 corridor 2000 MW, 2000 km",60 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,166; 14; unstable; 98%; 2097,
+"8 corridor 2000 MW, 2000 km",60 Hz,line + reactors ($ million),72051-89449,$ million
+"8 corridor 2000 MW, 2000 km",12.5 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,796; 4; 15%; 65%; 437,
+"8 corridor 2000 MW, 2000 km",12.5 Hz,line + reactors ($ million),20409-25380,$ million
+"8 corridor 2000 MW, 2000 km",12 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,829; 4; 14%; 62%; 419,
+"8 corridor 2000 MW, 2000 km",12 Hz,line + reactors ($ million),20407-25378,$ million
+"8 corridor 2000 MW, 2000 km",16.7 Hz,MW per circuit; circuits; open-end rise; reactor share; charging MVAr per circuit,596; 5; 31%; 80%; 584,
+"8 corridor 2000 MW, 2000 km",16.7 Hz,line + reactors ($ million),25534-31748,$ million
+"8 corridor 2000 MW, 2000 km",12.5 Hz against 50 Hz,line + reactors saved ($ million),41243-51185,$ million
+"8 corridor 2000 MW, 2000 km",12 Hz against 60 Hz,line + reactors saved ($ million),51644-64071,$ million
+"8 corridor 2000 MW, 2000 km",16.7 Hz against 50 Hz,line + reactors saved ($ million),36117-44817,$ million
+8 corridor terminal transformers,"50% loading, IF 12 Hz",units; extra purchase over GOES 60 Hz ($ million); MISO 500/345 kV cross-check for the GOES set ($ million),18; 222; 84,
+8 corridor terminal transformers,"50% loading, IF 16.7 Hz",units; extra purchase over GOES 60 Hz ($ million); MISO 500/345 kV cross-check for the GOES set ($ million),18; 177; 84,
+8 corridor terminal transformers,"70% loading, IF 12 Hz",units; extra purchase over GOES 60 Hz ($ million); MISO 500/345 kV cross-check for the GOES set ($ million),14; 173; 65,
+8 corridor terminal transformers,"70% loading, IF 16.7 Hz",units; extra purchase over GOES 60 Hz ($ million); MISO 500/345 kV cross-check for the GOES set ($ million),14; 137; 65,
