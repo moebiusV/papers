@@ -1,0 +1,18 @@
+{
+ "edits": [
+  {
+   "id": "f3",
+   "category": "figure",
+   "find": "and by **about 23\u00d7** ((575/120)\u00b2 = 23) compared to North American 120 V single-phase drops carrying the same power in the same conductor.",
+   "replace": "and by **about 5.7\u00d7** ((575/240)\u00b2 = 5.7) compared to the 240 V split-phase service of North America, for the same power in the same conductor. North American practice runs short low-voltage circuits from pole transformers on medium-voltage lines, so there the gain of a 575 V feeder also lies in the transformers and structures it does not need, which this ratio does not price.",
+   "why": "Your question 'why wouldn't anyone build a 120 V drop' showed the error. A North American house is served at 240 V split-phase, with 120 V only at the outlets, so the like-for-like loss ratio is (575/240)^2 = 5.7, not 23. The second sentence says honestly that copper is only part of the saving there. The same ratio is in Part I, the next change here, and Part VI; each gets this fix when reached."
+  },
+  {
+   "id": "f4",
+   "category": "figure",
+   "find": "and **about 23\u00d7** versus North American 120 V drops (same power, same conductor).",
+   "replace": "and **about 5.7\u00d7** versus North American 240 V split-phase service (same power, same conductor).",
+   "why": "Same correction as the change before."
+  }
+ ]
+}

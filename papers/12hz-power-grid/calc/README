@@ -1,0 +1,9 @@
+calc/ holds the book's calculation model.
+
+  model.py     every calculated figure of the book, with its inputs (value, unit, source: book, calc, ASSUMPTION or an outside source)
+  results.md   the tables it generates (inputs first); results.csv is the same as a spreadsheet
+  make calc    regenerates both (standard library only)
+
+When a figure changes in the book, change the input here, run make calc, and make the chapters agree with the table.  Where a result
+disagrees with a chapter, model.py prints it in the unit column (see "CHECK").  The older workings in review/figures/ (compute.py,
+noes.py, lifetime.py, copper.py) are kept as the record of how each number was first derived.

@@ -25,7 +25,7 @@ PDF   := $(OUTPUT).pdf
 HTML  := $(OUTPUT).html
 COVER := $(OUTPUT)-cover.pdf
 
-.PHONY: build pdf html cover check readme clean
+.PHONY: build pdf html cover check readme calc clean
 
 build: pdf html cover
 
@@ -51,6 +51,10 @@ $(PDF): $(BOOK_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf
 $(HTML): $(BOOK_HTML_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf
 	@echo "  BUILDABOOK HTML $(SLUG)"
 	@buildabook html
+
+calc:
+	@echo "  CALC calc/results.md"
+	@python3 -I calc/model.py
 
 readme:
 	@echo "  BUILDABOOK README $(SLUG)"

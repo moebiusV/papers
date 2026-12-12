@@ -41,3 +41,16 @@ ext_lo = max(0.0, (loc_lo - imp_hi) * kva) + extra_w * 8.76 / 1000 * 50 * 30
 ext_hi = (loc_hi - imp_lo) * kva + extra_w * 8.76 / 1000 * 120 * 30
 print("   copper saved (metal only) $%.0f-%.0f  against extra transformer purchase plus 30 years of extra no-load loss $%.0f-%.0f" % (sav_lo, sav_hi, ext_lo, ext_hi))
 print("   per household (20): saved $%.0f-%.0f, extra $%.0f-%.0f" % (sav_lo / 20, sav_hi / 20, ext_lo / 20, ext_hi / 20))
+
+print()
+print("E. North America, 20 homes: four 25 kVA pole transformers (one per five homes) against ONE 100 kVA 12 Hz compound transformer with rectifier")
+pole_lo, pole_hi = 1500.0, 2500.0            # ASSUMPTION, from memory: a 25 kVA pole-mount unit, $1,500-2,500 (needs a source)
+base_lo, base_hi = 4 * pole_lo, 4 * pole_hi
+comp_lo, comp_hi = loc_lo * 100 + 550, loc_hi * 100 + 2150   # 12 Hz 100 kVA at the book's $/kVA plus the book's rectifier $550-2,150
+print("   four pole units $%.0f-%.0f;  compound transformer + rectifier $%.0f-%.0f" % (base_lo, base_hi, comp_lo, comp_hi))
+print("   compound saves between $%.0f and $%.0f per 20 homes (negative = costs more); per home $%.0f to $%.0f" %
+      (base_lo - comp_hi, base_hi - comp_lo, (base_lo - comp_hi) / 20, (base_hi - comp_lo) / 20))
+nl_pole = 4 * 25 * 1000 * 0.003             # W, 0.3 % no-load each (ASSUMPTION)
+nl_comp = nl_goes * 3.1                      # 12 Hz compound, 3.1 x a 0.2 % GOES unit
+print("   no-load: four pole units about %.0f W, compound about %.0f W, extra %.0f W = $%.0f-%.0f over 30 years at $50-120/MWh" %
+      (nl_pole, nl_comp, nl_comp - nl_pole, (nl_comp - nl_pole) * 8.76 / 1000 * 50 * 30, (nl_comp - nl_pole) * 8.76 / 1000 * 120 * 30))

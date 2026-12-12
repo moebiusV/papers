@@ -1,0 +1,84 @@
+section,case,quantity,value,unit
+"1 core loss at 12 Hz, 1.4 T",IF 0.5 mm,eddy (classical),0.113,W/kg
+"1 core loss at 12 Hz, 1.4 T",IF 0.5 mm,total,0.51-0.71,W/kg
+"1 core loss at 12 Hz, 1.4 T",IF 0.8 mm,eddy (classical),0.29,W/kg
+"1 core loss at 12 Hz, 1.4 T",IF 0.8 mm,total,0.69-0.89,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.35 mm (3% Si),eddy (classical),0.016,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.35 mm (3% Si),total,0.32-0.52,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.50 mm (3% Si),eddy (classical),0.032,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.50 mm (3% Si),total,0.33-0.53,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.65 mm (2% Si),eddy (classical),0.085,W/kg
+"1 core loss at 12 Hz, 1.4 T",NOES 0.65 mm (2% Si),total,0.39-0.59,W/kg
+"1 core loss at 12 Hz, 1.4 T",GOES 0.27 mm 50/60 Hz 1.7 T,total,0.85,W/kg
+"1 core loss at 12 Hz, 1.4 T",eddy ratio,50 Hz against 12.5 Hz,16.0,times lower
+"1 core loss at 12 Hz, 1.4 T",eddy ratio,60 Hz against 12 Hz,25.0,times lower
+"1 core loss at 12 Hz, 1.4 T",eddy ratio,16.7 Hz against 12.5 / 12 Hz,1.78 / 1.94,times lower
+2 one 50 MVA unit,no-load loss,GOES (book),25.0,kW
+2 one 50 MVA unit,GOES 60 Hz,no-load loss,25,kW
+2 one 50 MVA unit,GOES 60 Hz,no-load loss against GOES,1.0,times
+2 one 50 MVA unit,GOES 60 Hz,full-load loss,205,kW
+2 one 50 MVA unit,GOES 60 Hz,efficiency at rated load,99.59,%
+2 one 50 MVA unit,GOES 60 Hz,purchase price,1.20-2.20,$ million
+2 one 50 MVA unit,IF 12 Hz,no-load loss,78,kW
+2 one 50 MVA unit,IF 12 Hz,no-load loss against GOES,3.12,times
+2 one 50 MVA unit,IF 12 Hz,full-load loss,388,kW
+2 one 50 MVA unit,IF 12 Hz,efficiency at rated load,99.23,%
+2 one 50 MVA unit,IF 12 Hz,purchase price,3.00-5.20,$ million
+2 one 50 MVA unit,NOES 12 Hz,no-load loss,51,kW
+2 one 50 MVA unit,NOES 12 Hz,no-load loss against GOES,2.04,times
+2 one 50 MVA unit,NOES 12 Hz,full-load loss,361,kW
+2 one 50 MVA unit,NOES 12 Hz,efficiency at rated load,99.28,%
+2 one 50 MVA unit,NOES 12 Hz,purchase price,3.04-5.35,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 50% loading",cost of losses over 30 years,0.92,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),2.1-3.1,$ million
+2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 50% loading",cost of losses over 30 years,2.04,$ million
+2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),5.0-7.2,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 50% loading",cost of losses over 30 years,1.69,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 50% loading",lifetime cost (price range + losses),4.7-7.0,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 70% loading",cost of losses over 30 years,1.49,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),2.7-3.7,$ million
+2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 70% loading",cost of losses over 30 years,3.02,$ million
+2 one 50 MVA unit,"IF 12 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),6.0-8.2,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 70% loading",cost of losses over 30 years,2.67,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $50/MWh, 70% loading",lifetime cost (price range + losses),5.7-8.0,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 50% loading",cost of losses over 30 years,2.21,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),3.4-4.4,$ million
+2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.9,$ million
+2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),7.9-10.1,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 50% loading",cost of losses over 30 years,4.05,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 50% loading",lifetime cost (price range + losses),7.1-9.4,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 70% loading",cost of losses over 30 years,3.57,$ million
+2 one 50 MVA unit,"GOES 60 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),4.8-5.8,$ million
+2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 70% loading",cost of losses over 30 years,7.25,$ million
+2 one 50 MVA unit,"IF 12 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),10.3-12.5,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 70% loading",cost of losses over 30 years,6.4,$ million
+2 one 50 MVA unit,"NOES 12 Hz, $120/MWh, 70% loading",lifetime cost (price range + losses),9.4-11.7,$ million
+3 windings and feeders,aluminum for the same resistance,area ratio,1.64,times copper
+3 windings and feeders,aluminum for the same resistance,mass ratio,0.49,times copper
+3 windings and feeders,aluminum for the same resistance,metal cost ratio,0.12-0.22,times copper
+3 windings and feeders,aluminum for the same resistance,metal cost saved,78-88,%  (Part II says about 50-60 %: CHECK)
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 400 V three-phase",copper mass / metal cost,2668 kg / $21345-26681,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 400 V three-phase",aluminum mass / metal cost,1318 kg / $3296-4614,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 575 V three-phase",copper mass / metal cost,1291 kg / $10330-12912,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 575 V three-phase",aluminum mass / metal cost,638 kg / $1595-2233,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 240 V split-phase",copper mass / metal cost,4459 kg / $35674-44593,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 240 V split-phase",aluminum mass / metal cost,2203 kg / $5508-7711,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 120 V single-phase",copper mass / metal cost,17837 kg / $142696-178370,
+3 windings and feeders,"feeder 100 kW, 500 m, 3 % loss: 120 V single-phase",aluminum mass / metal cost,8813 kg / $22031-30844,
+3 windings and feeders,500 kVA unit,copper winding metal,5200-8000,"$ (650-800 kg, book)"
+3 windings and feeders,500 kVA unit,same winding in aluminum,803-1383,$
+"4 transmission, 500 km 500 kV",50 Hz,stability limit,1592,MW
+"4 transmission, 500 km 500 kV",12.5 Hz,stability limit,6366,MW
+"4 transmission, 500 km 500 kV",60 Hz,stability limit,1326,MW
+"4 transmission, 500 km 500 kV",12 Hz,stability limit,6631,MW
+"4 transmission, 500 km 500 kV",50 Hz,Ferranti rise,16.1,"% (16.1 % at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",12.5 Hz,Ferranti rise,1.01,"% (16.1 % at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",60 Hz,Ferranti rise,23.18,"% (16.1 % at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",12 Hz,Ferranti rise,0.93,"% (16.1 % at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",50 Hz,cable critical length,83,"km (83 km at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",12.5 Hz,cable critical length,332,"km (83 km at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",60 Hz,cable critical length,69,"km (83 km at 50 Hz, book)"
+"4 transmission, 500 km 500 kV",12 Hz,cable critical length,346,"km (83 km at 50 Hz, book)"
+5 compound bus,10-50 kW,cost,550-2150,$ (book items)
+5 compound bus,"10-50 kW, 20 homes",per household,28-108,$
+5 compound bus,"100 kW (extrapolated, ESTIMATE)",cost,4300,$ ($30/kW + $5/kW + $8/kW)
