@@ -299,6 +299,7 @@ s1:id02049  The Corridor with Series Compensation and with HVDC
 s1:id02050  Five Whole Systems
 s1:id02051  Resilience and the Transformer Wait
 s1:id02052  Wargaming the HVDC Corridor
+s1:id02053  Every Variant Tested
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

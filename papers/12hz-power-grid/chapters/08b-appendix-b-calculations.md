@@ -389,3 +389,34 @@ Counted from the model: one AC circuit is 80 % of the corridor's rating, but the
 
 In balance: HVDC is better at steering power and at a smaller footprint, and costs less in capital (section 8b). The 12 Hz corridor is better where the attacker's aim is the longest outage: it has no single target that carries the whole flow, and what it needs to rebuild is steel, copper and bolts that can be had at home, where a converter needs silicon and a foreign factory. How the corridor ranks in an attack depends on which of these the attacker picks, and the 12 Hz corridor's advantage grows with the share of the attack that goes after silicon and imports.
 
+## {{s:id02053}} — Every Variant Tested
+
+Each row is a setting of the model that was run. The main case is the one the tables above lead with; the others are shown beside it so no result stands on a single choice, and a variant that was set aside is kept here with the reason. Where a variant is a table above it is named by its section.
+
+| Dimension | Settings run | Main case | Why the others were run | Where shown |
+|:---|:---|:---|:---|:---|
+| Transformer price of a 12 Hz unit | 2.41 times at every size (A); 1.4 times for 500 kVA and smaller, 2.41 above (B) | A, with B beside it | the book's own 500 kVA figures imply about 1.4 | five whole systems, scenario B |
+| Evaluation period | 30 and 60 years | both | the author's request | one unit; whole system; five systems |
+| Loading and energy price | 50 % at the low price; 70 % at the high price | both ends | sources give ranges, not a point | every table |
+| Cost basis | version 1 (sourced only); version 2 (with maintenance and spares, inferred) | both | the inferred part is shown separately | whole system; corridor; five systems |
+| Core steel | grain-oriented 60 Hz; IF steel 12 Hz; non-oriented 12 Hz and 60 Hz; IF steel 16.7 Hz | IF steel 12 Hz | cost and loss of each alternative | one unit |
+| Corridor length | 500, 1,000 and 2,000 km | all | cost depends strongly on length | corridor |
+| Corridor design | AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation; HVDC one bipole; HVDC two bipoles | the cheapest of each | the choice depends on length | corridor, with compensation and HVDC |
+| HVDC converter loss | 0.5 % and 1.0 % per station | both | the literature gives a range | converter-loss table |
+| Ties with neighbouring grids | rotary converters at the book's price and an inferred 3 % loss (main); silicon back-to-back converters at the MISO price (tested first, set aside) | rotary | the book's design is rotary; the first model wrongly priced silicon | table below and the Zambia table |
+| Silicon at the customer edge | inverter sub-panel for legacy appliances (main); sub-panel left out; passive-only edge with the replacement cost at half, equal and double the sub-panel | main | the chips-only result turns on it | resilience tables |
+| Silicon failure and spares | life 15 years (Zambia 7.5), 10 % spares; events of 3 and 5 years; silicon returning a year after imports | as stated | inferred; the break-even probability is shown instead of a guessed probability of an event | resilience tables |
+| Embargo type | chips only; steel and transformers only; everything | all three | supply chains break in several ways | resilience tables |
+| Transformer failure and spares | 1 % a year (Zambia 3 %); no spares, 3 % spares, built locally at 12 Hz | all three | shows when spares cover the wait | transformer wait |
+| Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (for silicon ties) | table | the capacity is not sourced | Zambia table |
+
+The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
+
+| System | With sub-panel | Without sub-panel | Capital of silicon ties minus rotary |
+|:---|:---|:---|:---|
+| America | -1601038 | 254950 | -809 |
+| Germany | -710047 | -409249 | -923 |
+| Zambia | -4791 | 0 | -36 |
+| Hong Kong | -62171 | -36571 | -71 |
+| Japan | -268798 | 0 | +0 |
+
