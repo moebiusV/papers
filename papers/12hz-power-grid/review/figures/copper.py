@@ -44,13 +44,20 @@ print("   per household (20): saved $%.0f-%.0f, extra $%.0f-%.0f" % (sav_lo / 20
 
 print()
 print("E. North America, 20 homes: four 25 kVA pole transformers (one per five homes) against ONE 100 kVA 12 Hz compound transformer with rectifier")
-pole_lo, pole_hi = 1500.0, 2500.0            # ASSUMPTION, from memory: a 25 kVA pole-mount unit, $1,500-2,500 (needs a source)
-base_lo, base_hi = 4 * pole_lo, 4 * pole_hi
-comp_lo, comp_hi = loc_lo * 100 + 550, loc_hi * 100 + 2150   # 12 Hz 100 kVA at the book's $/kVA plus the book's rectifier $550-2,150
-print("   four pole units $%.0f-%.0f;  compound transformer + rectifier $%.0f-%.0f" % (base_lo, base_hi, comp_lo, comp_hi))
-print("   compound saves between $%.0f and $%.0f per 20 homes (negative = costs more); per home $%.0f to $%.0f" %
-      (base_lo - comp_hi, base_hi - comp_lo, (base_lo - comp_hi) / 20, (base_hi - comp_lo) / 20))
-nl_pole = 4 * 25 * 1000 * 0.003             # W, 0.3 % no-load each (ASSUMPTION)
-nl_comp = nl_goes * 3.1                      # 12 Hz compound, 3.1 x a 0.2 % GOES unit
-print("   no-load: four pole units about %.0f W, compound about %.0f W, extra %.0f W = $%.0f-%.0f over 30 years at $50-120/MWh" %
-      (nl_pole, nl_comp, nl_comp - nl_pole, (nl_comp - nl_pole) * 8.76 / 1000 * 50 * 30, (nl_comp - nl_pole) * 8.76 / 1000 * 120 * 30))
+# SOURCED (retail, one unit, same seller, voltages "close enough"; review/research/sources, T5):
+#   Beaver Electrical: 25 kVA $7,832 and 100 kVA $13,172 (both 7200/14400 to 120/240 V, 60 Hz); Larson: 25 kVA $14,032 (14400/24940Y), 100 kVA $27,707 (34500Y).
+#   So at 60 Hz one 100 kVA unit costs 42 % (Beaver) to 49 % (Larson) of four 25 kVA units.
+four25 = (4 * 7832.0, 4 * 14032.0)
+one100 = (13172.0, 27707.0)
+factor_lo, factor_hi = 2.4, 2.4                # 12 Hz unit price against a 60 Hz unit of the same rating: the book's 2.4x (Part IV table, 50 MVA); ASSUMPTION that it holds at 100 kVA
+rect_lo, rect_hi = 550.0, 2150.0               # the book's rectifier, $550-2,150
+base_lo, base_hi = four25
+comp_lo, comp_hi = one100[0] * factor_lo + rect_lo, one100[1] * factor_hi + rect_hi
+print("   four 25 kVA pole units $%.0f-%.0f (retail);  one 100 kVA 60 Hz unit $%.0f-%.0f;  12 Hz compound (x%.1f) + rectifier $%.0f-%.0f" % (base_lo, base_hi, one100[0], one100[1], factor_lo, comp_lo, comp_hi))
+for name, p4, p1 in (("Beaver", 4 * 7832.0, 13172.0), ("Larson", 4 * 14032.0, 27707.0)):
+    c = p1 * 2.4 + 550
+    print("   %s: four pole units %.0f, 12 Hz compound %.0f (+%.0f%%), 60 Hz 100 kVA alone %.0f (%.0f%% of four)" % (name, p4, c, 100 * (c / p4 - 1), p1, 100 * p1 / p4))
+nl_pole = 4 * 100.0                          # W, Larson datasheet: 25 kVA typical no-load 100 W each
+nl_comp = 273.0 * 3.1                        # W, Larson 100 kVA typical no-load 273 W (60 Hz) times the book's 3.1x at 12 Hz
+print("   no-load: four pole units about %.0f W, compound about %.0f W, extra %.0f W = $%.0f-%.0f over 30 years at $40-85/MWh" %
+      (nl_pole, nl_comp, nl_comp - nl_pole, (nl_comp - nl_pole) * 8.76 / 1000 * 40 * 30, (nl_comp - nl_pole) * 8.76 / 1000 * 85 * 30))
