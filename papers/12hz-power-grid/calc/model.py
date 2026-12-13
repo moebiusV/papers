@@ -910,6 +910,36 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     put("20 parity, everything counted", name, "generous fleet; transport at the lowest rate; corridors, dense areas and ties; gross extra; ordinary-year wait saving over 30 years; net ($ million)", "%.0f; %.0f; %.0f; %.0f; %.0f; %.0f" % allin[name][:6], "")
     put("20 parity, everything counted", name, "break-even yearly probability of a 5-year event: chips only; GOES embargo; blockade", "%s; %s; %s" % allin[name][9:], "")
 
+# ---- 21. data centers: rapid expansion of the grid, the value of the transformer wait avoided (the author, 2026-12-12) ------------------------------------------------------------------
+dc_gw = inp("new data-center load to connect, America", (4.0, 8.0, 12.0), "GW a year", "INFERRED from memory of the LBNL 2024 report: data centers 176 TWh in 2023 and 325-580 TWh by 2028, which is 17-46 GW more average load in five years, so 3-9 GW a year on average, more at peak; 4, 8 and 12 taken. Not re-read; to be sourced")
+dc_val = inp("value of one megawatt of data-center capacity energized a year earlier", (1.0, 2.0, 5.0), "$ million per MW-year", "INFERRED: wholesale colocation about $120-180 per kW-month, which is $1.4-2.2 million per MW-year; AI compute is worth several times that; 1, 2 and 5 taken. No source read")
+dc_tier = inp("transformers a data-center connection waits for", "50 MVA substation; 500 MVA transmission", "tiers", "a campus of 50-300 MW takes a substation transformer of 50 MVA class; the larger ones need 500 MVA units as well (INFERRED)")
+dc_avoid = ((wait_base[1] - wait_loc[1]) / 12.0, (wait_base[0] - wait_loc[0]) / 12.0)   # years of wait avoided at each tier
+def tier_extra(Lq, price, generous):
+    """extra cost of the two high-voltage tiers per 1,000 MW over 30 years ($ million)"""
+    ex = 0.0
+    sx, Bv = s_fix[0], 0.8
+    if generous:
+        x = Bv / B0; cm = x ** -mexp; pf, nf, lf = trade[(sx, Bv)]
+    for nm, kva, what in SIZES:
+        if kva < 50e3: continue
+        if generous:
+            g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]
+            ex += n_ * g[0] * (pf - 1.0) / 1e6 + n_ * g[1] * (nf - 1.0) * 8.76 * price * 30 / 1e6 + n_ * g[2] * (lf - 1.0) * Lq ** 2 * 8.76 * price * 30 / 1e6
+        else:
+            v_ = par[(Lq, "low" if price == 40.0 else "high", 30)][nm]; ex += v_[0] + v_[1] + v_[2]
+    return ex
+dcx = {}
+for gen_ in (False, True):
+    for ti, tname in enumerate(("50 MVA", "500 MVA")):
+        ex_gw = tier_extra(loadings[0], 40.0, gen_)
+        for v_ in dc_val:
+            for g_ in dc_gw:
+                ben = g_ * 1000.0 * dc_avoid[ti] * v_                             # $ million for one year's additions
+                cost = ex_gw * g_
+                dcx[(gen_, ti, v_, g_)] = (cost, ben)
+        put("21 data centers", "%s tier, %s prices" % (tname, "generous" if gen_ else "book"), "avoided wait (years); extra cost of the high-voltage tiers per GW ($ million)", "%.2f; %.1f" % (dc_avoid[ti], ex_gw), "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -1205,6 +1235,14 @@ def appendix():
         a_ = allin[name]
         L.append("| %s | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f / %.0f / %.0f | %s / %s / %s |" % ((name,) + a_[:9] + a_[9:]))
     L += ["", "A net extra at or below zero means the 12 Hz grid costs no more than the present one even with no event at all. Everywhere else the table says how likely a five-year event must be for the 12 Hz grid to pay for itself; the book's case is that a blockade or a steel embargo is more likely than that over thirty years.", ""]
+    L += ["## {{s:id02062}} — Data Centers and Rapid Expansion", "",
+          "Where a grid must grow quickly, as American data-center demand is making it, the transformer wait is a cost of its own: every megawatt waiting for a transformer is a megawatt of data center not yet earning. The wait for the two high-voltage tiers a campus connects through is %.2f years shorter at 50 MVA (%g months imported against %g months built locally at 12 Hz) and %.2f years shorter at 500 MVA (%g against %g months). The extra cost of the 12 Hz transformers at those two tiers is $%.0f million per gigawatt over 30 years at the book's prices and $%.0f million per gigawatt in the generous case. The value of a megawatt energized a year earlier is inferred ($%s million per megawatt-year: colocation rents at the low end, compute at the high end), and so is the growth of the load (%s GW a year, from memory of the 2024 national laboratory report; neither is sourced yet). Value of the avoided wait per gigawatt connected, $ million, against the extra cost per gigawatt:" % (dc_avoid[0], wait_base[1], wait_loc[1], dc_avoid[1], wait_base[0], wait_loc[0], tier_extra(loadings[0], 40.0, False), tier_extra(loadings[0], 40.0, True), "/".join("%g" % x for x in dc_val), "/".join("%g" % x for x in dc_gw)), "",
+          "| Tier waited for | Avoided wait (years) | Value per MW-year ($ million) | Value of the wait avoided, per GW | Extra cost per GW, book prices | Extra cost per GW, generous | Value over generous cost | Break-even value per MW-year, book / generous ($ million) |", "|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for ti, tname in enumerate(("50 MVA", "500 MVA")):
+        for v_ in dc_val:
+            cb, bb = dcx[(False, ti, v_, 4.0)]; cg, _x = dcx[(True, ti, v_, 4.0)]
+            L.append("| %s | %.2f | %g | %.0f | %.0f | %.0f | %.0f times | %.2f / %.2f |" % (tname, dc_avoid[ti], v_, bb / 4.0, cb / 4.0, cg / 4.0, bb / cg, cb / 4.0 / (1000.0 * dc_avoid[ti]), cg / 4.0 / (1000.0 * dc_avoid[ti])))
+    L += ["", "At %g GW a year the value of the avoided wait in a year's additions is $%.0f to $%.0f million at the middle value of a megawatt-year, against an extra cost of $%.0f to $%.0f million. Three limits: the benefit exists only for load that connects through 12 Hz substations (a data center on a 12 Hz grid needs its own conversion; its 380 V DC power architecture is the natural match, but no source has been read for that), the generation and the lines must also be ready or the transformer is not the bottleneck, and the book's wait for the local workshop (6 to 9 months) is the book's claim, not a delivery record." % (dc_gw[1], dcx[(True, 0, 2.0, 8.0)][1], dcx[(True, 1, 2.0, 8.0)][1], dcx[(True, 0, 2.0, 8.0)][0], dcx[(False, 0, 2.0, 8.0)][0]), ""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1315,6 +1353,7 @@ def appendix():
      ("Parity summary", "every parity route of sections 14, 16, 17 and 18 in one table", "none (a summary)", "the author asked for all parity results in one table", "14, 16-18", "Parity Results in One Table"),
      ("Solar and battery inverter", "12 Hz output premium none / capacitors / capacitors and magnetics; direct AC edge and 380 V DC bus", "none (variant)", "the author asked for the 12 Hz solar inverter to be priced", "19", "The 12 Hz Solar and Battery Inverter"),
      ("Parity, everything counted", "generous fleet (x1, 0.8 T, aluminum), transport at the lowest rate, ordinary-year wait saved, three five-year events", "none (summary)", "the author: with the resilience and transport stories in hand, parity with every reasonable assumption in our favour", "20", "Parity With Everything Counted"),
+     ("Data centers", "new load %s GW a year; value of an earlier megawatt %s $ million per MW-year; the 50 MVA and 500 MVA tiers" % ("/".join("%g" % x for x in dc_gw), "/".join("%g" % x for x in dc_val)), "none (variant)", "the author asked about rapid expansion for data centers", "21", "Data Centers and Rapid Expansion"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))

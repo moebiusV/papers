@@ -308,6 +308,7 @@ s1:id02058  The Combined Case
 s1:id02059  Parity Results in One Table
 s1:id02060  The 12 Hz Solar and Battery Inverter
 s1:id02061  Parity With Everything Counted
+s1:id02062  Data Centers and Rapid Expansion
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

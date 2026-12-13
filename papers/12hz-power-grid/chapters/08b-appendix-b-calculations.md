@@ -667,6 +667,21 @@ The generous case, with every reasonable assumption taken in the 12 Hz grid's fa
 
 A net extra at or below zero means the 12 Hz grid costs no more than the present one even with no event at all. Everywhere else the table says how likely a five-year event must be for the 12 Hz grid to pay for itself; the book's case is that a blockade or a steel embargo is more likely than that over thirty years.
 
+## {{s:id02062}} — Data Centers and Rapid Expansion
+
+Where a grid must grow quickly, as American data-center demand is making it, the transformer wait is a cost of its own: every megawatt waiting for a transformer is a megawatt of data center not yet earning. The wait for the two high-voltage tiers a campus connects through is 1.38 years shorter at 50 MVA (24 months imported against 7.5 months built locally at 12 Hz) and 2.00 years shorter at 500 MVA (36 against 12 months). The extra cost of the 12 Hz transformers at those two tiers is $213 million per gigawatt over 30 years at the book's prices and $60 million per gigawatt in the generous case. The value of a megawatt energized a year earlier is inferred ($1/2/5 million per megawatt-year: colocation rents at the low end, compute at the high end), and so is the growth of the load (4/8/12 GW a year, from memory of the 2024 national laboratory report; neither is sourced yet). Value of the avoided wait per gigawatt connected, $ million, against the extra cost per gigawatt:
+
+| Tier waited for | Avoided wait (years) | Value per MW-year ($ million) | Value of the wait avoided, per GW | Extra cost per GW, book prices | Extra cost per GW, generous | Value over generous cost | Break-even value per MW-year, book / generous ($ million) |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| 50 MVA | 1.38 | 1 | 1375 | 213 | 60 | 23 times | 0.15 / 0.04 |
+| 50 MVA | 1.38 | 2 | 2750 | 213 | 60 | 46 times | 0.15 / 0.04 |
+| 50 MVA | 1.38 | 5 | 6875 | 213 | 60 | 114 times | 0.15 / 0.04 |
+| 500 MVA | 2.00 | 1 | 2000 | 213 | 60 | 33 times | 0.11 / 0.03 |
+| 500 MVA | 2.00 | 2 | 4000 | 213 | 60 | 67 times | 0.11 / 0.03 |
+| 500 MVA | 2.00 | 5 | 10000 | 213 | 60 | 166 times | 0.11 / 0.03 |
+
+At 8 GW a year the value of the avoided wait in a year's additions is $22000 to $32000 million at the middle value of a megawatt-year, against an extra cost of $481 to $1703 million. Three limits: the benefit exists only for load that connects through 12 Hz substations (a data center on a 12 Hz grid needs its own conversion; its 380 V DC power architecture is the natural match, but no source has been read for that), the generation and the lines must also be ready or the transformer is not the bottleneck, and the book's wait for the local workshop (6 to 9 months) is the book's claim, not a delivery record.
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -871,11 +886,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Parity summary | every parity route of sections 14, 16, 17 and 18 in one table | none (a summary) | the author asked for all parity results in one table | Parity Results in One Table |
 | Solar and battery inverter | 12 Hz output premium none / capacitors / capacitors and magnetics; direct AC edge and 380 V DC bus | none (variant) | the author asked for the 12 Hz solar inverter to be priced | The 12 Hz Solar and Battery Inverter |
 | Parity, everything counted | generous fleet (x1, 0.8 T, aluminum), transport at the lowest rate, ordinary-year wait saved, three five-year events | none (summary) | the author: with the resilience and transport stories in hand, parity with every reasonable assumption in our favour | Parity With Everything Counted |
+| Data centers | new load 4/8/12 GW a year; value of an earlier megawatt 1/2/5 $ million per MW-year; the 50 MVA and 500 MVA tiers | none (variant) | the author asked about rapid expansion for data centers | Data Centers and Rapid Expansion |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (598 rows):
+All cases run, by section, read from the results the script produced (602 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -939,6 +955,7 @@ All cases run, by section, read from the results the script produced (598 rows):
 | 19 solar inverter Hong Kong | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 19 solar inverter Japan | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 20 parity, everything counted | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 21 data centers | 4 cases: 50 MVA tier, book prices; 500 MVA tier, book prices; 50 MVA tier, generous prices; 500 MVA tier, generous prices |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
