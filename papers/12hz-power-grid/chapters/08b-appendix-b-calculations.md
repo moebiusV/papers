@@ -619,6 +619,26 @@ Three levers together: a lower flux density (1.0 T and 0.8 T against the book's 
 | 2 | 1.0 T | 585 | 607 | 548 | 563 |
 | 2 | 0.8 T | 556 | 578 | 456 | 471 |
 
+## {{s:id02059}} — Parity Results in One Table
+
+Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh.
+
+| Route | Section | 50 %, $40 | 70 %, $85 | Basis |
+|:---|:---|:---|:---|:---|
+| The book's prices (12 Hz unit 2.41 times) | 14 | 925 | 931 | sourced |
+| Aluminum windings at distribution (12 Hz aluminum against 60 Hz copper) | 14 | 381 | 670 | scenario C; aluminum price sourced, copper share inferred |
+| Bottom-up price, non-material part x1 | 16 | 333 | 508 | inferred shares |
+| Bottom-up price, non-material part x2 | 16 | 748 | 804 | inferred shares |
+| Bottom-up price x1 and flux density 1.0 T | 17 | 276 | 327 | inferred loss law |
+| Bottom-up price x1 and flux density 0.8 T | 17 | 266 | 249 | inferred loss law |
+| Bottom-up price x1 and the lowest flux density tried (0.4 T) | 17 | 354 | 166 | inferred loss law; far outside the book's design |
+| Combined: x1, 1.0 T, aluminum at distribution (against copper 60 Hz) | 18 | 171 | 251 | all three levers |
+| Combined: x1, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | 141 | 160 | all three levers |
+| Combined: x1, 0.8 T, aluminum at distribution (against aluminum 60 Hz) | 18 | 163 | 175 | like for like |
+| Combined: x2, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | 556 | 456 | the non-material part at the upper value |
+
+No row reaches zero. The transformer fleet alone does not reach parity in any case tried; what remains is paid back, where it is paid back, by the resilience, embargo and lead-time results of this appendix, not by the fleet's own cost.
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -820,6 +840,7 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Bottom-up price | materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by 1, 1.5, 2 times; scenario D applies the result at every size | none (the book's 2.41 times stays main) | the author asked for a bottom-up price to look for parity | A Bottom-Up Price |
 | Flux density of the 12 Hz core | 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4 T; non-material part of the price x1, 1.5, 2 | 1.4 T (the book) | the author asked for the core-steel trade-off | The Core-Steel Trade-Off |
 | Combined case | flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x1, 1.5, 2 | none (variant) | the author asked for the three levers together | The Combined Case |
+| Parity summary | every parity route of sections 14, 16, 17 and 18 in one table | none (a summary) | the author asked for all parity results in one table | Parity Results in One Table |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).

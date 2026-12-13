@@ -1114,6 +1114,23 @@ def appendix():
             a_ = comb[(sx, Bv, loadings[0], 40.0)]; b_ = comb[(sx, Bv, loadings[1], 85.0)]
             L.append("| %g | %.1f T | %.0f | %.0f | %.0f | %.0f |" % (sx, Bv, a_[0], a_[1], b_[0], b_[1]))
     L += [""]
+    L += ["## {{s:id02059}} — Parity Results in One Table", "",
+          "Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh.", "",
+          "| Route | Section | 50 %, $40 | 70 %, $85 | Basis |", "|:---|:---|:---|:---|:---|"]
+    def A_(Lq, tg): return sum(v[0] + v[1] + v[2] for v in par[(Lq, tg, 30)].values())
+    c1, c2 = (loadings[0], "low"), (loadings[1], "high")
+    L.append("| The book's prices (12 Hz unit 2.41 times) | 14 | %.0f | %.0f | sourced |" % (A_(*c1), A_(*c2)))
+    L.append("| Aluminum windings at distribution (12 Hz aluminum against 60 Hz copper) | 14 | %.0f | %.0f | scenario C; aluminum price sourced, copper share inferred |" % (parC[c1], parC[c2]))
+    L.append("| Bottom-up price, non-material part x%g | 16 | %.0f | %.0f | inferred shares |" % (s_fix[0], parD[(loadings[0], "low", s_fix[0])][1], parD[(loadings[1], "high", s_fix[0])][1]))
+    L.append("| Bottom-up price, non-material part x%g | 16 | %.0f | %.0f | inferred shares |" % (s_fix[-1], parD[(loadings[0], "low", s_fix[-1])][1], parD[(loadings[1], "high", s_fix[-1])][1]))
+    L.append("| Bottom-up price x%g and flux density 1.0 T | 17 | %.0f | %.0f | inferred loss law |" % (s_fix[0], trade_fleet[(s_fix[0], loadings[0], 40.0)][0][1.0], trade_fleet[(s_fix[0], loadings[1], 85.0)][0][1.0]))
+    L.append("| Bottom-up price x%g and flux density 0.8 T | 17 | %.0f | %.0f | inferred loss law |" % (s_fix[0], trade_fleet[(s_fix[0], loadings[0], 40.0)][0][0.8], trade_fleet[(s_fix[0], loadings[1], 85.0)][0][0.8]))
+    L.append("| Bottom-up price x%g and the lowest flux density tried (%.1f T) | 17 | %.0f | %.0f | inferred loss law; far outside the book's design |" % (s_fix[0], B_list[0], trade_fleet[(s_fix[0], loadings[0], 40.0)][0][B_list[0]], trade_fleet[(s_fix[0], loadings[1], 85.0)][0][B_list[0]]))
+    L.append("| Combined: x%g, 1.0 T, aluminum at distribution (against copper 60 Hz) | 18 | %.0f | %.0f | all three levers |" % (s_fix[0], comb[(s_fix[0], 1.0, loadings[0], 40.0)][0], comb[(s_fix[0], 1.0, loadings[1], 85.0)][0]))
+    L.append("| Combined: x%g, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | %.0f | %.0f | all three levers |" % (s_fix[0], comb[(s_fix[0], 0.8, loadings[0], 40.0)][0], comb[(s_fix[0], 0.8, loadings[1], 85.0)][0]))
+    L.append("| Combined: x%g, 0.8 T, aluminum at distribution (against aluminum 60 Hz) | 18 | %.0f | %.0f | like for like |" % (s_fix[0], comb[(s_fix[0], 0.8, loadings[0], 40.0)][1], comb[(s_fix[0], 0.8, loadings[1], 85.0)][1]))
+    L.append("| Combined: x%g, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | %.0f | %.0f | the non-material part at the upper value |" % (s_fix[-1], comb[(s_fix[-1], 0.8, loadings[0], 40.0)][0], comb[(s_fix[-1], 0.8, loadings[1], 85.0)][0]))
+    L += ["", "No row reaches zero. The transformer fleet alone does not reach parity in any case tried; what remains is paid back, where it is paid back, by the resilience, embargo and lead-time results of this appendix, not by the fleet's own cost.", ""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1221,6 +1238,7 @@ def appendix():
      ("Bottom-up price", "materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by %s times; scenario D applies the result at every size" % ", ".join("%g" % x for x in s_fix), "none (the book's 2.41 times stays main)", "the author asked for a bottom-up price to look for parity", "16", "A Bottom-Up Price"),
      ("Flux density of the 12 Hz core", "%s T; non-material part of the price x%s" % (", ".join("%g" % b for b in B_list), ", ".join("%g" % x for x in s_fix)), "1.4 T (the book)", "the author asked for the core-steel trade-off", "17", "The Core-Steel Trade-Off"),
      ("Combined case", "flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x%s" % ", ".join("%g" % x for x in s_fix), "none (variant)", "the author asked for the three levers together", "18", "The Combined Case"),
+     ("Parity summary", "every parity route of sections 14, 16, 17 and 18 in one table", "none (a summary)", "the author asked for all parity results in one table", "14, 16-18", "Parity Results in One Table"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))
