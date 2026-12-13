@@ -356,6 +356,52 @@ Passive-only edge in the whole-system totals. The inverter sub-panel is left out
 | Japan | 60 | $160/MWh, 70% | 2x | 397460 | 460959 | 352290 | 387784 |
 | Japan | 60 | $160/MWh, 70% | 4x | 447860 | 511359 | 402690 | 438184 |
 
+
+The silicon-free alternative for the legacy appliances: a DC motor-generator set per household, a 3 kW permanent-magnet DC motor on the 380 V bus (through a series resistor and starter) driving a single-phase alternator. Capital $2127 (alternator $873 sourced at retail, motor inferred, plus 20 % for base and starter) against the $450 sub-panel; it passes 600 kWh a year at 65 % efficiency, so each household pays the energy lost, and brushes cost $50 every 5 years. It has no silicon, so there is no exposure in an embargo. Difference from the present-frequency system, $ million, total v1 (capital and energy lost) and v2 (with brush service), scenario A; the share column is the households that need one:
+
+| System | Years | Case | Share | Total v1, A | Total v2, A |
+|:---|:---|:---|:---|:---|:---|
+| America | 30 | $40/MWh, 50% | 1 | 1110215 | 1398760 |
+| America | 30 | $40/MWh, 50% | 0.25 | 899599 | 1157545 |
+| America | 30 | $85/MWh, 70% | 1 | 1167485 | 1385873 |
+| America | 30 | $85/MWh, 70% | 0.25 | 912381 | 1100169 |
+| America | 60 | $40/MWh, 50% | 1 | 1332066 | 1838378 |
+| America | 60 | $40/MWh, 50% | 0.25 | 1081906 | 1527018 |
+| America | 60 | $85/MWh, 70% | 1 | 1613354 | 1999484 |
+| America | 60 | $85/MWh, 70% | 0.25 | 1274218 | 1599148 |
+| Germany | 30 | $86/MWh, 50% | 1 | 233397 | 272564 |
+| Germany | 30 | $86/MWh, 50% | 0.25 | 156192 | 186135 |
+| Germany | 30 | $170/MWh, 70% | 1 | 294625 | 326826 |
+| Germany | 30 | $170/MWh, 70% | 0.25 | 192385 | 215362 |
+| Germany | 60 | $86/MWh, 50% | 1 | 311826 | 382789 |
+| Germany | 60 | $86/MWh, 50% | 0.25 | 208990 | 261503 |
+| Germany | 60 | $170/MWh, 70% | 1 | 450928 | 509894 |
+| Germany | 60 | $170/MWh, 70% | 0.25 | 298022 | 338538 |
+| Zambia | 30 | $25/MWh, 50% | 1 | 7176 | 8566 |
+| Zambia | 30 | $25/MWh, 50% | 0.25 | 4297 | 5236 |
+| Zambia | 30 | $40/MWh, 70% | 1 | 7263 | 8454 |
+| Zambia | 30 | $40/MWh, 70% | 0.25 | 4166 | 4907 |
+| Zambia | 60 | $25/MWh, 50% | 1 | 8060 | 10620 |
+| Zambia | 60 | $25/MWh, 50% | 0.25 | 4817 | 6477 |
+| Zambia | 60 | $40/MWh, 70% | 1 | 8701 | 10922 |
+| Zambia | 60 | $40/MWh, 70% | 0.25 | 5022 | 6344 |
+| Hong Kong | 30 | $120/MWh, 50% | 1 | 22053 | 25675 |
+| Hong Kong | 30 | $120/MWh, 50% | 0.25 | 16301 | 19316 |
+| Hong Kong | 30 | $180/MWh, 70% | 1 | 24853 | 27727 |
+| Hong Kong | 30 | $180/MWh, 70% | 0.25 | 17924 | 20190 |
+| Hong Kong | 60 | $120/MWh, 50% | 1 | 31372 | 37846 |
+| Hong Kong | 60 | $120/MWh, 50% | 0.25 | 23265 | 28525 |
+| Hong Kong | 60 | $180/MWh, 70% | 1 | 38761 | 43951 |
+| Hong Kong | 60 | $180/MWh, 70% | 0.25 | 28299 | 32274 |
+| Japan | 30 | $85/MWh, 50% | 1 | 366324 | 434960 |
+| Japan | 30 | $85/MWh, 50% | 0.25 | 261282 | 317318 |
+| Japan | 30 | $160/MWh, 70% | 1 | 425507 | 479333 |
+| Japan | 30 | $160/MWh, 70% | 0.25 | 289934 | 331160 |
+| Japan | 60 | $85/MWh, 50% | 1 | 486203 | 608702 |
+| Japan | 60 | $85/MWh, 50% | 0.25 | 346559 | 443858 |
+| Japan | 60 | $160/MWh, 70% | 1 | 639867 | 736967 |
+| Japan | 60 | $160/MWh, 70% | 0.25 | 439162 | 511061 |
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally but loses its silicon ties and the customer inverters. Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -539,7 +585,7 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Corridor design | AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation up to 50 %; HVDC one bipole; HVDC two bipoles | the cheapest of each | the choice depends on length | corridor, with compensation and HVDC |
 | HVDC converter loss | 0.5 % and 1 % per station | both | the literature gives a range | converter-loss table |
 | Ties with neighbouring grids | rotary converters at $0.275 million per MW with 3 % loss (main); silicon back-to-back converters at the MISO price (tested first, set aside) | rotary | the book's design is rotary; the first model wrongly priced silicon | set-aside table below; Zambia table |
-| Silicon at the customer edge | inverter sub-panel for legacy appliances (8.75 % of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1, 2, 4 times the sub-panel | main | the chips-only result turns on it | resilience tables; passive-only edge in the whole-system totals |
+| Silicon at the customer edge | inverter sub-panel for legacy appliances (8.75 % of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1, 2, 4 times the sub-panel; a silicon-free DC motor-generator set per household (all households, or a quarter) | main | the chips-only result turns on it | resilience tables; passive-only edge and DC motor-generator set in the whole-system totals |
 | Silicon waits | silicon returns after imports in 1 year (first model) and 2 years (main); replacement waits 2 times the transformer wait of the tier | 2 years | the author: silicon waits are longer than transformer waits | silicon wait tables |
 | Silicon failure and spares | life 14 years (Zambia 7.1), 10 % spares; events of 3 and 5 years | as stated | inferred; the break-even probability is shown instead of a guessed probability of an event | resilience tables |
 | Embargo type | silicon embargo (chips only); steel and transformer embargo; blockade (everything); GOES embargo (cuts 80 % of the supply); NOES embargo (cuts 30 %) | all three | supply chains break in several ways | resilience tables |
