@@ -36,9 +36,9 @@
 #let running-title = state("running-title", "")
 
 #set page(
-  width: 8.5in,
-  height: 11in,
-  margin: (top: 0.9in, bottom: 0.9in, inside: 0.95in, outside: 0.8in),
+  width: 6in,
+  height: 9in,
+  margin: (top: 0.8in, bottom: 0.8in, inside: 0.9in, outside: 0.65in),
 )
 #set text(font: ("Liberation Serif", "EB Garamond", "DejaVu Serif"), size: 10.5pt, lang: "en")
 #set par(justify: true, leading: 0.62em, spacing: 0.78em)

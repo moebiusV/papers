@@ -4,7 +4,7 @@
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.32in   // spine width (125 pp, 50# cream; confirm against printer spec)
+#let sw = 0.71in   // spine width (282 pp, 50# cream)
 #let bd = 0.125in  // bleed
 
 #set page(width: tw*2 + sw + bd*2, height: th + bd*2, margin: 0pt)
