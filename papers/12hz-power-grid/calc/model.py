@@ -479,14 +479,14 @@ RES = {  # name: (GDP $ billion, consumption TWh, how)
 }
 voll_k = inp("value of lost load as a multiple of GDP per kWh", 1.0, "times", "INFERRED: an outage of the whole economy loses about GDP per kWh; partial outages lose less per kWh, deep ones more")
 SIZEMAP = {"500 MVA": 0, "50 MVA": 1, "500 kVA": 2, "100 kVA": 2, "25 kVA": 2}
-def tier_unserved(sysname, mult, D, local, Lq):
+def tier_unserved(sysname, mult, D, local, Lq, loc_sp=None):
     """average fraction of the load unserved over D years from failed transformers, summed over the three tiers"""
     tot = 0.0
     for tier in (0, 1, 2):
         N = sum(cnt_of[(Lq, nm)] for nm in SIZEMAP if SIZEMAP[nm] == tier)
         lam = fail * mult
         if local:
-            f = lam * wait_loc[tier] / 12.0
+            f = max(0.0, lam * wait_loc[tier] / 12.0 - (spares_cov if loc_sp is None else loc_sp))
         else:
             steps = 200; f = 0.0
             for i in range(steps):
@@ -532,7 +532,7 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
 zw = {}
 gdp, twh, hw = RES["Zambia"]; voll_z = gdp / twh * voll_k; mean_z = twh * 1e6 / 8760.0
 Lq = loadings[0]
-for mode, waits, spc in (("imported, no spares", wait_base, 0.0), ("imported, with %.0f %% spares" % (100 * spares_cov), wait_base, spares_cov), ("built locally at 12 Hz", wait_loc, 0.0)):
+for mode, waits, spc in (("imported, no spares", wait_base, 0.0), ("imported, with %.0f %% spares" % (100 * spares_cov), wait_base, spares_cov), ("built locally at 12 Hz, %.0f %% spares" % (100 * spares_cov), wait_loc, spares_cov)):
     cost = 0.0
     for tier in (0, 1, 2):
         lam = fail * fail_mult
@@ -548,7 +548,7 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     gdp_, twh_, hw_ = RES[name]; voll_ = gdp_ / twh_ * voll_k; mean_ = twh_ * 1e6 / 8760.0
     mult_ = fail_mult if name == "Zambia" else 1.0
     row = []
-    for mode, waits, spc in (("imported, no spares", wait_base, 0.0), ("imported, 3 % spares", wait_base, spares_cov), ("built locally at 12 Hz", wait_loc, 0.0)):
+    for mode, waits, spc in (("imported, no spares", wait_base, 0.0), ("imported, 3 % spares", wait_base, spares_cov), ("built locally at 12 Hz, %.0f %% spares" % (100 * spares_cov), wait_loc, spares_cov)):
         c = 0.0
         for tier in (0, 1, 2):
             c += outage_share[tier] * max(0.0, fail * mult_ * waits[tier] / 12.0 - spc)
@@ -613,6 +613,36 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
         r_.append(mean_ * 8760.0 * (hv_ * hv_reroute - legacy) * fs * (D + R) * 1000.0 * voll_ / 1e6)
     rl[name] = r_
     put("10 variant: silicon return lag", name, "chips-only saving of 12 Hz, 5 years, silicon back after 1 year / %g years ($ million)" % R_si, "%.0f / %.0f" % tuple(r_), "")
+
+# ---- steel embargoes: grain-oriented (GOES) against non-oriented (NOES); GOES is the easier one to embargo (the author, 2026-12-12) -----------------------------------------
+cut_G = inp("share of a grain-oriented steel supply an embargo can cut", 0.8, "fraction", "INFERRED: the book counts about a dozen GOES mills in the world; a coalition of the mill countries controls most of it and a country without a mill has no other source; 0.8 taken")
+cut_N = inp("share of a non-oriented steel supply an embargo can cut", 0.3, "fraction", "INFERRED: NOES is made in most industrial countries (motor and automotive steel) by many more mills and other grades can stand in within months; 0.3 taken; no mill count sourced")
+se = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    gdp_, twh_, hw_ = RES[name]; voll_ = gdp_ / twh_ * voll_k; mean_ = twh_ * 1e6 / 8760.0
+    mult_ = fail_mult if name == "Zambia" else 1.0
+    Lq = loadings[0]; sc = peak / 1000.0; price = pr_lo
+    tc = lambda n: sys_tot[(Lq, n)][0] + (sys_tot[(Lq, n)][1] + sys_tot[(Lq, n)][2] * Lq ** 2) * 8.76 * price * 30 / 1e6
+    x_if = sys_out[(name, 30, "low")]["total"][0]; x_if_noes = sc * (tc("IF 12 Hz") - tc("NOES 12 Hz"))
+    row = []
+    for D in D_events:
+        fb = tier_unserved(name, mult_, D, False, Lq); f12 = tier_unserved(name, mult_, D, True, Lq)
+        e_goes = mean_ * 8760.0 * (fb * cut_G * D - f12 * D)                       # present grid loses its GOES-supplied replacements; the IF 12 Hz grid builds locally
+        e_noes = mean_ * 8760.0 * (fb * cut_N * D - f12 * D)                       # a NOES 12 Hz grid loses its imported NOES; the IF 12 Hz grid does not
+        b_g = e_goes * 1000.0 * voll_ / 1e6; b_n = e_noes * 1000.0 * voll_ / 1e6
+        row.append((D, b_g, b_n))
+        put("10 steel embargo %s" % name, "%g years" % D, "GOES embargo: saving of IF 12 Hz over the present grid; NOES embargo: saving of IF 12 Hz over NOES 12 Hz ($ million per event)", "%.0f; %.0f" % (b_g, b_n), "")
+    se[name] = (x_if, x_if_noes, row)
+
+# the first model gave the locally built 12 Hz grid no spares while the imported grid had 3 %; shown against the equal treatment now used
+ls = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    gdp_, twh_, hw_ = RES[name]; voll_ = gdp_ / twh_ * voll_k; mean_ = twh_ * 1e6 / 8760.0
+    mult_ = fail_mult if name == "Zambia" else 1.0; Lq = loadings[0]; D = 5.0
+    fb = tier_unserved(name, mult_, D, False, Lq)
+    r_ = [mean_ * 8760.0 * (fb - tier_unserved(name, mult_, D, True, Lq, sp)) * D * 1000.0 * voll_ / 1e6 for sp in (0.0, spares_cov)]
+    ls[name] = r_
+    put("10 variant: spares of the local-build grid", name, "steel and transformer embargo, 5 years, saving of 12 Hz ($ million): local grid with no spares / with %g %% spares" % (100 * spares_cov), "%.0f / %.0f" % tuple(r_), "")
 
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
@@ -804,6 +834,18 @@ def appendix():
           "| System | 1 year | %g years |" % R_si, "|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         L.append("| %s | %.0f | %.0f |" % (name, rl[name][0], rl[name][1]))
+    L += ["", "Steel embargoes. Grain-oriented steel (GOES) is the easier one to embargo: about a dozen mills in the world make it, and a country without one has no other source. Non-oriented steel (NOES) is made in most industrial countries and other grades can stand in. The model lets an embargo cut %g %% of a GOES supply and %g %% of a NOES supply (both inferred). A GOES embargo hits the present grid, whose transformers are grain-oriented; the 12 Hz grid built of IF sheet is not touched, since IF steel is ordinary automotive sheet. A NOES embargo does not touch the present grid, and is priced against the 12 Hz grid built of NOES instead of IF steel, the variant of section 2; its cost is the extra capital of IF over NOES. Saving per event in $ million, and the yearly probability at which one event repays the extra cost over 30 years (total v1, low case):" % (100 * cut_G, 100 * cut_N), "",
+          "| System | Embargo | Saving, 3 years | Saving, 5 years | Extra cost over 30 years | Break-even a year, 3 / 5 years |", "|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        x_if, x_in, row = se[name]
+        for (lab, idx, xc) in (("GOES embargo (against the present grid)", 1, x_if), ("NOES embargo (IF 12 Hz against NOES 12 Hz)", 2, x_in)):
+            b3, b5 = row[0][idx], row[1][idx]
+            f_ = lambda b: ("%.1f %%" % (100 * xc / (30 * b))) if b > 0 and xc > 0 else ("never" if xc > 0 else "already cheaper")
+            L.append("| %s | %s | %.0f | %.0f | %.0f | %s / %s |" % (name, lab, b3, b5, xc, f_(b3), f_(b5)))
+    L += ["", "The first model gave the locally built 12 Hz grid no spares while the imported grid held %g %%, which is unequal (total v2 prices spares for both). Saving of 12 Hz in a 5-year steel and transformer embargo, with no spares at the 12 Hz grid (first model) and with equal spares (main), $ million:" % (100 * spares_cov), "",
+          "| System | No spares at 12 Hz | Equal spares |", "|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        L.append("| %s | %.0f | %.0f |" % (name, ls[name][0], ls[name][1]))
     L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is only the customer inverter sub-panels, because the ties are rotary converters with no silicon; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
           "| System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |", "|:---|:---|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
@@ -853,8 +895,8 @@ def appendix():
      ("Silicon at the customer edge", "inverter sub-panel for legacy appliances (%g %% of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel" % (100 * legacy), "main", "the chips-only result turns on it", "10", "resilience tables; passive-only edge in the whole-system totals"),
      ("Silicon waits", "silicon returns after imports in 1 year (first model) and %g years (main); replacement waits %g times the transformer wait of the tier" % (R_si, si_factor), "%g years" % R_si, "the author: silicon waits are longer than transformer waits", "10", "silicon wait tables"),
      ("Silicon failure and spares", "life %g years (Zambia %g), %g %% spares; events of %s years" % (round(1 / lam_si), round(1 / (lam_si * si_mult), 1), 100 * si_spares, " and ".join("%g" % d for d in D_events)), "as stated", "inferred; the break-even probability is shown instead of a guessed probability of an event", "10", "resilience tables"),
-     ("Embargo type", "; ".join(s[0] for s in SCEN), "all three", "supply chains break in several ways", "10", "resilience tables"),
-     ("Transformer failure and spares", "%g %% a year (Zambia %g %%); no spares, %g %% spares, built locally at 12 Hz" % (100 * fail, 100 * fail * fail_mult, 100 * spares_cov), "all three", "shows when spares cover the wait", "10", "transformer wait"),
+     ("Embargo type", "; ".join(s[0] for s in SCEN) + "; GOES embargo (cuts %g %% of the supply); NOES embargo (cuts %g %%)" % (100 * cut_G, 100 * cut_N), "all three", "supply chains break in several ways", "10", "resilience tables"),
+     ("Transformer failure and spares", "%g %% a year (Zambia %g %%); no spares, %g %% spares, built locally at 12 Hz with no spares (first model) and with equal spares (main)" % (100 * fail, 100 * fail * fail_mult, 100 * spares_cov), "all three", "shows when spares cover the wait", "10", "transformer wait"),
      ("Zambia's ties", "500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon)", "table", "the capacity is not sourced", "10", "Zambia table"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )

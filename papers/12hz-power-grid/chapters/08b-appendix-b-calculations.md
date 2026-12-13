@@ -346,17 +346,17 @@ Zambia in an ordinary year, with a failure rate of 3 % (three times the fleet av
 |:---|:---|:---|:---|:---|
 | imported, no spares | 4.95 % | 711 | 1386 | 41580 |
 | imported, with 3 % spares | 2.40 % | 345 | 672 | 20160 |
-| built locally at 12 Hz | 1.47 % | 212 | 413 | 12390 |
+| built locally at 12 Hz, 3 % spares | 0.00 % | 0 | 0 | 0 |
 
 The same wait for all five systems (failure rate 1 %, Zambia 3 %; the waits are the book's and the DOE's, the same everywhere, which flatters countries with a home transformer industry; the value of lost load is each country's GDP per kWh). Cost in $ million a year, and the saving of 12 Hz, built locally, over imported units with spares, over 30 years against the extra cost of the 12 Hz system (total v1, scenario A and B, low case):
 
 | System | Imported, no spares | Imported, 3 % spares | Built locally at 12 Hz | Saving over 30 years | Extra cost v1, A and B, 30 years | Repays? |
 |:---|:---|:---|:---|:---|:---|:---|
-| America | 478500 | 0 | 142583 | -4277500 | 829394 and 527753 | no |
-| Germany | 77550 | 0 | 23108 | -693250 | 130458 and 100420 | no |
-| Zambia | 1386 | 672 | 413 | 7770 | 3337 and 2462 | yes |
-| Hong Kong | 6600 | 0 | 1967 | -59000 | 14384 and 11205 | no |
-| Japan | 69300 | 0 | 20650 | -619500 | 226268 and 163029 | no |
+| America | 478500 | 0 | 0 | 0 | 829394 and 527753 | no |
+| Germany | 77550 | 0 | 0 | 0 | 130458 and 100420 | no |
+| Zambia | 1386 | 672 | 0 | 20160 | 3337 and 2462 | yes |
+| Hong Kong | 6600 | 0 | 0 | 0 | 14384 and 11205 | no |
+| Japan | 69300 | 0 | 0 | 0 | 226268 and 163029 | no |
 
 Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover.
 
@@ -364,21 +364,21 @@ Passive-only edge. The sub-panel is left out: legacy appliances are replaced by 
 
 | System | Replacement cost against the sub-panel | Extra cost v1 ($ million) | Break-even, chips only | Break-even, blockade |
 |:---|:---|:---|:---|:---|
-| America | 0.5x | 798794 | 3.1 % | 2.5 % |
-| America | 1x | 829394 | 3.2 % | 2.6 % |
-| America | 2x | 890594 | 3.5 % | 2.8 % |
-| Germany | 0.5x | 121233 | 1.5 % | 1.3 % |
-| Germany | 1x | 130458 | 1.6 % | 1.4 % |
-| Germany | 2x | 148908 | 1.8 % | 1.6 % |
-| Zambia | 0.5x | 2887 | 0.5 % | 0.4 % |
+| America | 0.5x | 798794 | 3.1 % | 1.5 % |
+| America | 1x | 829394 | 3.2 % | 1.6 % |
+| America | 2x | 890594 | 3.5 % | 1.7 % |
+| Germany | 0.5x | 121233 | 1.5 % | 1.0 % |
+| Germany | 1x | 130458 | 1.6 % | 1.0 % |
+| Germany | 2x | 148908 | 1.8 % | 1.2 % |
+| Zambia | 0.5x | 2887 | 0.5 % | 0.3 % |
 | Zambia | 1x | 3337 | 0.6 % | 0.4 % |
 | Zambia | 2x | 4237 | 0.8 % | 0.5 % |
-| Hong Kong | 0.5x | 13776 | never | 15.5 % |
-| Hong Kong | 1x | 14384 | never | 16.2 % |
-| Hong Kong | 2x | 15599 | never | 17.5 % |
-| Japan | 0.5x | 213668 | never | 22.9 % |
-| Japan | 1x | 226268 | never | 24.2 % |
-| Japan | 2x | 251468 | never | 26.9 % |
+| Hong Kong | 0.5x | 13776 | never | 3.6 % |
+| Hong Kong | 1x | 14384 | never | 3.7 % |
+| Hong Kong | 2x | 15599 | never | 4.1 % |
+| Japan | 0.5x | 213668 | never | 5.3 % |
+| Japan | 1x | 226268 | never | 5.6 % |
+| Japan | 2x | 251468 | never | 6.2 % |
 
 Zambia's chips-only result if its ties had been built as silicon converters instead of the book's rotary sets, against the capacity of the ties and the share of them that is imports it depends on (this table is kept to show how much the design choice is worth). Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.
 
@@ -414,45 +414,70 @@ Silicon back after one year (the first model) against 2 years (main), saving of 
 | Hong Kong | -25600 | -38025 |
 | Japan | -268798 | -399262 |
 
+Steel embargoes. Grain-oriented steel (GOES) is the easier one to embargo: about a dozen mills in the world make it, and a country without one has no other source. Non-oriented steel (NOES) is made in most industrial countries and other grades can stand in. The model lets an embargo cut 80 % of a GOES supply and 30 % of a NOES supply (both inferred). A GOES embargo hits the present grid, whose transformers are grain-oriented; the 12 Hz grid built of IF sheet is not touched, since IF steel is ordinary automotive sheet. A NOES embargo does not touch the present grid, and is priced against the 12 Hz grid built of NOES instead of IF steel, the variant of section 2; its cost is the extra capital of IF over NOES. Saving per event in $ million, and the yearly probability at which one event repays the extra cost over 30 years (total v1, low case):
+
+| System | Embargo | Saving, 3 years | Saving, 5 years | Extra cost over 30 years | Break-even a year, 3 / 5 years |
+|:---|:---|:---|:---|:---|:---|
+| America | GOES embargo (against the present grid) | 0 | 742400 | 829394 | never / 3.7 % |
+| America | NOES embargo (IF 12 Hz against NOES 12 Hz) | 0 | 278400 | 33235 | never / 0.4 % |
+| Germany | GOES embargo (against the present grid) | 0 | 120320 | 130458 | never / 3.6 % |
+| Germany | NOES embargo (IF 12 Hz against NOES 12 Hz) | 0 | 45120 | 9470 | never / 0.7 % |
+| Zambia | GOES embargo (against the present grid) | 2150 | 8602 | 3337 | 5.2 % / 1.3 % |
+| Zambia | NOES embargo (IF 12 Hz against NOES 12 Hz) | 806 | 3226 | 38 | 0.2 % / 0.0 % |
+| Hong Kong | GOES embargo (against the present grid) | 0 | 10240 | 14384 | never / 4.7 % |
+| Hong Kong | NOES embargo (IF 12 Hz against NOES 12 Hz) | 0 | 3840 | 1484 | never / 1.3 % |
+| Japan | GOES embargo (against the present grid) | 0 | 107520 | 226268 | never / 7.0 % |
+| Japan | NOES embargo (IF 12 Hz against NOES 12 Hz) | 0 | 40320 | 19655 | never / 1.6 % |
+
+The first model gave the locally built 12 Hz grid no spares while the imported grid held 3 %, which is unequal (total v2 prices spares for both). Saving of 12 Hz in a 5-year steel and transformer embargo, with no spares at the 12 Hz grid (first model) and with equal spares (main), $ million:
+
+| System | No spares at 12 Hz | Equal spares |
+|:---|:---|:---|
+| America | 215083 | 928000 |
+| Germany | 34858 | 150400 |
+| Zambia | 8687 | 10752 |
+| Hong Kong | 2967 | 12800 |
+| Japan | 31150 | 134400 |
+
 Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is only the customer inverter sub-panels, because the ties are rotary converters with no silicon; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.
 
 | System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |
 |:---|:---|:---|:---|:---|:---|:---|
 | America | silicon embargo (chips only) | 6.9 | -782795 | -1905010 | never / never | never / never |
-| America | steel and transformer embargo | 6.9 | -427750 | 215083 | never / 12.9 % | never / 8.2 % |
-| America | blockade (everything) | 6.9 | -1210545 | -1689927 | never / never | never / never |
+| America | steel and transformer embargo | 6.9 | 0 | 928000 | never / 3.0 % | never / 1.9 % |
+| America | blockade (everything) | 6.9 | -782795 | -977010 | never / never | never / never |
 | Germany | silicon embargo (chips only) | 10.1 | -72577 | -176623 | never / never | never / never |
-| Germany | steel and transformer embargo | 10.1 | -69325 | 34858 | never / 12.5 % | never / 9.6 % |
-| Germany | blockade (everything) | 10.1 | -141902 | -141765 | never / never | never / never |
+| Germany | steel and transformer embargo | 10.1 | 0 | 150400 | never / 2.9 % | never / 2.2 % |
+| Germany | blockade (everything) | 10.1 | -72577 | -26223 | never / never | never / never |
 | Zambia | silicon embargo (chips only) | 1.9 | 5017 | 10792 | 2.2 % / 1.0 % | 1.6 % / 0.8 % |
-| Zambia | steel and transformer embargo | 1.9 | 1449 | 8687 | 7.7 % / 1.3 % | 5.7 % / 0.9 % |
-| Zambia | blockade (everything) | 1.9 | 6466 | 19479 | 1.7 % / 0.6 % | 1.3 % / 0.4 % |
+| Zambia | steel and transformer embargo | 1.9 | 2688 | 10752 | 4.1 % / 1.0 % | 3.1 % / 0.8 % |
+| Zambia | blockade (everything) | 1.9 | 7705 | 21544 | 1.4 % / 0.5 % | 1.1 % / 0.4 % |
 | Hong Kong | silicon embargo (chips only) | 9.8 | -15625 | -38025 | never / never | never / never |
-| Hong Kong | steel and transformer embargo | 9.8 | -5900 | 2967 | never / 16.2 % | never / 12.6 % |
-| Hong Kong | blockade (everything) | 9.8 | -21525 | -35058 | never / never | never / never |
+| Hong Kong | steel and transformer embargo | 9.8 | 0 | 12800 | never / 3.7 % | never / 2.9 % |
+| Hong Kong | blockade (everything) | 9.8 | -15625 | -25225 | never / never | never / never |
 | Japan | silicon embargo (chips only) | 5.2 | -164062 | -399262 | never / never | never / never |
-| Japan | steel and transformer embargo | 5.2 | -61950 | 31150 | never / 24.2 % | never / 17.4 % |
-| Japan | blockade (everything) | 5.2 | -226012 | -368112 | never / never | never / never |
+| Japan | steel and transformer embargo | 5.2 | 0 | 134400 | never / 5.6 % | never / 4.0 % |
+| Japan | blockade (everything) | 5.2 | -164062 | -264862 | never / never | never / never |
 
 The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system has no silicon exposure at all). Saving per event, $ million:
 
 | System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |
 |:---|:---|:---|:---|:---|
 | America | silicon embargo (chips only) | 350016 | 851799 | 3.2 % |
-| America | steel and transformer embargo | -427750 | 215083 | 12.9 % |
-| America | blockade (everything) | -77734 | 1066882 | 2.6 % |
+| America | steel and transformer embargo | 0 | 928000 | 3.0 % |
+| America | blockade (everything) | 350016 | 1779799 | 1.6 % |
 | Germany | silicon embargo (chips only) | 111017 | 270170 | 1.6 % |
-| Germany | steel and transformer embargo | -69325 | 34858 | 12.5 % |
-| Germany | blockade (everything) | 41692 | 305028 | 1.4 % |
+| Germany | steel and transformer embargo | 0 | 150400 | 2.9 % |
+| Germany | blockade (everything) | 111017 | 420570 | 1.0 % |
 | Zambia | silicon embargo (chips only) | 8167 | 17568 | 0.6 % |
-| Zambia | steel and transformer embargo | 1449 | 8687 | 1.3 % |
-| Zambia | blockade (everything) | 9616 | 26255 | 0.4 % |
+| Zambia | steel and transformer embargo | 2688 | 10752 | 1.0 % |
+| Zambia | blockade (everything) | 10855 | 28320 | 0.4 % |
 | Hong Kong | silicon embargo (chips only) | 0 | 0 | never |
-| Hong Kong | steel and transformer embargo | -5900 | 2967 | 16.2 % |
-| Hong Kong | blockade (everything) | -5900 | 2967 | 16.2 % |
+| Hong Kong | steel and transformer embargo | 0 | 12800 | 3.7 % |
+| Hong Kong | blockade (everything) | 0 | 12800 | 3.7 % |
 | Japan | silicon embargo (chips only) | 0 | 0 | never |
-| Japan | steel and transformer embargo | -61950 | 31150 | 24.2 % |
-| Japan | blockade (everything) | -61950 | 31150 | 24.2 % |
+| Japan | steel and transformer embargo | 0 | 134400 | 5.6 % |
+| Japan | blockade (everything) | 0 | 134400 | 5.6 % |
 
 ## {{s:id02052}} — Wargaming the HVDC Corridor
 
@@ -492,14 +517,14 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Silicon at the customer edge | inverter sub-panel for legacy appliances (8.75 % of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel | main | the chips-only result turns on it | resilience tables; passive-only edge in the whole-system totals |
 | Silicon waits | silicon returns after imports in 1 year (first model) and 2 years (main); replacement waits 2 times the transformer wait of the tier | 2 years | the author: silicon waits are longer than transformer waits | silicon wait tables |
 | Silicon failure and spares | life 14 years (Zambia 7.1), 10 % spares; events of 3 and 5 years | as stated | inferred; the break-even probability is shown instead of a guessed probability of an event | resilience tables |
-| Embargo type | silicon embargo (chips only); steel and transformer embargo; blockade (everything) | all three | supply chains break in several ways | resilience tables |
-| Transformer failure and spares | 1 % a year (Zambia 3 %); no spares, 3 % spares, built locally at 12 Hz | all three | shows when spares cover the wait | transformer wait |
+| Embargo type | silicon embargo (chips only); steel and transformer embargo; blockade (everything); GOES embargo (cuts 80 % of the supply); NOES embargo (cuts 30 %) | all three | supply chains break in several ways | resilience tables |
+| Transformer failure and spares | 1 % a year (Zambia 3 %); no spares, 3 % spares, built locally at 12 Hz with no spares (first model) and with equal spares (main) | all three | shows when spares cover the wait | transformer wait |
 | Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon) | table | the capacity is not sourced | Zambia table |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (424 rows):
+All cases run, by section, read from the results the script produced (439 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -533,12 +558,18 @@ All cases run, by section, read from the results the script produced (424 rows):
 | 10 resilience Zambia | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
 | 10 resilience Hong Kong | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
 | 10 resilience Japan | 6 cases: silicon embargo (chips only), 3 years; silicon embargo (chips only), 5 years; steel and transformer embargo, 3 years; steel and transformer embargo, 5 years; blockade (everything), 3 years; blockade (everything), 5 years |
-| 10 Zambia transformer wait | 3 cases: imported, no spares; imported, with 3 % spares; built locally at 12 Hz |
+| 10 Zambia transformer wait | 3 cases: imported, no spares; imported, with 3 % spares; built locally at 12 Hz, 3 % spares |
 | 10 transformer wait, ordinary year | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 10 Zambia tie sensitivity | 18 cases: 3 years, ties 500 MW, dependence 0.25; 3 years, ties 500 MW, dependence 0.5; 3 years, ties 500 MW, dependence 0.75; 3 years, ties 1000 MW, dependence 0.25; 3 years, ties 1000 MW, dependence 0.5; 3 years, ties 1000 MW, dependence 0.75; 3 years, ties 1500 MW, dependence 0.25; 3 years, ties 1500 MW, dependence 0.5; 3 years, ties 1500 MW, dependence 0.75; 5 years, ties 500 MW, dependence 0.25; 5 years, ties 500 MW, dependence 0.5; 5 years, ties 500 MW, dependence 0.75 ... |
 | 10 variant: ties as silicon converters | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 10 silicon wait, ordinary year | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 10 variant: silicon return lag | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 10 steel embargo America | 2 cases: 3 years; 5 years |
+| 10 steel embargo Germany | 2 cases: 3 years; 5 years |
+| 10 steel embargo Zambia | 2 cases: 3 years; 5 years |
+| 10 steel embargo Hong Kong | 2 cases: 3 years; 5 years |
+| 10 steel embargo Japan | 2 cases: 3 years; 5 years |
+| 10 variant: spares of the local-build grid | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
