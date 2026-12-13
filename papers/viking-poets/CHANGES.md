@@ -7,7 +7,8 @@ It now carries CC BY-NC-ND 4.0 in brief: sharing unchanged, with credit, non-com
 commercial publication and any paper edition for sale reserved to the copyright holder.
 The full legal code (about 2,600 words) is a new last appendix, "The Licence"
 (`chapters/12_appendix_4_the_licence.md`, id00210), reflowed from creativecommons.org's
-plain-text legal code.
+plain-text legal code, with its clause nesting (a., 1., a., i.) kept as indented, hanging-label
+levels through `licitem` and `licpara` in `book.header.typ` and `book.html.typ`.
 
 # 2026-12-13 — Nineteen megabytes (rev 21)
 

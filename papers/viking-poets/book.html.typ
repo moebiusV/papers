@@ -98,6 +98,10 @@
 // Centred italic index of a chapter's topics, between the title and the text
 #let chapter-argument(content) = html.elem("p", attrs: (class: "chapter-argument"), content)
 
+// Licence clauses: indented one step per level
+#let licitem(level, label, body) = html.elem("p", attrs: (class: "lic", style: "margin-left: " + str((level - 1) * 1.7) + "em; text-indent: -1.7em; padding-left: 1.7em"))[#label #body]
+#let licpara(level, body) = html.elem("p", attrs: (class: "lic", style: "margin-left: " + str(level * 1.7) + "em"), body)
+
 // Verse quotation
 #let verse-quote(body) = html.elem("blockquote", attrs: (class: "verse"), body)
 
@@ -133,6 +137,8 @@
       pgan: pgan,
       pageof: pageof,
       chapter-argument: chapter-argument,
+      licitem: licitem,
+      licpara: licpara,
       render-math: render-math,
       verse-quote: verse-quote,
     ),

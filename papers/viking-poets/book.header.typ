@@ -106,6 +106,15 @@
   v(0.6in)    // restore space before body text
 }
 
+// Licence clauses (Appendix: The Licence): a lettered or numbered item with a
+// hanging label, indented one step per level; licpara continues the item above.
+#let licitem(level, label, body) = {
+  pad(left: (level - 1) * 1.7em, par(first-line-indent: 0em, hanging-indent: 1.7em, spacing: 0.7em)[#box(width: 1.7em)[#label]#body])
+}
+#let licpara(level, body) = {
+  pad(left: level * 1.7em, par(first-line-indent: 0em, spacing: 0.7em, body))
+}
+
 // ─────────────────────────────────────────────────────────────────
 //  STATE
 // ─────────────────────────────────────────────────────────────────
@@ -298,6 +307,8 @@
       pgan: pgan,
       pageof: pageof,
       chapter-argument: chapter-argument,
+      licitem: licitem,
+      licpara: licpara,
       render-math: render-math,
       verse-quote: verse-quote,
     ),

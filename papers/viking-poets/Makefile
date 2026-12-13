@@ -25,6 +25,7 @@ CHAPTERS := \
 	chapters/09_appendix_the_recovered_word.md \
 	chapters/10_appendix_2_building_the_stack_in_silicon.md \
 	chapters/11_appendix_3_the_victory_lap.md \
+	chapters/12_appendix_4_the_licence.md \
 	chapters/blurb_jacket_copy.md \
 
 BOOK_TYP := book.header.typ
