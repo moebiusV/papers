@@ -885,6 +885,31 @@ for (name, *_r) in SYSTEMS:
     put("19 solar inverter %s" % name, "direct 12 Hz AC edge", "extra cost of the 12 Hz output ($ million) at the low, middle, high premium", "; ".join("%.0f" % row[("direct", i_)] for i_ in range(3)), "")
     put("19 solar inverter %s" % name, "380 V DC bus", "extra cost against 60 Hz inverters ($ million; negative saves), controller 1.0 and 2.0 times the sourced one", "; ".join("%.0f" % row[("dcbus", i_)] for i_ in range(2)), "")
 
+# ---- 20. parity with everything counted: resilience, transport and the generous design together (the author, 2026-12-12) ------------------------------------------------------
+def fleet_gen(Lq, price):
+    """the generous fleet: bottom-up price with the non-material part equal to 60 Hz's, 0.8 T, aluminum windings at distribution; per 1,000 MW over 30 years, against copper 60 Hz"""
+    sx, Bv = s_fix[0], 0.8
+    x = Bv / B0; cm = x ** -mexp; pf, nf, lf = trade[(sx, Bv)]
+    cu12 = cu_share60 * cu_scale * cm; pf_d = pf - cu12 * (1.0 - al_ratio); ex = 0.0
+    for nm, kva, what in SIZES:
+        g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]; pfx = pf_d if kva <= 500.0 else pf
+        ex += n_ * g[0] * (pfx - 1.0) / 1e6 + n_ * g[1] * (nf - 1.0) * 8.76 * price * 30 / 1e6 + n_ * g[2] * (lf - 1.0) * Lq ** 2 * 8.76 * price * 30 / 1e6
+    return ex
+allin = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    sc = peak / 1000.0; so = sys_out[(name, 30, "low")]
+    fl = fleet_gen(loadings[0], pr_lo) * sc
+    trn = min(tr_out[(name, "low", r_)] for r_ in rate_r)
+    oth = so["total"][0] - so["fleet"][0] - so["edge"]                            # corridors, dense areas, ties as modelled
+    gross = fl + trn + oth
+    wait30 = 30.0 * (zall[name][1][2] - zall[name][2][2])                       # ordinary-year transformer wait, imported with spares against built locally, a certain saving
+    ev_g = se[name][2][1][1]; ev_b = res_out[(name, "blockade (everything)", 5.0)]["benefit_n"]; ev_c = res_out[(name, "silicon embargo (chips only)", 5.0)]["benefit_n"]
+    net = gross - wait30
+    be = lambda b: ("%.1f %%" % (100 * net / (30 * b))) if net > 0 and b > 0 else ("none needed" if net <= 0 else "never")
+    allin[name] = (fl, trn, oth, gross, wait30, net, ev_c, ev_g, ev_b, be(ev_c), be(ev_g), be(ev_b))
+    put("20 parity, everything counted", name, "generous fleet; transport at the lowest rate; corridors, dense areas and ties; gross extra; ordinary-year wait saving over 30 years; net ($ million)", "%.0f; %.0f; %.0f; %.0f; %.0f; %.0f" % allin[name][:6], "")
+    put("20 parity, everything counted", name, "break-even yearly probability of a 5-year event: chips only; GOES embargo; blockade", "%s; %s; %s" % allin[name][9:], "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -1173,6 +1198,13 @@ def appendix():
         r_ = sol[name]
         L.append("| %s | %.0f | %.0f | %s | %s |" % (name, installs[name], r_["base"], " / ".join("%.0f" % r_[("direct", i_)] for i_ in range(3)), " / ".join("%.0f" % r_[("dcbus", i_)] for i_ in range(2))))
     L += ["", "Against the extra cost of the whole system (America %.0f, Germany %.0f, Japan %.0f $ million, 30 years, low case, section 9) the direct edge's 12 Hz output premium is %.1f, %.1f and %.1f percent at its middle value. The 380 V DC bus is roughly neutral: the charge controller costs a fifth of an inverter, but the shared exporting 12 Hz inverter costs about as much as the household inverters it replaces, so the result is a small saving or a small cost depending on the controller's price." % (sys_out[("America", 30, "low")]["total"][0], sys_out[("Germany", 30, "low")]["total"][0], sys_out[("Japan", 30, "low")]["total"][0], 100 * sol["America"][("direct", 1)] / sys_out[("America", 30, "low")]["total"][0], 100 * sol["Germany"][("direct", 1)] / sys_out[("Germany", 30, "low")]["total"][0], 100 * sol["Japan"][("direct", 1)] / sys_out[("Japan", 30, "low")]["total"][0]), ""]
+    L += ["## {{s:id02061}} — Parity With Everything Counted", "",
+          "The generous case, with every reasonable assumption taken in the 12 Hz grid's favour: the fleet as in the combined case (the non-material part of the price equal to 60 Hz's, a flux density of 0.8 T, aluminum windings at distribution, against a copper 60 Hz fleet); transport and installation at the lowest rate tried (the modules on ordinary flatbeds at a quarter of the heavy-haul rate) and the lowest DOE share; the customer edge as direct 12 Hz AC with households adapting at their own cost (no rectifier and no DC bus, the 0 %% case of section 13; this is the one assumption that removes a cost the 380 V DC bus design carries); corridors, dense-area vaults and ties as modelled; each system's lower energy price and 50 %% loading; 30 years. Against that cost, the benefits: the ordinary-year transformer wait that the 12 Hz grid avoids by building locally (a certain saving, in every year), and, for the chance of a five-year event, the saving per event of a chips-only embargo, a GOES embargo and a blockade. The last three columns give the yearly probability of such an event at which the 12 Hz grid breaks even ($ million):", "",
+          "| System | Fleet | Transport | Corridors, vaults, ties | Gross extra | Wait saved over 30 years | Net extra | Saving per event: chips / GOES / blockade | Break-even yearly probability: chips / GOES / blockade |", "|:---|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        a_ = allin[name]
+        L.append("| %s | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f | %.0f / %.0f / %.0f | %s / %s / %s |" % ((name,) + a_[:9] + a_[9:]))
+    L += ["", "A net extra at or below zero means the 12 Hz grid costs no more than the present one even with no event at all. Everywhere else the table says how likely a five-year event must be for the 12 Hz grid to pay for itself; the book's case is that a blockade or a steel embargo is more likely than that over thirty years.", ""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1282,6 +1314,7 @@ def appendix():
      ("Combined case", "flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x%s" % ", ".join("%g" % x for x in s_fix), "none (variant)", "the author asked for the three levers together", "18", "The Combined Case"),
      ("Parity summary", "every parity route of sections 14, 16, 17 and 18 in one table", "none (a summary)", "the author asked for all parity results in one table", "14, 16-18", "Parity Results in One Table"),
      ("Solar and battery inverter", "12 Hz output premium none / capacitors / capacitors and magnetics; direct AC edge and 380 V DC bus", "none (variant)", "the author asked for the 12 Hz solar inverter to be priced", "19", "The 12 Hz Solar and Battery Inverter"),
+     ("Parity, everything counted", "generous fleet (x1, 0.8 T, aluminum), transport at the lowest rate, ordinary-year wait saved, three five-year events", "none (summary)", "the author: with the resilience and transport stories in hand, parity with every reasonable assumption in our favour", "20", "Parity With Everything Counted"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))

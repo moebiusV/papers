@@ -653,6 +653,20 @@ A household solar or battery system needs an inverter to put power on the grid, 
 
 Against the extra cost of the whole system (America 768194, Germany 112008, Japan 201068 $ million, 30 years, low case, section 9) the direct edge's 12 Hz output premium is 1.2, 6.7 and 2.3 percent at its middle value. The 380 V DC bus is roughly neutral: the charge controller costs a fifth of an inverter, but the shared exporting 12 Hz inverter costs about as much as the household inverters it replaces, so the result is a small saving or a small cost depending on the controller's price.
 
+## {{s:id02061}} — Parity With Everything Counted
+
+The generous case, with every reasonable assumption taken in the 12 Hz grid's favour: the fleet as in the combined case (the non-material part of the price equal to 60 Hz's, a flux density of 0.8 T, aluminum windings at distribution, against a copper 60 Hz fleet); transport and installation at the lowest rate tried (the modules on ordinary flatbeds at a quarter of the heavy-haul rate) and the lowest DOE share; the customer edge as direct 12 Hz AC with households adapting at their own cost (no rectifier and no DC bus, the 0 %% case of section 13; this is the one assumption that removes a cost the 380 V DC bus design carries); corridors, dense-area vaults and ties as modelled; each system's lower energy price and 50 %% loading; 30 years. Against that cost, the benefits: the ordinary-year transformer wait that the 12 Hz grid avoids by building locally (a certain saving, in every year), and, for the chance of a five-year event, the saving per event of a chips-only embargo, a GOES embargo and a blockade. The last three columns give the yearly probability of such an event at which the 12 Hz grid breaks even ($ million):
+
+| System | Fleet | Transport | Corridors, vaults, ties | Gross extra | Wait saved over 30 years | Net extra | Saving per event: chips / GOES / blockade | Break-even yearly probability: chips / GOES / blockade |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| America | 107194 | 3939 | 56403 | 167536 | 0 | 167536 | 851799 / 742400 / 1779799 | 0.7 % / 0.8 % / 0.3 % |
+| Germany | 15159 | 392 | 20317 | 35868 | 0 | 35868 | 270170 / 120320 / 420570 | 0.4 % / 1.0 % / 0.3 % |
+| Zambia | 269 | 11 | 443 | 723 | 20160 | -19437 | 17568 / 8602 / 28320 | none needed / none needed / none needed |
+| Hong Kong | 1955 | 42 | 2094 | 4091 | 0 | 4091 | 0 / 10240 / 12800 | never / 1.3 % / 1.1 % |
+| Japan | 31709 | 826 | 10946 | 43481 | 0 | 43481 | 0 / 107520 / 134400 | never / 1.3 % / 1.1 % |
+
+A net extra at or below zero means the 12 Hz grid costs no more than the present one even with no event at all. Everywhere else the table says how likely a five-year event must be for the 12 Hz grid to pay for itself; the book's case is that a blockade or a steel embargo is more likely than that over thirty years.
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -856,11 +870,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Combined case | flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x1, 1.5, 2 | none (variant) | the author asked for the three levers together | The Combined Case |
 | Parity summary | every parity route of sections 14, 16, 17 and 18 in one table | none (a summary) | the author asked for all parity results in one table | Parity Results in One Table |
 | Solar and battery inverter | 12 Hz output premium none / capacitors / capacitors and magnetics; direct AC edge and 380 V DC bus | none (variant) | the author asked for the 12 Hz solar inverter to be priced | The 12 Hz Solar and Battery Inverter |
+| Parity, everything counted | generous fleet (x1, 0.8 T, aluminum), transport at the lowest rate, ordinary-year wait saved, three five-year events | none (summary) | the author: with the resilience and transport stories in hand, parity with every reasonable assumption in our favour | Parity With Everything Counted |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (588 rows):
+All cases run, by section, read from the results the script produced (598 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -923,6 +938,7 @@ All cases run, by section, read from the results the script produced (588 rows):
 | 19 solar inverter Zambia | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 19 solar inverter Hong Kong | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 19 solar inverter Japan | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
+| 20 parity, everything counted | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
