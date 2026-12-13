@@ -603,6 +603,22 @@ Price factor, no-load factor and load-loss factor of the 50 MVA unit at each flu
 | 1.3 T | 1.25 | 2.84 | 1.63 |
 | 1.4 T | 1.23 | 3.12 | 1.72 |
 
+## {{s:id02058}} — The Combined Case
+
+Three levers together: a lower flux density (1.0 T and 0.8 T against the book's 1.4 T), aluminum windings at the distribution sizes (the same resistance as copper at 0.16 of the cost; the winding is larger and its volume is not priced), and the non-material part of the price brought down to 1, 1.5, 2 times the 60 Hz unit's. The fleet's extra cost over 1,000 MW and 30 years, $ million, against a copper 60 Hz fleet (the comparison the book makes) and against a 60 Hz fleet that also uses aluminum windings at distribution (the like-for-like comparison). A figure at or below zero is parity or better:
+
+| Rest x | B | 50%, $40: against copper | against aluminum | 70%, $85: against copper | against aluminum |
+|:---|:---|:---|:---|:---|:---|
+| 1 | 1.4 T | 251 | 273 | 449 | 465 |
+| 1 | 1.0 T | 171 | 192 | 251 | 267 |
+| 1 | 0.8 T | 141 | 163 | 160 | 175 |
+| 1.5 | 1.4 T | 458 | 480 | 597 | 613 |
+| 1.5 | 1.0 T | 378 | 400 | 400 | 415 |
+| 1.5 | 0.8 T | 349 | 370 | 308 | 323 |
+| 2 | 1.4 T | 666 | 688 | 745 | 761 |
+| 2 | 1.0 T | 585 | 607 | 548 | 563 |
+| 2 | 0.8 T | 556 | 578 | 456 | 471 |
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -803,11 +819,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Two apples-to-apples comparisons | 12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared | both shown | the author: 12 Hz against the present system, then separately against the proposed DC system | Two Apples-to-Apples Comparisons |
 | Bottom-up price | materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by 1, 1.5, 2 times; scenario D applies the result at every size | none (the book's 2.41 times stays main) | the author asked for a bottom-up price to look for parity | A Bottom-Up Price |
 | Flux density of the 12 Hz core | 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4 T; non-material part of the price x1, 1.5, 2 | 1.4 T (the book) | the author asked for the core-steel trade-off | The Core-Steel Trade-Off |
+| Combined case | flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x1, 1.5, 2 | none (variant) | the author asked for the three levers together | The Combined Case |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (555 rows):
+All cases run, by section, read from the results the script produced (573 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -864,6 +881,7 @@ All cases run, by section, read from the results the script produced (555 rows):
 | 16 bottom-up 50 MVA unit | 8 cases: low end, rest of price x1; low end, rest of price x1.5; low end, rest of price x2; low end; high end, rest of price x1; high end, rest of price x1.5; high end, rest of price x2; high end |
 | 16 scenario D | 12 cases: 50% loading, $40/MWh, rest x1; 50% loading, $40/MWh, rest x1.5; 50% loading, $40/MWh, rest x2; 50% loading, $85/MWh, rest x1; 50% loading, $85/MWh, rest x1.5; 50% loading, $85/MWh, rest x2; 70% loading, $40/MWh, rest x1; 70% loading, $40/MWh, rest x1.5; 70% loading, $40/MWh, rest x2; 70% loading, $85/MWh, rest x1; 70% loading, $85/MWh, rest x1.5; 70% loading, $85/MWh, rest x2 |
 | 17 flux density | 39 cases: rest x1, B 0.4 T; rest x1, B 0.5 T; rest x1, B 0.6 T; rest x1, B 0.7 T; rest x1, B 0.8 T; rest x1, B 0.9 T; rest x1, B 1.0 T; rest x1, B 1.1 T; rest x1, B 1.2 T; rest x1, B 1.3 T; rest x1, B 1.4 T; rest x1.5, B 0.4 T ... |
+| 18 combined case | 18 cases: rest x1, B 1.4 T, 50% loading, $40/MWh; rest x1, B 1.4 T, 70% loading, $85/MWh; rest x1, B 1.0 T, 50% loading, $40/MWh; rest x1, B 1.0 T, 70% loading, $85/MWh; rest x1, B 0.8 T, 50% loading, $40/MWh; rest x1, B 0.8 T, 70% loading, $85/MWh; rest x1.5, B 1.4 T, 50% loading, $40/MWh; rest x1.5, B 1.4 T, 70% loading, $85/MWh; rest x1.5, B 1.0 T, 50% loading, $40/MWh; rest x1.5, B 1.0 T, 70% loading, $85/MWh; rest x1.5, B 0.8 T, 50% loading, $40/MWh; rest x1.5, B 0.8 T, 70% loading, $85/MWh ... |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):

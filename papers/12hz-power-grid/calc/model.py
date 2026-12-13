@@ -833,6 +833,29 @@ for sx in s_fix:
         trade_fleet[(sx, Lq, price)] = (row, bestB)
         put("17 flux density", "rest x%g, %d%% loading, $%g/MWh" % (sx, Lq * 100, price), "best B (T); extra cost of the 1,000 MW fleet over 30 years at the best B and at 1.4 T ($ million)", "%.1f; %.0f; %.0f" % (bestB, row[bestB], row[B0]), "")
 
+# ---- 18. the combined case: lower flux density + aluminum windings at distribution + non-material part of the price brought down (the author, 2026-12-12) -----------------------
+cu_mid = sum(cu_price) / 2; al_mid = sum(al_price) / 2
+al_ratio = inp("cost of an aluminum winding of the same resistance, against copper", m_ratio * al_mid / cu_mid, "times", "calc: aluminum needs %.2f of the copper mass for the same resistance (section 3) at its price per kilogram; the winding is larger in volume (not priced)" % m_ratio)
+cu_share60 = inp("copper share of the 60 Hz unit's price", cu_steel * core_t_g * cu_mid / 1e3 / (sum(price_goes) / 2), "fraction", "calc: copper mass (0.45 of the core steel, 28 t) at the middle copper price over the middle 50 MVA price; applied at distribution sizes too (INFERRED)")
+comb = {}
+for sx in s_fix:
+    for Bv in (B0, 1.0, 0.8):
+        x = Bv / B0; cm = x ** -mexp
+        pf, nf, lf = trade[(sx, Bv)]
+        cu12 = cu_share60 * cu_scale * cm                                           # copper share of the 60 Hz price that the 12 Hz unit carries
+        pf_d = pf - cu12 * (1.0 - al_ratio)                                       # aluminum windings at distribution sizes
+        for (Lq, price) in ((loadings[0], 40.0), (loadings[1], 85.0)):
+            ex_cu = ex_al = 0.0
+            for nm, kva, what in SIZES:
+                g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]
+                pfx = pf_d if kva <= 500.0 else pf
+                p60 = 1.0 - cu_share60 * (1.0 - al_ratio) if kva <= 500.0 else 1.0     # a 60 Hz distribution unit with aluminum too
+                loss_ = n_ * g[1] * (nf - 1.0) * 8.76 * price * 30 / 1e6 + n_ * g[2] * (lf - 1.0) * Lq ** 2 * 8.76 * price * 30 / 1e6
+                ex_cu += n_ * g[0] * (pfx - 1.0) / 1e6 + loss_
+                ex_al += n_ * g[0] * (pfx - p60) / 1e6 + loss_
+            comb[(sx, Bv, Lq, price)] = (ex_cu, ex_al)
+            put("18 combined case", "rest x%g, B %.1f T, %d%% loading, $%g/MWh" % (sx, Bv, Lq * 100, price), "extra cost of the 1,000 MW fleet over 30 years: aluminum 12 Hz against copper 60 Hz; against aluminum 60 Hz ($ million)", "%.0f; %.0f" % (ex_cu, ex_al), "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -1083,6 +1106,14 @@ def appendix():
         a_ = trade[(s_fix[0], b)]
         L.append("| %.1f T | %.2f | %.2f | %.2f |" % (b, a_[0], a_[1], a_[2]))
     L += [""]
+    L += ["## {{s:id02058}} — The Combined Case", "",
+          "Three levers together: a lower flux density (1.0 T and 0.8 T against the book's %g T), aluminum windings at the distribution sizes (the same resistance as copper at %.2f of the cost; the winding is larger and its volume is not priced), and the non-material part of the price brought down to %s times the 60 Hz unit's. The fleet's extra cost over 1,000 MW and 30 years, $ million, against a copper 60 Hz fleet (the comparison the book makes) and against a 60 Hz fleet that also uses aluminum windings at distribution (the like-for-like comparison). A figure at or below zero is parity or better:" % (B0, al_ratio, ", ".join("%g" % x for x in s_fix)), "",
+          "| Rest x | B | 50%, $40: against copper | against aluminum | 70%, $85: against copper | against aluminum |", "|:---|:---|:---|:---|:---|:---|"]
+    for sx in s_fix:
+        for Bv in (B0, 1.0, 0.8):
+            a_ = comb[(sx, Bv, loadings[0], 40.0)]; b_ = comb[(sx, Bv, loadings[1], 85.0)]
+            L.append("| %g | %.1f T | %.0f | %.0f | %.0f | %.0f |" % (sx, Bv, a_[0], a_[1], b_[0], b_[1]))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1189,6 +1220,7 @@ def appendix():
      ("Two apples-to-apples comparisons", "12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared", "both shown", "the author: 12 Hz against the present system, then separately against the proposed DC system", "15", "Two Apples-to-Apples Comparisons"),
      ("Bottom-up price", "materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by %s times; scenario D applies the result at every size" % ", ".join("%g" % x for x in s_fix), "none (the book's 2.41 times stays main)", "the author asked for a bottom-up price to look for parity", "16", "A Bottom-Up Price"),
      ("Flux density of the 12 Hz core", "%s T; non-material part of the price x%s" % (", ".join("%g" % b for b in B_list), ", ".join("%g" % x for x in s_fix)), "1.4 T (the book)", "the author asked for the core-steel trade-off", "17", "The Core-Steel Trade-Off"),
+     ("Combined case", "flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x%s" % ", ".join("%g" % x for x in s_fix), "none (variant)", "the author asked for the three levers together", "18", "The Combined Case"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))
