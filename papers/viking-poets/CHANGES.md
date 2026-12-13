@@ -14,6 +14,7 @@ and the whole paper were read.
   the statement was first read in (the key and the lock, §C.4). The error analysis, with the
   store delivering and the model fumbling, is set beside Chapter 6.
 - Only the findings that match the book are used; the paper's other claims are not assessed. Note `[^sgf]` gives the citation, the post, and that the figures are the author's own.
+- Five one-line extras from the same paper close §C.6 for volume 2 (the anchor, provenance on every record, the swept recalled pool, thinking on, forgetting by use).
 - The opening says "six of our favorites"; the chapter-argument line, the sidecar tagline, the
   README line and the outline were updated to match.
 

@@ -82,6 +82,14 @@ And look at how it comes back. A recalled record is not pasted into the prompt a
 
 The numbers say the design works. On the 13 RULER tasks at 128K, SGF scores 87.1 against 72.5 for the full cache, and it holds at 1M, 2M and 4M, while a streaming cache of the same size, which keeps only the start and the most recent words, falls to 10.6 by 128K. A small state with nothing behind it fails; a small state with the scroll behind it does not. Then the error analysis, which could have been written for {{c:id00106}}. At depth the needed records were among the recalled material in every variable-tracking and common-words sample the author checked, and the misses came from the model's use of what it was handed. The store delivered and the model fumbled. The weights cannot audit themselves and the store outside can, and here is a paper that audited.
 
+More from the same paper, one line each, for volume 2:
+
+- The anchor: the system prompt is held exact and is never merged or evicted, "so instructions keep full fidelity however long the session runs": a fixed text at the head of a lossy stack.
+- Provenance on every record: its text, where it came from, the exact turn it was read in, and the day it was told: the *isnad* of {{c:id00106}}, kept by the store.
+- The recalled pool: recalled records enter for the current turn only and are cleared at the start of the next: working memory as a room that is swept, {{c:id00103}}.
+- Thinking on: in a four-year, 2M-token conversation the model answers 71 percent of 424 questions with thinking on and 54 percent without, while recall delivers the right value for the same 333 questions either way: the strips of {{s:id00205}}, working it out on the page.
+- Forgetting by use: wells near the conversation's current focus are protected and stale topics coarsen first, and a well that has monopolized a head's attention too long is released: consolidation and the fixation of {{c:id00107}}.
+
 ---
 
 **Still to come, in volume 2.** The rest of the wins, one line each, to be discussed in the next volume:
