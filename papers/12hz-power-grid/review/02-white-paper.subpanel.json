@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "id": "sp1",
+   "category": "fact",
+   "find": "Every legacy 50/60 Hz appliance runs transparently from a **local 50/60 Hz inverter sub-panel** fed off the 380 V DC bus during the natural 10–20 year appliance replacement cycle (full load-compatibility table in {{s:id05012}}).",
+   "replace": "Legacy 50/60 Hz appliances are replaced in the ordinary course, over the natural 10–20 year appliance replacement cycle, by models that take 380 V DC; a small local 50/60 Hz inverter sub-panel or a motor-generator set serves only the few loads that cannot wait (full load-compatibility table in {{s:id05012}}).",
+   "why": "The author ruled (2026-12-12) that turnover with no premium is the main case: the present 60 Hz grid has no sub-panel and no edge cost, and the book itself calls the sub-panel a transition tool. 'Runs transparently' also claimed more than the source shows. The sub-panel in every home is now a variant with silicon exposure in an embargo (Appendix B (Every Variant Tested; the customer edge in the whole-system totals; the embargo table for each edge design)).",
+   "source": "calc/model.py section 9 and 10; review/research/T7-dc-appliance-prices-2026-12-12.md"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "edits": [
+  {
+   "id": "sp2",
+   "category": "fact",
+   "find": "while any legacy 50/60 Hz appliances (microwaves, legacy induction motors, 24 VAC HVAC controls) run from a small local 50/60 Hz inverter sub-panel.",
+   "replace": "while legacy 50/60 Hz appliances (microwaves, legacy induction motors, 24 VAC HVAC controls) are replaced at turnover by models that take DC. A load that cannot wait is served by a small local 50/60 Hz inverter sub-panel or, where silicon must be avoided, a DC motor-generator set (priced in Appendix B).",
+   "why": "Main case is turnover with no premium (author, 2026-12-12); the sub-panel is the exception. The motor-generator set (about $2,130 against $450, 4.7 times, no silicon) is the silicon-free option, priced from a retail 3 kW alternator and an inferred motor price.",
+   "source": "calc/model.py section 9 and 10; review/research/T7-dc-appliance-prices-2026-12-12.md"
+  },
+  {
+   "id": "sp3",
+   "category": "fact",
+   "find": "**Layer 4: End Use (DC + Local Legacy Sub-Panel)**: LED lighting, computers, telecom, EV chargers, inverter appliances, and DC-rated resistive loads run directly off the 380 V DC bus; legacy 50/60 Hz appliances (microwaves, older induction motors, 24 VAC controls) run off a local 50/60 Hz inverter sub-panel during natural equipment turnover.",
+   "replace": "**Layer 4: End Use (DC, with Replacement at Turnover)**: LED lighting, computers, telecom, EV chargers, inverter appliances, and DC-rated resistive loads run directly off the 380 V DC bus; legacy 50/60 Hz appliances (microwaves, older induction motors, 24 VAC controls) are replaced at natural equipment turnover by models that take 380 V DC. Where one cannot wait, a local 50/60 Hz inverter sub-panel or a DC motor-generator set serves it, as a transition tool.",
+   "why": "Layer 4 is the customer edge. The present grid has no edge cost; the model's main case charges the 12 Hz grid none beyond the rectifier, and treats the sub-panel as the exception. Under a chips embargo the sub-panel is the only silicon the 12 Hz grid would carry, and it turns the embargo result from a gain into a loss in America and Japan (Appendix B).",
+   "source": "calc/model.py section 9 and 10; review/research/T7-dc-appliance-prices-2026-12-12.md"
+  },
+  {
+   "id": "sp4",
+   "category": "fact",
+   "find": "| Legacy Motor Compatibility | Inapplicable to new-build; handled by local 50/60 Hz inverter sub-panels off the 380 V DC bus during legacy transitions. |",
+   "replace": "| Legacy Motor Compatibility | Inapplicable to new-build; replaced at turnover by DC-ready models, with a local sub-panel or motor-generator set only for a load that cannot wait. |",
+   "why": "Same ruling as sp3.",
+   "source": "calc/model.py section 9 and 10; review/research/T7-dc-appliance-prices-2026-12-12.md"
+  }
+ ]
+}

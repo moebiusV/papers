@@ -1,0 +1,20 @@
+{
+ "edits": [
+  {
+   "id": "sp5",
+   "category": "fact",
+   "find": "**OR** local 120/230 V 50/60 Hz converter sub-panel |",
+   "replace": "**OR**, for a load that cannot be replaced at turnover, a local 120/230 V 50/60 Hz converter sub-panel (a transition tool, not the default) |",
+   "why": "Same ruling: the sub-panel is the exception, not an equal alternative to the 380 V DC bus.",
+   "source": "calc/model.py section 9 and 10; review/research/T7-dc-appliance-prices-2026-12-12.md"
+  },
+  {
+   "id": "sp6",
+   "category": "fact",
+   "find": "| **Local 50/60 Hz inverter/converter sub-panel** (fed from 380 V DC bus or battery) |",
+   "replace": "| **Replace at turnover** with a model that takes 380 V DC; until then, a **local 50/60 Hz inverter/converter sub-panel** (fed from 380 V DC bus or battery), or a DC motor-generator set where silicon must be avoided |",
+   "why": "Same ruling; the table row now says what is done by default and what is the interim tool. The motor-generator set is the silicon-free interim option (Appendix B).",
+   "source": "calc/model.py section 9 and 10; review/research/T7-dc-appliance-prices-2026-12-12.md"
+  }
+ ]
+}
