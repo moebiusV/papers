@@ -38,9 +38,11 @@ html: $(HTML)
 
 cover: $(COVER)
 
-$(COVER): cover.typ cover.png
-	@echo "  TYPST COVER $(SLUG)"
-	@typst compile cover.typ $(COVER)
+# The cover depends on the PDF: buildabook cover reads the page count and
+# sets the spine width in cover.typ, so the spine follows the book.
+$(COVER): cover.typ cover.png $(PDF)
+	@echo "  BUILDABOOK COVER $(SLUG)"
+	@buildabook cover
 
 $(PDF): $(BOOK_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf
 	@echo "  BUILDABOOK $(SLUG)"
