@@ -796,6 +796,43 @@ for Lq in loadings:
             parD[(Lq, tagp, s_)] = (pf_, ex)
             put("16 scenario D", "%d%% loading, $%g/MWh, rest x%g" % (Lq * 100, price, s_), "price factor; extra cost of the 1,000 MW fleet over 30 years ($ million)", "%.2f; %.0f" % parD[(Lq, tagp, s_)], "")
 
+# ---- 17. the core-steel trade-off: a lower flux density buys a lower no-load loss with more IF steel, copper and tank (the author, 2026-12-12) ----------------------------------
+B0 = inp("flux density of the 12 Hz IF unit as priced", 1.4, "T", "book Part IV")
+B_list = inp("flux densities tried", (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4), "T", "choice; the model's own scaling holds for the range tried, saturation is at 1.8-2.0 T")
+b_loss = inp("core loss per kg against flux density", 2.0, "exponent", "INFERRED: the Steinmetz exponent for loss per kg at constant frequency is 1.6-2.0; 2.0 taken (hysteresis and eddy loss both go as B squared at fixed frequency)")
+b_ll = inp("load loss against copper mass", -1.0, "exponent", "INFERRED: more winding copper at a fixed rating lowers the winding resistance in proportion; no source")
+trade = {}
+for sx in s_fix:
+    for Bv in B_list:
+        x = Bv / B0
+        cm = x ** -mexp                                                          # core and copper mass against the priced unit
+        tm = cm ** 0.75                                                          # tank, oil and structure
+        res_ = []
+        for k, i in (("low", 0), ("high", 1)):
+            m60, m12, rest = bu_out[k]
+            core_c = core_t * cm * steel_if[i] / 1e6
+            cop = core_t_g * cu_steel * cu_scale * cm * cu_price[i] / 1e3
+            tk = tank_t * tank_scale * tm * tank_price[i] / 1e3
+            res_.append((core_c + cop + tk + rest * sx) / price_goes[i])
+        pf = sum(res_) / 2
+        nf = (nl["IF 12 Hz"] / nl["GOES 60 Hz"]) * x ** b_loss * cm
+        lf = (ll_if / ll_goes) * cm ** b_ll
+        trade[(sx, Bv)] = (pf, nf, lf)
+        put("17 flux density", "rest x%g, B %.1f T" % (sx, Bv), "price factor; no-load factor; load-loss factor (12 Hz over 60 Hz, 50 MVA)", "%.2f; %.2f; %.2f" % (pf, nf, lf), "")
+def fleet_extra_B(pf_, nf_, lf_, Lq, price, yrs=30):
+    ex = 0.0
+    for nm, kva, what in SIZES:
+        g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]
+        ex += n_ * g[0] * (pf_ - 1.0) / 1e6 + n_ * g[1] * (nf_ - 1.0) * 8.76 * price * yrs / 1e6 + n_ * g[2] * (lf_ - 1.0) * Lq ** 2 * 8.76 * price * yrs / 1e6
+    return ex
+trade_fleet = {}
+for sx in s_fix:
+    for (Lq, price) in ((loadings[0], 40.0), (loadings[1], 85.0)):
+        row = {Bv: fleet_extra_B(*trade[(sx, Bv)], Lq, price) for Bv in B_list}
+        bestB = min(row, key=row.get)
+        trade_fleet[(sx, Lq, price)] = (row, bestB)
+        put("17 flux density", "rest x%g, %d%% loading, $%g/MWh" % (sx, Lq * 100, price), "best B (T); extra cost of the 1,000 MW fleet over 30 years at the best B and at 1.4 T ($ million)", "%.1f; %.0f; %.0f" % (bestB, row[bestB], row[B0]), "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -1033,6 +1070,19 @@ def appendix():
             tA = par[(Lq, tagp, 30)]; a_ = sum(v[0] + v[1] + v[2] for v in tA.values())
             L.append("| %d %% | $%g/MWh | %.0f | %s |" % (Lq * 100, price, a_, " | ".join("%.0f (%.2f)" % (parD[(Lq, tagp, s_)][1], parD[(Lq, tagp, s_)][0]) for s_ in s_fix)))
     L += [""]
+    L += ["## {{s:id02057}} — The Core-Steel Trade-Off", "",
+          "A lower flux density in the core costs more steel, copper and tank and buys a lower no-load loss, since loss per kilogram goes as the flux density squared while the core mass rises only as its inverse to the 3/4 power. Starting from the bottom-up price of the 50 MVA unit (the non-material part of its price scaled by %s), the table gives the fleet's extra cost over the 60 Hz fleet for each flux density, per 1,000 MW over 30 years in $ million, at 50 %% loading and $40/MWh and at 70 %% loading and $85/MWh. The price factor and the loss factors at each flux density are in the results. The 12 Hz unit as priced runs at %g T." % (", ".join("%g" % x for x in s_fix), B0), "",
+          "| Rest x | Case | " + " | ".join("%.1f T" % b for b in B_list) + " | Best |", "|:---|:---|" + ":---|" * len(B_list) + ":---|"]
+    for sx in s_fix:
+        for (Lq, price) in ((loadings[0], 40.0), (loadings[1], 85.0)):
+            row, bestB = trade_fleet[(sx, Lq, price)]
+            L.append("| %g | %d %%, $%g | %s | %.1f T: %.0f |" % (sx, Lq * 100, price, " | ".join("%.0f" % row[b] for b in B_list), bestB, row[bestB]))
+    L += ["", "Price factor, no-load factor and load-loss factor of the 50 MVA unit at each flux density (rest x%g):" % s_fix[0], "",
+          "| B | Price factor | No-load factor | Load-loss factor |", "|:---|:---|:---|:---|"]
+    for b in B_list:
+        a_ = trade[(s_fix[0], b)]
+        L.append("| %.1f T | %.2f | %.2f | %.2f |" % (b, a_[0], a_[1], a_[2]))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1138,6 +1188,7 @@ def appendix():
      ("Parity", "extra purchase, no-load and load loss by unit size; the price factor at which the totals are equal; aluminum windings at distribution (scenario C)", "all", "the author asked whether any setting reaches cost parity", "14", "What Would Parity Take?"),
      ("Two apples-to-apples comparisons", "12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared", "both shown", "the author: 12 Hz against the present system, then separately against the proposed DC system", "15", "Two Apples-to-Apples Comparisons"),
      ("Bottom-up price", "materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by %s times; scenario D applies the result at every size" % ", ".join("%g" % x for x in s_fix), "none (the book's 2.41 times stays main)", "the author asked for a bottom-up price to look for parity", "16", "A Bottom-Up Price"),
+     ("Flux density of the 12 Hz core", "%s T; non-material part of the price x%s" % (", ".join("%g" % b for b in B_list), ", ".join("%g" % x for x in s_fix)), "1.4 T (the book)", "the author asked for the core-steel trade-off", "17", "The Core-Steel Trade-Off"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))

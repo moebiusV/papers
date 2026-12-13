@@ -574,6 +574,35 @@ Read against the book's 2.41 times: the materials alone raise the price by a sma
 | 70 % | $40/MWh | 706 | 283 (1.23) | 431 (1.64) | 579 (2.06) |
 | 70 % | $85/MWh | 931 | 508 (1.23) | 656 (1.64) | 804 (2.06) |
 
+## {{s:id02057}} — The Core-Steel Trade-Off
+
+A lower flux density in the core costs more steel, copper and tank and buys a lower no-load loss, since loss per kilogram goes as the flux density squared while the core mass rises only as its inverse to the 3/4 power. Starting from the bottom-up price of the 50 MVA unit (the non-material part of its price scaled by 1, 1.5, 2), the table gives the fleet's extra cost over the 60 Hz fleet for each flux density, per 1,000 MW over 30 years in $ million, at 50 % loading and $40/MWh and at 70 % loading and $85/MWh. The price factor and the loss factors at each flux density are in the results. The 12 Hz unit as priced runs at 1.4 T.
+
+| Rest x | Case | 0.4 T | 0.5 T | 0.6 T | 0.7 T | 0.8 T | 0.9 T | 1.0 T | 1.1 T | 1.2 T | 1.3 T | 1.4 T | Best |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 1 | 50 %, $40 | 354 | 307 | 281 | 269 | 266 | 269 | 276 | 287 | 300 | 316 | 333 | 0.8 T: 266 |
+| 1 | 70 %, $85 | 166 | 170 | 188 | 215 | 249 | 286 | 327 | 370 | 414 | 461 | 508 | 0.4 T: 166 |
+| 1.5 | 50 %, $40 | 561 | 514 | 489 | 477 | 473 | 476 | 483 | 494 | 508 | 523 | 541 | 0.8 T: 473 |
+| 1.5 | 70 %, $85 | 314 | 318 | 336 | 363 | 397 | 434 | 475 | 518 | 563 | 609 | 656 | 0.4 T: 314 |
+| 2 | 50 %, $40 | 769 | 722 | 696 | 684 | 681 | 683 | 691 | 702 | 715 | 731 | 748 | 0.8 T: 681 |
+| 2 | 70 %, $85 | 462 | 466 | 484 | 512 | 545 | 582 | 623 | 666 | 711 | 757 | 804 | 0.4 T: 462 |
+
+Price factor, no-load factor and load-loss factor of the 50 MVA unit at each flux density (rest x1):
+
+| B | Price factor | No-load factor | Load-loss factor |
+|:---|:---|:---|:---|
+| 0.4 T | 1.82 | 0.65 | 0.67 |
+| 0.5 T | 1.67 | 0.86 | 0.80 |
+| 0.6 T | 1.57 | 1.08 | 0.91 |
+| 0.7 T | 1.49 | 1.31 | 1.02 |
+| 0.8 T | 1.43 | 1.55 | 1.13 |
+| 0.9 T | 1.38 | 1.80 | 1.24 |
+| 1.0 T | 1.34 | 2.05 | 1.34 |
+| 1.1 T | 1.31 | 2.31 | 1.44 |
+| 1.2 T | 1.28 | 2.57 | 1.53 |
+| 1.3 T | 1.25 | 2.84 | 1.63 |
+| 1.4 T | 1.23 | 3.12 | 1.72 |
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -773,11 +802,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Parity | extra purchase, no-load and load loss by unit size; the price factor at which the totals are equal; aluminum windings at distribution (scenario C) | all | the author asked whether any setting reaches cost parity | What Would Parity Take? |
 | Two apples-to-apples comparisons | 12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared | both shown | the author: 12 Hz against the present system, then separately against the proposed DC system | Two Apples-to-Apples Comparisons |
 | Bottom-up price | materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by 1, 1.5, 2 times; scenario D applies the result at every size | none (the book's 2.41 times stays main) | the author asked for a bottom-up price to look for parity | A Bottom-Up Price |
+| Flux density of the 12 Hz core | 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4 T; non-material part of the price x1, 1.5, 2 | 1.4 T (the book) | the author asked for the core-steel trade-off | The Core-Steel Trade-Off |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (516 rows):
+All cases run, by section, read from the results the script produced (555 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -833,6 +863,7 @@ All cases run, by section, read from the results the script produced (516 rows):
 | 15 all-DC system Japan | 4 cases: 30 years, $85/MWh, 50% loading; 30 years, $160/MWh, 70% loading; 60 years, $85/MWh, 50% loading; 60 years, $160/MWh, 70% loading |
 | 16 bottom-up 50 MVA unit | 8 cases: low end, rest of price x1; low end, rest of price x1.5; low end, rest of price x2; low end; high end, rest of price x1; high end, rest of price x1.5; high end, rest of price x2; high end |
 | 16 scenario D | 12 cases: 50% loading, $40/MWh, rest x1; 50% loading, $40/MWh, rest x1.5; 50% loading, $40/MWh, rest x2; 50% loading, $85/MWh, rest x1; 50% loading, $85/MWh, rest x1.5; 50% loading, $85/MWh, rest x2; 70% loading, $40/MWh, rest x1; 70% loading, $40/MWh, rest x1.5; 70% loading, $40/MWh, rest x2; 70% loading, $85/MWh, rest x1; 70% loading, $85/MWh, rest x1.5; 70% loading, $85/MWh, rest x2 |
+| 17 flux density | 39 cases: rest x1, B 0.4 T; rest x1, B 0.5 T; rest x1, B 0.6 T; rest x1, B 0.7 T; rest x1, B 0.8 T; rest x1, B 0.9 T; rest x1, B 1.0 T; rest x1, B 1.1 T; rest x1, B 1.2 T; rest x1, B 1.3 T; rest x1, B 1.4 T; rest x1.5, B 0.4 T ... |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
