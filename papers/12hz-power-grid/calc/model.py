@@ -762,6 +762,40 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             dcs[(name, yrs, tag)] = (o["total"][0], o["total"][1], v1_dc, v2_dc)
             put("15 all-DC system %s" % name, "%d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "12 Hz against present 60 Hz, v1 / v2; all-DC against present, v1 / v2 ($ million)", "%.0f / %.0f; %.0f / %.0f" % dcs[(name, yrs, tag)], "")
 
+# ---- 16. bottom-up price of the 50 MVA unit: what the materials explain of the book's 2.41 times (the author, 2026-12-12) ------------------------------------------------
+cu_steel = inp("copper mass over core steel mass, 50 MVA 60 Hz unit", 0.45, "times", "INFERRED from memory: a power transformer's winding copper is about 0.3-0.6 of its core steel mass; 0.45 taken")
+cu_scale = inp("copper mass of the 12 Hz unit against the 60 Hz unit", core_t / core_t_g, "times", "calc: scaled with the core mass, as the book does (core and copper both 3.3-3.9 times heavier, Part II): 105 t / 28 t")
+tank_t = inp("tank, oil and structure mass, 50 MVA 60 Hz unit", 22.0, "t", "INFERRED: the unit's installed mass of about 60-70 t less core and copper")
+tank_price = inp("tank steel, ester oil and insulation, average price", (1.5, 3.0), "$/kg", "INFERRED: tank steel about $1/kg, natural ester about $5/kg at $4-6 per litre (book Part III), about a third of the mass is oil")
+tank_scale = inp("tank, oil and structure mass of the 12 Hz unit against the 60 Hz unit", (core_t / core_t_g) ** 0.75, "times", "INFERRED: volume grows with the active part to the 3/4 power")
+s_fix = inp("labour, test, bushings, cooling and margin (the rest of the price) of the 12 Hz unit against the 60 Hz unit", (1.0, 1.5, 2.0), "times", "INFERRED: from none (rating-based) to twice")
+def bu(pr_goes, st_g, st_if, cu, tk):
+    """bottom-up 50 MVA prices in $ million: (GOES unit materials, 12 Hz unit materials, the rest of the GOES price)"""
+    m60 = core_t_g * st_g / 1e6 + core_t_g * cu_steel * cu / 1e3 + tank_t * tk / 1e3
+    m12 = core_t * st_if / 1e6 + core_t_g * cu_steel * cu_scale * cu / 1e3 + tank_t * tank_scale * tk / 1e3
+    return m60, m12, pr_goes - m60
+bu_out = {}
+for k, i in (("low", 0), ("high", 1)):
+    m60, m12, rest = bu(price_goes[i], steel_goes[i], steel_if[i], cu_price[i], tank_price[i])
+    bu_out[k] = (m60, m12, rest)
+    for s_ in s_fix:
+        pf_ = (m12 + rest * s_) / price_goes[i]
+        bu_out[(k, s_)] = pf_
+        put("16 bottom-up 50 MVA unit", "%s end, rest of price x%g" % (k, s_), "GOES materials; 12 Hz materials; rest ($ million); price factor 12 Hz over 60 Hz", "%.2f; %.2f; %.2f; %.2f" % (m60, m12, rest, pf_), "")
+    bu_out[(k, "needed")] = (price_if[i] - m12) / rest
+    put("16 bottom-up 50 MVA unit", "%s end" % k, "rest-of-price factor needed to reproduce the book's 12 Hz price", "%.2f" % bu_out[(k, "needed")], "")
+# scenario D: the whole fleet with the bottom-up price factor at every size (INFERRED: the 50 MVA factor applied to all sizes)
+parD = {}
+for Lq in loadings:
+    for (price, tagp) in ((40.0, "low"), (85.0, "high")):
+        for s_ in s_fix:
+            pf_ = 0.5 * (bu_out[("low", s_)] + bu_out[("high", s_)]); ex = 0.0
+            for nm, kva, what in SIZES:
+                g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]; _, nf_, lf_ = opt_f["IF 12 Hz"]
+                ex += n_ * g[0] * (pf_ - 1.0) / 1e6 + n_ * g[1] * (nf_ - 1.0) * 8.76 * price * 30 / 1e6 + n_ * g[2] * (lf_ - 1.0) * Lq ** 2 * 8.76 * price * 30 / 1e6
+            parD[(Lq, tagp, s_)] = (pf_, ex)
+            put("16 scenario D", "%d%% loading, $%g/MWh, rest x%g" % (Lq * 100, price, s_), "price factor; extra cost of the 1,000 MW fleet over 30 years ($ million)", "%.2f; %.0f" % parD[(Lq, tagp, s_)], "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -986,6 +1020,19 @@ def appendix():
                 a1, a2, d1_, d2_ = dcs[(name, yrs, tag)]; o = sys_out[(name, yrs, tag)]
                 L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, a1, a2, d1_, d2_, d1_ - a1))
     L += [""]
+    L += ["## {{s:id02056}} — A Bottom-Up Price", "",
+          "The book prices a 12 Hz 50 MVA unit at 2.41 times the 60 Hz unit. A bottom-up price shows how much of that the materials explain. The 60 Hz unit has %g t of grain-oriented core steel ($%g to $%g a tonne, the book's) and the 12 Hz unit %g t of IF steel ($%g to $%g a tonne): the two cores cost about the same, because the 12 Hz steel is almost four times the mass at about a fifth of the price. The windings and the tank do not net out: the copper mass grows with the core (%.2f times) and the tank, oil and structure with the 3/4 power of it (%.2f times). The rest of the price (labour, test, bushings, cooling, margin) is taken from the 60 Hz unit's price after its materials are subtracted, and scaled by a factor for the 12 Hz unit." % (core_t_g, steel_goes[0], steel_goes[1], core_t, steel_if[0], steel_if[1], cu_scale, tank_scale), "",
+          "| End of range | GOES materials ($ million) | 12 Hz materials | Rest of the GOES price | Rest-of-price factor needed to match the book's price | " + " | ".join("12 Hz over 60 Hz at rest x%g" % x for x in s_fix) + " |", "|:---|:---|:---|:---|:---|" + ":---|" * len(s_fix)]
+    for k in ("low", "high"):
+        m60_, m12_, rest_ = bu_out[k]
+        L.append("| %s | %.2f | %.2f | %.2f | %.2f | %s |" % (k, m60_, m12_, rest_, bu_out[(k, "needed")], " | ".join("%.2f" % bu_out[(k, s_)] for s_ in s_fix)))
+    L += ["", "Read against the book's 2.41 times: the materials alone raise the price by a smaller factor, so most of the book's premium is the part of the price that is not materials (first-article design, low volume, labour and margin), which may fall with volume or be set by the market rather than by physics. Scenario D applies the bottom-up factor at every size of unit, with the losses as modelled. Extra cost of the whole 1,000 MW fleet over 30 years, $ million:", "",
+          "| Loading | Price | Scenario A (2.41 times) | " + " | ".join("D, rest x%g (price factor)" % x for x in s_fix) + " |", "|:---|:---|:---|" + ":---|" * len(s_fix)]
+    for Lq in loadings:
+        for (price, tagp) in ((40.0, "low"), (85.0, "high")):
+            tA = par[(Lq, tagp, 30)]; a_ = sum(v[0] + v[1] + v[2] for v in tA.values())
+            L.append("| %d %% | $%g/MWh | %.0f | %s |" % (Lq * 100, price, a_, " | ".join("%.0f (%.2f)" % (parD[(Lq, tagp, s_)][1], parD[(Lq, tagp, s_)][0]) for s_ in s_fix)))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1090,6 +1137,7 @@ def appendix():
      ("Customer edge: 12 Hz AC to the house", "no rectifier, no DC bus; %s %% of appliances replaced at a premium" % ", ".join("%g" % (100 * x) for x in nontol), "none (variant)", "the author asked how the cost changes", "13", "direct AC table"),
      ("Parity", "extra purchase, no-load and load loss by unit size; the price factor at which the totals are equal; aluminum windings at distribution (scenario C)", "all", "the author asked whether any setting reaches cost parity", "14", "What Would Parity Take?"),
      ("Two apples-to-apples comparisons", "12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared", "both shown", "the author: 12 Hz against the present system, then separately against the proposed DC system", "15", "Two Apples-to-Apples Comparisons"),
+     ("Bottom-up price", "materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by %s times; scenario D applies the result at every size" % ", ".join("%g" % x for x in s_fix), "none (the book's 2.41 times stays main)", "the author asked for a bottom-up price to look for parity", "16", "A Bottom-Up Price"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))

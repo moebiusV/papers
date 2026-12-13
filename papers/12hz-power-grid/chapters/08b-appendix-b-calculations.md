@@ -556,6 +556,24 @@ The 12 Hz design is compared with two other systems, separately. First, with the
 | Japan | 60 | $85/MWh, 50% | 274811 | 363710 | 1731593 | 2241713 | 1456782 |
 | Japan | 60 | $160/MWh, 70% | 347060 | 410559 | 2044320 | 2408691 | 1697260 |
 
+## {{s:id02056}} — A Bottom-Up Price
+
+The book prices a 12 Hz 50 MVA unit at 2.41 times the 60 Hz unit. A bottom-up price shows how much of that the materials explain. The 60 Hz unit has 28 t of grain-oriented core steel ($3000 to $6000 a tonne, the book's) and the 12 Hz unit 105 t of IF steel ($800 to $1050 a tonne): the two cores cost about the same, because the 12 Hz steel is almost four times the mass at about a fifth of the price. The windings and the tank do not net out: the copper mass grows with the core (3.75 times) and the tank, oil and structure with the 3/4 power of it (2.69 times). The rest of the price (labour, test, bushings, cooling, margin) is taken from the 60 Hz unit's price after its materials are subtracted, and scaled by a factor for the 12 Hz unit.
+
+| End of range | GOES materials ($ million) | 12 Hz materials | Rest of the GOES price | Rest-of-price factor needed to match the book's price | 12 Hz over 60 Hz at rest x1 | 12 Hz over 60 Hz at rest x1.5 | 12 Hz over 60 Hz at rest x2 |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| low | 0.22 | 0.55 | 0.98 | 2.49 | 1.28 | 1.69 | 2.10 |
+| high | 0.36 | 0.76 | 1.84 | 2.41 | 1.18 | 1.60 | 2.02 |
+
+Read against the book's 2.41 times: the materials alone raise the price by a smaller factor, so most of the book's premium is the part of the price that is not materials (first-article design, low volume, labour and margin), which may fall with volume or be set by the market rather than by physics. Scenario D applies the bottom-up factor at every size of unit, with the losses as modelled. Extra cost of the whole 1,000 MW fleet over 30 years, $ million:
+
+| Loading | Price | Scenario A (2.41 times) | D, rest x1 (price factor) | D, rest x1.5 (price factor) | D, rest x2 (price factor) |
+|:---|:---|:---|:---|:---|:---|
+| 50 % | $40/MWh | 925 | 333 (1.23) | 541 (1.64) | 748 (2.06) |
+| 50 % | $85/MWh | 1171 | 579 (1.23) | 786 (1.64) | 993 (2.06) |
+| 70 % | $40/MWh | 706 | 283 (1.23) | 431 (1.64) | 579 (2.06) |
+| 70 % | $85/MWh | 931 | 508 (1.23) | 656 (1.64) | 804 (2.06) |
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -754,11 +772,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Customer edge: 12 Hz AC to the house | no rectifier, no DC bus; 0, 15, 40 % of appliances replaced at a premium | none (variant) | the author asked how the cost changes | direct AC table |
 | Parity | extra purchase, no-load and load loss by unit size; the price factor at which the totals are equal; aluminum windings at distribution (scenario C) | all | the author asked whether any setting reaches cost parity | What Would Parity Take? |
 | Two apples-to-apples comparisons | 12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared | both shown | the author: 12 Hz against the present system, then separately against the proposed DC system | Two Apples-to-Apples Comparisons |
+| Bottom-up price | materials of the 50 MVA unit (steel, copper, tank and oil) with the rest of the price scaled by 1, 1.5, 2 times; scenario D applies the result at every size | none (the book's 2.41 times stays main) | the author asked for a bottom-up price to look for parity | A Bottom-Up Price |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (496 rows):
+All cases run, by section, read from the results the script produced (516 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -812,6 +831,8 @@ All cases run, by section, read from the results the script produced (496 rows):
 | 15 all-DC system Zambia | 4 cases: 30 years, $25/MWh, 50% loading; 30 years, $40/MWh, 70% loading; 60 years, $25/MWh, 50% loading; 60 years, $40/MWh, 70% loading |
 | 15 all-DC system Hong Kong | 4 cases: 30 years, $120/MWh, 50% loading; 30 years, $180/MWh, 70% loading; 60 years, $120/MWh, 50% loading; 60 years, $180/MWh, 70% loading |
 | 15 all-DC system Japan | 4 cases: 30 years, $85/MWh, 50% loading; 30 years, $160/MWh, 70% loading; 60 years, $85/MWh, 50% loading; 60 years, $160/MWh, 70% loading |
+| 16 bottom-up 50 MVA unit | 8 cases: low end, rest of price x1; low end, rest of price x1.5; low end, rest of price x2; low end; high end, rest of price x1; high end, rest of price x1.5; high end, rest of price x2; high end |
+| 16 scenario D | 12 cases: 50% loading, $40/MWh, rest x1; 50% loading, $40/MWh, rest x1.5; 50% loading, $40/MWh, rest x2; 50% loading, $85/MWh, rest x1; 50% loading, $85/MWh, rest x1.5; 50% loading, $85/MWh, rest x2; 70% loading, $40/MWh, rest x1; 70% loading, $40/MWh, rest x1.5; 70% loading, $40/MWh, rest x2; 70% loading, $85/MWh, rest x1; 70% loading, $85/MWh, rest x1.5; 70% loading, $85/MWh, rest x2 |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):

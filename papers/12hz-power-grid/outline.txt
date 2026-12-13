@@ -302,6 +302,7 @@ s1:id02052  Wargaming the HVDC Corridor
 s1:id02053  Every Variant Tested
 s1:id02054  What Would Parity Take?
 s1:id02055  Two Apples-to-Apples Comparisons
+s1:id02056  A Bottom-Up Price
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards
