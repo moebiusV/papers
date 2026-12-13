@@ -399,6 +399,7 @@ vault_share = inp("share of dense-area 500 kVA units that sit in vaults", 0.25, 
 rect_hh = inp("rectifier share per household (compound 12-pulse bus)", (27.0, 108.0), "$", "book Part I ($28-$108 per household), as computed")
 inv_hh = inp("inverter sub-panel per household for legacy 50/60 Hz appliances", (300.0, 600.0), "$", "INFERRED from memory: a 2-3 kW pure-sine inverter and panel at retail; no source yet")
 edge_mults = inp("passive-only edge: replacement cost as a multiple of the sub-panel it replaces", (0.0, 0.5, 1.0, 2.0, 4.0), "times", "0 = appliances replaced in the ordinary course of turnover with no price premium (the book's own transition assumption, and the cost of the present grid, which has no sub-panel); the replacement cost is not sourced; the retail premium of DC or inverter appliances (review/research/sources: DC fridges CAD 1,499-2,699 at 12/24 V; inverter microwaves USD 280-469 against a standard USD 149) points to about 3-4 times the sub-panel (INFERRED: microwave premium about 200 + refrigerator premium about 1,000 + one more appliance, over a sub-panel of 450 = 3.3)")
+edge_main_mult = inp("main case: replacement cost of legacy appliances as a multiple of the sub-panel", 0.0, "times", "the author, 2026-12-12: turnover with no premium is the main case; the present 60 Hz grid has no sub-panel and no edge cost, and the book treats the sub-panel as a transition tool; the sub-panel and the other designs are variants")
 cad_usd = inp("Canadian dollar in US dollars", 0.72, "USD per CAD", "INFERRED from memory")
 mg_alt = inp("3 kW single-phase brushless alternator, 230 V 50 Hz, retail", 1212.0 * cad_usd, "$", "Amazon.ca listing CAD 1,212 (review/research/sources/amazonca-3kw-alternator), converted at the rate above; a 3 kW alternator guide quotes EUR 35 to EUR 3,060 across marketplaces (not used)")
 mg_motor = inp("3 kW 220 V permanent-magnet DC motor, 3,000 rpm", (600.0, 1200.0), "$", "INFERRED from memory of retail prices; no price was found (the Parvalux page carries none and its PM3 motor is smaller)")
@@ -450,7 +451,7 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             tie_loss = rot_loss * ties * Lq * 8760.0 * price * yrs / 1e6
             tie1 = tie_cap + tie_loss
             tie2 = tie1 + om * tie_cap * yrs + sp_eq * tie_cap
-            edge = hh * sum(rect_hh) / 2 / 1e6 + hh * sum(inv_hh) / 2 / 1e6
+            edge = hh * (sum(rect_hh) / 2 + edge_main_mult * sum(inv_hh) / 2) / 1e6
             edge2 = edge + om * edge * 0.0                                # customer-side maintenance: not estimated (no source, no basis); stated, not guessed
             tcosB = lambda n: sys_totB[(Lq, n)][0] + (sys_totB[(Lq, n)][1] + sys_totB[(Lq, n)][2] * Lq ** 2) * 8.76 * price * yrs / 1e6
             fl1B = sc * (tcosB("IF 12 Hz") - tcosB("GOES 60 Hz"))
@@ -531,11 +532,12 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             f12 = 0.0 if trf_ok else tier_unserved(name, mult, D, True, Lq)
             fsi = f_silicon(D, smult) if si_cut else 0.0
             e_base = mean_MW * 8760.0 * (fb * D + hv_share * hv_reroute * fsi * (D + R_si))
-            e_12 = mean_MW * 8760.0 * (f12 * D + legacy * fsi * (D + R_si))
-            e_12n = mean_MW * 8760.0 * (f12 * D)
-            benefit_n = (e_base - e_12n) * 1000.0 * voll / 1e6
+            e_12sp = mean_MW * 8760.0 * (f12 * D + legacy * fsi * (D + R_si))     # the first design: inverter sub-panel in every home
+            e_12 = mean_MW * 8760.0 * (f12 * D)                                  # main: turnover, no silicon at the edge
+            benefit_sp = (e_base - e_12sp) * 1000.0 * voll / 1e6
             benefit = (e_base - e_12) * 1000.0 * voll / 1e6
-            res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, e_base=e_base, e_12=e_12, benefit=benefit, benefit_n=benefit_n)
+            benefit_n = benefit
+            res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, e_base=e_base, e_12=e_12, benefit=benefit, benefit_n=benefit_n, benefit_sp=benefit_sp)
             put("10 resilience %s" % name, "%s, %g years" % (sc_name, D), "VOLL $/kWh; transformer unserved fraction, imported / local; silicon failed fraction; energy not served GWh, present / 12 Hz; saving of the 12 Hz system, $ million per event",
                 "%.1f; %.3f / %.3f; %.2f; %.0f / %.0f; %.0f" % (voll, fb, f12, fsi, e_base / 1000.0, e_12 / 1000.0, benefit), "")
 # ---- the transformer wait in Zambia, in an ordinary year (no event): failed units wait for a replacement ------------------------------------------------------
@@ -797,7 +799,7 @@ def appendix():
                 o = sys_out[(name, yrs, tag)]
                 L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["fleetB"][0], o["totalB"][0], o["totalB"][1]))
     L += [""]
-    L += ["Passive-only edge in the whole-system totals. The inverter sub-panel is left out and legacy appliances are replaced by 380 V DC ones at a cost per household equal to %s times the sub-panel it replaces (midpoint $%.0f; the replacement cost is not sourced, so the multiples show how much it matters). Everything else is as in the tables above, so at 1 time the totals differ from the main case only in what the edge is called, and the gain is in the embargo tables, where this edge has no silicon exposure. Differences from the present-frequency system, $ million:" % (", ".join("%g" % m_ for m_ in edge_mults), sum(inv_hh) / 2), "",
+    L += ["The customer edge in the whole-system totals. The main case is turnover with no premium (0 times): legacy appliances are replaced in the ordinary course by ones that run on 380 V DC, at no extra price, and the present grid pays nothing at its edge either. The other rows charge a premium for the replacement, equal to %s times the sub-panel the first design used (midpoint $%.0f; the premium is not sourced, so the multiples show how much it matters); 1 time is the cost of the inverter sub-panel. The 12 Hz edge has no silicon in any of these, so the embargo tables do not change between them. Differences from the present-frequency system, $ million:" % (", ".join("%g" % m_ for m_ in edge_mults), sum(inv_hh) / 2), "",
           "| System | Years | Case | Replacement | Total v1, A | Total v2, A | Total v1, B | Total v2, B |", "|:---|:---|:---|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]
@@ -805,7 +807,7 @@ def appendix():
             for tag in ("low", "high"):
                 o = sys_out[(name, yrs, tag)]
                 for mult in edge_mults:
-                    d_ = hh_ * (mult - 1.0) * sum(inv_hh) / 2 / 1e6
+                    d_ = hh_ * (mult - edge_main_mult) * sum(inv_hh) / 2 / 1e6
                     L.append("| %s | %d | $%g/MWh, %d%% | %gx | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, mult, o["total"][0] + d_, o["total"][1] + d_, o["totalB"][0] + d_, o["totalB"][1] + d_))
     L += [""]
     L += ["", "The silicon-free alternative for the legacy appliances: a DC motor-generator set per household, a 3 kW permanent-magnet DC motor on the 380 V bus (through a series resistor and starter) driving a single-phase alternator. Capital $%.0f (alternator $%.0f sourced at retail, motor inferred, plus %g %% for base and starter) against the $%.0f sub-panel; it passes %g kWh a year at %g %% efficiency, so each household pays the energy lost, and brushes cost $%g every %g years. It has no silicon, so there is no exposure in an embargo. Difference from the present-frequency system, $ million, total v1 (capital and energy lost) and v2 (with brush service), scenario A; the share column is the households that need one:" % (mg_cap, mg_alt, 100 * mg_extra, sum(inv_hh) / 2, mg_kwh, 100 * mg_eff, mg_brush[0], mg_brush[1]), "",
@@ -818,7 +820,7 @@ def appendix():
                 for sh_ in mg_share:
                     loss_ = mg_kwh * (1 / mg_eff - 1) * o["price"] / 1000.0 * yrs
                     brush_ = mg_brush[0] * yrs / mg_brush[1]
-                    d1 = sh_ * hh_ * (mg_cap + loss_ - sum(inv_hh) / 2) / 1e6
+                    d1 = sh_ * hh_ * (mg_cap + loss_ - edge_main_mult * sum(inv_hh) / 2) / 1e6
                     d2 = d1 + sh_ * hh_ * brush_ / 1e6
                     L.append("| %s | %d | $%g/MWh, %d%% | %g | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, sh_, o["total"][0] + d1, o["total"][1] + d2))
     L += [""]
@@ -827,19 +829,19 @@ def appendix():
     for (name, *_r) in SYSTEMS:
         hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]; o = sys_out[(name, 30, "low")]
         rc, rb = res_out[(name, "silicon embargo (chips only)", 5.0)], res_out[(name, "blockade (everything)", 5.0)]
-        designs = [("inverter sub-panel (modelled first)", 0.0, rc["benefit"], rb["benefit"])]
+        designs = [("inverter sub-panel in every home (the first design)", hh_ * (1.0 - edge_main_mult) * sum(inv_hh) / 2 / 1e6, rc["benefit_sp"], rb["benefit_sp"])]
         for m_ in edge_mults:
-            designs.append(("passive-only, %gx the sub-panel%s" % (m_, ", turnover with no premium" if m_ == 0 else ""), hh_ * (m_ - 1.0) * sum(inv_hh) / 2 / 1e6, rc["benefit_n"], rb["benefit_n"]))
+            designs.append(("passive-only, %gx the sub-panel%s" % (m_, ", turnover with no premium" if m_ == 0 else ""), hh_ * (m_ - edge_main_mult) * sum(inv_hh) / 2 / 1e6, rc["benefit"], rb["benefit"]))
         for sh_ in mg_share:
             loss_ = mg_kwh * (1 / mg_eff - 1) * o["price"] / 1000.0 * 30
-            designs.append(("DC motor-generator set, %d %% of households" % round(100 * sh_), sh_ * hh_ * (mg_cap + loss_ - sum(inv_hh) / 2) / 1e6, rc["benefit_n"], rb["benefit_n"]))
+            designs.append(("DC motor-generator set, %d %% of households" % round(100 * sh_), sh_ * hh_ * (mg_cap + loss_ - edge_main_mult * sum(inv_hh) / 2) / 1e6, rc["benefit"], rb["benefit"]))
         for (lab, dlt, bc, bb) in designs:
             ex = o["total"][0] + dlt
             f_ = lambda b: ("%.1f %%" % (100 * ex / (30 * b))) if b > 0 and ex > 0 else ("never" if ex > 0 else "no extra cost")
             L.append("| %s | %s | %.0f | %.0f | %s | %.0f | %s |" % (name, lab, ex, bc, f_(bc), bb, f_(bb)))
     L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
-          "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally but loses its silicon ties and the customer inverters. Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
+          "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
           "| Replacement | Load dark on average | Energy not served (GWh a year) | Cost ($ million a year) | 30 years ($ million) |", "|:---|:---|:---|:---|:---|"]
     for mode, (fr_, gw_, c_) in zw.items():
@@ -850,12 +852,12 @@ def appendix():
         r = zall[name]; so = sys_out[(name, 30, "low")]; sv = (r[1][2] - r[2][2]) * 30
         L.append("| %s | %.0f | %.0f | %.0f | %.0f | %.0f and %.0f | %s |" % (name, r[0][2], r[1][2], r[2][2], sv, so["total"][0], so["totalB"][0], "yes" if sv > so["total"][0] else ("with B" if sv > so["totalB"][0] else "no")))
     L += ["", "Read the table with care: at a 1 % failure rate, 3 % spares cover every wait of up to three years, so a system that holds them has no wait, and the cost of the wait is then the cost of the spares (already in total v2). The saving column compares 12 Hz units with no spares against imported units with spares, so a negative figure means only that the spares buy the wait off more cheaply than the 12 Hz system's extra cost does; it does not count the spares' purchase price. Zambia's 3 % failure rate is the case spares cannot cover."]
-    L += ["", "Passive-only edge. The sub-panel is left out: legacy appliances are replaced by 380 V DC ones, so the 12 Hz grid has no silicon at the edge beyond passive diode bridges and no exposure in an embargo. The replacement cost per household is not sourced; the model takes it equal to the inverter sub-panel it replaces ($%.0f midpoint) and shows half and double. The first column is the extra cost of the 12 Hz system, total v1, scenario A, low case, 30 years, adjusted; the break-even is the yearly probability of a 5-year event at which the saving repays it." % (sum(inv_hh) / 2), "",
+    L += ["", "The customer edge against embargo. The main case is turnover with no premium; the 12 Hz grid has no silicon at the edge beyond passive diode bridges and no exposure in an embargo. A premium for the replacement, as a multiple of the inverter sub-panel ($%.0f midpoint) the first design used, is not sourced and is shown from none to four times. The first column is the extra cost of the 12 Hz system, total v1, scenario A, low case, 30 years, adjusted; the break-even is the yearly probability of a 5-year event at which the saving repays it." % (sum(inv_hh) / 2), "",
           "| System | Replacement cost against the sub-panel | Extra cost v1 ($ million) | Break-even, chips only | Break-even, blockade |", "|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         so = sys_out[(name, 30, "low")]; hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]
         for mult in edge_mults:
-            adj = so["total"][0] + hh_ * (mult - 1.0) * sum(inv_hh) / 2 / 1e6
+            adj = so["total"][0] + hh_ * (mult - edge_main_mult) * sum(inv_hh) / 2 / 1e6
             bc, bb = res_out[(name, "silicon embargo (chips only)", 5.0)]["benefit_n"], res_out[(name, "blockade (everything)", 5.0)]["benefit_n"]
             f_ = lambda b: ("%.1f %%" % (100 * adj / (30 * b))) if b > 0 else "never"
             L.append("| %s | %gx | %.0f | %s | %s |" % (name, mult, adj, f_(bc), f_(bb)))
@@ -866,7 +868,7 @@ def appendix():
             a_, b_ = zs[(3.0, tie_MW, dep)], zs[(5.0, tie_MW, dep)]
             L.append("| %g | %g | %.0f / %.0f | %.0f / %.0f |" % (tie_MW, dep, a_[0], a_[1], b_[0], b_[1]))
     L += ["", "The wait for silicon in an ordinary year, where capacity is short and waits for silicon run %g times the waits for transformers (the author's premise: chips and valves take longer to come back than steel). Present grid: its HVDC corridors lose half their flow while a converter station waits %g months for parts, two stations a bipole, failure rate %g a year. 12 Hz grid: the customer inverter modules, %g months; the ties are rotary and the backbone has no silicon. Cost in $ million a year:" % (si_factor, hv_wait, hv_fail, inv_wait), "",
-          "| System | Load dark, present (HVDC) | Load dark, 12 Hz (inverters) | Cost, present | Cost, 12 Hz |", "|:---|:---|:---|:---|:---|"]
+          "| System | Load dark, present (HVDC) | Load dark, 12 Hz with the sub-panel (main case: none) | Cost, present | Cost, 12 Hz with the sub-panel |", "|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         a_ = sw[name]
         L.append("| %s | %.2f %% | %.2f %% | %.0f | %.0f |" % (name, 100 * a_[0], 100 * a_[1], a_[2], a_[3]))
@@ -886,7 +888,7 @@ def appendix():
           "| System | No spares at 12 Hz | Equal spares |", "|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         L.append("| %s | %.0f | %.0f |" % (name, ls[name][0], ls[name][1]))
-    L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid it is only the customer inverter sub-panels, because the ties are rotary converters with no silicon; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
+    L += ["", "Supply chains break in several ways, so three embargoes are priced: chips only (the way the United States cut GPUs to China), steel and transformers only, and a blockade of everything. Silicon fails at the rate in the inputs, with spares, from the first day, so equipment dies slowly and is not replaced. In the present grid the silicon that matters is its HVDC corridors; in the 12 Hz grid there is none in the main case, because the ties are rotary converters and the customer edge is turnover with no inverter; the first design, an inverter sub-panel in every home, is shown as a variant; relays and controls are in both and cancel. The saving of the 12 Hz system per event is the energy not served in the present system minus that in the 12 Hz system, at the value of lost load; the break-even probability is the extra cost over 30 years (total v1, scenarios A and B, low case) divided by 30 times the saving, a year; a negative saving never repays.", "",
           "| System | Embargo | Value of lost load ($/kWh) | Saving per event, 3 years ($ million) | 5 years | Break-even probability a year, A, 3 / 5 years | B, 3 / 5 years |", "|:---|:---|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         so = sys_out[(name, 30, "low")]
@@ -894,14 +896,14 @@ def appendix():
             o3, o5 = res_out[(name, sc_name, 3.0)], res_out[(name, sc_name, 5.0)]
             def be(x, o): return ("%.1f %%" % (100 * x / (30 * o["benefit"]))) if o["benefit"] > 0 else "never"
             L.append("| %s | %s | %.1f | %.0f | %.0f | %s / %s | %s / %s |" % (name, sc_name, o3["voll"], o3["benefit"], o5["benefit"], be(so["total"][0], o3), be(so["total"][0], o5), be(so["totalB"][0], o3), be(so["totalB"][0], o5)))
-    L += ["", "The same embargoes with the customer inverter sub-panel left out (no legacy appliances on inverters, so the 12 Hz system has no silicon exposure at all). Saving per event, $ million:", "",
+    L += ["", "The same embargoes with the first design, an inverter sub-panel in every home (silicon exposure at the edge), instead of turnover. Saving per event, $ million:", "",
           "| System | Embargo | 3 years | 5 years | Break-even a year, A, 5 years |", "|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         so = sys_out[(name, 30, "low")]
         for (sc_name, _a, _b) in SCEN:
             o3, o5 = res_out[(name, sc_name, 3.0)], res_out[(name, sc_name, 5.0)]
-            be5 = ("%.1f %%" % (100 * so["total"][0] / (30 * o5["benefit_n"]))) if o5["benefit_n"] > 0 else "never"
-            L.append("| %s | %s | %.0f | %.0f | %s |" % (name, sc_name, o3["benefit_n"], o5["benefit_n"], be5))
+            be5 = ("%.1f %%" % (100 * so["total"][0] / (30 * o5["benefit_sp"]))) if o5["benefit_sp"] > 0 else "never"
+            L.append("| %s | %s | %.0f | %.0f | %s |" % (name, sc_name, o3["benefit_sp"], o5["benefit_sp"], be5))
     L += [""]
     L += ["## {{s:id02052}} — Wargaming the HVDC Corridor", "",
           "The attacks on the book's transformers are already worked out (Part IV). The same exercise on a long HVDC link is not meant to solve its weaknesses; it notes where the 12 Hz alternative is better placed and where it is not. Corridor: 2,000 MW over %g km, the model's middle case. HVDC is one +-500 kV bipole; the 12.5 Hz AC alternative is the cheapest compensated design of section 8b (%d circuits of about %.0f MW, one a spare)." % (wg_L, n12, per12), "",
@@ -932,7 +934,7 @@ def appendix():
      ("Corridor design", "AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation up to %g %%; HVDC one bipole; HVDC two bipoles" % (100 * ks_max), "the cheapest of each", "the choice depends on length", "8b", "corridor, with compensation and HVDC"),
      ("HVDC converter loss", " and ".join("%g %%" % (100 * x) for x in hvdc_loss) + " per station", "both", "the literature gives a range", "8b", "converter-loss table"),
      ("Ties with neighbouring grids", "rotary converters at $%g million per MW with %g %% loss (main); silicon back-to-back converters at the MISO price (tested first, set aside)" % (tie_per_MW, 100 * rot_loss), "rotary", "the book's design is rotary; the first model wrongly priced silicon", "10", "set-aside table below; Zambia table"),
-     ("Silicon at the customer edge", "inverter sub-panel for legacy appliances (%g %% of load, main); sub-panel left out; passive-only edge with the replacement cost at %s times the sub-panel; a silicon-free DC motor-generator set per household (all households, or a quarter)" % (100 * legacy, ", ".join("%g" % m_ for m_ in edge_mults)), "main", "the chips-only result turns on it", "10", "resilience tables; passive-only edge and DC motor-generator set in the whole-system totals"),
+     ("Silicon at the customer edge", "turnover with no premium (main, the author 2026-12-12); inverter sub-panel for legacy appliances (%g %% of load, the first design); passive-only edge with the replacement cost at %s times the sub-panel; a silicon-free DC motor-generator set per household (all households, or a quarter)" % (100 * legacy, ", ".join("%g" % m_ for m_ in edge_mults)), "main", "the chips-only result turns on it", "10", "resilience tables; passive-only edge and DC motor-generator set in the whole-system totals"),
      ("Silicon waits", "silicon returns after imports in 1 year (first model) and %g years (main); replacement waits %g times the transformer wait of the tier" % (R_si, si_factor), "%g years" % R_si, "the author: silicon waits are longer than transformer waits", "10", "silicon wait tables"),
      ("Silicon failure and spares", "life %g years (Zambia %g), %g %% spares; events of %s years" % (round(1 / lam_si), round(1 / (lam_si * si_mult), 1), 100 * si_spares, " and ".join("%g" % d for d in D_events)), "as stated", "inferred; the break-even probability is shown instead of a guessed probability of an event", "10", "resilience tables"),
      ("Embargo type", "; ".join(s[0] for s in SCEN) + "; GOES embargo (cuts %g %% of the supply); NOES embargo (cuts %g %%)" % (100 * cut_G, 100 * cut_N), "all three", "supply chains break in several ways", "10", "resilience tables"),
