@@ -682,6 +682,15 @@ Where a grid must grow quickly, as American data-center demand is making it, the
 
 At 8 GW a year the value of the avoided wait in a year's additions is $22000 to $32000 million at the middle value of a megawatt-year, against an extra cost of $481 to $1703 million. Three limits: the benefit exists only for load that connects through 12 Hz substations (a data center on a 12 Hz grid needs its own conversion; its 380 V DC power architecture is the natural match, but no source has been read for that), the generation and the lines must also be ready or the transformer is not the bottleneck, and the book's wait for the local workshop (6 to 9 months) is the book's claim, not a delivery record.
 
+The same premium measured two ways that fit a data center. First against the cost of the 60 Hz transformers it replaces at those two tiers (per gigawatt, 30 years, 50 % loading, $40/MWh: purchase $108 million, no-load loss $17 million, load loss $33 million, total $158 million). Second against the cost of the data center itself, at $8/10/12 million per megawatt of IT load (inferred), which is $8/10/12 billion a gigawatt before the computing equipment:
+
+| Premium | Extra cost per GW ($ million) | Share of the 60 Hz transformers at these tiers | Share of the data center, at $8/10/12 million per MW |
+|:---|:---|:---|:---|
+| Book prices | 213 | 134 % | 2.7 % / 2.1 % / 1.8 % |
+| Generous case | 60 | 38 % | 0.8 % / 0.6 % / 0.5 % |
+
+On the transformers the premium is 38 to 134 % of their cost, but of the data center it serves it is 1.8 to 2.7 % at book prices and 0.5 to 0.8 % in the generous case, and the connection arrives 1.4 to 2.0 years earlier.
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -891,7 +900,7 @@ Each row is a setting of the model that was run. The main case is the one the ta
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (602 rows):
+All cases run, by section, read from the results the script produced (603 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -955,7 +964,7 @@ All cases run, by section, read from the results the script produced (602 rows):
 | 19 solar inverter Hong Kong | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 19 solar inverter Japan | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 20 parity, everything counted | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
-| 21 data centers | 4 cases: 50 MVA tier, book prices; 500 MVA tier, book prices; 50 MVA tier, generous prices; 500 MVA tier, generous prices |
+| 21 data centers | 5 cases: 50 MVA tier, book prices; 500 MVA tier, book prices; 50 MVA tier, generous prices; 500 MVA tier, generous prices; 60 Hz transformers, the two high-voltage tiers, per GW |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):

@@ -940,6 +940,18 @@ for gen_ in (False, True):
                 dcx[(gen_, ti, v_, g_)] = (cost, ben)
         put("21 data centers", "%s tier, %s prices" % (tname, "generous" if gen_ else "book"), "avoided wait (years); extra cost of the high-voltage tiers per GW ($ million)", "%.2f; %.1f" % (dc_avoid[ti], ex_gw), "")
 
+dc_capex = inp("capital cost of a data center, all in, per MW of IT load", (8.0, 10.0, 12.0), "$ million per MW", "INFERRED from memory: industry builds quoted at $8-12 million per MW (shell, power, cooling), about $10 billion a gigawatt, before the computing equipment; no source read")
+def tier60(Lq, price):
+    """cost of the 60 Hz transformers at the two high-voltage tiers per 1,000 MW over 30 years ($ million): purchase, no-load loss, load loss"""
+    pu = nl = ll = 0.0
+    for nm, kva, what in SIZES:
+        if kva < 50e3: continue
+        g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]
+        pu += n_ * g[0] / 1e6; nl += n_ * g[1] * 8.76 * price * 30 / 1e6; ll += n_ * g[2] * Lq ** 2 * 8.76 * price * 30 / 1e6
+    return pu, nl, ll
+t60 = tier60(loadings[0], 40.0); t60s = sum(t60)
+put("21 data centers", "60 Hz transformers, the two high-voltage tiers, per GW", "purchase; no-load loss; load loss over 30 years; total ($ million)", "%.0f; %.0f; %.0f; %.0f" % (t60 + (t60s,)), "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -1243,6 +1255,12 @@ def appendix():
             cb, bb = dcx[(False, ti, v_, 4.0)]; cg, _x = dcx[(True, ti, v_, 4.0)]
             L.append("| %s | %.2f | %g | %.0f | %.0f | %.0f | %.0f times | %.2f / %.2f |" % (tname, dc_avoid[ti], v_, bb / 4.0, cb / 4.0, cg / 4.0, bb / cg, cb / 4.0 / (1000.0 * dc_avoid[ti]), cg / 4.0 / (1000.0 * dc_avoid[ti])))
     L += ["", "At %g GW a year the value of the avoided wait in a year's additions is $%.0f to $%.0f million at the middle value of a megawatt-year, against an extra cost of $%.0f to $%.0f million. Three limits: the benefit exists only for load that connects through 12 Hz substations (a data center on a 12 Hz grid needs its own conversion; its 380 V DC power architecture is the natural match, but no source has been read for that), the generation and the lines must also be ready or the transformer is not the bottleneck, and the book's wait for the local workshop (6 to 9 months) is the book's claim, not a delivery record." % (dc_gw[1], dcx[(True, 0, 2.0, 8.0)][1], dcx[(True, 1, 2.0, 8.0)][1], dcx[(True, 0, 2.0, 8.0)][0], dcx[(False, 0, 2.0, 8.0)][0]), ""]
+    ex_b, ex_g = tier_extra(loadings[0], 40.0, False), tier_extra(loadings[0], 40.0, True)
+    L += ["The same premium measured two ways that fit a data center. First against the cost of the 60 Hz transformers it replaces at those two tiers (per gigawatt, 30 years, 50 %% loading, $40/MWh: purchase $%.0f million, no-load loss $%.0f million, load loss $%.0f million, total $%.0f million). Second against the cost of the data center itself, at $%s million per megawatt of IT load (inferred), which is $%s billion a gigawatt before the computing equipment:" % (t60[0], t60[1], t60[2], t60s, "/".join("%g" % x for x in dc_capex), "/".join("%g" % x for x in dc_capex)), "",
+          "| Premium | Extra cost per GW ($ million) | Share of the 60 Hz transformers at these tiers | Share of the data center, at $%s million per MW |" % "/".join("%g" % x for x in dc_capex), "|:---|:---|:---|:---|"]
+    for lab, ex_ in (("Book prices", ex_b), ("Generous case", ex_g)):
+        L.append("| %s | %.0f | %.0f %% | %s |" % (lab, ex_, 100 * ex_ / t60s, " / ".join("%.1f %%" % (100 * ex_ / (1000.0 * c_)) for c_ in dc_capex)))
+    L += ["", "On the transformers the premium is %.0f to %.0f %% of their cost, but of the data center it serves it is %.1f to %.1f %% at book prices and %.1f to %.1f %% in the generous case, and the connection arrives %.1f to %.1f years earlier." % (100 * ex_g / t60s, 100 * ex_b / t60s, 100 * ex_b / (1000.0 * dc_capex[-1]), 100 * ex_b / (1000.0 * dc_capex[0]), 100 * ex_g / (1000.0 * dc_capex[-1]), 100 * ex_g / (1000.0 * dc_capex[0]), dc_avoid[0], dc_avoid[1]), ""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",

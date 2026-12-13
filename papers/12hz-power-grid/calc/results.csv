@@ -598,6 +598,7 @@ TCO,inputs,"maintenance per year; spares: 60 Hz big, 12 Hz big (3+1), distributi
 21 data centers,"500 MVA tier, book prices",avoided wait (years); extra cost of the high-voltage tiers per GW ($ million),2.00; 212.9,
 21 data centers,"50 MVA tier, generous prices",avoided wait (years); extra cost of the high-voltage tiers per GW ($ million),1.38; 60.1,
 21 data centers,"500 MVA tier, generous prices",avoided wait (years); extra cost of the high-voltage tiers per GW ($ million),2.00; 60.1,
+21 data centers,"60 Hz transformers, the two high-voltage tiers, per GW",purchase; no-load loss; load loss over 30 years; total ($ million),108; 17; 33; 158,
 11 wargame,"12.5 Hz AC corridor, 1000 km",circuits; MW per circuit; one circuit hit loses (share of the corridor); circuit hits to drop below half,3; 1592; 80 %; 3,
 11 wargame,HVDC bipole,converter-station hits to cut it; pole hits to cut it; one hit loses,1; 2; 50 % (pole) or 100 % (station),
 11 wargame,restoration,"HVDC converter transformer (months); AC tower or span (months); converter valves and controls, silicon (months)",18-36; 0.25-1.0; 72,
