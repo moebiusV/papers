@@ -101,7 +101,7 @@ same stack.*
 
 <small>Created: 2026-07-10 · Updated: 2026-10-04</small>
 
-**[Appendix C: The Victory Lap: Predictions Confirmed](viking-poets.html#ch-11_appendix_3_the_victory_lap)** — Remember when we said that? Five of the book's best calls, each now echoed by someone who never read it: the notebook layer (Karpathy, MemPalace, OpenClaw), the workspace (Anthropic), the critic as ceiling (Cambridge), the retrieval key (Stanford's Plato's Key), and the closed loop (Chicago's semantic collapse).
+**[Appendix C: The Victory Lap: Predictions Confirmed](viking-poets.html#ch-11_appendix_3_the_victory_lap)** — Remember when we said that? Six of the book's best calls, each now echoed by someone who never read it: the notebook layer (Karpathy, MemPalace, OpenClaw), the workspace (Anthropic), the critic as ceiling (Cambridge), the retrieval key (Stanford's Plato's Key), the closed loop (Chicago's semantic collapse), and the fixed-size field with a verbatim store beside it (Semantic Gravity Fields).
 
 <small>Created: 2026-11-27 · Updated: 2026-12-02</small>
 

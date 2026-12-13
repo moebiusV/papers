@@ -1,3 +1,24 @@
+# 2026-12-13 — Nineteen megabytes (rev 21)
+
+A sixth section in Appendix C, §C.6 "Nineteen megabytes," prompted by a post on X by bebu
+(13 December 2026) about Curtis Siemens, "Fixed Memory, Long Context: Semantic Gravity Fields
+for Unmodified Language Models," arXiv:2612.17084 (10 December 2026). The post, its replies
+and the whole paper were read.
+
+## Appendix C
+
+- **§C.6 Nineteen megabytes.** A fixed 19 MB resident state at every length to 4M tokens: a
+  field that merges and never evicts (the lossy compression of Chapter 2), an orbital memory of
+  exact statements on disk with retired copies of updated facts (the scroll; Appendix B Layer 2),
+  a surprisal gate on what is written (Appendix B, salience), and recall rebuilt in the context
+  the statement was first read in (the key and the lock, §C.4). The error analysis, with the
+  store delivering and the model fumbling, is set beside Chapter 6.
+- The caveats are in the body where they change the reading (speed, the post's headline going
+  past the paper) and in note `[^sgf]` (one author, patent pending, no code, no ablations, 1 to
+  2B models, 5 samples per task past 128K, self-reported).
+- The opening says "six of our favorites"; the chapter-argument line, the sidecar tagline, the
+  README line and the outline were updated to match.
+
 # 2026-12-02 — The closed loop, measured (rev 20)
 
 A fifth section in Appendix C, §C.5 "A closed loop with good morale," prompted by Valerio
