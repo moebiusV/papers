@@ -348,16 +348,18 @@
   #set text(size: 10pt)
   #set par(first-line-indent: 0em, leading: 0.8em)
 
-  Copyright #sym.copyright #book-year #book-author
+  Copyright #sym.copyright #book-year by #book-author. This material may
+  be distributed only subject to the terms and conditions set forth in the
+  Open Publication License, v1.0 or later (the latest version is presently
+  available at http://www.opencontent.org/openpub/). Distribution of the
+  work or derivative of the work in any standard (paper) book form is
+  prohibited unless prior permission is obtained from the copyright holder.
 
   #v(0.8em)
 
-  All rights reserved. No part of this publication may be reproduced,
-  distributed, or transmitted in any form or by any means, including
-  photocopying, recording, or other electronic or mechanical methods,
-  without the prior written permission of the author, except in the
-  case of brief quotations in critical reviews and certain other
-  noncommercial uses permitted by copyright law.
+  In plain words: the book may be read, copied and mirrored freely in
+  electronic form; printing and selling it as a paper book is reserved to
+  the copyright holder.
 
   #v(0.8em)
 

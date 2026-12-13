@@ -1,3 +1,11 @@
+# 2026-12-13 — Licence in the front matter (rev 22)
+
+The copyright page (PDF and HTML) no longer says "All rights reserved". It now carries the
+Open Publication License v1.0 by reference, with Option B (VI.B) appended as the licence
+prescribes: distribution in standard (paper) book form is prohibited without the copyright
+holder's prior permission. A plain-words line says electronic copying and mirroring are free
+and paper printing is reserved.
+
 # 2026-12-13 — Nineteen megabytes (rev 21)
 
 A sixth section in Appendix C, §C.6 "Nineteen megabytes," prompted by a post on X by bebu
