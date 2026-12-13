@@ -691,6 +691,77 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
         dir_out[(name, k)] = dlt
         put("13 direct AC", name + ", share %g" % s_, "extra cost against the main case ($ million)", "%.0f" % dlt, "")
 
+# ---- 14. parity: what would have to be true for the 12 Hz fleet to cost no more than the 60 Hz fleet (the author, 2026-12-12) ---------------------------------------------
+al12_price = inp("12 Hz 500 kVA with aluminum windings against imported 50/60 Hz, price", (12.0 + 18.0) / 2 / ((12.0 + 22.0) / 2), "times", "book Part I: 12 Hz aluminum $12,000-18,000 against imported $12,000-22,000, midpoints 15 / 17")
+al12_loss = inp("load loss of an aluminum winding against copper at the same cross-section", 2.65 / 1.68, "times", "calc: resistivity of aluminum 2.65e-8 over copper 1.68e-8 ohm-metre; same mass would be 2.0, same cross-section 1.58")
+par = {}
+for Lq in loadings:
+    for (price, tagp) in ((40.0, "low"), (85.0, "high")):
+        for yrs in periods:
+            tiers = {}
+            for nm, kva, what in SIZES:
+                g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]
+                pf_, nf_, lf_ = opt_f["IF 12 Hz"]
+                dP = n_ * g[0] * (pf_ - 1.0) / 1e6
+                dN = n_ * g[1] * (nf_ - 1.0) * 8.76 * price * yrs / 1e6
+                dL = n_ * g[2] * (lf_ - 1.0) * Lq ** 2 * 8.76 * price * yrs / 1e6
+                P60 = n_ * g[0] / 1e6
+                tiers[nm] = (dP, dN, dL, P60)
+            par[(Lq, tagp, yrs)] = tiers
+            tot = [sum(v[i] for v in tiers.values()) for i in range(4)]
+            dLoss = tot[1] + tot[2]
+            p_star = 1.0 - dLoss / tot[3]                                    # price factor of the whole fleet at which the totals are equal, losses as they are
+            put("14 parity", "%d%% loading, $%g/MWh, %d years" % (Lq * 100, price, yrs), "extra purchase; extra no-load; extra load loss ($ million per 1,000 MW); price factor at parity, losses as modelled", "%.0f; %.0f; %.0f; %.2f" % (tot[0], tot[1], tot[2], p_star), "")
+# scenario C: aluminum windings at distribution tiers against copper at 60 Hz, price factor al12_price, load loss x al12_loss, no-load as the IF unit
+parC = {}
+for Lq in loadings:
+    for (price, tagp) in ((40.0, "low"), (85.0, "high")):
+        yrs = 30; ex = 0.0
+        for nm, kva, what in SIZES:
+            g = goes_unit(kva); n_ = cnt_of[(Lq, nm)]; pf_, nf_, lf_ = opt_f["IF 12 Hz"]
+            if kva <= 500.0: pf2, lf2 = al12_price, lf_ * al12_loss
+            else: pf2, lf2 = pf_, lf_
+            ex += n_ * g[0] * (pf2 - 1.0) / 1e6 + n_ * g[1] * (nf_ - 1.0) * 8.76 * price * yrs / 1e6 + n_ * g[2] * (lf2 - 1.0) * Lq ** 2 * 8.76 * price * yrs / 1e6
+        parC[(Lq, tagp)] = ex
+        put("14 parity", "scenario C, aluminum at distribution, %d%% loading, $%g/MWh" % (Lq * 100, price), "extra cost of the 1,000 MW fleet over 30 years against copper 60 Hz, $ million", "%.0f" % ex, "")
+
+# ---- 15. the proposed all-DC system (Part III): solid-state transformers at every stage, as a second whole-system comparison against the present 60 Hz grid ----------------
+sst_dist = inp("solid-state transformer, distribution sizes, price per kVA", (50000.0 / 500.0, 150000.0 / 500.0), "$/kVA", "book Part III: a 500 kVA SST costs $50,000-$150,000, not including enclosure, cooling or commissioning")
+sst_bulk = inp("DC converter at 50 MVA and 500 MVA stages, price per kVA", hvdc_conv / 2000.0 / 1000.0, "$/kVA", "INFERRED: the MISO HVDC converter station price per kW ($479 million / 2,000 MW = $240) taken for a DC-DC stage of that size; no SST price at these ratings found")
+sst_extra = inp("enclosure, cooling and commissioning on top of the SST price", 0.30, "fraction", "INFERRED: the book excludes these from its price and says the converter cannot sit outdoors; 30 % taken")
+sst_eff = inp("SST efficiency per stage (generation to transmission, transmission to distribution, distribution to consumer)", (0.965, 0.965, 0.955), "fraction", "book Part III efficiency table: 96-97 %, 96-97 %, 95-96 %, midpoints")
+sst_life = inp("SST field life", 15.0, "years", "book Part III: 10-20 years under best conditions, shorter in harsh environments; midpoint")
+trf_life = inp("transformer life, 60 Hz GOES and 12 Hz IF steel alike", 32.0, "years", "DOE 2024: mean life 32 years; the book claims aging immunity for IF steel, not credited here so the comparison is like for like")
+om_dc = inp("maintenance of SST and converter stations, per year", 0.03, "fraction of purchase price", "INFERRED: fans every 3-7 years, capacitors every 5-15 years, modules $500-$5,000 (book Part III); 3 % taken against 1 % for a transformer")
+sp_dc = inp("spares held, SST and converters", 0.10, "fraction of purchase price", "INFERRED: modules are the failing part and are not locally made")
+dcs = {}
+def nrep(yrs, life): return int((yrs - 1e-9) // life)
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    sc = peak / 1000.0
+    for yrs in periods:
+        for (price, Lq, tag) in ((pr_lo, loadings[0], "low"), (pr_hi, loadings[1], "high")):
+            # purchase: SST fleet, replaced every sst_life; the transformer fleets replaced every trf_life
+            sst_cost = 0.0
+            for nm, kva, what in SIZES:
+                pk = (sum(sst_bulk) / 2 if isinstance(sst_bulk, tuple) else sst_bulk) if kva >= 50e3 else sum(sst_dist) / 2
+                sst_cost += cnt_of[(Lq, nm)] * kva * pk / 1e6
+            sst_cost *= (1 + sst_extra)
+            buy_dc = sst_cost * (1 + nrep(yrs, sst_life)) * sc
+            goes = sys_tot[(Lq, "GOES 60 Hz")][0] * (1 + nrep(yrs, trf_life)) * sc
+            # losses: SST stages as a share of throughput (peak, the same convention as the transformer losses), three stages
+            thr = peak * 1000.0                                                         # kW through each stage
+            loss_dc = thr * ((1 - sst_eff[0]) + (1 - sst_eff[1]) + (1 - sst_eff[2])) * 8.76 * price * yrs / 1e6
+            nl_kw = sys_tot[(Lq, "GOES 60 Hz")][1] * sc; ll_kw = sys_tot[(Lq, "GOES 60 Hz")][2] * sc
+            loss_60 = (nl_kw + ll_kw * Lq ** 2) * 8.76 * price * yrs / 1e6
+            tie_dc = ties * hvdc_conv / 2000.0 / 1e6 + sum(hvdc_loss) / 2 * ties * Lq * 8760.0 * price * yrs / 1e6
+            v1_dc = (buy_dc - goes) + (loss_dc - loss_60) + tie_dc
+            om_part = om_dc * sst_cost * sc * yrs - om * sys_tot[(Lq, "GOES 60 Hz")][0] * sc * yrs
+            sp_part = sp_dc * sst_cost * sc - (sp_hv60 * sys_tot[(Lq, "GOES 60 Hz")][0] * sc)
+            v2_dc = v1_dc + om_part + sp_part
+            o = sys_out[(name, yrs, tag)]
+            dcs[(name, yrs, tag)] = (o["total"][0], o["total"][1], v1_dc, v2_dc)
+            put("15 all-DC system %s" % name, "%d years, $%g/MWh, %d%% loading" % (yrs, price, Lq * 100), "12 Hz against present 60 Hz, v1 / v2; all-DC against present, v1 / v2 ($ million)", "%.0f / %.0f; %.0f / %.0f" % dcs[(name, yrs, tag)], "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -886,6 +957,35 @@ def appendix():
     for (name, *_r) in SYSTEMS:
         L.append("| %s | %s |" % (name, " | ".join("%.0f" % dir_out[(name, k_)] for k_ in range(len(nontol)))))
     L += [""]
+    L += ["## {{s:id02054}} — What Would Parity Take?", "",
+          "The question: is there a setting of the model at which the 12 Hz transformer fleet costs no more than the 60 Hz fleet, before any value is put on resilience or access. Per 1,000 MW of peak, 30 and 60 years, IF 12 Hz against grain-oriented 60 Hz, scenario A, in $ million: the extra purchase price, the extra no-load loss, and the extra load loss, and the price factor the whole fleet would need (held with its losses as modelled) to equal the 60 Hz fleet. A factor below 1 means that even a free-of-charge premium is not enough: the 12 Hz unit would have to be cheaper than the 60 Hz one to repay its extra losses.", "",
+          "| Loading | Price | Years | Extra purchase | Extra no-load loss | Extra load loss | Price factor needed (now %.2f) |" % opt_f["IF 12 Hz"][0], "|:---|:---|:---|:---|:---|:---|:---|"]
+    for Lq in loadings:
+        for (price, tagp) in ((40.0, "low"), (85.0, "high")):
+            for yrs in periods:
+                tt = par[(Lq, tagp, yrs)]; tot = [sum(v[i] for v in tt.values()) for i in range(4)]
+                L.append("| %d %% | $%g/MWh | %d | %.0f | %.0f | %.0f | %.2f |" % (Lq * 100, price, yrs, tot[0], tot[1], tot[2], 1.0 - (tot[1] + tot[2]) / tot[3]))
+    L += ["", "Where the extra cost sits, by size of unit (50 %% loading, $40/MWh, 30 years, per 1,000 MW, $ million): purchase / no-load loss / load loss.", "",
+          "| Unit | Purchase | No-load loss | Load loss |", "|:---|:---|:---|:---|"]
+    tt = par[(loadings[0], "low", 30)]
+    for nm, kva, what in SIZES:
+        L.append("| %s | %.0f | %.0f | %.0f |" % (nm, tt[nm][0], tt[nm][1], tt[nm][2]))
+    L += ["", "One setting that does move it: aluminum windings at distribution (the book prices a 12 Hz 500 kVA with aluminum at %.2f of the imported unit, and aluminum's resistivity makes the load loss %.2f times higher). Extra cost of the whole 1,000 MW fleet over 30 years, $ million, scenario C (aluminum 12 Hz at 500 kVA and smaller, against copper 60 Hz):" % (al12_price, al12_loss), "",
+          "| Loading | Price | Scenario A | Scenario C |", "|:---|:---|:---|:---|"]
+    for Lq in loadings:
+        for (price, tagp) in ((40.0, "low"), (85.0, "high")):
+            tA = par[(Lq, tagp, 30)]; a_ = sum(v[0] + v[1] + v[2] for v in tA.values())
+            L.append("| %d %% | $%g/MWh | %.0f | %.0f |" % (Lq * 100, price, a_, parC[(Lq, tagp)]))
+    L += [""]
+    L += ["## {{s:id02055}} — Two Apples-to-Apples Comparisons", "",
+          "The 12 Hz design is compared with two other systems, separately. First, with the present 60 Hz grid: both deliver electricity to the same customers, and each row counts the same blocks in both (transformer fleet, long corridors, ties, dense-area vaults, customer edge), with the present grid paying nothing at its edge or ties because nothing there changes for it. Second, with the proposed all-DC grid of Part III, which replaces every transformer with a solid-state transformer or converter (price per kVA from the book's 500 kVA figure and the MISO converter, efficiency per stage from the book's table, life 10 to 20 years, ties as silicon converters, no rectifier because DC arrives, customer edge the same turnover as the main case, corridors the same cheapest-of-AC-or-HVDC as the present grid). To keep the like-for-like, the transformers of the present and 12 Hz grids are replaced at the DOE's mean life of %g years, so a 60-year period carries one replacement of each; the book's claim of aging immunity for IF steel is not credited. Extra cost over the present 60 Hz system, $ million, version 1 / version 2, scenario A:" % trf_life, "",
+          "| System | Years | Case | 12 Hz v1 | 12 Hz v2 | All-DC v1 | All-DC v2 | All-DC minus 12 Hz, v1 |", "|:---|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        for yrs in periods:
+            for tag in ("low", "high"):
+                a1, a2, d1_, d2_ = dcs[(name, yrs, tag)]; o = sys_out[(name, yrs, tag)]
+                L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, a1, a2, d1_, d2_, d1_ - a1))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -988,6 +1088,8 @@ def appendix():
      ("Zambia's ties", "500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon)", "table", "the capacity is not sourced", "10", "Zambia table"),
      ("Transport and installation", "DOE share of price %g-%g %% (500 MVA), %g-%g %% (50 MVA); 12 Hz freight at %s of the heavy-haul rate per tonne; site assembly %g %%" % (100 * tr500[0], 100 * tr500[1], 100 * tr50[0], 100 * tr50[1], ", ".join("%g" % x for x in rate_r), 100 * asm_share), "none (not in the main totals)", "the author asked whether moving and installing the units was counted; it was not", "12", "transport table"),
      ("Customer edge: 12 Hz AC to the house", "no rectifier, no DC bus; %s %% of appliances replaced at a premium" % ", ".join("%g" % (100 * x) for x in nontol), "none (variant)", "the author asked how the cost changes", "13", "direct AC table"),
+     ("Parity", "extra purchase, no-load and load loss by unit size; the price factor at which the totals are equal; aluminum windings at distribution (scenario C)", "all", "the author asked whether any setting reaches cost parity", "14", "What Would Parity Take?"),
+     ("Two apples-to-apples comparisons", "12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared", "both shown", "the author: 12 Hz against the present system, then separately against the proposed DC system", "15", "Two Apples-to-Apples Comparisons"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))

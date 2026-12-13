@@ -495,6 +495,67 @@ Transport and installation of the large units. The totals above price what a tra
 | Hong Kong | -182 | 419 | 1422 |
 | Japan | -3780 | 8694 | 29484 |
 
+## {{s:id02054}} — What Would Parity Take?
+
+The question: is there a setting of the model at which the 12 Hz transformer fleet costs no more than the 60 Hz fleet, before any value is put on resilience or access. Per 1,000 MW of peak, 30 and 60 years, IF 12 Hz against grain-oriented 60 Hz, scenario A, in $ million: the extra purchase price, the extra no-load loss, and the extra load loss, and the price factor the whole fleet would need (held with its losses as modelled) to equal the 60 Hz fleet. A factor below 1 means that even a free-of-charge premium is not enough: the 12 Hz unit would have to be cheaper than the 60 Hz one to repay its extra losses.
+
+| Loading | Price | Years | Extra purchase | Extra no-load loss | Extra load loss | Price factor needed (now 2.41) |
+|:---|:---|:---|:---|:---|:---|:---|
+| 50 % | $40/MWh | 30 | 707 | 153 | 65 | 0.56 |
+| 50 % | $40/MWh | 60 | 707 | 306 | 130 | 0.13 |
+| 50 % | $85/MWh | 30 | 707 | 325 | 138 | 0.08 |
+| 50 % | $85/MWh | 60 | 707 | 651 | 276 | -0.85 |
+| 70 % | $40/MWh | 30 | 505 | 109 | 91 | 0.44 |
+| 70 % | $40/MWh | 60 | 505 | 219 | 182 | -0.12 |
+| 70 % | $85/MWh | 30 | 505 | 232 | 193 | -0.19 |
+| 70 % | $85/MWh | 60 | 505 | 465 | 387 | -1.38 |
+
+Where the extra cost sits, by size of unit (50 %% loading, $40/MWh, 30 years, per 1,000 MW, $ million): purchase / no-load loss / load loss.
+
+| Unit | Purchase | No-load loss | Load loss |
+|:---|:---|:---|:---|
+| 500 MVA | 52 | 13 | 9 |
+| 50 MVA | 101 | 23 | 14 |
+| 500 kVA | 191 | 41 | 17 |
+| 100 kVA | 182 | 38 | 13 |
+| 25 kVA | 181 | 37 | 11 |
+
+One setting that does move it: aluminum windings at distribution (the book prices a 12 Hz 500 kVA with aluminum at 0.88 of the imported unit, and aluminum's resistivity makes the load loss 1.58 times higher). Extra cost of the whole 1,000 MW fleet over 30 years, $ million, scenario C (aluminum 12 Hz at 500 kVA and smaller, against copper 60 Hz):
+
+| Loading | Price | Scenario A | Scenario C |
+|:---|:---|:---|:---|
+| 50 % | $40/MWh | 925 | 381 |
+| 50 % | $85/MWh | 1171 | 690 |
+| 70 % | $40/MWh | 706 | 356 |
+| 70 % | $85/MWh | 931 | 670 |
+
+## {{s:id02055}} — Two Apples-to-Apples Comparisons
+
+The 12 Hz design is compared with two other systems, separately. First, with the present 60 Hz grid: both deliver electricity to the same customers, and each row counts the same blocks in both (transformer fleet, long corridors, ties, dense-area vaults, customer edge), with the present grid paying nothing at its edge or ties because nothing there changes for it. Second, with the proposed all-DC grid of Part III, which replaces every transformer with a solid-state transformer or converter (price per kVA from the book's 500 kVA figure and the MISO converter, efficiency per stage from the book's table, life 10 to 20 years, ties as silicon converters, no rectifier because DC arrives, customer edge the same turnover as the main case, corridors the same cheapest-of-AC-or-HVDC as the present grid). To keep the like-for-like, the transformers of the present and 12 Hz grids are replaced at the DOE's mean life of 32 years, so a 60-year period carries one replacement of each; the book's claim of aging immunity for IF steel is not credited. Extra cost over the present 60 Hz system, $ million, version 1 / version 2, scenario A:
+
+| System | Years | Case | 12 Hz v1 | 12 Hz v2 | All-DC v1 | All-DC v2 | All-DC minus 12 Hz, v1 |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| America | 30 | $40/MWh, 50% | 768194 | 1015939 | 3242163 | 4519808 | 2473969 |
+| America | 30 | $85/MWh, 70% | 766147 | 943735 | 3415659 | 4328263 | 2649512 |
+| America | 60 | $40/MWh, 50% | 937319 | 1362031 | 6478866 | 8912097 | 5541547 |
+| America | 60 | $85/MWh, 70% | 1099973 | 1404503 | 6825858 | 8563880 | 5725885 |
+| Germany | 30 | $86/MWh, 50% | 112008 | 138875 | 421657 | 548886 | 309649 |
+| Germany | 30 | $170/MWh, 70% | 139855 | 159757 | 517337 | 608215 | 377482 |
+| Germany | 60 | $86/MWh, 50% | 156262 | 202625 | 837087 | 1079391 | 680825 |
+| Germany | 60 | $170/MWh, 70% | 228604 | 262969 | 1028448 | 1201522 | 799844 |
+| Zambia | 30 | $25/MWh, 50% | 2437 | 3227 | 8793 | 12502 | 6356 |
+| Zambia | 30 | $40/MWh, 70% | 2234 | 2824 | 7630 | 10279 | 5396 |
+| Zambia | 60 | $25/MWh, 50% | 2836 | 4197 | 17346 | 24410 | 14510 |
+| Zambia | 60 | $40/MWh, 70% | 2896 | 3917 | 15020 | 20066 | 12125 |
+| Hong Kong | 30 | $120/MWh, 50% | 13169 | 15981 | 51561 | 65024 | 38392 |
+| Hong Kong | 30 | $180/MWh, 70% | 14399 | 16463 | 56479 | 66096 | 42079 |
+| Hong Kong | 60 | $120/MWh, 50% | 19348 | 24202 | 102643 | 128283 | 83295 |
+| Hong Kong | 60 | $180/MWh, 70% | 23597 | 27167 | 112479 | 130793 | 88882 |
+| Japan | 30 | $85/MWh, 50% | 201068 | 252904 | 865797 | 1133651 | 664729 |
+| Japan | 30 | $160/MWh, 70% | 219543 | 256569 | 1022160 | 1213485 | 802617 |
+| Japan | 60 | $85/MWh, 50% | 274811 | 363710 | 1731593 | 2241713 | 1456782 |
+| Japan | 60 | $160/MWh, 70% | 347060 | 410559 | 2044320 | 2408691 | 1697260 |
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -691,11 +752,13 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon) | table | the capacity is not sourced | Zambia table |
 | Transport and installation | DOE share of price 3-20 % (500 MVA), 3-10 % (50 MVA); 12 Hz freight at 0.25, 0.4, 1 of the heavy-haul rate per tonne; site assembly 2 % | none (not in the main totals) | the author asked whether moving and installing the units was counted; it was not | transport table |
 | Customer edge: 12 Hz AC to the house | no rectifier, no DC bus; 0, 15, 40 % of appliances replaced at a premium | none (variant) | the author asked how the cost changes | direct AC table |
+| Parity | extra purchase, no-load and load loss by unit size; the price factor at which the totals are equal; aluminum windings at distribution (scenario C) | all | the author asked whether any setting reaches cost parity | What Would Parity Take? |
+| Two apples-to-apples comparisons | 12 Hz against present 60 Hz; the proposed all-DC grid (SSTs at every stage) against present 60 Hz; the two compared | both shown | the author: 12 Hz against the present system, then separately against the proposed DC system | Two Apples-to-Apples Comparisons |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (464 rows):
+All cases run, by section, read from the results the script produced (496 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -743,6 +806,12 @@ All cases run, by section, read from the results the script produced (464 rows):
 | 10 variant: spares of the local-build grid | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 12 transport | 10 cases: America, low; America, high; Germany, low; Germany, high; Zambia, low; Zambia, high; Hong Kong, low; Hong Kong, high; Japan, low; Japan, high |
 | 13 direct AC | 15 cases: America, share 0; America, share 0.15; America, share 0.4; Germany, share 0; Germany, share 0.15; Germany, share 0.4; Zambia, share 0; Zambia, share 0.15; Zambia, share 0.4; Hong Kong, share 0; Hong Kong, share 0.15; Hong Kong, share 0.4 ... |
+| 14 parity | 12 cases: 50% loading, $40/MWh, 30 years; 50% loading, $40/MWh, 60 years; 50% loading, $85/MWh, 30 years; 50% loading, $85/MWh, 60 years; 70% loading, $40/MWh, 30 years; 70% loading, $40/MWh, 60 years; 70% loading, $85/MWh, 30 years; 70% loading, $85/MWh, 60 years; scenario C, aluminum at distribution, 50% loading, $40/MWh; scenario C, aluminum at distribution, 50% loading, $85/MWh; scenario C, aluminum at distribution, 70% loading, $40/MWh; scenario C, aluminum at distribution, 70% loading, $85/MWh |
+| 15 all-DC system America | 4 cases: 30 years, $40/MWh, 50% loading; 30 years, $85/MWh, 70% loading; 60 years, $40/MWh, 50% loading; 60 years, $85/MWh, 70% loading |
+| 15 all-DC system Germany | 4 cases: 30 years, $86/MWh, 50% loading; 30 years, $170/MWh, 70% loading; 60 years, $86/MWh, 50% loading; 60 years, $170/MWh, 70% loading |
+| 15 all-DC system Zambia | 4 cases: 30 years, $25/MWh, 50% loading; 30 years, $40/MWh, 70% loading; 60 years, $25/MWh, 50% loading; 60 years, $40/MWh, 70% loading |
+| 15 all-DC system Hong Kong | 4 cases: 30 years, $120/MWh, 50% loading; 30 years, $180/MWh, 70% loading; 60 years, $120/MWh, 50% loading; 60 years, $180/MWh, 70% loading |
+| 15 all-DC system Japan | 4 cases: 30 years, $85/MWh, 50% loading; 30 years, $160/MWh, 70% loading; 60 years, $85/MWh, 50% loading; 60 years, $160/MWh, 70% loading |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
