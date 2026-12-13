@@ -856,6 +856,35 @@ for sx in s_fix:
             comb[(sx, Bv, Lq, price)] = (ex_cu, ex_al)
             put("18 combined case", "rest x%g, B %.1f T, %d%% loading, $%g/MWh" % (sx, Bv, Lq * 100, price), "extra cost of the 1,000 MW fleet over 30 years: aluminum 12 Hz against copper 60 Hz; against aluminum 60 Hz ($ million)", "%.0f; %.0f" % (ex_cu, ex_al), "")
 
+# ---- 19. the 12 Hz solar and battery inverter (the author, 2026-12-12) ------------------------------------------------------------------------------------------------------------
+si_cad = inp("5 kW hybrid solar inverter, retail", 3000.0, "CAD", "SOURCED: Sol-Ark 5K hybrid inverter, CAD 3,000 against a list of CAD 3,999 (cdnsolar.ca, read 2026-12-12)")
+mppt_cad = inp("solar charge controller (DC to DC, MPPT 150/60)", 585.0, "CAD", "SOURCED: Victron SmartSolar MPPT 150/60, about CAD 585 (Amazon.ca, read 2026-12-12); a unit for a 380 V bus would cost more, so 1.0 to 2.0 times is tried")
+si_kw = inp("size of a household solar system", 6.0, "kW", "INFERRED: typical residential systems are 5-8 kW")
+installs = inp("households with solar, by system", {"America": 6.0e6, "Germany": 4.8e6, "Japan": 3.0e6, "Hong Kong": 1.0e4, "Zambia": 1.0e4}, "households", "America SOURCED (SEIA, '6 Million Solar Installations'); Germany SOURCED (Destatis, 4.8 million PV systems at the end of 2025, includes some non-household); Japan, Hong Kong and Zambia INFERRED, no count found")
+cap_share = inp("DC-link capacitor share of an inverter's price", 0.15, "fraction", "INFERRED: the single-phase ripple energy is P over 2 pi f, so a 12 Hz inverter needs 5 times the capacitance; capacitors about 15 percent of the price of a household inverter")
+mag_share = inp("filter inductor and magnetics share of an inverter's price", 0.10, "fraction", "INFERRED: output filter inductance scales as 1 over frequency, 5 times larger; about 10 percent of the price")
+pf12 = (1.0, 1 + cap_share * 4.0, 1 + (cap_share + mag_share) * 4.0)
+inp("price of a 12 Hz output inverter against a 60 Hz one (low, middle, high)", pf12, "times", "INFERRED: low no premium; middle capacitance only (1 + 4 x capacitor share); high capacitance and magnetics (1 + 4 x both shares)")
+share_per_cpd = inp("homes behind one compound rectifier bus", 20, "homes", "book Part II")
+coinc = inp("coincident solar export of a bus's homes", 0.5, "fraction", "INFERRED")
+inv_kw_usd = si_cad * cad_usd / 5.0
+mppt_usd = mppt_cad * cad_usd
+sol = {}
+for (name, *_r) in SYSTEMS:
+    n_ = installs[name]
+    base = n_ * si_kw * inv_kw_usd / 1e6
+    row = {"base": base}
+    for i_, pf_ in enumerate(pf12):
+        row[("direct", i_)] = base * (pf_ - 1.0)
+    for i_, m_ in enumerate((1.0, 2.0)):
+        saved = n_ * (si_kw * inv_kw_usd - m_ * mppt_usd) / 1e6
+        bus = n_ / share_per_cpd * si_kw * share_per_cpd * coinc * inv_kw_usd * pf12[1] / 1e6
+        row[("dcbus", i_)] = bus - saved
+    sol[name] = row
+    put("19 solar inverter %s" % name, "installed base", "60 Hz inverters, $ million (the same units are needed at 12 Hz)", "%.0f" % base, "")
+    put("19 solar inverter %s" % name, "direct 12 Hz AC edge", "extra cost of the 12 Hz output ($ million) at the low, middle, high premium", "; ".join("%.0f" % row[("direct", i_)] for i_ in range(3)), "")
+    put("19 solar inverter %s" % name, "380 V DC bus", "extra cost against 60 Hz inverters ($ million; negative saves), controller 1.0 and 2.0 times the sourced one", "; ".join("%.0f" % row[("dcbus", i_)] for i_ in range(2)), "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -1137,6 +1166,13 @@ def appendix():
         c_ = L[i_].split(" | ")
         L[i_] = " | ".join(c_[:3] + ["%.0f%%" % (100 * float(c_[2]) / b1), c_[3], "%.0f%%" % (100 * float(c_[3]) / b2)] + c_[4:])
     L += ["", "No row reaches zero. The transformer fleet alone does not reach parity in any case tried; what remains is paid back, where it is paid back, by the resilience, embargo and lead-time results of this appendix, not by the fleet's own cost.", ""]
+    L += ["## {{s:id02060}} — The 12 Hz Solar and Battery Inverter", "",
+          "A household solar or battery system needs an inverter to put power on the grid, at 60 Hz now and at 12 Hz in a 12 Hz grid. A retail 5 kW hybrid inverter costs CAD %g (about $%.0f a kilowatt); a 6 kW system is %.0f dollars of inverter. At 12 Hz the single-phase ripple energy is five times larger, so the capacitors and filter inductors are five times larger and the price rises; no 12 Hz product exists, so the premium is inferred: none, %.2f times (capacitors only) or %.2f times (capacitors and magnetics). Two edge designs: a direct 12 Hz AC edge, where each house keeps an inverter that now outputs 12 Hz, and the 380 V DC bus, where the panels feed the bus through an MPPT controller costing %.0f dollars (a bus unit might cost twice that) and one shared 12 Hz inverter per %d homes exports the surplus (%.0f percent coincident). Extra cost over 60 Hz inverters, $ million:" % (si_cad, inv_kw_usd, si_kw * inv_kw_usd, pf12[1], pf12[2], mppt_usd, share_per_cpd, coinc * 100), "",
+          "| System | Households with solar | 60 Hz inverters in place | Direct 12 Hz AC: none / capacitors / and magnetics | 380 V DC bus: controller 1x / 2x |", "|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        r_ = sol[name]
+        L.append("| %s | %.0f | %.0f | %s | %s |" % (name, installs[name], r_["base"], " / ".join("%.0f" % r_[("direct", i_)] for i_ in range(3)), " / ".join("%.0f" % r_[("dcbus", i_)] for i_ in range(2))))
+    L += ["", "Against the extra cost of the whole system (America %.0f, Germany %.0f, Japan %.0f $ million, 30 years, low case, section 9) the direct edge's 12 Hz output premium is %.1f, %.1f and %.1f percent at its middle value. The 380 V DC bus is roughly neutral: the charge controller costs a fifth of an inverter, but the shared exporting 12 Hz inverter costs about as much as the household inverters it replaces, so the result is a small saving or a small cost depending on the controller's price." % (sys_out[("America", 30, "low")]["total"][0], sys_out[("Germany", 30, "low")]["total"][0], sys_out[("Japan", 30, "low")]["total"][0], 100 * sol["America"][("direct", 1)] / sys_out[("America", 30, "low")]["total"][0], 100 * sol["Germany"][("direct", 1)] / sys_out[("Germany", 30, "low")]["total"][0], 100 * sol["Japan"][("direct", 1)] / sys_out[("Japan", 30, "low")]["total"][0]), ""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -1245,6 +1281,7 @@ def appendix():
      ("Flux density of the 12 Hz core", "%s T; non-material part of the price x%s" % (", ".join("%g" % b for b in B_list), ", ".join("%g" % x for x in s_fix)), "1.4 T (the book)", "the author asked for the core-steel trade-off", "17", "The Core-Steel Trade-Off"),
      ("Combined case", "flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x%s" % ", ".join("%g" % x for x in s_fix), "none (variant)", "the author asked for the three levers together", "18", "The Combined Case"),
      ("Parity summary", "every parity route of sections 14, 16, 17 and 18 in one table", "none (a summary)", "the author asked for all parity results in one table", "14, 16-18", "Parity Results in One Table"),
+     ("Solar and battery inverter", "12 Hz output premium none / capacitors / capacitors and magnetics; direct AC edge and 380 V DC bus", "none (variant)", "the author asked for the 12 Hz solar inverter to be priced", "19", "The 12 Hz Solar and Battery Inverter"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))

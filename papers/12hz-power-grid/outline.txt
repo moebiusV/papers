@@ -306,6 +306,7 @@ s1:id02056  A Bottom-Up Price
 s1:id02057  The Core-Steel Trade-Off
 s1:id02058  The Combined Case
 s1:id02059  Parity Results in One Table
+s1:id02060  The 12 Hz Solar and Battery Inverter
 
 d:id00950  Standards and References
 s1:id09501  Electrical, Transformer, Metallurgy, and Safety Standards

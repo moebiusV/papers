@@ -639,6 +639,20 @@ Every route to cost parity tried in this appendix, as the extra cost of the 12 H
 
 No row reaches zero. The transformer fleet alone does not reach parity in any case tried; what remains is paid back, where it is paid back, by the resilience, embargo and lead-time results of this appendix, not by the fleet's own cost.
 
+## {{s:id02060}} — The 12 Hz Solar and Battery Inverter
+
+A household solar or battery system needs an inverter to put power on the grid, at 60 Hz now and at 12 Hz in a 12 Hz grid. A retail 5 kW hybrid inverter costs CAD 3000 (about $432 a kilowatt); a 6 kW system is 2592 dollars of inverter. At 12 Hz the single-phase ripple energy is five times larger, so the capacitors and filter inductors are five times larger and the price rises; no 12 Hz product exists, so the premium is inferred: none, 1.60 times (capacitors only) or 2.00 times (capacitors and magnetics). Two edge designs: a direct 12 Hz AC edge, where each house keeps an inverter that now outputs 12 Hz, and the 380 V DC bus, where the panels feed the bus through an MPPT controller costing 421 dollars (a bus unit might cost twice that) and one shared 12 Hz inverter per 20 homes exports the surplus (50 percent coincident). Extra cost over 60 Hz inverters, $ million:
+
+| System | Households with solar | 60 Hz inverters in place | Direct 12 Hz AC: none / capacitors / and magnetics | 380 V DC bus: controller 1x / 2x |
+|:---|:---|:---|:---|:---|
+| America | 6000000 | 15552 | 0 / 9331 / 15552 | -583 / 1944 |
+| Germany | 4800000 | 12442 | 0 / 7465 / 12442 | -467 / 1555 |
+| Zambia | 10000 | 26 | 0 / 16 / 26 | -1 / 3 |
+| Hong Kong | 10000 | 26 | 0 / 16 / 26 | -1 / 3 |
+| Japan | 3000000 | 7776 | 0 / 4666 / 7776 | -292 / 972 |
+
+Against the extra cost of the whole system (America 768194, Germany 112008, Japan 201068 $ million, 30 years, low case, section 9) the direct edge's 12 Hz output premium is 1.2, 6.7 and 2.3 percent at its middle value. The 380 V DC bus is roughly neutral: the charge controller costs a fifth of an inverter, but the shared exporting 12 Hz inverter costs about as much as the household inverters it replaces, so the result is a small saving or a small cost depending on the controller's price.
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -841,11 +855,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Flux density of the 12 Hz core | 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4 T; non-material part of the price x1, 1.5, 2 | 1.4 T (the book) | the author asked for the core-steel trade-off | The Core-Steel Trade-Off |
 | Combined case | flux density 1.4, 1.0 and 0.8 T; aluminum windings at distribution (against copper and against aluminum 60 Hz); non-material part x1, 1.5, 2 | none (variant) | the author asked for the three levers together | The Combined Case |
 | Parity summary | every parity route of sections 14, 16, 17 and 18 in one table | none (a summary) | the author asked for all parity results in one table | Parity Results in One Table |
+| Solar and battery inverter | 12 Hz output premium none / capacitors / capacitors and magnetics; direct AC edge and 380 V DC bus | none (variant) | the author asked for the 12 Hz solar inverter to be priced | The 12 Hz Solar and Battery Inverter |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (573 rows):
+All cases run, by section, read from the results the script produced (588 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -903,6 +918,11 @@ All cases run, by section, read from the results the script produced (573 rows):
 | 16 scenario D | 12 cases: 50% loading, $40/MWh, rest x1; 50% loading, $40/MWh, rest x1.5; 50% loading, $40/MWh, rest x2; 50% loading, $85/MWh, rest x1; 50% loading, $85/MWh, rest x1.5; 50% loading, $85/MWh, rest x2; 70% loading, $40/MWh, rest x1; 70% loading, $40/MWh, rest x1.5; 70% loading, $40/MWh, rest x2; 70% loading, $85/MWh, rest x1; 70% loading, $85/MWh, rest x1.5; 70% loading, $85/MWh, rest x2 |
 | 17 flux density | 39 cases: rest x1, B 0.4 T; rest x1, B 0.5 T; rest x1, B 0.6 T; rest x1, B 0.7 T; rest x1, B 0.8 T; rest x1, B 0.9 T; rest x1, B 1.0 T; rest x1, B 1.1 T; rest x1, B 1.2 T; rest x1, B 1.3 T; rest x1, B 1.4 T; rest x1.5, B 0.4 T ... |
 | 18 combined case | 18 cases: rest x1, B 1.4 T, 50% loading, $40/MWh; rest x1, B 1.4 T, 70% loading, $85/MWh; rest x1, B 1.0 T, 50% loading, $40/MWh; rest x1, B 1.0 T, 70% loading, $85/MWh; rest x1, B 0.8 T, 50% loading, $40/MWh; rest x1, B 0.8 T, 70% loading, $85/MWh; rest x1.5, B 1.4 T, 50% loading, $40/MWh; rest x1.5, B 1.4 T, 70% loading, $85/MWh; rest x1.5, B 1.0 T, 50% loading, $40/MWh; rest x1.5, B 1.0 T, 70% loading, $85/MWh; rest x1.5, B 0.8 T, 50% loading, $40/MWh; rest x1.5, B 0.8 T, 70% loading, $85/MWh ... |
+| 19 solar inverter America | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
+| 19 solar inverter Germany | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
+| 19 solar inverter Zambia | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
+| 19 solar inverter Hong Kong | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
+| 19 solar inverter Japan | 3 cases: installed base; direct 12 Hz AC edge; 380 V DC bus |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
