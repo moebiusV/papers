@@ -485,15 +485,15 @@ Transport and installation of the large units. The totals above price what a tra
 | Japan | high | 803 | 2173 | 7651 |
 
 
-12 Hz AC straight to the house, with no compound rectifier and no DC bus. The rectifier ($68 a home) goes, and so does the DC bus that lets solar and batteries connect without inverters (not priced). What comes in its place is a cost the DC bus avoided: appliances that cannot run on 12 Hz (motors, switching supplies without enough hold-up capacitance, lighting that flickers, small linear transformers) have no mass-market 12 Hz version, so the replacement carries a premium, and 15 to 40 % of a household's appliances need it at a set cost of $1485 (the book's own 15 % to 40 % of Part V). Extra cost over the main case, total v1, $ million, scenario A, any period (a one-off cost):
+12 Hz AC straight to the house, with no compound rectifier and no DC bus. The rectifier ($68 a home) goes, and so does the DC bus that lets solar and batteries connect without inverters (not priced). What comes in its place is a cost the DC bus avoided: appliances that cannot run on 12 Hz (motors, switching supplies without enough hold-up capacitance, lighting that flickers, small linear transformers) have no mass-market 12 Hz version, so the replacement carries a premium, and a share of a household's appliances needs it at a set cost of $1485 (the book's own 15 % to 40 % of Part V). If households make their own 12 Hz adjustments and adaptations at no cost to the system (0 %, the author's assumption, the same one the DC bus makes at turnover), the saving is the rectifier alone; the cost moves to the households and is not counted as a system cost. Extra cost over the main case, total v1, $ million, scenario A, any period (a one-off cost; negative is a saving):
 
-| System | Low share | High share |
-|:---|:---|:---|
-| America | 21114 | 71604 |
-| Germany | 6365 | 21586 |
-| Zambia | 310 | 1053 |
-| Hong Kong | 419 | 1422 |
-| Japan | 8694 | 29484 |
+| System | 0 % of appliances replaced | 15 % of appliances replaced | 40 % of appliances replaced |
+|:---|:---|:---|:---|
+| America | -9180 | 21114 | 71604 |
+| Germany | -2768 | 6365 | 21586 |
+| Zambia | -135 | 310 | 1053 |
+| Hong Kong | -182 | 419 | 1422 |
+| Japan | -3780 | 8694 | 29484 |
 
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
@@ -690,12 +690,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Transformer failure and spares | 1 % a year (Zambia 3 %); no spares, 3 % spares, built locally at 12 Hz with no spares (first model) and with equal spares (main) | all three | shows when spares cover the wait | transformer wait |
 | Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon) | table | the capacity is not sourced | Zambia table |
 | Transport and installation | DOE share of price 3-20 % (500 MVA), 3-10 % (50 MVA); 12 Hz freight at 0.25, 0.4, 1 of the heavy-haul rate per tonne; site assembly 2 % | none (not in the main totals) | the author asked whether moving and installing the units was counted; it was not | transport table |
-| Customer edge: 12 Hz AC to the house | no rectifier, no DC bus; 15-40 % of appliances replaced at a premium | none (variant) | the author asked how the cost changes | direct AC table |
+| Customer edge: 12 Hz AC to the house | no rectifier, no DC bus; 0, 15, 40 % of appliances replaced at a premium | none (variant) | the author asked how the cost changes | direct AC table |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (459 rows):
+All cases run, by section, read from the results the script produced (464 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -742,7 +742,7 @@ All cases run, by section, read from the results the script produced (459 rows):
 | 10 steel embargo Japan | 2 cases: 3 years; 5 years |
 | 10 variant: spares of the local-build grid | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
 | 12 transport | 10 cases: America, low; America, high; Germany, low; Germany, high; Zambia, low; Zambia, high; Hong Kong, low; Hong Kong, high; Japan, low; Japan, high |
-| 13 direct AC | 10 cases: America, low; America, high; Germany, low; Germany, high; Zambia, low; Zambia, high; Hong Kong, low; Hong Kong, high; Japan, low; Japan, high |
+| 13 direct AC | 15 cases: America, share 0; America, share 0.15; America, share 0.4; Germany, share 0; Germany, share 0.15; Germany, share 0.4; Zambia, share 0; Zambia, share 0.15; Zambia, share 0.4; Hong Kong, share 0; Hong Kong, share 0.15; Hong Kong, share 0.4 ... |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):
