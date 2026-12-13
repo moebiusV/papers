@@ -398,7 +398,7 @@ vol_ratio = inp("volume of a 12 Hz transformer against 60 Hz, same rating", sum(
 vault_share = inp("share of dense-area 500 kVA units that sit in vaults", 0.25, "fraction", "INFERRED: network vaults are the cores of the largest cities; a quarter of dense-area pad units is a guess to be replaced")
 rect_hh = inp("rectifier share per household (compound 12-pulse bus)", (27.0, 108.0), "$", "book Part I ($28-$108 per household), as computed")
 inv_hh = inp("inverter sub-panel per household for legacy 50/60 Hz appliances", (300.0, 600.0), "$", "INFERRED from memory: a 2-3 kW pure-sine inverter and panel at retail; no source yet")
-edge_mults = inp("passive-only edge: replacement cost as a multiple of the sub-panel it replaces", (0.5, 1.0, 2.0, 4.0), "times", "the replacement cost is not sourced; the retail premium of DC or inverter appliances (review/research/sources: DC fridges CAD 1,499-2,699 at 12/24 V; inverter microwaves USD 280-469 against a standard USD 149) points to about 3-4 times the sub-panel (INFERRED: microwave premium about 200 + refrigerator premium about 1,000 + one more appliance, over a sub-panel of 450 = 3.3)")
+edge_mults = inp("passive-only edge: replacement cost as a multiple of the sub-panel it replaces", (0.0, 0.5, 1.0, 2.0, 4.0), "times", "0 = appliances replaced in the ordinary course of turnover with no price premium (the book's own transition assumption, and the cost of the present grid, which has no sub-panel); the replacement cost is not sourced; the retail premium of DC or inverter appliances (review/research/sources: DC fridges CAD 1,499-2,699 at 12/24 V; inverter microwaves USD 280-469 against a standard USD 149) points to about 3-4 times the sub-panel (INFERRED: microwave premium about 200 + refrigerator premium about 1,000 + one more appliance, over a sub-panel of 450 = 3.3)")
 cad_usd = inp("Canadian dollar in US dollars", 0.72, "USD per CAD", "INFERRED from memory")
 mg_alt = inp("3 kW single-phase brushless alternator, 230 V 50 Hz, retail", 1212.0 * cad_usd, "$", "Amazon.ca listing CAD 1,212 (review/research/sources/amazonca-3kw-alternator), converted at the rate above; a 3 kW alternator guide quotes EUR 35 to EUR 3,060 across marketplaces (not used)")
 mg_motor = inp("3 kW 220 V permanent-magnet DC motor, 3,000 rpm", (600.0, 1200.0), "$", "INFERRED from memory of retail prices; no price was found (the Parvalux page carries none and its PM3 motor is smaller)")
@@ -821,6 +821,22 @@ def appendix():
                     d1 = sh_ * hh_ * (mg_cap + loss_ - sum(inv_hh) / 2) / 1e6
                     d2 = d1 + sh_ * hh_ * brush_ / 1e6
                     L.append("| %s | %d | $%g/MWh, %d%% | %g | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, sh_, o["total"][0] + d1, o["total"][1] + d2))
+    L += [""]
+    L += ["", "The embargo table for each edge design. The present 60 Hz grid has no sub-panel and no edge cost, because nothing changes at its customers. The 12 Hz design changes the supply, so its legacy appliances need a provision, a transition cost that turnover reduces to nothing over time (design 0, no premium) and that new-build areas do not pay at all. Each design is shown with its extra cost over the present grid (total v1, scenario A, 30 years, low case, $ million), the saving of 12 Hz in a 5-year embargo, and the yearly probability of an event at which that saving repays the extra cost:", "",
+          "| System | Edge design | Extra cost | Chips only, saving | break-even | Blockade, saving | break-even |", "|:---|:---|:---|:---|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]; o = sys_out[(name, 30, "low")]
+        rc, rb = res_out[(name, "silicon embargo (chips only)", 5.0)], res_out[(name, "blockade (everything)", 5.0)]
+        designs = [("inverter sub-panel (modelled first)", 0.0, rc["benefit"], rb["benefit"])]
+        for m_ in edge_mults:
+            designs.append(("passive-only, %gx the sub-panel%s" % (m_, ", turnover with no premium" if m_ == 0 else ""), hh_ * (m_ - 1.0) * sum(inv_hh) / 2 / 1e6, rc["benefit_n"], rb["benefit_n"]))
+        for sh_ in mg_share:
+            loss_ = mg_kwh * (1 / mg_eff - 1) * o["price"] / 1000.0 * 30
+            designs.append(("DC motor-generator set, %d %% of households" % round(100 * sh_), sh_ * hh_ * (mg_cap + loss_ - sum(inv_hh) / 2) / 1e6, rc["benefit_n"], rb["benefit_n"]))
+        for (lab, dlt, bc, bb) in designs:
+            ex = o["total"][0] + dlt
+            f_ = lambda b: ("%.1f %%" % (100 * ex / (30 * b))) if b > 0 and ex > 0 else ("never" if ex > 0 else "no extra cost")
+            L.append("| %s | %s | %.0f | %.0f | %s | %.0f | %s |" % (name, lab, ex, bc, f_(bc), bb, f_(bb)))
     L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally but loses its silicon ties and the customer inverters. Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
