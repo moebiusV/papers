@@ -623,19 +623,19 @@ Three levers together: a lower flux density (1.0 T and 0.8 T against the book's 
 
 Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh.
 
-| Route | Section | 50 %, $40 | 70 %, $85 | Basis |
-|:---|:---|:---|:---|:---|
-| The book's prices (12 Hz unit 2.41 times) | 14 | 925 | 931 | sourced |
-| Aluminum windings at distribution (12 Hz aluminum against 60 Hz copper) | 14 | 381 | 670 | scenario C; aluminum price sourced, copper share inferred |
-| Bottom-up price, non-material part x1 | 16 | 333 | 508 | inferred shares |
-| Bottom-up price, non-material part x2 | 16 | 748 | 804 | inferred shares |
-| Bottom-up price x1 and flux density 1.0 T | 17 | 276 | 327 | inferred loss law |
-| Bottom-up price x1 and flux density 0.8 T | 17 | 266 | 249 | inferred loss law |
-| Bottom-up price x1 and the lowest flux density tried (0.4 T) | 17 | 354 | 166 | inferred loss law; far outside the book's design |
-| Combined: x1, 1.0 T, aluminum at distribution (against copper 60 Hz) | 18 | 171 | 251 | all three levers |
-| Combined: x1, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | 141 | 160 | all three levers |
-| Combined: x1, 0.8 T, aluminum at distribution (against aluminum 60 Hz) | 18 | 163 | 175 | like for like |
-| Combined: x2, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | 556 | 456 | the non-material part at the upper value |
+| Route | Section | 50 %, $40 | % of 60 Hz fleet | 70 %, $85 | % of 60 Hz fleet | Basis |
+|:---|:---|:---|:---|:---|:---|:---|
+| The book's prices (12 Hz unit 2.41 times) | 14 | 925 | 139% | 931 | 127% | sourced |
+| Aluminum windings at distribution (12 Hz aluminum against 60 Hz copper) | 14 | 381 | 57% | 670 | 91% | scenario C; aluminum price sourced, copper share inferred |
+| Bottom-up price, non-material part x1 | 16 | 333 | 50% | 508 | 69% | inferred shares |
+| Bottom-up price, non-material part x2 | 16 | 748 | 113% | 804 | 109% | inferred shares |
+| Bottom-up price x1 and flux density 1.0 T | 17 | 276 | 42% | 327 | 44% | inferred loss law |
+| Bottom-up price x1 and flux density 0.8 T | 17 | 266 | 40% | 249 | 34% | inferred loss law |
+| Bottom-up price x1 and the lowest flux density tried (0.4 T) | 17 | 354 | 53% | 166 | 23% | inferred loss law; far outside the book's design |
+| Combined: x1, 1.0 T, aluminum at distribution (against copper 60 Hz) | 18 | 171 | 26% | 251 | 34% | all three levers |
+| Combined: x1, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | 141 | 21% | 160 | 22% | all three levers |
+| Combined: x1, 0.8 T, aluminum at distribution (against aluminum 60 Hz) | 18 | 163 | 25% | 175 | 24% | like for like |
+| Combined: x2, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | 556 | 84% | 456 | 62% | the non-material part at the upper value |
 
 No row reaches zero. The transformer fleet alone does not reach parity in any case tried; what remains is paid back, where it is paid back, by the resilience, embargo and lead-time results of this appendix, not by the fleet's own cost.
 

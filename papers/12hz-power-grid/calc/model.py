@@ -1114,10 +1114,13 @@ def appendix():
             a_ = comb[(sx, Bv, loadings[0], 40.0)]; b_ = comb[(sx, Bv, loadings[1], 85.0)]
             L.append("| %g | %.1f T | %.0f | %.0f | %.0f | %.0f |" % (sx, Bv, a_[0], a_[1], b_[0], b_[1]))
     L += [""]
+    def base60(Lq, price): g = sys_tot[(Lq, "GOES 60 Hz")]; return g[0] + (g[1] + g[2] * Lq ** 2) * 8.76 * price * 30 / 1e6
     L += ["## {{s:id02059}} — Parity Results in One Table", "",
-          "Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh.", "",
-          "| Route | Section | 50 %, $40 | 70 %, $85 | Basis |", "|:---|:---|:---|:---|:---|"]
+          "Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh. The percentage column divides by the cost of the 60 Hz fleet itself over the same 30 years (purchase plus losses), which is $%.0f million in the first case and $%.0f million in the second." % (base60(loadings[0], 40.0), base60(loadings[1], 85.0)), "",
+          "| Route | Section | 50 %, $40 | % of 60 Hz fleet | 70 %, $85 | % of 60 Hz fleet | Basis |", "|:---|:---|:---|:---|:---|:---|:---|"]
+    b1, b2 = base60(loadings[0], 40.0), base60(loadings[1], 85.0)
     def A_(Lq, tg): return sum(v[0] + v[1] + v[2] for v in par[(Lq, tg, 30)].values())
+    n0 = len(L)
     c1, c2 = (loadings[0], "low"), (loadings[1], "high")
     L.append("| The book's prices (12 Hz unit 2.41 times) | 14 | %.0f | %.0f | sourced |" % (A_(*c1), A_(*c2)))
     L.append("| Aluminum windings at distribution (12 Hz aluminum against 60 Hz copper) | 14 | %.0f | %.0f | scenario C; aluminum price sourced, copper share inferred |" % (parC[c1], parC[c2]))
@@ -1130,6 +1133,9 @@ def appendix():
     L.append("| Combined: x%g, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | %.0f | %.0f | all three levers |" % (s_fix[0], comb[(s_fix[0], 0.8, loadings[0], 40.0)][0], comb[(s_fix[0], 0.8, loadings[1], 85.0)][0]))
     L.append("| Combined: x%g, 0.8 T, aluminum at distribution (against aluminum 60 Hz) | 18 | %.0f | %.0f | like for like |" % (s_fix[0], comb[(s_fix[0], 0.8, loadings[0], 40.0)][1], comb[(s_fix[0], 0.8, loadings[1], 85.0)][1]))
     L.append("| Combined: x%g, 0.8 T, aluminum at distribution (against copper 60 Hz) | 18 | %.0f | %.0f | the non-material part at the upper value |" % (s_fix[-1], comb[(s_fix[-1], 0.8, loadings[0], 40.0)][0], comb[(s_fix[-1], 0.8, loadings[1], 85.0)][0]))
+    for i_ in range(n0, len(L)):
+        c_ = L[i_].split(" | ")
+        L[i_] = " | ".join(c_[:3] + ["%.0f%%" % (100 * float(c_[2]) / b1), c_[3], "%.0f%%" % (100 * float(c_[3]) / b2)] + c_[4:])
     L += ["", "No row reaches zero. The transformer fleet alone does not reach parity in any case tried; what remains is paid back, where it is paid back, by the resilience, embargo and lead-time results of this appendix, not by the fleet's own cost.", ""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
