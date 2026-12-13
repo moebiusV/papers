@@ -468,6 +468,22 @@ The embargo table for each edge design. The present 60 Hz grid has no sub-panel 
 | Japan | DC motor-generator set, 100 % of households | 366324 | 0 | never | 134400 | 9.1 % |
 | Japan | DC motor-generator set, 25 % of households | 242382 | 0 | never | 134400 | 6.0 % |
 
+
+Transport and installation of the large units. The totals above price what a transformer costs to buy and to run; they do not carry the cost of moving it to its site. The DOE puts logistics and transport at 3 to 20 percent of the price of a large power transformer, and a one-piece unit needs heavy haulers, route studies, permits and often special rail cars. The 12 Hz units weigh 3.95 times as much, so shipped at the same rate per tonne they cost 3.95 times as much to move; the book's modular design ships ordinary flatbed loads, which should cost less per tonne, by an amount that is not sourced, so three rates are shown (0.25, 0.4, 1 of the heavy-haul rate per tonne). Site assembly of the modules is added at 2 % of the 12 Hz price. The 500 MVA and 50 MVA tiers are the only ones counted; distribution units go by ordinary truck in both grids. Extra cost of the 12 Hz system over the present one from this item alone, $ million, low and high DOE share, added to the totals above:
+
+| System | DOE share | 12 Hz freight at 0.25 of heavy-haul rate | 12 Hz freight at 0.4 of heavy-haul rate | 12 Hz freight at 1 of heavy-haul rate |
+|:---|:---|:---|:---|:---|
+| America | low | 3939 | 5402 | 11253 |
+| America | high | 3832 | 10365 | 36496 |
+| Germany | low | 392 | 538 | 1121 |
+| Germany | high | 382 | 1032 | 3634 |
+| Zambia | low | 11 | 16 | 33 |
+| Zambia | high | 11 | 30 | 106 |
+| Hong Kong | low | 42 | 57 | 119 |
+| Hong Kong | high | 40 | 109 | 385 |
+| Japan | low | 826 | 1132 | 2359 |
+| Japan | high | 803 | 2173 | 7651 |
+
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
 Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.
@@ -662,11 +678,12 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Embargo type | silicon embargo (chips only); steel and transformer embargo; blockade (everything); GOES embargo (cuts 80 % of the supply); NOES embargo (cuts 30 %) | all three | supply chains break in several ways | resilience tables |
 | Transformer failure and spares | 1 % a year (Zambia 3 %); no spares, 3 % spares, built locally at 12 Hz with no spares (first model) and with equal spares (main) | all three | shows when spares cover the wait | transformer wait |
 | Zambia's ties | 500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon) | table | the capacity is not sourced | Zambia table |
+| Transport and installation | DOE share of price 3-20 % (500 MVA), 3-10 % (50 MVA); 12 Hz freight at 0.25, 0.4, 1 of the heavy-haul rate per tonne; site assembly 2 % | none (not in the main totals) | the author asked whether moving and installing the units was counted; it was not | transport table |
 | HVDC wargame | 1000 km corridor; 3 AC circuits; attacks listed in the table | one case | the author: note where 12 Hz wins | wargame |
 
 Sections of the model with no row above: none (every section that produced results has a row, or is a single case of its own).
 
-All cases run, by section, read from the results the script produced (439 rows):
+All cases run, by section, read from the results the script produced (449 rows):
 
 | Section | Cases |
 |:---|:---|
@@ -712,6 +729,7 @@ All cases run, by section, read from the results the script produced (439 rows):
 | 10 steel embargo Hong Kong | 2 cases: 3 years; 5 years |
 | 10 steel embargo Japan | 2 cases: 3 years; 5 years |
 | 10 variant: spares of the local-build grid | 5 cases: America; Germany; Zambia; Hong Kong; Japan |
+| 12 transport | 10 cases: America, low; America, high; Germany, low; Germany, high; Zambia, low; Zambia, high; Hong Kong, low; Hong Kong, high; Japan, low; Japan, high |
 | 11 wargame | 3 cases: 12.5 Hz AC corridor, 1000 km; HVDC bipole; restoration |
 
 The set-aside variant, ties as silicon converters. Saving of the 12 Hz system in a 5-year chips-only embargo, with and without the inverter sub-panel, and the capital that the silicon ties would cost against the rotary ones ($ million; negative capital means the silicon ties were cheaper):

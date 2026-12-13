@@ -656,6 +656,31 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     ls[name] = r_
     put("10 variant: spares of the local-build grid", name, "steel and transformer embargo, 5 years, saving of 12 Hz ($ million): local grid with no spares / with %g %% spares" % (100 * spares_cov), "%.0f / %.0f" % tuple(r_), "")
 
+# ---- 12. transport and installation of the large units (the author's question, 2026-12-12) -------------------------------------------------------------------------
+tr500 = inp("transport and logistics, 500 MVA unit, share of the unit price", (0.03, 0.20), "fraction", "DOE, Large Power Transformer Resilience (2024), road transport section: logistics and transportation make up 3-20 percent of the total cost of a large power transformer (review/research/sources/doe-large-power-transformer-resilience-2024-07.pdf.txt)")
+tr50 = inp("transport and logistics, 50 MVA unit, share of the unit price", (0.03, 0.10), "fraction", "INFERRED: the lower half of the DOE range, since a 50 MVA unit is smaller and easier to move than the 100 MVA and larger units the DOE means")
+w_ratio = inp("weight of a 12 Hz unit over its 60 Hz equivalent", (3.4 + 4.5) / 2, "times", "book Part IV: 3.4 to 4.5 times, midpoint")
+rate_r = inp("freight cost per tonne of the 12 Hz modules against the heavy-haul rate of a one-piece 60 Hz unit", (0.25, 0.4, 1.0), "times", "INFERRED: ordinary flatbeds without permits, escorts and special rail cars; 1.0 means no saving per tonne; no source found")
+asm_share = inp("extra site assembly of the 12 Hz modules (cores stacked, oil filled, dried out), share of the 12 Hz unit price", 0.02, "fraction", "INFERRED: the book (Part IV) has field-stacked cores and a portable clean tent where a 60-80 t tank cannot be moved; 60 Hz units are installed in both cases at the same cost and are not counted")
+tr_out = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    sc = peak / 1000.0; Lq = loadings[0]
+    for k, sh in (("low", 0), ("high", 1)):
+        base = 0.0; new = {}
+        for r_ in rate_r: new[r_] = 0.0
+        asm = 0.0
+        for nm, kva, what in SIZES:
+            if nm == "500 MVA": s_ = tr500[sh]
+            elif nm == "50 MVA": s_ = tr50[sh]
+            else: continue
+            gp = cnt_of[(Lq, nm)] * goes_unit(kva)[0] / 1e6
+            base += gp * s_
+            for r_ in rate_r: new[r_] += gp * s_ * w_ratio * r_
+            asm += gp * pfs("IF 12 Hz", kva, "A") * asm_share
+        for r_ in rate_r:
+            tr_out[(name, k, r_)] = sc * (new[r_] + asm - base)
+        put("12 transport", name + ", " + k, "freight 60 Hz; 12 Hz at rates %s; site assembly ($ million, whole system)" % "/".join("%g" % x for x in rate_r), "%.0f; %s; %.0f" % (sc * base, "/".join("%.0f" % (sc * new[r_]) for r_ in rate_r), sc * asm), "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -840,6 +865,12 @@ def appendix():
             f_ = lambda b: ("%.1f %%" % (100 * ex / (30 * b))) if b > 0 and ex > 0 else ("never" if ex > 0 else "no extra cost")
             L.append("| %s | %s | %.0f | %.0f | %s | %.0f | %s |" % (name, lab, ex, bc, f_(bc), bb, f_(bb)))
     L += [""]
+    L += ["", "Transport and installation of the large units. The totals above price what a transformer costs to buy and to run; they do not carry the cost of moving it to its site. The DOE puts logistics and transport at 3 to 20 percent of the price of a large power transformer, and a one-piece unit needs heavy haulers, route studies, permits and often special rail cars. The 12 Hz units weigh %.2f times as much, so shipped at the same rate per tonne they cost %.2f times as much to move; the book's modular design ships ordinary flatbed loads, which should cost less per tonne, by an amount that is not sourced, so three rates are shown (%s of the heavy-haul rate per tonne). Site assembly of the modules is added at %g %% of the 12 Hz price. The 500 MVA and 50 MVA tiers are the only ones counted; distribution units go by ordinary truck in both grids. Extra cost of the 12 Hz system over the present one from this item alone, $ million, low and high DOE share, added to the totals above:" % (w_ratio, w_ratio, ", ".join("%g" % x for x in rate_r), 100 * asm_share), "",
+          "| System | DOE share | " + " | ".join("12 Hz freight at %g of heavy-haul rate" % x for x in rate_r) + " |", "|:---|:---|" + ":---|" * len(rate_r)]
+    for (name, *_r) in SYSTEMS:
+        for k in ("low", "high"):
+            L.append("| %s | %s | %s |" % (name, k, " | ".join("%.0f" % tr_out[(name, k, x)] for x in rate_r)))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -940,6 +971,7 @@ def appendix():
      ("Embargo type", "; ".join(s[0] for s in SCEN) + "; GOES embargo (cuts %g %% of the supply); NOES embargo (cuts %g %%)" % (100 * cut_G, 100 * cut_N), "all three", "supply chains break in several ways", "10", "resilience tables"),
      ("Transformer failure and spares", "%g %% a year (Zambia %g %%); no spares, %g %% spares, built locally at 12 Hz with no spares (first model) and with equal spares (main)" % (100 * fail, 100 * fail * fail_mult, 100 * spares_cov), "all three", "shows when spares cover the wait", "10", "transformer wait"),
      ("Zambia's ties", "500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon)", "table", "the capacity is not sourced", "10", "Zambia table"),
+     ("Transport and installation", "DOE share of price %g-%g %% (500 MVA), %g-%g %% (50 MVA); 12 Hz freight at %s of the heavy-haul rate per tonne; site assembly %g %%" % (100 * tr500[0], 100 * tr500[1], 100 * tr50[0], 100 * tr50[1], ", ".join("%g" % x for x in rate_r), 100 * asm_share), "none (not in the main totals)", "the author asked whether moving and installing the units was counted; it was not", "12", "transport table"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))
