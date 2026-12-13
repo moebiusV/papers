@@ -26,3 +26,4 @@ s:id00206  The critic is the ceiling
 s:id00207  The key and the lock
 s:id00208  A closed loop with good morale
 s:id00209  Nineteen megabytes
+c:id00210  The Licence

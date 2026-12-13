@@ -1,10 +1,13 @@
 # 2026-12-13 — Licence in the front matter (rev 22)
 
-The copyright page (PDF and HTML) no longer says "All rights reserved". It now carries the
-Open Publication License v1.0 by reference, with Option B (VI.B) appended as the licence
-prescribes: distribution in standard (paper) book form is prohibited without the copyright
-holder's prior permission. A plain-words line says electronic copying and mirroring are free
-and paper printing is reserved.
+The copyright page (PDF and HTML) no longer says "All rights reserved" and no longer cites the
+Open Publication License (a first version of this change used it with Option B; Creative
+Commons does the same split, since a licence binds those it is granted to and not the author).
+It now carries CC BY-NC-ND 4.0 in brief: sharing unchanged, with credit, non-commercially;
+commercial publication and any paper edition for sale reserved to the copyright holder.
+The full legal code (about 2,600 words) is a new last appendix, "The Licence"
+(`chapters/12_appendix_4_the_licence.md`, id00210), reflowed from creativecommons.org's
+plain-text legal code.
 
 # 2026-12-13 — Nineteen megabytes (rev 21)
 

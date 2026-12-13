@@ -151,16 +151,13 @@
 ]
 
 #html.elem("section", attrs: (class: "copyright"))[
-  Copyright #sym.copyright #book-year by #book-author. This material may
-  be distributed only subject to the terms and conditions set forth in the
-  Open Publication License, v1.0 or later (the latest version is presently
-  available at http://www.opencontent.org/openpub/). Distribution of the
-  work or derivative of the work in any standard (paper) book form is
-  prohibited unless prior permission is obtained from the copyright holder.
-
-  In plain words: the book may be read, copied and mirrored freely in
-  electronic form; printing and selling it as a paper book is reserved to
-  the copyright holder.
+  Copyright #sym.copyright #book-year by #book-author. This work is licensed
+  under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+  International License (CC BY-NC-ND 4.0),
+  https://creativecommons.org/licenses/by-nc-nd/4.0/. It may be shared,
+  unchanged and with credit, for non-commercial purposes. Commercial
+  publication, including any paper edition for sale, is reserved to the
+  copyright holder. The full licence text is in the last appendix.
 
   First edition, #book-year
 
