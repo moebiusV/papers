@@ -681,6 +681,16 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             tr_out[(name, k, r_)] = sc * (new[r_] + asm - base)
         put("12 transport", name + ", " + k, "freight 60 Hz; 12 Hz at rates %s; site assembly ($ million, whole system)" % "/".join("%g" % x for x in rate_r), "%.0f; %s; %.0f" % (sc * base, "/".join("%.0f" % (sc * new[r_]) for r_ in rate_r), sc * asm), "")
 
+# ---- 13. 12 Hz AC straight to the house, no compound rectifier and no DC bus (the author's question, 2026-12-12) ----------------------------------------------------
+nontol = inp("share of a household's appliances that cannot run on 12 Hz AC and must be replaced by 12 Hz designs", (0.15, 0.40), "fraction", "book Part V: about 15 % of installed end-use devices need replacement or a drive when 60-80 % of the load is frequency-tolerant; 40-60 % tolerant in older housing gives 40 % at the other end")
+set_cost = inp("cost of replacing a household's non-tolerant appliances, as a whole set", 3.3 * sum(inv_hh) / 2, "$", "T7: the DC-appliance premium came to about 3.3 times the sub-panel; a 12 Hz-designed appliance has no mass market, so no better figure is available (INFERRED)")
+dir_out = {}
+for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SYSTEMS:
+    for k, s_ in (("low", nontol[0]), ("high", nontol[1])):
+        dlt = hh * (-sum(rect_hh) / 2 + s_ * set_cost) / 1e6                          # against the main case (rectifier per home, turnover with no premium)
+        dir_out[(name, k)] = dlt
+        put("13 direct AC", name + ", " + k, "extra cost against the main case ($ million)", "%.0f" % dlt, "")
+
 # ---- 11. wargame: attacks on a 2,000 MW corridor, HVDC against 12.5 Hz AC; the aim is to note where 12 Hz wins, not to solve the attacks -------------------------------
 wg_L = inp("wargame corridor length", 1000.0, "km", "the model's middle corridor (section 8)")
 wg_pole = inp("share of an HVDC bipole's flow lost when one pole or one converter transformer is hit", 0.5, "fraction", "INFERRED: a bipole runs on one pole at half power (monopole return); no source")
@@ -871,6 +881,11 @@ def appendix():
         for k in ("low", "high"):
             L.append("| %s | %s | %s |" % (name, k, " | ".join("%.0f" % tr_out[(name, k, x)] for x in rate_r)))
     L += [""]
+    L += ["", "12 Hz AC straight to the house, with no compound rectifier and no DC bus. The rectifier ($%.0f a home) goes, and so does the DC bus that lets solar and batteries connect without inverters (not priced). What comes in its place is a cost the DC bus avoided: appliances that cannot run on 12 Hz (motors, switching supplies without enough hold-up capacitance, lighting that flickers, small linear transformers) have no mass-market 12 Hz version, so the replacement carries a premium, and %g to %g %% of a household's appliances need it at a set cost of $%.0f (the book's own 15 %% to 40 %% of Part V). Extra cost over the main case, total v1, $ million, scenario A, any period (a one-off cost):" % (sum(rect_hh) / 2, 100 * nontol[0], 100 * nontol[1], set_cost), "",
+          "| System | Low share | High share |", "|:---|:---|:---|"]
+    for (name, *_r) in SYSTEMS:
+        L.append("| %s | %.0f | %.0f |" % (name, dir_out[(name, "low")], dir_out[(name, "high")]))
+    L += [""]
     L += ["## {{s:id02051}} — Resilience and the Transformer Wait", "",
           "Two costs the totals leave out. First, the wait for a replacement transformer: in an ordinary year a failed unit leaves its customers dark until it is replaced. The fraction of the load dark on average is the failure rate times the wait, times the share of a failed unit's load that goes dark at its tier. Second, a supply-chain breakdown or war that cuts imports for D years and silicon for D plus one: the present-frequency grid lets failed transformers accumulate and loses its HVDC corridors, while the 12 Hz grid rebuilds transformers locally and has no silicon in its backbone, its ties (rotary) or, in the main case, its customers' appliances (turnover). Energy not served is valued at the gross domestic product per kilowatt-hour consumed. Every input here is inferred and its working is in the inputs list; the probability of an event is not assumed, the break-even probability is computed instead.", "",
           "Zambia in an ordinary year, with a failure rate of %.0f %% (three times the fleet average):" % (100 * fail * fail_mult), "",
@@ -972,6 +987,7 @@ def appendix():
      ("Transformer failure and spares", "%g %% a year (Zambia %g %%); no spares, %g %% spares, built locally at 12 Hz with no spares (first model) and with equal spares (main)" % (100 * fail, 100 * fail * fail_mult, 100 * spares_cov), "all three", "shows when spares cover the wait", "10", "transformer wait"),
      ("Zambia's ties", "500, 1,000 and 1,500 MW; dependence 0.25, 0.5 and 0.75 (if built as silicon)", "table", "the capacity is not sourced", "10", "Zambia table"),
      ("Transport and installation", "DOE share of price %g-%g %% (500 MVA), %g-%g %% (50 MVA); 12 Hz freight at %s of the heavy-haul rate per tonne; site assembly %g %%" % (100 * tr500[0], 100 * tr500[1], 100 * tr50[0], 100 * tr50[1], ", ".join("%g" % x for x in rate_r), 100 * asm_share), "none (not in the main totals)", "the author asked whether moving and installing the units was counted; it was not", "12", "transport table"),
+     ("Customer edge: 12 Hz AC to the house", "no rectifier, no DC bus; %g-%g %% of appliances replaced at a premium" % (100 * nontol[0], 100 * nontol[1]), "none (variant)", "the author asked how the cost changes", "13", "direct AC table"),
      ("HVDC wargame", "%g km corridor; %d AC circuits; attacks listed in the table" % (wg_L, n12), "one case", "the author: note where 12 Hz wins", "11", "wargame"),
     )
     for v in VARIANTS: L.append("| %s | %s | %s | %s | %s |" % (v[0], v[1], v[2], v[3], v[5]))
