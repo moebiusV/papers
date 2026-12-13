@@ -13,3 +13,8 @@ exclude:
   - INSTALL
   - papers/viking-poets/chapters
   - papers/viking-poets/REVIEW-AND-THREAD-NOTES-2026-11-25.txt
+theme: jekyll-theme-cayman
+show_downloads: false
+markdown: kramdown
+kramdown:
+  parse_block_html: true
