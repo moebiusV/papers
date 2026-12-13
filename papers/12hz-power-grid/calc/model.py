@@ -1116,7 +1116,7 @@ def appendix():
     L += [""]
     def base60(Lq, price): g = sys_tot[(Lq, "GOES 60 Hz")]; return g[0] + (g[1] + g[2] * Lq ** 2) * 8.76 * price * 30 / 1e6
     L += ["## {{s:id02059}} — Parity Results in One Table", "",
-          "Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh. The percentage column divides by the cost of the 60 Hz fleet itself over the same 30 years (purchase plus losses), which is $%.0f million in the first case and $%.0f million in the second." % (base60(loadings[0], 40.0), base60(loadings[1], 85.0)), "",
+          "Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 %% and $40/MWh, and 70 %% and $85/MWh. The percentage column divides by the cost of the 60 Hz fleet itself over the same 30 years (purchase plus losses), which is $%.0f million in the first case and $%.0f million in the second." % (base60(loadings[0], 40.0), base60(loadings[1], 85.0)), "",
           "| Route | Section | 50 %, $40 | % of 60 Hz fleet | 70 %, $85 | % of 60 Hz fleet | Basis |", "|:---|:---|:---|:---|:---|:---|:---|"]
     b1, b2 = base60(loadings[0], 40.0), base60(loadings[1], 85.0)
     def A_(Lq, tg): return sum(v[0] + v[1] + v[2] for v in par[(Lq, tg, 30)].values())

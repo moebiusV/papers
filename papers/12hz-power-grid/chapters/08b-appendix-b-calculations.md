@@ -621,7 +621,7 @@ Three levers together: a lower flux density (1.0 T and 0.8 T against the book's 
 
 ## {{s:id02059}} — Parity Results in One Table
 
-Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh.
+Every route to cost parity tried in this appendix, as the extra cost of the 12 Hz transformer fleet over the 60 Hz fleet, per 1,000 MW over 30 years, in $ million (zero is parity; the fleet only, with no resilience value, edge, tie or transport cost). Two cases of loading and energy price: 50 % and $40/MWh, and 70 % and $85/MWh. The percentage column divides by the cost of the 60 Hz fleet itself over the same 30 years (purchase plus losses), which is $663 million in the first case and $735 million in the second.
 
 | Route | Section | 50 %, $40 | % of 60 Hz fleet | 70 %, $85 | % of 60 Hz fleet | Basis |
 |:---|:---|:---|:---|:---|:---|:---|
