@@ -271,70 +271,90 @@ Scenario B: the same systems with a 12 Hz distribution unit (500 kVA and smaller
 | Japan | 60 | $85/MWh, 50% | 260085 | 196846 | 236773 | 286465 |
 | Japan | 60 | $160/MWh, 70% | 335461 | 290291 | 327090 | 362584 |
 
-Passive-only edge in the whole-system totals. The inverter sub-panel is left out and legacy appliances are replaced by 380 V DC ones at a cost per household equal to 0.5, 1 and 2 times the sub-panel it replaces (midpoint $450; the replacement cost is not sourced, so the multiples show how much it matters). Everything else is as in the tables above, so at 1 time the totals differ from the main case only in what the edge is called, and the gain is in the embargo tables, where this edge has no silicon exposure. Differences from the present-frequency system, $ million:
+Passive-only edge in the whole-system totals. The inverter sub-panel is left out and legacy appliances are replaced by 380 V DC ones at a cost per household equal to 0.5, 1, 2, 4 times the sub-panel it replaces (midpoint $450; the replacement cost is not sourced, so the multiples show how much it matters). Everything else is as in the tables above, so at 1 time the totals differ from the main case only in what the edge is called, and the gain is in the embargo tables, where this edge has no silicon exposure. Differences from the present-frequency system, $ million:
 
 | System | Years | Case | Replacement | Total v1, A | Total v2, A | Total v1, B | Total v2, B |
 |:---|:---|:---|:---|:---|:---|:---|:---|
 | America | 30 | $40/MWh, 50% | 0.5x | 798794 | 1046539 | 497153 | 648374 |
 | America | 30 | $40/MWh, 50% | 1x | 829394 | 1077139 | 527753 | 678974 |
 | America | 30 | $40/MWh, 50% | 2x | 890594 | 1138339 | 588953 | 740174 |
+| America | 30 | $40/MWh, 50% | 4x | 1012994 | 1260739 | 711353 | 862574 |
 | America | 30 | $85/MWh, 70% | 0.5x | 796747 | 974335 | 581289 | 689931 |
 | America | 30 | $85/MWh, 70% | 1x | 827347 | 1004935 | 611889 | 720531 |
 | America | 30 | $85/MWh, 70% | 2x | 888547 | 1066135 | 673089 | 781731 |
+| America | 30 | $85/MWh, 70% | 4x | 1010947 | 1188535 | 795489 | 904131 |
 | America | 60 | $40/MWh, 50% | 0.5x | 967919 | 1392631 | 666278 | 903973 |
 | America | 60 | $40/MWh, 50% | 1x | 998519 | 1423231 | 696878 | 934573 |
 | America | 60 | $40/MWh, 50% | 2x | 1059719 | 1484431 | 758078 | 995773 |
+| America | 60 | $40/MWh, 50% | 4x | 1182119 | 1606831 | 880478 | 1118173 |
 | America | 60 | $85/MWh, 70% | 0.5x | 1130573 | 1435103 | 915115 | 1086062 |
 | America | 60 | $85/MWh, 70% | 1x | 1161173 | 1465703 | 945715 | 1116662 |
 | America | 60 | $85/MWh, 70% | 2x | 1222373 | 1526903 | 1006915 | 1177862 |
+| America | 60 | $85/MWh, 70% | 4x | 1344773 | 1649303 | 1129315 | 1300262 |
 | Germany | 30 | $86/MWh, 50% | 0.5x | 121233 | 148100 | 91195 | 108450 |
 | Germany | 30 | $86/MWh, 50% | 1x | 130458 | 157325 | 100420 | 117675 |
 | Germany | 30 | $86/MWh, 50% | 2x | 148908 | 175775 | 118870 | 136125 |
+| Germany | 30 | $86/MWh, 50% | 4x | 185808 | 212675 | 155770 | 173025 |
 | Germany | 30 | $170/MWh, 70% | 0.5x | 149080 | 168982 | 127625 | 140661 |
 | Germany | 30 | $170/MWh, 70% | 1x | 158305 | 178207 | 136850 | 149886 |
 | Germany | 30 | $170/MWh, 70% | 2x | 176755 | 196657 | 155300 | 168336 |
+| Germany | 30 | $170/MWh, 70% | 4x | 213655 | 233557 | 192200 | 205236 |
 | Germany | 60 | $86/MWh, 50% | 0.5x | 165487 | 211850 | 135449 | 163189 |
 | Germany | 60 | $86/MWh, 50% | 1x | 174712 | 221075 | 144674 | 172414 |
 | Germany | 60 | $86/MWh, 50% | 2x | 193162 | 239525 | 163124 | 190864 |
+| Germany | 60 | $86/MWh, 50% | 4x | 230062 | 276425 | 200024 | 227764 |
 | Germany | 60 | $170/MWh, 70% | 0.5x | 237829 | 272194 | 216373 | 237436 |
 | Germany | 60 | $170/MWh, 70% | 1x | 247054 | 281419 | 225598 | 246661 |
 | Germany | 60 | $170/MWh, 70% | 2x | 265504 | 299869 | 244048 | 265111 |
+| Germany | 60 | $170/MWh, 70% | 4x | 302404 | 336769 | 280948 | 302011 |
 | Zambia | 30 | $25/MWh, 50% | 0.5x | 2887 | 3677 | 2012 | 2521 |
 | Zambia | 30 | $25/MWh, 50% | 1x | 3337 | 4127 | 2462 | 2971 |
 | Zambia | 30 | $25/MWh, 50% | 2x | 4237 | 5027 | 3362 | 3871 |
+| Zambia | 30 | $25/MWh, 50% | 4x | 6037 | 6827 | 5162 | 5671 |
 | Zambia | 30 | $40/MWh, 70% | 0.5x | 2684 | 3274 | 2058 | 2448 |
 | Zambia | 30 | $40/MWh, 70% | 1x | 3134 | 3724 | 2508 | 2898 |
 | Zambia | 30 | $40/MWh, 70% | 2x | 4034 | 4624 | 3408 | 3798 |
+| Zambia | 30 | $40/MWh, 70% | 4x | 5834 | 6424 | 5208 | 5598 |
 | Zambia | 60 | $25/MWh, 50% | 0.5x | 3286 | 4647 | 2411 | 3228 |
 | Zambia | 60 | $25/MWh, 50% | 1x | 3736 | 5097 | 2861 | 3678 |
 | Zambia | 60 | $25/MWh, 50% | 2x | 4636 | 5997 | 3761 | 4578 |
+| Zambia | 60 | $25/MWh, 50% | 4x | 6436 | 7797 | 5561 | 6378 |
 | Zambia | 60 | $40/MWh, 70% | 0.5x | 3346 | 4367 | 2720 | 3354 |
 | Zambia | 60 | $40/MWh, 70% | 1x | 3796 | 4817 | 3170 | 3804 |
 | Zambia | 60 | $40/MWh, 70% | 2x | 4696 | 5717 | 4070 | 4704 |
+| Zambia | 60 | $40/MWh, 70% | 4x | 6496 | 7517 | 5870 | 6504 |
 | Hong Kong | 30 | $120/MWh, 50% | 0.5x | 13776 | 16589 | 10598 | 12393 |
 | Hong Kong | 30 | $120/MWh, 50% | 1x | 14384 | 17196 | 11205 | 13000 |
 | Hong Kong | 30 | $120/MWh, 50% | 2x | 15599 | 18411 | 12420 | 14215 |
+| Hong Kong | 30 | $120/MWh, 50% | 4x | 18029 | 20841 | 14850 | 16645 |
 | Hong Kong | 30 | $180/MWh, 70% | 0.5x | 15007 | 17071 | 12737 | 14074 |
 | Hong Kong | 30 | $180/MWh, 70% | 1x | 15614 | 17678 | 13344 | 14681 |
 | Hong Kong | 30 | $180/MWh, 70% | 2x | 16829 | 18893 | 14559 | 15896 |
+| Hong Kong | 30 | $180/MWh, 70% | 4x | 19259 | 21323 | 16989 | 18326 |
 | Hong Kong | 60 | $120/MWh, 50% | 0.5x | 19955 | 24810 | 16777 | 19661 |
 | Hong Kong | 60 | $120/MWh, 50% | 1x | 20563 | 25417 | 17384 | 20268 |
 | Hong Kong | 60 | $120/MWh, 50% | 2x | 21778 | 26632 | 18599 | 21483 |
+| Hong Kong | 60 | $120/MWh, 50% | 4x | 24208 | 29062 | 21029 | 23913 |
 | Hong Kong | 60 | $180/MWh, 70% | 0.5x | 24204 | 27774 | 21934 | 24096 |
 | Hong Kong | 60 | $180/MWh, 70% | 1x | 24812 | 28382 | 22541 | 24704 |
 | Hong Kong | 60 | $180/MWh, 70% | 2x | 26027 | 29597 | 23756 | 25919 |
+| Hong Kong | 60 | $180/MWh, 70% | 4x | 28457 | 32027 | 26186 | 28349 |
 | Japan | 30 | $85/MWh, 50% | 0.5x | 213668 | 265504 | 150429 | 182029 |
 | Japan | 30 | $85/MWh, 50% | 1x | 226268 | 278104 | 163029 | 194629 |
 | Japan | 30 | $85/MWh, 50% | 2x | 251468 | 303304 | 188229 | 219829 |
+| Japan | 30 | $85/MWh, 50% | 4x | 301868 | 353704 | 238629 | 270229 |
 | Japan | 30 | $160/MWh, 70% | 0.5x | 232143 | 269169 | 186973 | 209544 |
 | Japan | 30 | $160/MWh, 70% | 1x | 244743 | 281769 | 199573 | 222144 |
 | Japan | 30 | $160/MWh, 70% | 2x | 269943 | 306969 | 224773 | 247344 |
+| Japan | 30 | $160/MWh, 70% | 4x | 320343 | 357369 | 275173 | 297744 |
 | Japan | 60 | $85/MWh, 50% | 0.5x | 287411 | 376310 | 224173 | 273865 |
 | Japan | 60 | $85/MWh, 50% | 1x | 300011 | 388910 | 236773 | 286465 |
 | Japan | 60 | $85/MWh, 50% | 2x | 325211 | 414110 | 261973 | 311665 |
+| Japan | 60 | $85/MWh, 50% | 4x | 375611 | 464510 | 312373 | 362065 |
 | Japan | 60 | $160/MWh, 70% | 0.5x | 359660 | 423159 | 314490 | 349984 |
 | Japan | 60 | $160/MWh, 70% | 1x | 372260 | 435759 | 327090 | 362584 |
 | Japan | 60 | $160/MWh, 70% | 2x | 397460 | 460959 | 352290 | 387784 |
+| Japan | 60 | $160/MWh, 70% | 4x | 447860 | 511359 | 402690 | 438184 |
 
 ## {{s:id02051}} — Resilience and the Transformer Wait
 
@@ -367,18 +387,23 @@ Passive-only edge. The sub-panel is left out: legacy appliances are replaced by 
 | America | 0.5x | 798794 | 3.1 % | 1.5 % |
 | America | 1x | 829394 | 3.2 % | 1.6 % |
 | America | 2x | 890594 | 3.5 % | 1.7 % |
+| America | 4x | 1012994 | 4.0 % | 1.9 % |
 | Germany | 0.5x | 121233 | 1.5 % | 1.0 % |
 | Germany | 1x | 130458 | 1.6 % | 1.0 % |
 | Germany | 2x | 148908 | 1.8 % | 1.2 % |
+| Germany | 4x | 185808 | 2.3 % | 1.5 % |
 | Zambia | 0.5x | 2887 | 0.5 % | 0.3 % |
 | Zambia | 1x | 3337 | 0.6 % | 0.4 % |
 | Zambia | 2x | 4237 | 0.8 % | 0.5 % |
+| Zambia | 4x | 6037 | 1.1 % | 0.7 % |
 | Hong Kong | 0.5x | 13776 | never | 3.6 % |
 | Hong Kong | 1x | 14384 | never | 3.7 % |
 | Hong Kong | 2x | 15599 | never | 4.1 % |
+| Hong Kong | 4x | 18029 | never | 4.7 % |
 | Japan | 0.5x | 213668 | never | 5.3 % |
 | Japan | 1x | 226268 | never | 5.6 % |
 | Japan | 2x | 251468 | never | 6.2 % |
+| Japan | 4x | 301868 | never | 7.5 % |
 
 Zambia's chips-only result if its ties had been built as silicon converters instead of the book's rotary sets, against the capacity of the ties and the share of them that is imports it depends on (this table is kept to show how much the design choice is worth). Saving of the 12 Hz system per event in $ million, without / with the inverter sub-panel; positive favours 12 Hz. The corridor stays at 1,000 MW.
 
@@ -514,7 +539,7 @@ Each row is a setting of the model that was run. The main case is the one the ta
 | Corridor design | AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation up to 50 %; HVDC one bipole; HVDC two bipoles | the cheapest of each | the choice depends on length | corridor, with compensation and HVDC |
 | HVDC converter loss | 0.5 % and 1 % per station | both | the literature gives a range | converter-loss table |
 | Ties with neighbouring grids | rotary converters at $0.275 million per MW with 3 % loss (main); silicon back-to-back converters at the MISO price (tested first, set aside) | rotary | the book's design is rotary; the first model wrongly priced silicon | set-aside table below; Zambia table |
-| Silicon at the customer edge | inverter sub-panel for legacy appliances (8.75 % of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel | main | the chips-only result turns on it | resilience tables; passive-only edge in the whole-system totals |
+| Silicon at the customer edge | inverter sub-panel for legacy appliances (8.75 % of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1, 2, 4 times the sub-panel | main | the chips-only result turns on it | resilience tables; passive-only edge in the whole-system totals |
 | Silicon waits | silicon returns after imports in 1 year (first model) and 2 years (main); replacement waits 2 times the transformer wait of the tier | 2 years | the author: silicon waits are longer than transformer waits | silicon wait tables |
 | Silicon failure and spares | life 14 years (Zambia 7.1), 10 % spares; events of 3 and 5 years | as stated | inferred; the break-even probability is shown instead of a guessed probability of an event | resilience tables |
 | Embargo type | silicon embargo (chips only); steel and transformer embargo; blockade (everything); GOES embargo (cuts 80 % of the supply); NOES embargo (cuts 30 %) | all three | supply chains break in several ways | resilience tables |

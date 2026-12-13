@@ -398,6 +398,7 @@ vol_ratio = inp("volume of a 12 Hz transformer against 60 Hz, same rating", sum(
 vault_share = inp("share of dense-area 500 kVA units that sit in vaults", 0.25, "fraction", "INFERRED: network vaults are the cores of the largest cities; a quarter of dense-area pad units is a guess to be replaced")
 rect_hh = inp("rectifier share per household (compound 12-pulse bus)", (27.0, 108.0), "$", "book Part I ($28-$108 per household), as computed")
 inv_hh = inp("inverter sub-panel per household for legacy 50/60 Hz appliances", (300.0, 600.0), "$", "INFERRED from memory: a 2-3 kW pure-sine inverter and panel at retail; no source yet")
+edge_mults = inp("passive-only edge: replacement cost as a multiple of the sub-panel it replaces", (0.5, 1.0, 2.0, 4.0), "times", "the replacement cost is not sourced; the retail premium of DC or inverter appliances (review/research/sources: DC fridges CAD 1,499-2,699 at 12/24 V; inverter microwaves USD 280-469 against a standard USD 149) points to about 3-4 times the sub-panel (INFERRED: microwave premium about 200 + refrigerator premium about 1,000 + one more appliance, over a sub-panel of 450 = 3.3)")
 tie_per_MW = inp("rotary frequency converter at a tie, per MW (midpoint)", (0.05 + 0.5) / 2, "$ million per MW", "book Part III: $50,000-$500,000+ per MW-class tie, midpoint; the book makes its ties rotary (Appendix A, The Bus-Tie Rotary Converter); until 2026-12-12 the model wrongly priced them as HVDC back-to-back stations ($0.24 million per MW, MISO)")
 rot_loss = inp("rotary tie loss", 0.03, "fraction of the power passed", "INFERRED: a synchronous motor and a generator, each about 98.5 % efficient at large sizes (from memory), 1 - 0.985^2 = 3 %")
 SYSTEMS = (
@@ -787,14 +788,14 @@ def appendix():
                 o = sys_out[(name, yrs, tag)]
                 L.append("| %s | %d | $%g/MWh, %d%% | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, o["fleet"][0], o["fleetB"][0], o["totalB"][0], o["totalB"][1]))
     L += [""]
-    L += ["Passive-only edge in the whole-system totals. The inverter sub-panel is left out and legacy appliances are replaced by 380 V DC ones at a cost per household equal to %g, %g and %g times the sub-panel it replaces (midpoint $%.0f; the replacement cost is not sourced, so the multiples show how much it matters). Everything else is as in the tables above, so at 1 time the totals differ from the main case only in what the edge is called, and the gain is in the embargo tables, where this edge has no silicon exposure. Differences from the present-frequency system, $ million:" % (0.5, 1.0, 2.0, sum(inv_hh) / 2), "",
+    L += ["Passive-only edge in the whole-system totals. The inverter sub-panel is left out and legacy appliances are replaced by 380 V DC ones at a cost per household equal to %s times the sub-panel it replaces (midpoint $%.0f; the replacement cost is not sourced, so the multiples show how much it matters). Everything else is as in the tables above, so at 1 time the totals differ from the main case only in what the edge is called, and the gain is in the embargo tables, where this edge has no silicon exposure. Differences from the present-frequency system, $ million:" % (", ".join("%g" % m_ for m_ in edge_mults), sum(inv_hh) / 2), "",
           "| System | Years | Case | Replacement | Total v1, A | Total v2, A | Total v1, B | Total v2, B |", "|:---|:---|:---|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]
         for yrs in periods:
             for tag in ("low", "high"):
                 o = sys_out[(name, yrs, tag)]
-                for mult in (0.5, 1.0, 2.0):
+                for mult in edge_mults:
                     d_ = hh_ * (mult - 1.0) * sum(inv_hh) / 2 / 1e6
                     L.append("| %s | %d | $%g/MWh, %d%% | %gx | %.0f | %.0f | %.0f | %.0f |" % (name, yrs, o["price"], o["load"] * 100, mult, o["total"][0] + d_, o["total"][1] + d_, o["totalB"][0] + d_, o["totalB"][1] + d_))
     L += [""]
@@ -814,7 +815,7 @@ def appendix():
           "| System | Replacement cost against the sub-panel | Extra cost v1 ($ million) | Break-even, chips only | Break-even, blockade |", "|:---|:---|:---|:---|:---|"]
     for (name, *_r) in SYSTEMS:
         so = sys_out[(name, 30, "low")]; hh_ = [s_[5] for s_ in SYSTEMS if s_[0] == name][0]
-        for mult in (0.5, 1.0, 2.0):
+        for mult in edge_mults:
             adj = so["total"][0] + hh_ * (mult - 1.0) * sum(inv_hh) / 2 / 1e6
             bc, bb = res_out[(name, "silicon embargo (chips only)", 5.0)]["benefit_n"], res_out[(name, "blockade (everything)", 5.0)]["benefit_n"]
             f_ = lambda b: ("%.1f %%" % (100 * adj / (30 * b))) if b > 0 else "never"
@@ -892,7 +893,7 @@ def appendix():
      ("Corridor design", "AC at 50, 60, 12, 12.5, 16.7 Hz without and with series compensation up to %g %%; HVDC one bipole; HVDC two bipoles" % (100 * ks_max), "the cheapest of each", "the choice depends on length", "8b", "corridor, with compensation and HVDC"),
      ("HVDC converter loss", " and ".join("%g %%" % (100 * x) for x in hvdc_loss) + " per station", "both", "the literature gives a range", "8b", "converter-loss table"),
      ("Ties with neighbouring grids", "rotary converters at $%g million per MW with %g %% loss (main); silicon back-to-back converters at the MISO price (tested first, set aside)" % (tie_per_MW, 100 * rot_loss), "rotary", "the book's design is rotary; the first model wrongly priced silicon", "10", "set-aside table below; Zambia table"),
-     ("Silicon at the customer edge", "inverter sub-panel for legacy appliances (%g %% of load, main); sub-panel left out; passive-only edge with the replacement cost at 0.5, 1 and 2 times the sub-panel" % (100 * legacy), "main", "the chips-only result turns on it", "10", "resilience tables; passive-only edge in the whole-system totals"),
+     ("Silicon at the customer edge", "inverter sub-panel for legacy appliances (%g %% of load, main); sub-panel left out; passive-only edge with the replacement cost at %s times the sub-panel" % (100 * legacy, ", ".join("%g" % m_ for m_ in edge_mults)), "main", "the chips-only result turns on it", "10", "resilience tables; passive-only edge in the whole-system totals"),
      ("Silicon waits", "silicon returns after imports in 1 year (first model) and %g years (main); replacement waits %g times the transformer wait of the tier" % (R_si, si_factor), "%g years" % R_si, "the author: silicon waits are longer than transformer waits", "10", "silicon wait tables"),
      ("Silicon failure and spares", "life %g years (Zambia %g), %g %% spares; events of %s years" % (round(1 / lam_si), round(1 / (lam_si * si_mult), 1), 100 * si_spares, " and ".join("%g" % d for d in D_events)), "as stated", "inferred; the break-even probability is shown instead of a guessed probability of an event", "10", "resilience tables"),
      ("Embargo type", "; ".join(s[0] for s in SCEN) + "; GOES embargo (cuts %g %% of the supply); NOES embargo (cuts %g %%)" % (100 * cut_G, 100 * cut_N), "all three", "supply chains break in several ways", "10", "resilience tables"),
