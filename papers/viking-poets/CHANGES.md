@@ -13,9 +13,7 @@ and the whole paper were read.
   a surprisal gate on what is written (Appendix B, salience), and recall rebuilt in the context
   the statement was first read in (the key and the lock, §C.4). The error analysis, with the
   store delivering and the model fumbling, is set beside Chapter 6.
-- The caveats are in the body where they change the reading (speed, the post's headline going
-  past the paper) and in note `[^sgf]` (one author, patent pending, no code, no ablations, 1 to
-  2B models, 5 samples per task past 128K, self-reported).
+- Only the findings that match the book are used; the paper's other claims are not assessed. Note `[^sgf]` gives the citation, the post, and that the figures are the author's own.
 - The opening says "six of our favorites"; the chapter-argument line, the sidecar tagline, the
   README line and the outline were updated to match.
 
