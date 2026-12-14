@@ -1,8 +1,8 @@
 # What the Viking Poets Knew
 
-That AI Researchers Need To (14 documents)
+That AI Researchers Need To (15 documents)
 
-<small>Created: March 2026 · Updated: 2026-12-02</small>
+<small>Created: March 2026 · Updated: 2026-12-13</small>
 
 *The beauty of the baud, the poetry of the process.*
 
@@ -48,8 +48,9 @@ same stack.*
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [viking-poets.pdf](viking-poets.pdf) | 2026-03-18 | 2026-12-02 |
-| HTML | [viking-poets.html](viking-poets.html) | 2026-03-18 | 2026-12-02 |
+| PDF | [viking-poets.pdf](viking-poets.pdf) | 2026-03-18 | 2026-12-13 |
+| PDF with covers | [viking-poets-full.pdf](viking-poets-full.pdf) | 2026-03-18 | 2026-12-13 |
+| HTML | [viking-poets.html](viking-poets.html) | 2026-03-18 | 2026-12-13 |
 
 ## Contents
 
@@ -103,7 +104,11 @@ same stack.*
 
 **[Appendix C: The Victory Lap: Predictions Confirmed](viking-poets.html#ch-11_appendix_3_the_victory_lap)** — Remember when we said that? Six of the book's best calls, each now echoed by someone who never read it: the notebook layer (Karpathy, MemPalace, OpenClaw), the workspace (Anthropic), the critic as ceiling (Cambridge), the retrieval key (Stanford's Plato's Key), the closed loop (Chicago's semantic collapse), and the fixed-size field with a verbatim store beside it (Semantic Gravity Fields).
 
-<small>Created: 2026-11-27 · Updated: 2026-12-02</small>
+<small>Created: 2026-11-27 · Updated: 2026-12-13</small>
+
+**[Appendix D: The Licence](viking-poets.html#ch-12_appendix_4_the_licence)** — The full legal code of CC BY-NC-ND 4.0, under which the book is shared.
+
+<small>Created: 2026-12-13 · Updated: 2026-12-13</small>
 
 **[Jacket Copy / Blurb](chapters/blurb_jacket_copy.md)** — The book in 150 words: a three-millennium architecture of error correction, the brain built and its seven-layer architecture missing, pitched across information theory and comparative philology.
 

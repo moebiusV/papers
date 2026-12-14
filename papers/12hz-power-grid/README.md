@@ -31,6 +31,7 @@ maintenance worldwide.
 | Format | Link | Created | Updated |
 |---|---|---|---|
 | PDF | [12hz-power-grid.pdf](12hz-power-grid.pdf) | 2026-03-13 | 2026-12-10 |
+| PDF with covers | [12hz-power-grid-full.pdf](12hz-power-grid-full.pdf) | 2026-03-13 | 2026-12-10 |
 | HTML | [12hz-power-grid.html](12hz-power-grid.html) | 2026-03-13 | 2026-12-10 |
 
 ## Contents
