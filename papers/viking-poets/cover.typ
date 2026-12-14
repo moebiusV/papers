@@ -46,21 +46,9 @@
   ]
 )
 
-// ISBN
-#let isbn-x = bc-l + tw - sm - 1.8in
-#let isbn-y = th - sm - 1.0in
-#place(top + left, dx: isbn-x, dy: isbn-y,
-  rect(width: 1.8in, height: 0.9in, stroke: 0.5pt + luma(160)))
-#place(top + left, dx: isbn-x, dy: isbn-y + 0.20in,
-  block(width: 1.8in,
-    align(center + horizon,
-      text(fill: luma(160), size: 8pt, font: "Liberation Sans")[
-        ISBN 978-0-000000-00-0 \
-        9 0 0 0 0
-      ]
-    )
-  )
-)
+// Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
+// of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
+// there makes the cover fail upload.  Keep this corner white.
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
