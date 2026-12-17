@@ -715,6 +715,18 @@ for (name, peak, *_r) in SYSTEMS:
         put("12b design savings", "%s %dyr %s" % (name, yrs, tag), " / ".join(k for k, _ in items) + " / all-in net ($M)",
             " / ".join("%.0f" % v for _, v in items) + " / %.0f" % design_sav[(name, yrs, tag)][2], "$ million")
 
+# The two alternatives, each credited with every design saving it would also have, so net is compared with net.
+alt_dc_has    = ("Feeder copper", "DC at home", "Fire vaults", "Oil disposal", "Spills", "Oil theft")  # no oil, DC at the home
+alt_ester_has = ("Fire vaults", "Insurance", "Oil disposal", "Spills", "Oil theft")                     # ester on 60 Hz GOES
+dc_net, ester_net = {}, {}
+for key, (items, _tot, _net) in design_sav.items():
+    name, yrs, tag = key
+    dc_net[key] = dcs[key][4] - sum(v for k, v in items if k in alt_dc_has)
+    o = sys_out[key]
+    ester_net[key] = o["tot_mat_noes"][2] - o["tot_mat_noes"][3] - sum(v for k, v in items if k in alt_ester_has)
+    put("12c alternatives net of savings", "%s %dyr %s" % key, "proposal / all-DC / 60 Hz with ester only ($M against today's grid)",
+        "%.0f / %.0f / %.0f" % (design_sav[key][2], dc_net[key], ester_net[key]), "$ million")
+
 def appendix():
     f0 = lambda x: f"{x:,.0f}"
     fs = lambda x: f"{x:+,.0f}"
@@ -928,29 +940,24 @@ def appendix():
 
     L += ["At industrial electricity rates and 70%% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **%s M** for America, **%s M** for Germany, and **%s M** for Zambia." % tuple(
         fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), "",
-        "For reference, counting transformer life only (no design savings), a 60 Hz grid that merely switched to ester without the rest of the architecture would save America $%s billion over 60 years at 50%% loading ($%s billion at 70%% loading), compared with $%s billion saved by the complete 12 Hz proposal at 50%% loading ($%s billion at $85/MWh and 70%%), while leaving the grid dependent on GOES." % (
-            f0((am60_low["tot_mat_noes"][3] - am60_low["tot_mat_noes"][2]) / 1000.0),
-            f0((am60_hi["tot_mat_noes"][3] - am60_hi["tot_mat_noes"][2]) / 1000.0),
-            f0(abs(design_sav[("America", 60, "low")][2]) / 1000.0),
-            f0(abs(design_sav[("America", 60, "high")][2]) / 1000.0)), ""]
+        "For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with its own design savings (transformer life, fire vaults, insurance, spills, disposal and theft), would save America $%s billion over 60 years at 50%% loading ($%s billion at $85/MWh and 70%%), against $%s billion ($%s billion) for the complete 12 Hz proposal, and would still depend on GOES." % (
+            f0(-ester_net[("America", 60, "low")] / 1000.0), f0(-ester_net[("America", 60, "high")] / 1000.0),
+            f0(-design_sav[("America", 60, "low")][2] / 1000.0), f0(-design_sav[("America", 60, "high")][2] / 1000.0)), ""]
 
     # B.10 All-DC comparison
-    ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods[:1] for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]
-    am_base30_tco = fleet_tco(loadings[0], "GOES 60 Hz", SYSTEMS[0][4][0], 30) * (SYSTEMS[0][1] / 1000.0)
-    am_dc_tot_ratio = (am_base30_tco + dcs[("America", 30, "low")][4]) / (am_base30_tco + dcs[("America", 30, "low")][0])
+    am30 = dc_net[("America", 30, "low")] - design_sav[("America", 30, "low")][2]
+    am60 = dc_net[("America", 60, "low")] - design_sav[("America", 60, "low")][2]
     L += [
         "## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid", "",
-        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50%% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency). Over 30 years, across countries, on equipment and losses before design savings, all-DC adds **~%.0f–%.0f× the incremental cost** above peacetime 12 Hz NOES (or **~%.1f× total 30-year transformer/backbone TCO** in America once today's ~$%s M 60 Hz transformer baseline is included):" % (
-            min(ratios_noes), max(ratios_noes), am_dc_tot_ratio, f0(am_base30_tco)), "",
-        "| System | Years | 12 Hz System (NOES) | 12 Hz System (Mature) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
-        "|:---|:---|:---|:---|:---|:---|",
+        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices it on an optimistic \"even if that hardware existed\" basis (every transformer stage an SST of 15-year field life and 95.5–96.5%% efficiency). Both grids are shown against today's, each with all the design savings it would have: the all-DC grid is credited with DC at the home, feeder copper, fire vaults and the absence of oil (low-price 50%% loading, $M):", "",
+        "| System | Years | 12 Hz Proposal, Net | All-DC Grid, Net | All-DC Costs More By |",
+        "|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
         for yrs in periods:
-            no1, if1, mat_e, mat_s, dc1, dc2 = dcs[(name, yrs, "low")]
-            L.append("| %s | %d yr | %s | %s | %s | +%s to +%s |" % (
-                name, yrs, fs(no1), fs(mat_e), fs(dc1), f0(dc1 - no1), f0(dc1 - mat_e)))
-    L += ["", "Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~%.0f–%.0f×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~%.1f× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs. The savings from DC appliances at the home would accrue to either grid, so they are left out of this comparison." % (min(ratios_noes), max(ratios_noes), am_dc_tot_ratio), ""]
+            a_, b_ = design_sav[(name, yrs, "low")][2], dc_net[(name, yrs, "low")]
+            L.append("| %s | %d yr | %s | %s | %s |" % (name, yrs, fs(a_), fs(b_), f0(b_ - a_)))
+    L += ["", "In every country and at both horizons the all-DC grid costs far more than the 12 Hz proposal: for America, **$%.1f trillion** more over 30 years and **$%.1f trillion** more over 60, driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (am30 / 1e6, am60 / 1e6), ""]
 
     # B.11 Resilience, Transformer Wait, and Embargo Break-Even
     L += [

@@ -167,26 +167,26 @@ Assumptions: feeder copper is computed from conductor mass ({{s:id02044}}), wait
 
 At industrial electricity rates and 70% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **-195,821 M** for America, **+18,961 M** for Germany, and **-74,339 M** for Zambia.
 
-For reference, counting transformer life only (no design savings), a 60 Hz grid that merely switched to ester without the rest of the architecture would save America $350 billion over 60 years at 50% loading ($250 billion at 70% loading), compared with $420 billion saved by the complete 12 Hz proposal at 50% loading ($196 billion at $85/MWh and 70%), while leaving the grid dependent on GOES.
+For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with its own design savings (transformer life, fire vaults, insurance, spills, disposal and theft), would save America $382 billion over 60 years at 50% loading ($273 billion at $85/MWh and 70%), against $420 billion ($196 billion) for the complete 12 Hz proposal, and would still depend on GOES.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
-**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency). Over 30 years, across countries, on equipment and losses before design savings, all-DC adds **~7–10× the incremental cost** above peacetime 12 Hz NOES (or **~4.5× total 30-year transformer/backbone TCO** in America once today's ~$503,546 M 60 Hz transformer baseline is included):
+**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices it on an optimistic "even if that hardware existed" basis (every transformer stage an SST of 15-year field life and 95.5–96.5% efficiency). Both grids are shown against today's, each with all the design savings it would have: the all-DC grid is credited with DC at the home, feeder copper, fire vaults and the absence of oil (low-price 50% loading, $M):
 
-| System | Years | 12 Hz System (NOES) | 12 Hz System (Mature) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |
-|:---|:---|:---|:---|:---|:---|
-| America | 30 yr | +328,223 | +97,393 | +3,241,714 | +2,913,491 to +3,144,320 |
-| America | 60 yr | +47,749 | -183,081 | +6,477,967 | +6,430,218 to +6,661,048 |
-| Germany | 30 yr | +59,366 | +36,380 | +440,466 | +381,100 to +404,086 |
-| Germany | 60 yr | +49,788 | +26,801 | +874,705 | +824,917 to +847,904 |
-| Zambia | 30 yr | +1,228 | +558 | +8,781 | +7,552 to +8,223 |
-| Zambia | 60 yr | +351 | -319 | +17,322 | +16,971 to +17,641 |
-| Hong Kong | 30 yr | +7,698 | +4,765 | +61,898 | +54,200 to +57,133 |
-| Hong Kong | 60 yr | +7,079 | +4,146 | +123,316 | +116,238 to +119,170 |
-| Japan | 30 yr | +92,570 | +44,177 | +865,797 | +773,227 to +821,620 |
-| Japan | 60 yr | +56,543 | +8,151 | +1,731,593 | +1,675,050 to +1,723,442 |
+| System | Years | 12 Hz Proposal, Net | All-DC Grid, Net | All-DC Costs More By |
+|:---|:---|:---|:---|:---|
+| America | 30 yr | +22,686 | +3,173,226 | 3,150,540 |
+| America | 60 yr | -419,951 | +6,253,537 | 6,673,488 |
+| Germany | 30 yr | +23,788 | +428,494 | 404,706 |
+| Germany | 60 yr | -25,928 | +823,215 | 849,143 |
+| Zambia | 30 yr | -36,254 | +1,177 | 37,431 |
+| Zambia | 60 yr | -75,184 | +873 | 76,057 |
+| Hong Kong | 30 yr | +3,145 | +60,357 | 57,212 |
+| Hong Kong | 60 yr | -970 | +118,359 | 119,328 |
+| Japan | 30 yr | +21,352 | +844,276 | 822,924 |
+| Japan | 60 yr | -74,695 | +1,651,356 | 1,726,050 |
 
-Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~7–10×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~4.5× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs. The savings from DC appliances at the home would accrue to either grid, so they are left out of this comparison.
+In every country and at both horizons the all-DC grid costs far more than the 12 Hz proposal: for America, **$3.2 trillion** more over 30 years and **$6.7 trillion** more over 60, driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
 
 ## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes
 
