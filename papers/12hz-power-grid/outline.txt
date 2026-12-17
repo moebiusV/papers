@@ -162,6 +162,7 @@ s2:id03049  Recovery time spectrum
 s2:id03050  Logistics buildout: how Regime 2 becomes Regime 1
 s2:id03051  Complementary hardening
 s2:id03052  Broader deployment context
+s1:id03088  When the supply chains are gone
 s1:id03053  Tropical and equatorial deployment
 s2:id03054  Outdoor enclosure design
 s2:id03055  Ester tropical performance
