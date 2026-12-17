@@ -48,4 +48,4 @@ None of these mappings is finished, and a companion program of falsifiable tests
 
 ---
 
-[^looped]: The loop-transformer design is reported by Zhipu AI in "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer," Z.ai, 23 November 2026, https://z.ai/blog/glm-5.4, and is cited in full in {{c:id00103}}, which also gives the reading of looping as a bounded daydream. The post bounds the loop at two passes and lists adaptive depth as an open question. The design rule stated here, that intermediate state must stay where the verification layer can read it, is this appendix's and is not the vendor's.
+[^looped]: The loop-transformer design is reported by Zhipu AI in "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer," Z.ai, 23 November 2026, https://z.ai/blog/glm-5.4, and is cited in full in {{c:id00103}}, which also gives the reading of looping as a bounded daydream. The post bounds the loop at two passes and lists adaptive depth as an open question.
