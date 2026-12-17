@@ -16,7 +16,9 @@ CHAPTERS := \
 	chapters/06-field-guide-electricians.md \
 	chapters/07-conclusion.md \
 	chapters/08a-appendix-a-grid-cutover.md \
-	chapters/08-standards-and-references.md
+	chapters/08b-appendix-b-calculations.md \
+	chapters/08-standards-and-references.md \
+	chapters/09-appendix-c-licence.md
 
 BOOK_TYP := book.header.typ
 BOOK_HTML_TYP := book.html.typ
@@ -55,8 +57,8 @@ $(HTML): $(BOOK_HTML_TYP) $(CHAPTERS) outline.txt filemap.txt book.conf
 	@buildabook html
 
 calc:
-	@echo "  CALC calc/results.md"
-	@python3 -I calc/model.py
+	@echo "  CALC calc/results.md + chapters/08b-appendix-b-calculations.md"
+	@python3 -I calc/model.py --appendix
 
 readme:
 	@echo "  BUILDABOOK README $(SLUG)"

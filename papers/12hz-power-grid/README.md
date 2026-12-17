@@ -1,12 +1,12 @@
 # 12 Hz Power for Energy Security
 
-When the Supply Chains Fail, Our Power Won't (10 documents)
+When the Supply Chains Fail, Our Power Won't (12 documents)
 
-<small>Created: March 2026 · Updated: 2026-12-10</small>
+<small>Created: March 2026 · Updated: 2026-12-17</small>
 
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
 country building or expanding grid capacity must wait 2.5 to 4 years for large power
-transformers and depend on roughly thirteen foreign mills across about ten nations (~70% of
+transformers and depend on about a dozen foreign mills across roughly ten nations (~70% of
 capacity in Asia-Pacific, one producer in the United States, and zero mills anywhere in Africa)
 for the grain-oriented electrical steel (GOES) that conventional 50/60 Hz cores require. The
 United States imports ~80 percent of its power transformers, and the Department of Energy named
@@ -15,14 +15,15 @@ this bottleneck the single most critical vulnerability in national grid infrastr
 Europe's 16.7 Hz Bahnstrom railway power grid has proven low-frequency AC transmission,
 switchgear, vacuum tap changers, protection, and frequency conversion for 114 years (since 1912)
 across five countries. Stepping down to 12 Hz (5:1 for 60 Hz grids) or 12.5 Hz (4:1 for 50 Hz
-grids) unlocks permanent transformer cores wound from commodity cold-rolled Interstitial-Free
+grids) breaks the GOES bottleneck: peacetime fleets can run widely traded motor-grade steel (NOES),
+while domestic-surge or blockade builds drop seamlessly to commodity cold-rolled Interstitial-Free
 (IF) sheet steel (EN 10130 DC06 / ASTM A1008 EDDS): ordinary automotive and appliance sheet
-rolled worldwide that is completely immune to magnetic aging and matches 50 Hz GOES core loss
-without a single GOES or specialty NOES mill. Paired with hermetically sealed rapeseed natural
-ester dielectric, 12 / 12.5 Hz vacuum switchgear, and compound 12-pulse 380 V DC consumer
-delivery, the architecture breaks foreign supply-chain dependence, compresses hostile-action
-recovery from 6–18 months to days or weeks, and enables local manufacturing and trade-skilled
-maintenance worldwide.
+rolled worldwide that is immune to magnetic aging and matches 50 Hz GOES core loss without a
+single GOES mill. Paired with hermetically sealed rapeseed natural ester dielectric, 12 / 12.5 Hz
+vacuum switchgear, and compound 12-pulse 380 V DC consumer delivery, the architecture eliminates
+foreign supply-chain chokepoints, compresses hostile-action recovery from years to days or weeks,
+turns 60-year fleet economics favorable over 60 Hz GOES under natural-ester insulation life, and
+enables local manufacturing and trade-skilled maintenance worldwide.
 
 ---
 
@@ -30,9 +31,9 @@ maintenance worldwide.
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [12hz-power-grid.pdf](12hz-power-grid.pdf) | 2026-03-13 | 2026-12-10 |
-| PDF with covers | [12hz-power-grid-full.pdf](12hz-power-grid-full.pdf) | 2026-03-13 | 2026-12-10 |
-| HTML | [12hz-power-grid.html](12hz-power-grid.html) | 2026-03-13 | 2026-12-10 |
+| PDF | [12hz-power-grid.pdf](12hz-power-grid.pdf) | 2026-03-13 | 2026-12-17 |
+| PDF with covers | [12hz-power-grid-full.pdf](12hz-power-grid-full.pdf) | 2026-03-13 | 2026-12-17 |
+| HTML | [12hz-power-grid.html](12hz-power-grid.html) | 2026-03-13 | 2026-12-17 |
 
 ## Contents
 
@@ -52,9 +53,9 @@ maintenance worldwide.
 
 <small>Created: 2026-03-25 · Updated: 2026-12-09</small>
 
-**[Part IV: Resilient Large Transformer Architecture](12hz-power-grid.html#ch-04-transformer-architecture)** — One Bullet Should Not Take Out a Substation: Harder to Kill, 40x Faster to Fix with Ester Dielectric and Field Rewindability.
+**[Part IV: Resilient Large Transformer Architecture](12hz-power-grid.html#ch-04-transformer-architecture)** — One Bullet Should Not Take Out a Substation: Harder to Kill, Recoverable in Days to Weeks with Ester Dielectric and Field Rewindability.
 
-<small>Created: 2026-04-27 · Updated: 2026-12-09</small>
+<small>Created: 2026-04-27 · Updated: 2026-12-17</small>
 
 **[Part V: Grid Transition Plan](12hz-power-grid.html#ch-05-grid-transition-plan)** — Phased defence-first and civilian transition strategy for deploying 12 Hz / 12.5 Hz infrastructure without political-cycle failure.
 
@@ -72,7 +73,15 @@ maintenance worldwide.
 
 <small>Created: 2026-03-13 · Updated: 2026-12-10</small>
 
+**[Appendix B: Calculations: Showing the Work](12hz-power-grid.html#ch-08b-appendix-b-calculations)** — Reproducible Python-generated calculation tables covering core loss, 50 MVA and fleet TCO, natural-ester life credit, all-DC comparison, embargoes, and data-center ROI.
+
+<small>Created: 2026-12-17 · Updated: 2026-12-17</small>
+
 **[Standards and References](12hz-power-grid.html#ch-08-standards-and-references)** — Consolidated master bibliography of electrical standards, metallurgy, dielectrics, HVDC benchmarks, and Canadian defence frameworks.
 
 <small>Created: 2026-12-09 · Updated: 2026-12-09</small>
+
+**[Appendix C: The Licence](12hz-power-grid.html#ch-09-appendix-c-licence)** — Full legal text of the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0) governing non-commercial sharing of this volume.
+
+<small>Created: 2026-12-17 · Updated: 2026-12-17</small>
 

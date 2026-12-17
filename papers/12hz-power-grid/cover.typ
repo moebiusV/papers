@@ -4,7 +4,7 @@
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.71in   // spine width (282 pp, 50# cream)
+#let sw = 0.63in   // spine width (250 pp, 50# cream)
 #let bd = 0.125in  // bleed
 
 #set page(width: tw*2 + sw + bd*2, height: th + bd*2, margin: 0pt)
@@ -35,10 +35,10 @@
     #set text(fill: luma(205), size: 11pt)
     #set par(first-line-indent: 0em, leading: 0.65em)
 
-    *Every conventional 50 or 60 Hz power grid is held hostage by roughly thirteen grain-oriented electrical steel mills across ten nations and a three-year global transformer queue. Step grid frequency down to 12 Hz (or 12.5 Hz for 50 Hz regions) and the chokehold breaks: permanent transformer cores wind from ordinary automotive sheet steel rolled worldwide, tanks fill with domestically grown canola ester, and recovery from substation sabotage compresses from months to days.*
+    *Every conventional 50 or 60 Hz power grid is held hostage by about a dozen grain-oriented electrical steel mills across roughly ten nations and a three-year global transformer queue. Step grid frequency down to 12 Hz (or 12.5 Hz for 50 Hz regions) and the chokehold breaks: peacetime fleets can run widely traded motor steel while surge builds drop seamlessly to ordinary automotive sheet steel rolled worldwide, tanks fill with domestically grown canola ester, and recovery from substation sabotage compresses from years to days or weeks.*
 
     #v(0.8em)
-    Grounded in 114 years of European 16.7 Hz Bahnstrom low-frequency transmission, _12 Hz Power for Energy Security_ compiles the complete engineering, survivability, institutional, and field blueprint: aging-immune Interstitial-Free sheet-steel metallurgy, fire-resistant natural-ester large power transformers, an unsentimental comparison against all-DC grids, a phased defence-first and civilian transition roadmap, and a practical field guide for working electricians.
+    Grounded in 114 years of European 16.7 Hz Bahnstrom low-frequency transmission, _12 Hz Power for Energy Security_ compiles the complete engineering, survivability, institutional, and field blueprint: aging-immune Interstitial-Free sheet-steel metallurgy, fire-resistant natural-ester large power transformers, a full lifecycle comparison against 50/60 Hz GOES and all-DC grids, a phased defence-first and civilian transition roadmap, and a practical field guide for working electricians.
 
     #v(0.7em)
     The question for any nation is plain: do you want a grid whose backbone you can build, maintain, and repair using materials and trade skills inside your own borders, or one that survives only while overseas mills and fabs stay willing to ship?
@@ -50,7 +50,7 @@
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
 // of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
-// there makes the cover fail upload.  Keep this corner white.
+// there makes the cover fail upload.  Keep this corner clear of text and artwork.
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
@@ -131,36 +131,3 @@
     )
   )
 )
-
-// ═══════════════════════════════════════════════════════════════════════════
-//  CROP MARKS
-// ═══════════════════════════════════════════════════════════════════════════
-
-#let mk-len = 0.16in
-#let mk-lw  = 0.4pt
-
-#let crop(x, y, hd, vd) = {
-  let hx = if hd == -1 { x - mk-len } else { x }
-  place(top + left, dx: hx, dy: y, line(length: mk-len, stroke: mk-lw, angle: 0deg))
-  let vy = if vd == -1 { y - mk-len } else { y }
-  place(top + left, dx: x, dy: vy, line(length: mk-len, stroke: mk-lw, angle: 90deg))
-}
-
-#crop(bc-l,        bd,      -1, -1)
-#crop(bc-l + tw,   bd,       1, -1)
-#crop(bc-l,        bd + th, -1,  1)
-#crop(bc-l + tw,   bd + th,  1,  1)
-#crop(fc-l,        bd,      -1, -1)
-#crop(fc-l + tw,   bd,       1, -1)
-#crop(fc-l,        bd + th, -1,  1)
-#crop(fc-l + tw,   bd + th,  1,  1)
-
-// fold guides (dashed lines at spine edges)
-#let fold(x) = {
-  place(top + left, dx: x, dy: bd,
-    line(length: th,
-         stroke: (paint: luma(160), dash: "dashed", thickness: 0.3pt),
-         angle: 90deg))
-}
-#fold(bc-l + tw)
-#fold(fc-l)

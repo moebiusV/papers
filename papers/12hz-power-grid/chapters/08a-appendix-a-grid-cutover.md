@@ -6,7 +6,7 @@ As established in {{s:id06054}} of {{p:id00600}}, **primary deployment of 12 / 1
 
 ## {{s:id02027}} — Conductors Are Frequency-Agnostic
 
-The transmission and distribution conductors, aluminium ACSR (aluminium conductor, steel-reinforced) strung on steel or wooden structures, carry 12 Hz current exactly as well as 50 Hz. Skin effect is actually lower at 12 Hz (skin depth approximately 19 mm vs. 8.5 mm at 60 Hz in copper, proportionally better in aluminium), so conductor performance improves slightly at the lower frequency. Towers, insulators, and right-of-way are entirely frequency-independent. Only the transformers at each end of a corridor section are frequency-specific: a 50 Hz transformer core saturates catastrophically at 12 Hz, and a 12 Hz transformer is oversized and inefficient at 50 Hz. The cutover is therefore primarily a transformer replacement operation. The conductors, towers, and right-of-way are retained in place.
+The transmission and distribution conductors, aluminium ACSR (aluminium conductor, steel-reinforced) strung on steel or wooden structures, carry 12 Hz current exactly as well as 50 Hz. Skin effect is actually lower at 12 Hz (skin depth approximately 19 mm vs. 8.5 mm at 60 Hz in copper, proportionally better in aluminium), so conductor performance improves slightly at the lower frequency. Towers, insulators, and right-of-way are entirely frequency-independent. The frequency-specific assets at each end of a corridor section are the transformers, instrument CTs and VTs, protection relays, shunt reactors, capacitor banks, meters, and direct-line motors: a 50 Hz transformer core saturates catastrophically at 12 Hz, and a 12 Hz transformer is oversized and inefficient at 50 Hz. The cutover is therefore centered on substation equipment replacement while retaining the conductors, towers, and right-of-way in place.
 
 ## {{s:id02028}} — The River Diversion Method
 
@@ -18,7 +18,7 @@ The same principle converts a grid:
 
 *Step 2: Temporary bypass (days, no outage):* For critical corridors where even a brief outage is unacceptable, string a temporary conductor on the existing towers using spare cross-arm positions. Many transmission lines are designed for double-circuit configuration but carry only one circuit; the spare positions are available for the bypass. Where both circuits are in use, one circuit serves as the temporary 12 Hz path while the other continues 50 Hz service. Connect the temporary conductor to the pre-staged 12 Hz transformers. Energize and verify under test load.
 
-*Step 3: Load transfer (hours):* Transfer loads from the 50 Hz path to the 12 Hz path. For non-critical corridors: a planned 4–8 hour outage; disconnect existing conductors from the 50 Hz transformers, reconnect to the 12 Hz transformers, energize. For critical corridors served by the temporary bypass: seamless transfer with zero outage, as the bypass carries the load while the permanent path is reconnected.
+*Step 3: Load transfer (hours):* Transfer loads from the 50 Hz path to the 12 Hz path. For non-critical corridors: a planned 4–8 hour outage; disconnect existing conductors from the 50 Hz transformers, reconnect to the 12 Hz transformers, energize. For critical corridors served by the temporary bypass: transfer with zero or momentary interruption via coordinated bus-tie switching, as the bypass carries the load while the permanent path is reconnected.
 
 *Step 4: Recovery (days, no outage):* De-energize and remove 50 Hz transformers. Recover temporary bypass conductors for reuse. Move the temporary conductor stock and recovered transformer materials (copper, steel) to the next corridor section.
 
@@ -28,7 +28,7 @@ The same principle converts a grid:
 
 During conversion, substations at the boundary between converted (12 Hz) and unconverted (50 Hz) sections require power flow between both frequency domains. A rotary frequency converter installed as a bus-tie between the 12 Hz and 50 Hz sections of the substation provides this power transfer. The inherent flywheel effect ({{s:id02011}}) delivers power smoothing and frequency stability at the interface between the two grid domains.
 
-As corridors radiating from a substation are converted one at a time, the 50/60 Hz domain at that substation shrinks and the low-frequency domain grows. When all corridors are converted, the bus-tie rotary converter is either repurposed as a grid-forming flywheel at that location, moved to the next substation undergoing conversion, or relocated to an international interconnector as a permanent cross-frequency interface (50/12.5 Hz, 60/12 Hz, or 12/12.5 Hz between adjacent low-frequency grids of differing host families). The bus-tie converter fleet, like the temporary conductor stock, is reusable capital equipment that moves through the grid during conversion and finds permanent homes when conversion is complete.
+As corridors radiating from a substation are converted one at a time, the 50/60 Hz domain at that substation shrinks and the low-frequency domain grows. When all corridors are converted, the bus-tie rotary converter is either repurposed as a grid-forming flywheel at that location, moved to the next substation undergoing conversion within the same frequency family (50/12.5 Hz uses an 8:2 pole ratio at 750 RPM; 60/12 Hz uses a 10:2 pole ratio at 720 RPM), or relocated to an international interconnector matching its ratio (cross-family 12/12.5 Hz ties use static frequency converters or matched pole-ratio sets). The bus-tie converter fleet, like the temporary conductor stock, is reusable capital equipment that moves through the grid during conversion and finds permanent homes when conversion is complete.
 
 ## {{s:id02030}} — Section Sequencing
 
@@ -50,9 +50,9 @@ The conversion front moves through the network like a wave, with a clear boundar
 | Critical, double-circuit towers | One circuit as bypass | Zero |
 | Critical, single circuit | Temporary bypass conductor | Zero |
 | Distribution (sub-transmission) | Direct switchover at substation | 2–4 hours |
-| Consumer service (new 600V tier) | New installation, not conversion | Zero |
+| Consumer service (compound 380 V DC / 575–580 V industrial) | New installation, not conversion | Zero |
 
-The consumer service tier (600V-class) is typically a new installation rather than a conversion of existing low-voltage circuits. New 600V-class transformers and conductors serve areas that previously had unreliable or no service. Existing consumers continue receiving 50 Hz through a local frequency converter at the distribution substation until their service is upgraded, providing backward compatibility during the transition.
+The consumer delivery tier—compound-level 12-pulse 380 V DC for residential and commercial buildings ({{s:id02013}}) and 575–580 V three-phase AC for labeled industrial feeders—is typically a new installation rather than a retrofit of existing low-voltage circuits. New compound transformers and feeders serve areas that previously had unreliable or no service. Existing consumers continue receiving 50/60 Hz through a local frequency converter at the distribution substation until their service is upgraded, providing backward compatibility during the transition.
 
 ## {{s:id02032}} — Temporary Conductor Accounting
 

@@ -17,6 +17,12 @@
 #let pageof(id) = context {
   str(counter(page).at(locate(label("pg-" + id))).first())
 }
+#let licitem(level, label, body) = {
+  pad(left: (level - 1) * 1.7em, par(first-line-indent: 0em, hanging-indent: 1.7em, spacing: 0.7em)[#box(width: 1.7em)[#label]#body])
+}
+#let licpara(level, body) = {
+  pad(left: level * 1.7em, par(first-line-indent: 0em, spacing: 0.7em, body))
+}
 
 #let md-title(src) = {
   let line = src.split("\n").find(l => l.starts-with("# "))
@@ -139,7 +145,7 @@
   render(
     md-body(src),
     h1-level: 1,
-    scope: (render: render, pgan: pgan, pageof: pageof),
+    scope: (render: render, pgan: pgan, pageof: pageof, licitem: licitem, licpara: licpara),
   )
 }
 
@@ -166,7 +172,7 @@
   #v(1fr)
   #set text(size: 9.5pt)
   #set par(first-line-indent: 0em, leading: 0.7em)
-  Copyright #sym.copyright #book-year by #book-author. This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/. It may be shared, unchanged and with credit, for non-commercial purposes. Commercial publication, including any paper edition for sale, is reserved to the copyright holder.
+  Copyright #sym.copyright #book-year by #book-author. This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/. It may be shared, unchanged and with credit, for non-commercial purposes. Commercial publication, including any paper edition for sale, is reserved to the copyright holder. The full legal text appears in Appendix C.
 
   Compiled into a single volume with `buildabook` and typeset with Typst. Each paper in the 12 Hz series occupies its own Part with cross-referenced section identifiers.
 ]

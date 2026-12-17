@@ -35,6 +35,8 @@
 
 #let pgan(id) = html.elem("span", attrs: (id: "pg-" + id))[]
 #let pageof(id) = html.elem("a", attrs: (href: "#pg-" + id))[here]
+#let licitem(level, label, body) = html.elem("p", attrs: (style: "margin-left:" + str(level * 1.5) + "em; text-indent:-1.5em;"))[#label #body]
+#let licpara(level, body) = html.elem("p", attrs: (style: "margin-left:" + str(level * 1.5) + "em;"))[#body]
 
 #let md-title(src) = {
   let line = src.split("\n").find(l => l.starts-with("# "))
@@ -59,7 +61,7 @@
     body,
     h1-level: if part { 1 } else { 2 },
     blockquote: it => html.elem("blockquote", it),
-    scope: (render: render, pgan: pgan, pageof: pageof),
+    scope: (render: render, pgan: pgan, pageof: pageof, licitem: licitem, licpara: licpara),
   )
 }
 
