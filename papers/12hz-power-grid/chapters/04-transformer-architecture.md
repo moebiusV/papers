@@ -853,23 +853,20 @@ Hostile-action survivability matters in conflict zones (the architecture is desi
 
 ## {{s:id03088}} — When the supply chains are gone
 
-A blockade leaves domestic industry standing. A great war or wider collapse may not, pushing a region through varying levels of supply chain breakdown. How a people rebuilds its industrial base from there is the subject of the companion volume, *Telegraph to Turbo Jet* [52]. This section covers only what those levels ask of the grid, and what a 12 Hz system still allows at each level.
+A blockade leaves domestic industry standing, whereas deeper disruptions can take out mills, refineries, or switchgear plants in stages, pushing a region through varying levels of supply chain breakdown. Deeper industrial recovery is treated in the companion volume, *Telegraph to Turbo Jet* [52]; this section covers what two levels of industrial supply-chain loss ask of the grid, and what a 12 Hz system still allows at each level.
 
 | What survives | Transformer cores | Insulating fluid | What it costs |
 |:---|:---|:---|:---|
 | Domestic mills and refineries (imports lost) | Deep-drawing sheet, or 1008 sheet annealed on the shop floor ({{s:id03080}}) | Natural ester to specification | Little: this is the blockade case |
-| Salvage and workshops, few mills | Steel and copper recovered from dead transformers | Ester from local seed, filtered and dried as well as can be | A salvaged 60 Hz core carries about a fifth of its old rating |
-| Hand trades, iron from small furnaces | Thin soft-iron sheet, as in the 1880s | Pressed oil, filtered and boiled dry | Cores age and are replaced; low voltages, short lines, small units |
+| Salvage and workshops, few mills | Steel and copper recovered from dead transformers | Ester from local seed, filtered and dried | A salvaged 60 Hz core carries about a fifth of its old rating |
 
 **Salvage first.** A dead 60 Hz transformer is a store of grain-oriented steel and copper. At 12 Hz and the same flux density a core holds one fifth of the voltage per turn, so five cores do the work that one did. With more turns and more cores, a workshop can build from a scrapyard what no surviving mill can roll.
 
-**Plain iron ages.** Early transformers with soft-iron cores lost efficiency in service: G. W. Partridge reported core losses up 35–50% within one to two hundred days in 1894. The cause is carbon and nitrogen precipitating in warm iron. Low frequency keeps losses and temperature down, which slows the aging without curing it, so cores are run cool, built to be restacked, and annealed again or replaced. About 3% silicon cures it, once the furnaces can make the alloy.
+**Protection and switching.** Where vacuum interrupters are unavailable, fuses, electromechanical relays, and oil-immersed switches remain buildable and maintainable in local workshops. At 12 Hz the current passes through zero 24 times a second against 120 at 60 Hz, so an arc lasts longer and every switching device must be derated.
 
-**Insulation and protection.** Paper or cotton with varnish, and pressed oil, served the first generation of transformers. They give shorter life and lower voltage classes than pressboard and specification ester, and the loading limits in this Part do not apply to them. Fuses, electromechanical relays and oil-immersed switches are workshop technology long before vacuum breakers are. At 12 Hz the current passes through zero 24 times a second against 120 at 60 Hz, so an arc lasts longer and every switching device must be derated.
+**Loads and ties.** Motors wound for 60 Hz turn at about a fifth of their speed on 12 Hz; new or rewound motors are needed, and a 12 Hz motor cannot exceed 720 rpm without gearing. A rotary converter, with copper, iron, and bearings but no semiconductors, links a 12 Hz system to surviving 50/60 Hz plant or to DC ({{s:id05019}}).
 
-**Loads.** Motors wound for 60 Hz turn at about a fifth of their speed on 12 Hz; new or rewound motors are needed, and a 12 Hz motor cannot exceed 720 rpm without gearing. A rotary converter, with copper, iron and bearings but no semiconductors, links a surviving 12 Hz system to equipment of another frequency or to DC ({{s:id05019}}).
-
-**Rebuild on 12 Hz.** 12 Hz is the base for rebuilding: its transformers are made of steel that can be worked, repaired and replaced close to home. Surviving 60 Hz plant and appliances are run ad hoc, where they are needed, while the changeover proceeds. A 12 Hz grid that survives the war has the advantage from the first day.
+**Stay on 12 Hz.** Even under severe industrial disruption, 12 Hz remains the practical base: its transformers are built from sheet steel that can be salvaged, stacked, repaired, and replaced close to home, while surviving 50/60 Hz plant and appliances run ad hoc through rotary ties where needed.
 
 ## {{s:id03053}} — Tropical and equatorial deployment
 
