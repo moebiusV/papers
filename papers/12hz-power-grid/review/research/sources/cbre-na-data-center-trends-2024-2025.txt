@@ -1,0 +1,9 @@
+Source: CBRE Research
+Title: North America Data Center Trends H2 2024 & H2 2025
+Retrieved: 2026-12-17 via web search
+
+Verified Key Figures:
+- H2 2024 wholesale colocation average asking rental rate: $184.06 / kW-month ($2.21M / MW-year)
+- H2 2025 wholesale colocation average asking rental rate: $196.00 / kW-month ($2.35M / MW-year)
+- Market vacancy rate: 1.4% (primary North American markets), 74.3% pre-leased under construction
+- Used in calc/model.py Section 13 (dc_val = 1.5, 2.3, 5.0 $M/MW-yr covering conservative wholesale, CBRE H2 2024-2025 colocation, and AI compute) and Appendix B §B.12.

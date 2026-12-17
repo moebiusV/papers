@@ -58,28 +58,94 @@ section,case,quantity,value,unit
 "4 transmission, 500 km 500 kV",12 Hz,stability / Ferranti / cable length,6631 MW / 0.93% / 346 km,
 "4 transmission, 500 km 500 kV",16.7 Hz,stability / Ferranti / cable length,4765 MW / 1.80% / 249 km,
 6 pole consolidation,four 25 kVA 60 Hz pole units,retail price,31328-56128,$
+6 pole consolidation,one 100 kVA 60 Hz GOES unit,retail price (vs 4x25 kVA),13172-27707 (-58% to -51%),$
 6 pole consolidation,"one 100 kVA 12 Hz compound (Cu, 1.35x + rectifier)",retail price (vs 4x25 kVA),18332-39554 (-41% to -30%),$
 6 pole consolidation,"one 100 kVA 12 Hz compound (Al, 0.88x + rectifier)",retail price (vs 4x25 kVA),12141-26532 (-61% to -53%),$
 6 pole consolidation,one 100 kVA 12 Hz compound (upper bound 2.41x + rectifier),retail price (vs 4x25 kVA),32318-68973 (+3% to +23%),$
 7 bottom-up 50 MVA,low end,GOES mat / 12 Hz mat / rest ($M); pf at rest 1.0/1.5/2.0x,0.22 / 0.41 / 0.97; 1.16 / 1.56 / 1.97,
 7 bottom-up 50 MVA,high end,GOES mat / 12 Hz mat / rest ($M); pf at rest 1.0/1.5/2.0x,0.36 / 0.57 / 1.84; 1.10 / 1.51 / 1.93,
-9 five systems,America 30yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),359051 / 328223 / 97393 / 97393 / 736713,$ million
-9 five systems,America 30yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),447470 / 385552 / 220674 / 220674 / 738088,$ million
-9 five systems,America 60yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),685796 / 624141 / 162482 / -183081 / 1441121,$ million
-9 five systems,America 60yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),867431 / 743596 / 413840 / 167009 / 1448668,$ million
-9 five systems,Germany 30yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),69358 / 59366 / 36380 / 36380 / 109436,$ million
-9 five systems,Germany 30yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),95762 / 80767 / 64348 / 64348 / 128629,$ million
-9 five systems,Germany 60yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),127169 / 107185 / 61213 / 26801 / 207325,$ million
-9 five systems,Germany 60yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),180612 / 150622 / 117785 / 93205 / 246345,$ million
-9 five systems,Zambia 30yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),1264 / 1228 / 558 / 558 / 2341,$ million
-9 five systems,Zambia 30yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),1266 / 1202 / 723 / 723 / 2058,$ million
-9 five systems,Zambia 60yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),2095 / 2024 / 684 / -319 / 4250,$ million
-9 five systems,Zambia 60yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),2108 / 1980 / 1023 / 306 / 3692,$ million
-9 five systems,Hong Kong 30yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),9351 / 7698 / 4765 / 4765 / 14599,$ million
-9 five systems,Hong Kong 30yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),11028 / 9171 / 7077 / 7077 / 15196,$ million
-9 five systems,Hong Kong 60yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),17708 / 14401 / 8536 / 4146 / 28204,$ million
-9 five systems,Hong Kong 60yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),21137 / 17423 / 13234 / 10098 / 29473,$ million
-9 five systems,Japan 30yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),110743 / 92570 / 44177 / 44177 / 194098,$ million
-9 five systems,Japan 30yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),133159 / 109955 / 75388 / 75388 / 198633,$ million
-9 five systems,Japan 60yr low,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),213729 / 177383 / 80597 / 8151 / 380439,$ million
-9 five systems,Japan 60yr high,IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M),259689 / 213281 / 144148 / 92401 / 390637,$ million
+7 bottom-up 50 MVA,mature volume price range,1.0x-1.5x non-mat ($M across low-high / mid),1.39-3.33 / 1.91-2.61,$ million
+"8 corridor 2000 MW, 500 km",60 Hz AC best comp,cap ($M) / ckt,3861-4793 / 3,$M
+"8 corridor 2000 MW, 500 km",12 Hz AC best,cap ($M) / ckt,3821-4753 / 3,$M
+"8 corridor 2000 MW, 500 km",HVDC 2 bipoles (N-1),cap / cap+30yr loss ($M),3469-4091 / 3575-4716,$M
+"8 corridor 2000 MW, 1000 km",60 Hz AC best comp,cap ($M) / ckt,12869-15976 / 5,$M
+"8 corridor 2000 MW, 1000 km",12 Hz AC best,cap ($M) / ckt,7643-9507 / 3,$M
+"8 corridor 2000 MW, 1000 km",HVDC 2 bipoles (N-1),cap / cap+30yr loss ($M),5023-6266 / 5128-6891,$M
+"8 corridor 2000 MW, 2000 km",60 Hz AC best comp,cap ($M) / ckt,41184-51126 / 8,$M
+"8 corridor 2000 MW, 2000 km",12 Hz AC best,cap ($M) / ckt,15310-19038 / 3,$M
+"8 corridor 2000 MW, 2000 km",HVDC 2 bipoles (N-1),cap / cap+30yr loss ($M),8130-10615 / 8235-11241,$M
+9 five systems,America 30yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),359051 / 328223 / 97393 / 97393 / 66959,$ million
+9 five systems,America 30yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),447470 / 385552 / 220674 / 220674 / 198935,$ million
+9 five systems,America 60yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),685796 / 624141 / 162482 / -183081 / 166917,$ million
+9 five systems,America 60yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),867431 / 743596 / 413840 / 167009 / 417007,$ million
+9 five systems,Germany 30yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),69358 / 59366 / 36380 / 36380 / 33349,$ million
+9 five systems,Germany 30yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),95762 / 80767 / 64348 / 64348 / 62184,$ million
+9 five systems,Germany 60yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),127169 / 107185 / 61213 / 26801 / 61654,$ million
+9 five systems,Germany 60yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),180612 / 150622 / 117785 / 93205 / 118100,$ million
+9 five systems,Zambia 30yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),1264 / 1228 / 558 / 558 / 470,$ million
+9 five systems,Zambia 30yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),1266 / 1202 / 723 / 723 / 660,$ million
+9 five systems,Zambia 60yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),2095 / 2024 / 684 / -319 / 697,$ million
+9 five systems,Zambia 60yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),2108 / 1980 / 1023 / 306 / 1032,$ million
+9 five systems,Hong Kong 30yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),9351 / 7698 / 4765 / 4765 / 4378,$ million
+9 five systems,Hong Kong 30yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),11028 / 9171 / 7077 / 7077 / 6800,$ million
+9 five systems,Hong Kong 60yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),17708 / 14401 / 8536 / 4146 / 8593,$ million
+9 five systems,Hong Kong 60yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),21137 / 17423 / 13234 / 10098 / 13274,$ million
+9 five systems,Japan 30yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),110743 / 92570 / 44177 / 44177 / 37796,$ million
+9 five systems,Japan 30yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),133159 / 109955 / 75388 / 75388 / 70831,$ million
+9 five systems,Japan 60yr low,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),213729 / 177383 / 80597 / 8151 / 81527,$ million
+9 five systems,Japan 60yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),259689 / 213281 / 144148 / 92401 / 144812,$ million
+"11 all-dc comparison (30yr, low)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),328223 / 97393 / 3241714,$ million
+"11 all-dc comparison (30yr, high)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),385552 / 220674 / 3413940,$ million
+"11 all-dc comparison (60yr, low)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),624141 / -183081 / 6477967,$ million
+"11 all-dc comparison (60yr, high)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),743596 / 167009 / 6822420,$ million
+"11 all-dc comparison (30yr, low)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),59366 / 36380 / 440466,$ million
+"11 all-dc comparison (30yr, high)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),80767 / 64348 / 542848,$ million
+"11 all-dc comparison (60yr, low)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),107185 / 26801 / 874705,$ million
+"11 all-dc comparison (60yr, high)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),150622 / 93205 / 1079469,$ million
+"11 all-dc comparison (30yr, low)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),1228 / 558 / 8781,$ million
+"11 all-dc comparison (30yr, high)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),1202 / 723 / 7594,$ million
+"11 all-dc comparison (60yr, low)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),2024 / -319 / 17322,$ million
+"11 all-dc comparison (60yr, high)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),1980 / 306 / 14949,$ million
+"11 all-dc comparison (30yr, low)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),7698 / 4765 / 61898,$ million
+"11 all-dc comparison (30yr, high)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),9171 / 7077 / 67572,$ million
+"11 all-dc comparison (60yr, low)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),14401 / 4146 / 123316,$ million
+"11 all-dc comparison (60yr, high)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),17423 / 10098 / 134666,$ million
+"11 all-dc comparison (30yr, low)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),92570 / 44177 / 865797,$ million
+"11 all-dc comparison (30yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),109955 / 75388 / 940085,$ million
+"11 all-dc comparison (60yr, low)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),177383 / 8151 / 1731593,$ million
+"11 all-dc comparison (60yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),213281 / 92401 / 1880170,$ million
+12 ordinary-year wait,America,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,6.90 / $0M/yr / $0M/yr / $0M,
+12 embargo 5-yr (America),Silicon embargo (chips only),5-yr saving ($M),851799,$ million
+12 embargo 5-yr (America),Steel & transformer embargo,5-yr saving ($M),928000,$ million
+12 embargo 5-yr (America),Full blockade (all imports),5-yr saving ($M),1779799,$ million
+12 ordinary-year wait,Germany,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,10.09 / $0M/yr / $0M/yr / $0M,
+12 embargo 5-yr (Germany),Silicon embargo (chips only),5-yr saving ($M),270170,$ million
+12 embargo 5-yr (Germany),Steel & transformer embargo,5-yr saving ($M),150400,$ million
+12 embargo 5-yr (Germany),Full blockade (all imports),5-yr saving ($M),420570,$ million
+12 ordinary-year wait,Zambia,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,1.95 / $672M/yr / $0M/yr / $20160M,
+12 embargo 5-yr (Zambia),Silicon embargo (chips only),5-yr saving ($M),17568,$ million
+12 embargo 5-yr (Zambia),Steel & transformer embargo,5-yr saving ($M),10752,$ million
+12 embargo 5-yr (Zambia),Full blockade (all imports),5-yr saving ($M),28320,$ million
+12 ordinary-year wait,Hong Kong,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,8.75 / $0M/yr / $0M/yr / $0M,
+12 embargo 5-yr (Hong Kong),Silicon embargo (chips only),5-yr saving ($M),0,$ million
+12 embargo 5-yr (Hong Kong),Steel & transformer embargo,5-yr saving ($M),13024,$ million
+12 embargo 5-yr (Hong Kong),Full blockade (all imports),5-yr saving ($M),13024,$ million
+12 ordinary-year wait,Japan,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,5.21 / $0M/yr / $0M/yr / $0M,
+12 embargo 5-yr (Japan),Silicon embargo (chips only),5-yr saving ($M),0,$ million
+12 embargo 5-yr (Japan),Steel & transformer embargo,5-yr saving ($M),134400,$ million
+12 embargo 5-yr (Japan),Full blockade (all imports),5-yr saving ($M),134400,$ million
+13 data centers,50 MVA ($1.5M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$2062M / 10x / 33x,
+13 data centers,50 MVA ($2.3M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$3162M / 15x / 50x,
+13 data centers,50 MVA ($5.0M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$6875M / 32x / 110x,
+13 data centers,500 MVA ($1.5M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$3000M / 14x / 48x,
+13 data centers,500 MVA ($2.3M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$4600M / 22x / 73x,
+13 data centers,500 MVA ($5.0M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$10000M / 47x / 159x,
+12 wait sensitivity,"1% fail, 2% spares",unserved load % (imported vs local 12 Hz),0.20% vs 0.00%,
+12 wait sensitivity,"1% fail, 3% spares",unserved load % (imported vs local 12 Hz),0.00% vs 0.00%,
+12 wait sensitivity,"1% fail, 5% spares",unserved load % (imported vs local 12 Hz),0.00% vs 0.00%,
+12 wait sensitivity,"2% fail, 2% spares",unserved load % (imported vs local 12 Hz),1.60% vs 0.00%,
+12 wait sensitivity,"2% fail, 3% spares",unserved load % (imported vs local 12 Hz),1.00% vs 0.00%,
+12 wait sensitivity,"2% fail, 5% spares",unserved load % (imported vs local 12 Hz),0.20% vs 0.00%,
+12 wait sensitivity,"3% fail, 2% spares",unserved load % (imported vs local 12 Hz),3.00% vs 0.20%,
+12 wait sensitivity,"3% fail, 3% spares",unserved load % (imported vs local 12 Hz),2.40% vs 0.00%,
+12 wait sensitivity,"3% fail, 5% spares",unserved load % (imported vs local 12 Hz),1.20% vs 0.00%,

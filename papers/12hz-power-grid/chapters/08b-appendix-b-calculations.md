@@ -30,7 +30,7 @@ A 12 Hz transformer trades extra iron and copper for freedom from specialty GOES
 | IF 16.7 Hz | 94 kW | 378 kW | 99.25% | $2.63–$4.58 M |
 | NOES 60 Hz | 102 kW | 282 kW | 99.44% | $1.08–$2.18 M |
 
-A bottom-up material breakdown explains why the first-article 50 MVA price ($3.0–$5.2 M vs. $1.2–$2.2 M, ratio 2.41×) overstates mature volume pricing. Core steel cost roughly cancels out (105 t of IF steel at $800–$1,050/t costs $84k–$110k, matching 28 t of GOES at $3,000–$6,000/t = $84k–$168k). Copper rises by 2.17× (26 t vs. 12 t), and tank/ester mass scales as 2.69×:
+A bottom-up material breakdown explains why the first-article 50 MVA price ($3.0–$5.2 M vs. $1.2–$2.2 M, ratio 2.41×) overstates mature volume pricing. Core steel cost roughly cancels out (105 t of IF steel at $800–$1,050/t costs $84k–$110k, matching 28 t of GOES at $3,000–$6,000/t = $84k–$168k), copper rises by 2.17× (26 t vs. 12 t), and tank/ester mass scales as 2.69×. Across 1.0×–1.5× non-material scaling, bottom-up 50 MVA 12 Hz pricing spans **$1.39–$3.33 M** across the GOES base range (midpoint **$1.91–$2.61 M**):
 
 | Cost Range | GOES Materials | 12 Hz Materials | Mature Price Ratio (1.0× non-mat.) | Mid-Volume (1.5× non-mat.) |
 |:---|:---|:---|:---|:---|
@@ -58,7 +58,7 @@ For power *P* carried over distance *l* at loss fraction *f*, conductor mass sca
 
 ## {{s:id02045}} — Transmission Limits
 
-Line reactance *X* = 2π*fLl* falls linearly with frequency, raising the steady-state stability limit *P* = *V*²/*X* by 4× (50→12.5 Hz) to 5× (60→12 Hz). Open-end Ferranti voltage rise falls as *f*² (from 16.1% at 50 Hz to 1.00% at 12.5 Hz and 0.93% at 12 Hz), and underground/submarine cable critical length increases inversely with *f* (from 83 km at 50 Hz to 332–415 km). For a 500 km, 500 kV circuit (*L* = 1.0 mH/km):
+Line reactance *X* = 2π*fLl* falls linearly with frequency, raising the steady-state stability limit *P* = *V*²/*X* by 4× (50→12.5 Hz) to 5× (60→12 Hz). Open-end Ferranti voltage rise falls as *f*² (from 16.10% at 50 Hz to 1.01% at 12.5 Hz, and from 23.18% at 60 Hz to 0.93% at 12 Hz), and underground/submarine cable critical length increases inversely with *f* (from 83 km at 50 Hz to **332 km** at 12.5 Hz, and from 69 km at 60 Hz to **346 km** at 12 Hz). For a 500 km, 500 kV circuit (*L* = 1.0 mH/km):
 
 | Frequency | Stability Limit | Ferranti Rise | Cable Critical Length |
 |:---|:---|:---|:---|
@@ -70,23 +70,23 @@ Line reactance *X* = 2π*fLl* falls linearly with frequency, raising the steady-
 
 ## {{s:id02046}} — Pole Transformers vs. the 12 Hz Compound Transformer
 
-For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($31,328–$56,128 total retail across two North American suppliers). The 12 Hz compound architecture consolidates those four pole units into **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**. Using Part I's distribution transformer price ratios (1.35× for local copper windings; 0.88× for equal-resistance aluminum windings), the consolidated 12 Hz compound transformer is **cheaper upfront than the four 60 Hz pole units it replaces**:
+For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($31,328–$56,128 total retail across two North American suppliers). The 12 Hz compound architecture consolidates those four pole units into **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**. Note two boundaries: consolidating 4×25 kVA into one 100 kVA unit also reduces hardware cost at 60 Hz (one 100 kVA 60 Hz GOES unit is cheaper upfront than the 12 Hz Cu unit), though US 240 V split-phase secondaries normally limit single-transformer service runs unless stepped up to 575 V; and the 1.35× (Cu) / 0.88× (Al) distribution multiples are anchored to Part I's local-workshop estimates against the 2.41× 50 MVA first-article upper bound:
 
 | Configuration (20 Homes) | Retail Purchase Price | Difference vs. 4×25 kVA |
 |:---|:---|:---|
 | Four 25 kVA 60 Hz pole units | $31,328–$56,128 | Baseline |
+| One 100 kVA 60 Hz GOES unit (consolidated 60 Hz) | $13,172–$27,707 | -58% to -51% |
 | One 100 kVA 12 Hz compound (Cu, 1.35× + rectifier) | $18,332–$39,554 | -41% to -30% |
 | One 100 kVA 12 Hz compound (Al, 0.88× + rectifier) | $12,141–$26,532 | -61% to -53% |
 | Upper-bound stress test (2.41× + rectifier) | $32,318–$68,973 | +3% to +23% |
 
 ## {{s:id02047}} — Transformer Fleet per 1,000 MW of Peak Load
 
-Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50% 500 kVA, 30% 100 kVA, 20% 25 kVA on 60 Hz; consolidated to 50% 500 kVA and 50% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price 0.71, no-load 0.73, load loss 0.82). Four 12 Hz fleet builds are compared against 60 Hz GOES (totals in $M per 1,000 MW, difference from 60 Hz GOES in brackets):
+Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50% 500 kVA, 30% 100 kVA, 20% 25 kVA on 60 Hz; consolidated to 50% 500 kVA and 50% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price 0.71, no-load 0.73, load loss 0.82). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8% ester premium on GOES). The 60-year tables therefore show symmetric ester-vs-ester alongside the legacy mineral-oil GOES baseline ($M per 1,000 MW):
 
 - **IF 12 Hz (size-matched):** 50–500 MVA at first-article 2.41×, distribution ≤500 kVA at 1.35× Cu, compound consolidation.
 - **NOES 12 Hz (peacetime):** Same size-matched pricing using motor-grade NOES steel (~35% lower no-load loss than IF).
-- **Mature NOES + Al:** Volume-production bottom-up HV pricing (~1.18×), equal-resistance aluminum distribution windings (0.88×), compound consolidation.
-- **60-yr Ester Credit:** Credits IEEE C57.154 natural-ester insulation life (60 yr service life vs. DOE's 32-yr mineral-oil mean, avoiding one fleet replacement cycle over 60 years).
+- **Mature NOES + Al:** Bottom-up mature HV pricing (~1.18×), equal-resistance aluminum distribution windings (0.88×), compound consolidation.
 
 30-year fleet TCO (purchase + losses, $M per 1,000 MW):
 
@@ -97,7 +97,7 @@ Every megawatt of peak load crosses one transmission unit (500 MVA), one substat
 | $85/MWh, 50% | 846 | 1,493 (+647) | 1,379 (+533) | 1,075 (+229) |
 | $85/MWh, 70% | 735 | 1,283 (+548) | 1,202 (+467) | 985 (+249) |
 
-60-year fleet TCO, equal 32-yr life (1 replacement each, $M per 1,000 MW):
+60-year fleet TCO, equal 32-yr mineral-oil life (1 replacement each, $M per 1,000 MW):
 
 | Case | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | Mature NOES+Al |
 |:---|:---|:---|:---|:---|
@@ -106,51 +106,51 @@ Every megawatt of peak load crosses one transmission unit (500 MVA), one substat
 | $85/MWh, 50% | 1,691 | 2,986 (+1,294) | 2,757 (+1,066) | 2,149 (+458) |
 | $85/MWh, 70% | 1,470 | 2,567 (+1,096) | 2,404 (+933) | 1,969 (+499) |
 
-60-year fleet TCO with IEEE C57.154 natural-ester life credit ($M per 1,000 MW):
+60-year fleet TCO with natural ester (diff shown vs. symmetric 60 Hz GOES Est., and vs. 32-yr mineral-oil GOES Min. in brackets; $M/GW):
 
-| Case | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | Mature NOES+Al |
-|:---|:---|:---|:---|:---|
-| $40/MWh, 50% | 1,327 | 1,448 (+122) | 1,342 (+16) | 1,038 (-288) |
-| $40/MWh, 70% | 1,071 | 1,239 (+168) | 1,163 (+92) | 946 (-125) |
-| $85/MWh, 50% | 1,691 | 2,251 (+560) | 1,998 (+307) | 1,694 (+2) |
-| $85/MWh, 70% | 1,470 | 2,042 (+572) | 1,861 (+391) | 1,644 (+174) |
+| Case | GOES Min. | GOES Est. | IF 12 Hz | NOES 12 Hz | Mat. NOES+Al |
+|:---|:---|:---|:---|:---|:---|
+| $40/MWh, 50% | 1,327 | 866 | 1,448 (+583 / +122) | 1,342 (+477 / +16) | 1,038 (+173 / -288) |
+| $40/MWh, 70% | 1,071 | 742 | 1,239 (+497 / +168) | 1,163 (+421 / +92) | 946 (+204 / -125) |
+| $85/MWh, 50% | 1,691 | 1,230 | 2,251 (+1,021 / +560) | 1,998 (+768 / +307) | 1,694 (+463 / +2) |
+| $85/MWh, 70% | 1,470 | 1,141 | 2,042 (+901 / +572) | 1,861 (+720 / +391) | 1,644 (+503 / +174) |
 
 ## {{s:id02048}} — Transmission Corridors: AC Compensation vs. HVDC
 
-Using MISO MTEP24 capital costs ($4.1–$5.1 M/mi 500 kV AC, $24,806/MVAr shunt reactors, $2.5–$3.5 M/mi ±500 kV HVDC line, $479 M per 2,000 MW LCC converter station) and WECC-escalated series capacitors (up to 50% compensation), a 2,000 MW corridor (N-1 secure) compares as follows ($M, capital + equipment):
+Using MISO MTEP24 capital costs ($4.1–$5.1 M/mi 500 kV AC, $24,806/MVAr shunt reactors, $2.5–$3.5 M/mi ±500 kV HVDC line, $479 M per 2,000 MW LCC converter station) and WECC-escalated series capacitors (up to 50% compensation), a 2,000 MW N-1 corridor compares as follows ($M):
 
-| Length | 60 Hz AC (Best Comp.) | 12 Hz AC | HVDC 1 Bipole | HVDC 2 Bipoles (N-1) |
+| Length | 60 Hz AC (Best Comp.) | 12 Hz AC | HVDC 2 Bipoles (N-1 Cap.) | HVDC N-1 Cap. + 30-Yr Loss |
 |:---|:---|:---|:---|:---|
-| 500 km | $3,861–$4,793 M (3 ckt) | $3,821–$4,753 M (3 ckt) | $1,735–$2,045 M | $3,469–$4,091 M |
-| 1,000 km | $12,869–$15,976 M (5 ckt) | $7,643–$9,507 M (3 ckt) | $2,511–$3,133 M | $5,023–$6,266 M |
-| 2,000 km | $41,184–$51,126 M (8 ckt) | $15,310–$19,038 M (3 ckt) | $4,065–$5,308 M | $8,130–$10,615 M |
+| 500 km | $3,861–$4,793 M (3 ckt) | $3,821–$4,753 M (3 ckt) | $3,469–$4,091 M | $3,575–$4,716 M |
+| 1,000 km | $12,869–$15,976 M (5 ckt) | $7,643–$9,507 M (3 ckt) | $5,023–$6,266 M | $5,128–$6,891 M |
+| 2,000 km | $41,184–$51,126 M (8 ckt) | $15,310–$19,038 M (3 ckt) | $8,130–$10,615 M | $8,235–$11,241 M |
 
-Over 500–1,000 km, 12 Hz AC eliminates both the extra 60 Hz parallel circuits and HVDC converter stations (which add $958 M per bipole upfront plus 1–2% continuous converter losses = $105–$830 M over 30 years). At 2,000 km, one HVDC bipole is cheaper in capital, though two full N-1 bipoles cost nearly twice as much and concentrate vulnerability in two semiconductor stations.
+Compared against 60 Hz AC, 12 Hz AC eliminates extra parallel circuits and cuts N-1 corridor capital by **$5,226–$6,469 M** at 1,000 km and **$25,874–$32,088 M** at 2,000 km. For pure point-to-point bulk transfer with no intermediate taps, commercial two-bipole N-1 LCC HVDC is cheaper on pure capital across 500–2,000 km even after adding 30-year converter losses ($105–$625 M), because three 500 kV AC circuits carry more line steel and aluminum. That HVDC advantage disappears whenever intermediate substations are needed ($958 M per converter station pair), when foreign semiconductor valves or GOES converter transformers are embargoed, or in meshed networks where commodity HV DC breakers do not exist ({{s:id02050}}).
 
 ## {{s:id02049}} — Five Whole Systems: Total Cost of Ownership
 
-Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio 2.61×, 0% O&M on concrete), rotary frequency ties (25% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). Positive = 12 Hz costs more; **negative = 12 Hz is cheaper outright**, even before counting resilience or new-build feeder copper savings ($M, low-price 50% loading case):
+Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio 2.61×, 0% O&M on concrete), rotary frequency ties (25% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). On 60-year horizons, `Symm. Ester (60 yr)` compares 12 Hz Mature NOES+Al against 60 Hz GOES **also running natural ester** (both 60-yr life), whereas `vs. Min. Oil (60 yr)` compares against today's 32-yr mineral-oil fleet ($M, low-price 50% loading case; positive = 12 Hz costs more):
 
-| System | Horizon | Size-Matched IF | Peacetime NOES | Mature NOES+Al | With Ester Life (60 yr) | Feeder Cu Offset* |
-|:---|:---|:---|:---|:---|:---|:---|
-| America | 30 yr | +359,051 | +328,223 | +97,393 | — | −84,269 |
-| America | 60 yr | +685,796 | +624,141 | +162,482 | -183,081 | −84,269 |
-| Germany | 30 yr | +69,358 | +59,366 | +36,380 | — | −25,405 |
-| Germany | 60 yr | +127,169 | +107,185 | +61,213 | +26,801 | −25,405 |
-| Zambia | 30 yr | +1,264 | +1,228 | +558 | — | −1,239 |
-| Zambia | 60 yr | +2,095 | +2,024 | +684 | -319 | −1,239 |
-| Hong Kong | 30 yr | +9,351 | +7,698 | +4,765 | — | −1,673 |
-| Hong Kong | 60 yr | +17,708 | +14,401 | +8,536 | +4,146 | −1,673 |
-| Japan | 30 yr | +110,743 | +92,570 | +44,177 | — | −34,699 |
-| Japan | 60 yr | +213,729 | +177,383 | +80,597 | +8,151 | −34,699 |
+| System | Yr | IF (Size) | NOES | Mat. NOES+Al | Symm. Ester (60 yr) | vs. Min. Oil (60 yr) | Feeder Cu* |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| America | 30 | +359,051 | +328,223 | +97,393 | — | — | −84,269 |
+| America | 60 | +685,796 | +624,141 | +162,482 | +166,917 | -183,081 | −84,269 |
+| Germany | 30 | +69,358 | +59,366 | +36,380 | — | — | −25,405 |
+| Germany | 60 | +127,169 | +107,185 | +61,213 | +61,654 | +26,801 | −25,405 |
+| Zambia | 30 | +1,264 | +1,228 | +558 | — | — | −1,239 |
+| Zambia | 60 | +2,095 | +2,024 | +684 | +697 | -319 | −1,239 |
+| Hong Kong | 30 | +9,351 | +7,698 | +4,765 | — | — | −1,673 |
+| Hong Kong | 60 | +17,708 | +14,401 | +8,536 | +8,593 | +4,146 | −1,673 |
+| Japan | 30 | +110,743 | +92,570 | +44,177 | — | — | −34,699 |
+| Japan | 60 | +213,729 | +177,383 | +80,597 | +81,527 | +8,151 | −34,699 |
 
 *Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
-**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency), showing that even granting the missing hardware it still loses by orders of magnitude on lifecycle cost:
+**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency), showing that even granting the missing hardware it still loses by roughly an order of magnitude (~7–10× above peacetime NOES before even counting 60 Hz ester parity):
 
-| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mature + Ester) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |
+| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mat. vs Min-Oil) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |
 |:---|:---|:---|:---|:---|:---|
 | America | 30 yr | +328,223 | +97,393 | +3,241,714 | +2,913,491 to +3,144,320 |
 | America | 60 yr | +624,141 | -183,081 | +6,477,967 | +5,853,825 to +6,661,048 |
@@ -163,13 +163,13 @@ Each national or regional grid is priced end-to-end as the difference between re
 | Japan | 30 yr | +92,570 | +44,177 | +865,797 | +773,227 to +821,620 |
 | Japan | 60 yr | +177,383 | +8,151 | +1,731,593 | +1,554,211 to +1,723,442 |
 
-Across every country and horizon, the proposed all-DC grid costs **orders of magnitude more** than 12 Hz AC, both in capital (SST replacement every 15 years) and in continuous semiconductor switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
+Across every country and horizon, the proposed all-DC grid costs **roughly an order of magnitude more (~7–10×)** than peacetime NOES 12 Hz AC (and far more against mature NOES+Al), driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
 
 ## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes
 
 Two real economic costs are omitted from peacetime TCO above: (1) **ordinary-year transformer waits**, where failed units leave load unserved during multi-year import queues (DOE 2024: 36+ months for 500 MVA; DIIS 2026: 12–18 months production + 6–8 months procurement for 50 MVA), and (2) **multi-year supply-chain shocks** (silicon embargoes, GOES embargoes, or general blockades). Energy not served is valued conservatively at national GDP per kWh consumed. Because 12 Hz uses rotary ties and passive compound rectifiers (with natural appliance turnover), it carries **zero silicon in the backbone or ties**.
 
-Ordinary-year transformer wait cost (3% annual failure rate in Zambia due to lightning/overloads; 1% elsewhere; equal 3% spares on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with spares):
+Ordinary-year transformer wait cost (baseline assumes 3% annual failure rate in Zambia due to lightning/overloads and 1% elsewhere, with equal 3% spares on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with spares):
 
 | System | VOLL ($/kWh) | Imported (No Spares) | Imported (3% Spares) | Local 12 Hz (3% Spares) | 30-Yr Wait Saving |
 |:---|:---|:---|:---|:---|:---|
@@ -178,6 +178,14 @@ Ordinary-year transformer wait cost (3% annual failure rate in Zambia due to lig
 | Zambia | $1.95 | $1,386 M/yr | $672 M/yr | $0 M/yr | $20,160 M |
 | Hong Kong | $8.75 | $6,715 M/yr | $0 M/yr | $0 M/yr | $0 M |
 | Japan | $5.21 | $69,300 M/yr | $0 M/yr | $0 M/yr | $0 M |
+
+Because `1%/yr × 36 months = 3.0%` matches a 3% strategic spares stock exactly, the four 1%/yr countries sit at the zero-unserved threshold in ordinary years while Zambia shows sensitivity to its 3× failure multiplier. Varying failure rate and spares coverage shows the underlying sensitivity across grids (share of average load unserved during replacement queues):
+
+| Annual Failure Rate | 2% Spares (Imp. / Local) | 3% Spares (Imp. / Local) | 5% Spares (Imp. / Local) |
+|:---|:---|:---|:---|
+| 1%/yr | 0.20% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% |
+| 2%/yr | 1.60% / 0.00% | 1.00% / 0.00% | 0.20% / 0.00% |
+| 3%/yr | 3.00% / 0.20% | 2.40% / 0.00% | 1.20% / 0.00% |
 
 Five-year embargo or blockade savings per event ($M) and the **annual event probability** required for one event to repay the 30-year 12 Hz premium (comparing Peacetime NOES / Mature NOES+Al against present 50/60 Hz):
 
@@ -199,7 +207,7 @@ Five-year embargo or blockade savings per event ($M) and the **annual event prob
 | Japan | Steel & transformer embargo | $134,400 M | 2.3% / 1.1% |
 | Japan | Full blockade (all imports) | $134,400 M | 2.3% / 1.1% |
 
-In Zambia, avoiding ordinary-year transformer waits alone saves **$20,160 M over 30 years**, paying back the entire 12 Hz grid premium many times over **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions of dollars, reaching break-even at 0.2%–0.8% annual event probability in the mature NOES+Al build (and breaking even immediately over a 60-year horizon once natural-ester insulation life is credited).
+In Zambia, avoiding ordinary-year transformer waits saves **$20,160 M over 30 years** at the 3%/yr baseline (and remains strongly positive across lower failure rates whenever spares sit below ~3%), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent, America reaches **-183,081 M** (while Germany sits at **+26,801 M**); under **symmetric 60-yr natural ester** on both grids, America sits at **+166,917 M** and Germany at **+61,654 M**, still breaking even at well under **1%/yr** blockade probability.
 
 ## {{s:id02052}} — Data Centers and Rapid Grid Expansion
 
@@ -220,15 +228,15 @@ Even at conservative colocation rents ($1.5–$2.3 M/MW-yr), energizing a gigawa
 
 ## {{s:id02053}} — Wargaming the 1,000 km Corridor: HVDC vs. 12.5 Hz AC
 
-On a 2,000 MW, 1,000 km corridor, a single ±500 kV HVDC bipole is compared against the cheapest compensated 12.5 Hz AC corridor (3 circuits of 1,592 MW each, one spare). One AC circuit carries 80% of rating, so a single circuit hit causes **zero load loss**; it takes **3 circuit hits** to cut delivery below half. One hit on an HVDC converter station eliminates 100% of the corridor for 18–36+ months (or ~72 months under a silicon embargo).
+On a 2,000 MW, 1,000 km corridor, a two-bipole N-1 ±500 kV HVDC link is compared at equal reliability against the cheapest compensated N-1 12.5 Hz AC corridor (3 circuits of 1,592 MW each, one spare). One AC circuit carries 80% of rating, so a single circuit hit causes **zero load loss**; it takes **3 circuit hits** to cut delivery below half. An HVDC bipole outage likewise leaves the second bipole carrying half to full short-term overload, whereas hitting the shared converter yard or both valve halls knocks out 100% of the corridor for 18–36+ months (or ~72 months under a silicon embargo).
 
-| Threat Vector | ±500 kV HVDC Bipole | 12.5 Hz AC Corridor | Advantage |
+| Threat Vector | ±500 kV HVDC (2-Bipole N-1) | 12.5 Hz AC Corridor | Advantage |
 |:---|:---|:---|:---|
-| Rifle / drone / bomb at terminal | Single valve hall or custom converter transformer knocks out 50–100% for 18–36+ mo | Multiple hardened modular transformers; locally rebuilt in months; no single-point failure | **12.5 Hz AC** |
-| Tower or span attack | One tower carries both poles (100% corridor loss) | 3 independent circuits (N-1 spare covers single hit; 3 hits to halve flow) | **12.5 Hz AC** (continuity); HVDC (fewer towers) |
-| Semiconductor / chip embargo | Valves & controls are imported silicon; link decays unreplaced | Zero silicon in transformation path; passive copper & iron | **12.5 Hz AC** |
+| Rifle / drone / bomb at terminal | Four custom converter valve halls / GOES transformers; yard strike knocks out 50–100% for 18–36+ mo | Hardened modular IF-steel transformers; locally rebuilt in days–weeks; no semiconductor valve hall | **12.5 Hz AC** |
+| Tower or span attack | Four independent poles across two bipole corridors (resists 1 bipole hit) | 3 independent circuits (N-1 spare covers single hit; 3 hits to halve flow) | Comparable (fewer HVDC lines) |
+| Semiconductor / chip embargo | Converter valves & controls are imported silicon; link decays unreplaced | Zero silicon in transformation path; passive copper & iron | **12.5 Hz AC** |
 | Cyberattack on firmware | Software-controlled valve firing at both terminals | Passive line & transformers (protection relays equal on both) | **12.5 Hz AC** |
 | Fast power steering / footprint | Millisecond flow control; narrow right-of-way | Passive AC impedance sharing; wider corridor | **HVDC** |
 
-In peacetime capital cost on corridors beyond ~1,500 km, HVDC wins on footprint and power steering. Against physical sabotage, war, or supply-chain interdiction, 12 / 12.5 Hz AC removes every concentrated semiconductor single point of failure and restores damaged equipment using domestic steel, copper, and trade skills.
+On pure point-to-point bulk capital where no intermediate taps are needed and foreign valves/GOES transformers remain obtainable, two-bipole HVDC is cheaper on line steel ($5,023–$6,266 M vs. $7,643–$9,507 M at 1,000 km; {{s:id02048}}) and uses a narrower right-of-way. Against physical terminal sabotage, intermediate regional service, war, or supply-chain interdiction, 12 / 12.5 Hz AC removes every concentrated semiconductor single point of failure and restores damaged equipment using domestic steel, copper, and trade skills.
 

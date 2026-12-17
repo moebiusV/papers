@@ -52,7 +52,7 @@ The conversion front moves through the network like a wave, with a clear boundar
 | Distribution (sub-transmission) | Direct switchover at substation | 2–4 hours |
 | Consumer service (compound 380 V DC / 575–580 V industrial) | New installation, not conversion | Zero |
 
-The consumer delivery tier—compound-level 12-pulse 380 V DC for residential and commercial buildings ({{s:id02013}}) and 575–580 V three-phase AC for labeled industrial feeders—is typically a new installation rather than a retrofit of existing low-voltage circuits. New compound transformers and feeders serve areas that previously had unreliable or no service. Existing consumers continue receiving 50/60 Hz through a local frequency converter at the distribution substation until their service is upgraded, providing backward compatibility during the transition.
+The consumer delivery tier (compound-level 12-pulse 380 V DC for residential and commercial buildings, {{s:id02013}}, and 575–580 V three-phase AC for labeled industrial feeders) is typically a new installation rather than a retrofit of existing low-voltage circuits. New compound transformers and feeders serve areas that previously had unreliable or no service. Existing consumers continue receiving 50/60 Hz through a local frequency converter at the distribution substation until their service is upgraded, providing backward compatibility during the transition.
 
 ## {{s:id02032}} — Temporary Conductor Accounting
 

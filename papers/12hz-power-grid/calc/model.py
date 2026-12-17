@@ -182,6 +182,8 @@ comp12_cu = tuple(P100[i] * small_pf_cu + (550.0, 2150.0)[i] for i in (0, 1))
 comp12_al = tuple(P100[i] * small_pf_al + (550.0, 2150.0)[i] for i in (0, 1))
 comp12_hi = tuple(P100[i] * price_ratio_50M + (550.0, 2150.0)[i] for i in (0, 1))
 put("6 pole consolidation", "four 25 kVA 60 Hz pole units", "retail price", rng(*four25, "%.0f"), "$")
+put("6 pole consolidation", "one 100 kVA 60 Hz GOES unit", "retail price (vs 4x25 kVA)",
+    "%s (%+.0f%% to %+.0f%%)" % (rng(*P100, "%.0f"), 100*(P100[0]/four25[0]-1), 100*(P100[1]/four25[1]-1)), "$")
 put("6 pole consolidation", "one 100 kVA 12 Hz compound (Cu, 1.35x + rectifier)", "retail price (vs 4x25 kVA)",
     "%s (%+.0f%% to %+.0f%%)" % (rng(*comp12_cu, "%.0f"), 100*(comp12_cu[0]/four25[0]-1), 100*(comp12_cu[1]/four25[1]-1)), "$")
 put("6 pole consolidation", "one 100 kVA 12 Hz compound (Al, 0.88x + rectifier)", "retail price (vs 4x25 kVA)",
@@ -211,8 +213,12 @@ for k, i in (("low", 0), ("high", 1)):
     put("7 bottom-up 50 MVA", "%s end" % k, "GOES mat / 12 Hz mat / rest ($M); pf at rest 1.0/1.5/2.0x",
         "%.2f / %.2f / %.2f; %.2f / %.2f / %.2f" % (m60, m12, rest, bu_out[(k,1.0)], bu_out[(k,1.5)], bu_out[(k,2.0)]), "")
 
-pf_50M_mature = 0.5 * (bu_out[("low", 1.0)] + bu_out[("high", 1.0)])   # ~1.35-1.45x at volume production!
-pf_50M_mid    = 0.5 * (bu_out[("low", 1.5)] + bu_out[("high", 1.5)])   # ~1.72x mid-volume
+pf_50M_mature = 0.5 * (bu_out[("low", 1.0)] + bu_out[("high", 1.0)])   # bottom-up mature price ratio (~1.13x at 1.0x non-mat)
+pf_50M_mid    = 0.5 * (bu_out[("low", 1.5)] + bu_out[("high", 1.5)])   # mid-volume price ratio (~1.53x at 1.5x non-mat)
+mat_50M_band  = (price_goes[0] * bu_out[("low", 1.0)], price_goes[1] * bu_out[("high", 1.5)])
+mat_50M_mid   = (mid(price_goes) * pf_50M_mature, mid(price_goes) * pf_50M_mid)
+put("7 bottom-up 50 MVA", "mature volume price range", "1.0x-1.5x non-mat ($M across low-high / mid)",
+    "%.2f-%.2f / %.2f-%.2f" % (mat_50M_band[0], mat_50M_band[1], mat_50M_mid[0], mat_50M_mid[1]), "$ million")
 
 # ---- 8. Whole-system transformer fleet per 1,000 MW of peak load -----------------------------
 peak_MW = inp("reference system peak load", 1000.0, "MW", "reference scaling unit")
@@ -289,8 +295,12 @@ def fleet_calc(L, mode):
     return pu, nlk, llk
 
 # Natural ester life extension (IEEE C57.154): 5-8x slower Kraft paper aging -> conservative 60 yr life vs 32 yr DOE mineral oil
+# Note: ester slows Kraft-paper hydrolysis thermally/chemically regardless of 12 Hz vs 60 Hz frequency, so symmetric
+# ester-vs-ester gives 60 yr life to BOTH (with +8% ester fluid/tank premium on GOES 60 Hz), while legacy 60 Hz mineral
+# oil remains at 32 yr. Both baselines are computed and reported explicitly!
 trf_life_min = inp("mean life, mineral-oil 60 Hz transformer", 32.0, "years", "DOE Large Power Transformer rule (2024)")
-trf_life_est = inp("service life, natural-ester 12 Hz transformer", 60.0, "years", "IEEE C57.154 / IEC 60076-14 (5-8x Kraft paper life extension; conservative 60 yr)")
+trf_life_est = inp("service life, natural-ester transformer (12 Hz or 60 Hz)", 60.0, "years", "IEEE C57.154 / IEC 60076-14 (5-8x Kraft paper life extension; conservative 60 yr)")
+ester_60_pf  = inp("price multiplier for natural ester on 60 Hz GOES", 1.08, "times", "book Part IV: +5-10% ester surcharge on 60 Hz GOES unit")
 om_rate      = inp("annual transformer maintenance", 0.01, "fraction of purchase", "standard 1%/yr utility O&M estimate")
 sp_hv_eq     = inp("equal HV spares inventory (both grids)", 0.05, "fraction of HV purchase", "like-for-like 5% strategic spares")
 sp_hv_3p1    = inp("hardened 3+1 single-phase spares (optional 12 Hz package)", 1.0 / 3.0, "fraction of HV purchase", "book Part IV: three active single-phase tanks + one on-site spare")
@@ -300,8 +310,14 @@ sp_eq        = inp("converter/reactor/capacitor spares", 0.05, "fraction of equi
 def nrep(yrs, life): return int((yrs - 1e-9) // life)
 
 def fleet_tco(L, mode, price, yrs, v2=False, credit_ester=False, sp_3p1=False):
-    pu, nlk, llk = fleet_calc(L, mode)
-    life = trf_life_est if (credit_ester and mode not in ("GOES 60 Hz", "NOES 60 Hz")) else trf_life_min
+    if mode == "GOES 60 Hz (ester)":
+        pu, nlk, llk = fleet_calc(L, "GOES 60 Hz")
+        pu *= ester_60_pf
+        life = trf_life_est
+    else:
+        pu, nlk, llk = fleet_calc(L, mode)
+        # Ester credit applies identically to any natural-ester 12 Hz unit, or to GOES when mode == "GOES 60 Hz (ester)"
+        life = trf_life_est if (credit_ester and mode not in ("GOES 60 Hz", "NOES 60 Hz")) else trf_life_min
     reps = nrep(yrs, life)
     total = pu * (1 + reps) + (nlk + llk * L ** 2) * 8.76 * price * yrs / 1e6
     if v2:
@@ -310,11 +326,11 @@ def fleet_tco(L, mode, price, yrs, v2=False, credit_ester=False, sp_3p1=False):
         for nm, kva, _ in SIZES:
             if kva >= 50e3:
                 g = goes_unit(kva)
-                n_ = cnt_60[(L, nm)] if mode in ("GOES 60 Hz", "NOES 60 Hz", "IF 16.7 Hz", "stress_A") else cnt_12[(L, nm)]
-                pf_ = 1.0 if mode == "GOES 60 Hz" else (pf_50M_mature if "mature" in mode else opt_f["IF 12 Hz"][0])
+                n_ = cnt_60[(L, nm)] if mode in ("GOES 60 Hz", "GOES 60 Hz (ester)", "NOES 60 Hz", "IF 16.7 Hz", "stress_A") else cnt_12[(L, nm)]
+                pf_ = ester_60_pf if mode == "GOES 60 Hz (ester)" else (1.0 if mode == "GOES 60 Hz" else (pf_50M_mature if "mature" in mode else opt_f["IF 12 Hz"][0]))
                 hv_share += n_ * g[0] * pf_ / 1e6
         dist_share = max(0.0, pu - hv_share)
-        sp_hv = sp_hv_3p1 if (sp_3p1 and mode not in ("GOES 60 Hz", "NOES 60 Hz")) else sp_hv_eq
+        sp_hv = sp_hv_3p1 if (sp_3p1 and mode not in ("GOES 60 Hz", "GOES 60 Hz (ester)", "NOES 60 Hz")) else sp_hv_eq
         total += om_rate * pu * yrs + sp_hv * hv_share + sp_small * dist_share
     return total
 
@@ -362,6 +378,14 @@ for L in cor_len:
         best[(L, fr)] = min(cands)
     best[(L, "HVDC1")] = tuple((L / km_mi * x + 2 * hvdc_conv) / 1e6 for x in hvdc_line)
     best[(L, "HVDC2")] = tuple((2 * L / km_mi * x + 4 * hvdc_conv) / 1e6 for x in hvdc_line)
+    # 30-yr continuous converter losses (power passes 2 converter terminals total = 2 * mid(hvdc_loss) = 1.5% avg)
+    hvdc_loss_30_lo = 2 * hvdc_loss[0] * cor_P * loadings[0] * 8760.0 * eprice[0] * years / 1e6
+    hvdc_loss_30_hi = 2 * hvdc_loss[1] * cor_P * loadings[1] * 8760.0 * eprice[1] * years / 1e6
+    best[(L, "HVDC2_30yr")] = (best[(L, "HVDC2")][0] + hvdc_loss_30_lo, best[(L, "HVDC2")][1] + hvdc_loss_30_hi)
+    put("8 corridor 2000 MW, %g km" % L, "60 Hz AC best comp", "cap ($M) / ckt", "%s / %d" % (rng(*best[(L, 60.0)][1], "%.0f"), best[(L, 60.0)][2]), "$M")
+    put("8 corridor 2000 MW, %g km" % L, "12 Hz AC best", "cap ($M) / ckt", "%s / %d" % (rng(*best[(L, 12.0)][1], "%.0f"), best[(L, 12.0)][2]), "$M")
+    put("8 corridor 2000 MW, %g km" % L, "HVDC 2 bipoles (N-1)", "cap / cap+30yr loss ($M)",
+        "%s / %s" % (rng(*best[(L, "HVDC2")], "%.0f"), rng(*best[(L, "HVDC2_30yr")], "%.0f")), "$M")
 
 def best_ac(fr, Lkm):
     c = []
@@ -419,15 +443,18 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     sc = peak / 1000.0
     for yrs in periods:
         for (price, Lq, tag) in ((pr_lo, loadings[0], "low"), (pr_hi, loadings[1], "high")):
-            # Compute fleet deltas vs GOES 60 Hz for all 4 design modes + ester-life credit at 60 yr
+            # Compute fleet deltas vs GOES 60 Hz mineral-oil AND symmetric GOES 60 Hz (ester) at 60 yr
             fl = {}
+            c1_60 = fleet_tco(Lq, "GOES 60 Hz", price, yrs, v2=False, credit_ester=False)
+            c2_60 = fleet_tco(Lq, "GOES 60 Hz", price, yrs, v2=True,  credit_ester=False)
+            c1_60e = fleet_tco(Lq, "GOES 60 Hz (ester)", price, yrs, v2=False, credit_ester=True)
+            c2_60e = fleet_tco(Lq, "GOES 60 Hz (ester)", price, yrs, v2=True,  credit_ester=True)
             for m in ("size_IF", "size_NOES", "mature_NOES_Al", "mature_IF_Al", "stress_A"):
-                c1_60 = fleet_tco(Lq, "GOES 60 Hz", price, yrs, v2=False, credit_ester=False)
-                c2_60 = fleet_tco(Lq, "GOES 60 Hz", price, yrs, v2=True,  credit_ester=False)
                 c1_12 = fleet_tco(Lq, m, price, yrs, v2=False, credit_ester=False)
                 c2_12 = fleet_tco(Lq, m, price, yrs, v2=True,  credit_ester=False)
                 c1_12e = fleet_tco(Lq, m, price, yrs, v2=False, credit_ester=True)
-                fl[m] = (sc * (c1_12 - c1_60), sc * (c2_12 - c2_60), sc * (c1_12e - c1_60))
+                # (vs GOES min same life, vs GOES min same life v2, vs GOES min 32yr with 12Hz ester, vs GOES 60Hz ester symmetric)
+                fl[m] = (sc * (c1_12 - c1_60), sc * (c2_12 - c2_60), sc * (c1_12e - c1_60), sc * (c1_12e - c1_60e))
             corv = [0.0, 0.0]
             for (Lkm, MW) in cors:
                 a, b = corridor_pair(Lkm, MW, price, Lq, yrs, f_old, f_new)
@@ -450,20 +477,20 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             sys_out[(name, yrs, tag)] = dict(
                 price=price, load=Lq, fl=fl, corr=tuple(corv), dense=dense,
                 ties=(tie1, tie2), edge=edge, cu_offset=cu_offset,
-                tot_if=(fl["size_IF"][0] + base_other1, fl["size_IF"][1] + base_other2, fl["size_IF"][2] + base_other1),
-                tot_noes=(fl["size_NOES"][0] + base_other1, fl["size_NOES"][1] + base_other2, fl["size_NOES"][2] + base_other1),
-                tot_mat_noes=(fl["mature_NOES_Al"][0] + base_other1, fl["mature_NOES_Al"][1] + base_other2, fl["mature_NOES_Al"][2] + base_other1),
-                tot_mat_if=(fl["mature_IF_Al"][0] + base_other1, fl["mature_IF_Al"][1] + base_other2, fl["mature_IF_Al"][2] + base_other1),
+                tot_if=(fl["size_IF"][0] + base_other1, fl["size_IF"][1] + base_other2, fl["size_IF"][2] + base_other1, fl["size_IF"][3] + base_other1),
+                tot_noes=(fl["size_NOES"][0] + base_other1, fl["size_NOES"][1] + base_other2, fl["size_NOES"][2] + base_other1, fl["size_NOES"][3] + base_other1),
+                tot_mat_noes=(fl["mature_NOES_Al"][0] + base_other1, fl["mature_NOES_Al"][1] + base_other2, fl["mature_NOES_Al"][2] + base_other1, fl["mature_NOES_Al"][3] + base_other1),
+                tot_mat_if=(fl["mature_IF_Al"][0] + base_other1, fl["mature_IF_Al"][1] + base_other2, fl["mature_IF_Al"][2] + base_other1, fl["mature_IF_Al"][3] + base_other1),
                 tot_stress=(fl["stress_A"][0] + base_other1, fl["stress_A"][1] + base_other2),
             )
             put("9 five systems", "%s %dyr %s" % (name, yrs, tag),
-                "IF (size-matched) / NOES (size-matched) / Mature NOES+Al / Ester-60yr / Stress-A ($M)",
+                "IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M)",
                 "%.0f / %.0f / %.0f / %.0f / %.0f" % (
                     sys_out[(name, yrs, tag)]["tot_if"][0],
                     sys_out[(name, yrs, tag)]["tot_noes"][0],
                     sys_out[(name, yrs, tag)]["tot_mat_noes"][0],
                     sys_out[(name, yrs, tag)]["tot_mat_noes"][2],
-                    sys_out[(name, yrs, tag)]["tot_stress"][0],
+                    sys_out[(name, yrs, tag)]["tot_mat_noes"][3],
                 ), "$ million")
 
 # ---- 11. All-DC (SST) system comparison ------------------------------------------------------
@@ -491,7 +518,10 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             v1_dc = (buy_dc - buy_60) + (loss_dc - loss_60) + tie_dc
             v2_dc = v1_dc + (om_dc * sst_cost * yrs - om_rate * pu60 * yrs) * sc + (sp_dc * sst_cost - sp_hv_eq * pu60) * sc
             o = sys_out[(name, yrs, tag)]
-            dcs[(name, yrs, tag)] = (o["tot_noes"][0], o["tot_if"][0], o["tot_mat_noes"][2], v1_dc, v2_dc)
+            dcs[(name, yrs, tag)] = (o["tot_noes"][0], o["tot_if"][0], o["tot_mat_noes"][2], o["tot_mat_noes"][3], v1_dc, v2_dc)
+            put("11 all-dc comparison (%dyr, %s)" % (yrs, tag), name,
+                "12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M)",
+                "%.0f / %.0f / %.0f" % (o["tot_noes"][0], o["tot_mat_noes"][2], v1_dc), "$ million")
 
 # ---- 12. Resilience, transformer wait, and embargo break-even --------------------------------
 D_events     = (3.0, 5.0)
@@ -560,6 +590,8 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
         gwh = c * mean_MW * 8760.0 / 1000.0
         row.append((c, gwh, gwh * voll))
     zall[name] = row
+    put("12 ordinary-year wait", name, "VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving",
+        "%.2f / $%.0fM/yr / $%.0fM/yr / $%.0fM" % (voll, row[1][2], row[2][2], (row[1][2] - row[2][2]) * 30.0), "")
     for (sc_name, trf_ok, si_cut) in SCEN:
         for D in D_events:
             fb  = 0.0 if trf_ok else tier_unserved(mult, D, False)
@@ -569,6 +601,8 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             e_12   = mean_MW * 8760.0 * (f12 * D)
             ben = (e_base - e_12) * 1000.0 * voll / 1e6
             res_out[(name, sc_name, D)] = dict(voll=voll, fb=fb, f12=f12, fsi=fsi, ben=ben)
+            if D == 5.0:
+                put("12 embargo 5-yr (%s)" % name, sc_name, "5-yr saving ($M)", "%.0f" % ben, "$ million")
     # GOES vs NOES steel embargo
     serow = []
     for D in D_events:
@@ -606,6 +640,21 @@ def hv_tier_cost(Lq, price, mode, yrs=30):
 hv60   = hv_tier_cost(loadings[0], 40.0, "GOES 60 Hz")
 hv_if  = hv_tier_cost(loadings[0], 40.0, "size_IF") - hv60
 hv_mat = hv_tier_cost(loadings[0], 40.0, "mature_NOES_Al") - hv60
+for ti, tname in enumerate(("50 MVA", "500 MVA")):
+    for v_ in dc_val:
+        val_gw = 1000.0 * dc_avoid[ti] * v_
+        put("13 data centers", "%s ($%.1fM/MW-yr)" % (tname, v_), "avoided wait value/GW / ROI (IF / Mat)",
+            "$%.0fM / %.0fx / %.0fx" % (val_gw, val_gw / hv_if, val_gw / hv_mat), "")
+
+# Failure-rate x spares sensitivity per 1,000 MW (fraction unserved on imported vs local 12 Hz)
+wait_sens = []
+for f_yr in (0.01, 0.02, 0.03):
+    for sp_cov in (0.02, 0.03, 0.05):
+        c_imp = sum(outage_share[t] * max(0.0, f_yr * wait_base[t] / 12.0 - sp_cov) for t in (0, 1, 2))
+        c_loc = sum(outage_share[t] * max(0.0, f_yr * wait_loc[t] / 12.0 - sp_cov) for t in (0, 1, 2))
+        wait_sens.append((f_yr, sp_cov, c_imp, c_loc))
+        put("12 wait sensitivity", "%.0f%% fail, %.0f%% spares" % (100 * f_yr, 100 * sp_cov),
+            "unserved load % (imported vs local 12 Hz)", "%.2f%% vs %.2f%%" % (100 * c_imp, 100 * c_loc), "")
 
 # ---- 14. Wargame: 1,000 km 2,000 MW corridor (HVDC vs 12.5 Hz AC) ----------------------------
 wg_L = 1000.0
@@ -652,7 +701,7 @@ def appendix():
             n, nl[n], nl[n] + ll, 100 * 50000.0 / (50000.0 + nl[n] + ll), pr[0], pr[1]))
 
     L += [
-        "", "A bottom-up material breakdown explains why the first-article 50 MVA price ($3.0–$5.2 M vs. $1.2–$2.2 M, ratio 2.41×) overstates mature volume pricing. Core steel cost roughly cancels out (105 t of IF steel at $800–$1,050/t costs $84k–$110k, matching 28 t of GOES at $3,000–$6,000/t = $84k–$168k). Copper rises by 2.17× (26 t vs. 12 t), and tank/ester mass scales as 2.69×:", "",
+        "", "A bottom-up material breakdown explains why the first-article 50 MVA price ($3.0–$5.2 M vs. $1.2–$2.2 M, ratio 2.41×) overstates mature volume pricing. Core steel cost roughly cancels out (105 t of IF steel at $800–$1,050/t costs $84k–$110k, matching 28 t of GOES at $3,000–$6,000/t = $84k–$168k), copper rises by 2.17× (26 t vs. 12 t), and tank/ester mass scales as 2.69×. Across 1.0×–1.5× non-material scaling, bottom-up 50 MVA 12 Hz pricing spans **$%.2f–$%.2f M** across the GOES base range (midpoint **$%.2f–$%.2f M**):" % (mat_50M_band[0], mat_50M_band[1], mat_50M_mid[0], mat_50M_mid[1]), "",
         "| Cost Range | GOES Materials | 12 Hz Materials | Mature Price Ratio (1.0× non-mat.) | Mid-Volume (1.5× non-mat.) |",
         "|:---|:---|:---|:---|:---|",
     ]
@@ -693,7 +742,7 @@ def appendix():
     # B.5 Transmission Limits
     L += [
         "## {{s:id02045}} — Transmission Limits", "",
-        "Line reactance *X* = 2π*fLl* falls linearly with frequency, raising the steady-state stability limit *P* = *V*²/*X* by 4× (50→12.5 Hz) to 5× (60→12 Hz). Open-end Ferranti voltage rise falls as *f*² (from 16.1%% at 50 Hz to 1.00%% at 12.5 Hz and 0.93%% at 12 Hz), and underground/submarine cable critical length increases inversely with *f* (from 83 km at 50 Hz to 332–415 km). For a 500 km, 500 kV circuit (*L* = 1.0 mH/km):", "",
+        "Line reactance *X* = 2π*fLl* falls linearly with frequency, raising the steady-state stability limit *P* = *V*²/*X* by 4× (50→12.5 Hz) to 5× (60→12 Hz). Open-end Ferranti voltage rise falls as *f*² (from 16.10%% at 50 Hz to 1.01%% at 12.5 Hz, and from 23.18%% at 60 Hz to 0.93%% at 12 Hz), and underground/submarine cable critical length increases inversely with *f* (from 83 km at 50 Hz to **332 km** at 12.5 Hz, and from 69 km at 60 Hz to **346 km** at 12 Hz). For a 500 km, 500 kV circuit (*L* = 1.0 mH/km):", "",
         "| Frequency | Stability Limit | Ferranti Rise | Cable Critical Length |",
         "|:---|:---|:---|:---|",
     ]
@@ -706,10 +755,12 @@ def appendix():
     # B.6 Pole consolidation
     L += [
         "## {{s:id02046}} — Pole Transformers vs. the 12 Hz Compound Transformer", "",
-        "For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($%s–$%s total retail across two North American suppliers). The 12 Hz compound architecture consolidates those four pole units into **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**. Using Part I's distribution transformer price ratios (1.35× for local copper windings; 0.88× for equal-resistance aluminum windings), the consolidated 12 Hz compound transformer is **cheaper upfront than the four 60 Hz pole units it replaces**:" % (f0(four25[0]), f0(four25[1])), "",
+        "For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($%s–$%s total retail across two North American suppliers). The 12 Hz compound architecture consolidates those four pole units into **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**. Note two boundaries: consolidating 4×25 kVA into one 100 kVA unit also reduces hardware cost at 60 Hz (one 100 kVA 60 Hz GOES unit is cheaper upfront than the 12 Hz Cu unit), though US 240 V split-phase secondaries normally limit single-transformer service runs unless stepped up to 575 V; and the 1.35× (Cu) / 0.88× (Al) distribution multiples are anchored to Part I's local-workshop estimates against the 2.41× 50 MVA first-article upper bound:" % (f0(four25[0]), f0(four25[1])), "",
         "| Configuration (20 Homes) | Retail Purchase Price | Difference vs. 4×25 kVA |",
         "|:---|:---|:---|",
         "| Four 25 kVA 60 Hz pole units | $%s–$%s | Baseline |" % (f0(four25[0]), f0(four25[1])),
+        "| One 100 kVA 60 Hz GOES unit (consolidated 60 Hz) | $%s–$%s | %+.0f%% to %+.0f%% |" % (
+            f0(P100[0]), f0(P100[1]), 100*(P100[0]/four25[0]-1), 100*(P100[1]/four25[1]-1)),
         "| One 100 kVA 12 Hz compound (Cu, 1.35× + rectifier) | $%s–$%s | %+.0f%% to %+.0f%% |" % (
             f0(comp12_cu[0]), f0(comp12_cu[1]), 100*(comp12_cu[0]/four25[0]-1), 100*(comp12_cu[1]/four25[1]-1)),
         "| One 100 kVA 12 Hz compound (Al, 0.88× + rectifier) | $%s–$%s | %+.0f%% to %+.0f%% |" % (
@@ -722,15 +773,13 @@ def appendix():
     # B.7 Whole system fleet per 1,000 MW
     L += [
         "## {{s:id02047}} — Transformer Fleet per 1,000 MW of Peak Load", "",
-        "Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50%% 500 kVA, 30%% 100 kVA, 20%% 25 kVA on 60 Hz; consolidated to 50%% 500 kVA and 50%% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price %.2f, no-load %.2f, load loss %.2f). Four 12 Hz fleet builds are compared against 60 Hz GOES (totals in $M per 1,000 MW, difference from 60 Hz GOES in brackets):" % (a_pr, b_nl, c_ll), "",
+        "Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50%% 500 kVA, 30%% 100 kVA, 20%% 25 kVA on 60 Hz; consolidated to 50%% 500 kVA and 50%% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price %.2f, no-load %.2f, load loss %.2f). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8%% ester premium on GOES). The 60-year tables therefore show symmetric ester-vs-ester alongside the legacy mineral-oil GOES baseline ($M per 1,000 MW):" % (a_pr, b_nl, c_ll), "",
         "- **IF 12 Hz (size-matched):** 50–500 MVA at first-article 2.41×, distribution ≤500 kVA at 1.35× Cu, compound consolidation.",
         "- **NOES 12 Hz (peacetime):** Same size-matched pricing using motor-grade NOES steel (~35%% lower no-load loss than IF).",
-        "- **Mature NOES + Al:** Volume-production bottom-up HV pricing (~%.2f×), equal-resistance aluminum distribution windings (0.88×), compound consolidation." % (pf_50M_mature + opt_f["NOES 12 Hz"][0] - opt_f["IF 12 Hz"][0]),
-        "- **60-yr Ester Credit:** Credits IEEE C57.154 natural-ester insulation life (60 yr service life vs. DOE's 32-yr mineral-oil mean, avoiding one fleet replacement cycle over 60 years).", "",
+        "- **Mature NOES + Al:** Bottom-up mature HV pricing (~%.2f×), equal-resistance aluminum distribution windings (0.88×), compound consolidation." % (pf_50M_mature + opt_f["NOES 12 Hz"][0] - opt_f["IF 12 Hz"][0]), "",
     ]
     for yrs, cred, label in ((30, False, "30-year fleet TCO (purchase + losses, $M per 1,000 MW)"),
-                             (60, False, "60-year fleet TCO, equal 32-yr life (1 replacement each, $M per 1,000 MW)"),
-                             (60, True,  "60-year fleet TCO with IEEE C57.154 natural-ester life credit ($M per 1,000 MW)")):
+                             (60, False, "60-year fleet TCO, equal 32-yr mineral-oil life (1 replacement each, $M per 1,000 MW)")):
         L += [label + ":", "",
               "| Case | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | Mature NOES+Al |",
               "|:---|:---|:---|:---|:---|"]
@@ -744,54 +793,82 @@ def appendix():
                     price, Lq * 100, f0(g), f0(v_if), fs(v_if - g), f0(v_no), fs(v_no - g), f0(v_ma), fs(v_ma - g)))
         L += [""]
 
+    L += ["60-year fleet TCO with natural ester (diff shown vs. symmetric 60 Hz GOES Est., and vs. 32-yr mineral-oil GOES Min. in brackets; $M/GW):", "",
+          "| Case | GOES Min. | GOES Est. | IF 12 Hz | NOES 12 Hz | Mat. NOES+Al |",
+          "|:---|:---|:---|:---|:---|:---|"]
+    for price in eprice:
+        for Lq in loadings:
+            gm = fleet_tco(Lq, "GOES 60 Hz", price, 60, v2=False, credit_ester=False)
+            ge = fleet_tco(Lq, "GOES 60 Hz (ester)", price, 60, v2=False, credit_ester=True)
+            v_if = fleet_tco(Lq, "size_IF", price, 60, v2=False, credit_ester=True)
+            v_no = fleet_tco(Lq, "size_NOES", price, 60, v2=False, credit_ester=True)
+            v_ma = fleet_tco(Lq, "mature_NOES_Al", price, 60, v2=False, credit_ester=True)
+            L.append("| $%g/MWh, %d%% | %s | %s | %s (%s / %s) | %s (%s / %s) | %s (%s / %s) |" % (
+                price, Lq * 100, f0(gm), f0(ge),
+                f0(v_if), fs(v_if - ge), fs(v_if - gm),
+                f0(v_no), fs(v_no - ge), fs(v_no - gm),
+                f0(v_ma), fs(v_ma - ge), fs(v_ma - gm)))
+    L += [""]
+
     # B.8 Transmission Corridor & HVDC
     L += [
         "## {{s:id02048}} — Transmission Corridors: AC Compensation vs. HVDC", "",
-        "Using MISO MTEP24 capital costs ($4.1–$5.1 M/mi 500 kV AC, $24,806/MVAr shunt reactors, $2.5–$3.5 M/mi ±500 kV HVDC line, $479 M per 2,000 MW LCC converter station) and WECC-escalated series capacitors (up to 50%% compensation), a 2,000 MW corridor (N-1 secure) compares as follows ($M, capital + equipment):", "",
-        "| Length | 60 Hz AC (Best Comp.) | 12 Hz AC | HVDC 1 Bipole | HVDC 2 Bipoles (N-1) |",
+        "Using MISO MTEP24 capital costs ($4.1–$5.1 M/mi 500 kV AC, $24,806/MVAr shunt reactors, $2.5–$3.5 M/mi ±500 kV HVDC line, $479 M per 2,000 MW LCC converter station) and WECC-escalated series capacitors (up to 50%% compensation), a 2,000 MW N-1 corridor compares as follows ($M):", "",
+        "| Length | 60 Hz AC (Best Comp.) | 12 Hz AC | HVDC 2 Bipoles (N-1 Cap.) | HVDC N-1 Cap. + 30-Yr Loss |",
         "|:---|:---|:---|:---|:---|",
     ]
     for Lc in cor_len:
         b60, b12_ = best[(Lc, 60.0)], best[(Lc, 12.0)]
-        h1, h2 = best[(Lc, "HVDC1")], best[(Lc, "HVDC2")]
+        h2, h2t = best[(Lc, "HVDC2")], best[(Lc, "HVDC2_30yr")]
         L.append("| %s km | $%s–$%s M (%d ckt) | $%s–$%s M (%d ckt) | $%s–$%s M | $%s–$%s M |" % (
-            f0(Lc), f0(b60[1][0]), f0(b60[1][1]), b60[2], f0(b12_[1][0]), f0(b12_[1][1]), b12_[2], f0(h1[0]), f0(h1[1]), f0(h2[0]), f0(h2[1])))
-    L += ["", "Over 500–1,000 km, 12 Hz AC eliminates both the extra 60 Hz parallel circuits and HVDC converter stations (which add $958 M per bipole upfront plus 1–2%% continuous converter losses = $105–$830 M over 30 years). At 2,000 km, one HVDC bipole is cheaper in capital, though two full N-1 bipoles cost nearly twice as much and concentrate vulnerability in two semiconductor stations.", ""]
+            f0(Lc), f0(b60[1][0]), f0(b60[1][1]), b60[2], f0(b12_[1][0]), f0(b12_[1][1]), b12_[2], f0(h2[0]), f0(h2[1]), f0(h2t[0]), f0(h2t[1])))
+    b60_1k, b12_1k = best[(1000.0, 60.0)], best[(1000.0, 12.0)]
+    sav1k_lo, sav1k_hi = b60_1k[1][0] - b12_1k[1][0], b60_1k[1][1] - b12_1k[1][1]
+    b60_2k, b12_2k = best[(2000.0, 60.0)], best[(2000.0, 12.0)]
+    sav2k_lo, sav2k_hi = b60_2k[1][0] - b12_2k[1][0], b60_2k[1][1] - b12_2k[1][1]
+    L += [
+        "",
+        "Compared against 60 Hz AC, 12 Hz AC eliminates extra parallel circuits and cuts N-1 corridor capital by **$%s–$%s M** at 1,000 km and **$%s–$%s M** at 2,000 km. For pure point-to-point bulk transfer with no intermediate taps, commercial two-bipole N-1 LCC HVDC is cheaper on pure capital across 500–2,000 km even after adding 30-year converter losses ($%s–$%s M), because three 500 kV AC circuits carry more line steel and aluminum. That HVDC advantage disappears whenever intermediate substations are needed ($958 M per converter station pair), when foreign semiconductor valves or GOES converter transformers are embargoed, or in meshed networks where commodity HV DC breakers do not exist ({{s:id02050}})." % (
+            f0(sav1k_lo), f0(sav1k_hi), f0(sav2k_lo), f0(sav2k_hi), f0(best[(500.0, "HVDC2_30yr")][0] - best[(500.0, "HVDC2")][0]), f0(best[(500.0, "HVDC2_30yr")][1] - best[(500.0, "HVDC2")][1])),
+        "",
+    ]
 
     # B.9 Five Whole Systems
     L += [
         "## {{s:id02049}} — Five Whole Systems: Total Cost of Ownership", "",
-        "Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio %.2f×, 0%% O&M on concrete), rotary frequency ties (25%% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). Positive = 12 Hz costs more; **negative = 12 Hz is cheaper outright**, even before counting resilience or new-build feeder copper savings ($M, low-price 50%% loading case):" % vol_ratio, "",
-        "| System | Horizon | Size-Matched IF | Peacetime NOES | Mature NOES+Al | With Ester Life (60 yr) | Feeder Cu Offset* |",
-        "|:---|:---|:---|:---|:---|:---|:---|",
+        "Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio %.2f×, 0%% O&M on concrete), rotary frequency ties (25%% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). On 60-year horizons, `Symm. Ester (60 yr)` compares 12 Hz Mature NOES+Al against 60 Hz GOES **also running natural ester** (both 60-yr life), whereas `vs. Min. Oil (60 yr)` compares against today's 32-yr mineral-oil fleet ($M, low-price 50%% loading case; positive = 12 Hz costs more):" % vol_ratio, "",
+        "| System | Yr | IF (Size) | NOES | Mat. NOES+Al | Symm. Ester (60 yr) | vs. Min. Oil (60 yr) | Feeder Cu* |",
+        "|:---|:---|:---|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
         for yrs in periods:
             o = sys_out[(name, yrs, "low")]
-            est_cell = fs(o["tot_mat_noes"][2]) if yrs == 60 else "—"
-            L.append("| %s | %d yr | %s | %s | %s | %s | −%s |" % (
-                name, yrs, fs(o["tot_if"][0]), fs(o["tot_noes"][0]), fs(o["tot_mat_noes"][0]), est_cell, f0(o["cu_offset"])))
+            sym_cell = fs(o["tot_mat_noes"][3]) if yrs == 60 else "—"
+            min_cell = fs(o["tot_mat_noes"][2]) if yrs == 60 else "—"
+            L.append("| %s | %d | %s | %s | %s | %s | %s | −%s |" % (
+                name, yrs, fs(o["tot_if"][0]), fs(o["tot_noes"][0]), fs(o["tot_mat_noes"][0]), sym_cell, min_cell, f0(o["cu_offset"])))
     L += ["", "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.", ""]
 
     # B.10 All-DC comparison
+    ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]
     L += [
         "## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid", "",
-        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50%% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency), showing that even granting the missing hardware it still loses by orders of magnitude on lifecycle cost:", "",
-        "| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mature + Ester) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
+        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50%% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency), showing that even granting the missing hardware it still loses by roughly an order of magnitude (~%.0f–%.0f× above peacetime NOES before even counting 60 Hz ester parity):" % (min(ratios_noes), max(ratios_noes)), "",
+        "| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mat. vs Min-Oil) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
         "|:---|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
         for yrs in periods:
-            no1, if1, mat_e, dc1, dc2 = dcs[(name, yrs, "low")]
+            no1, if1, mat_e, mat_s, dc1, dc2 = dcs[(name, yrs, "low")]
             L.append("| %s | %d yr | %s | %s | %s | +%s to +%s |" % (
                 name, yrs, fs(no1), fs(mat_e), fs(dc1), f0(dc1 - no1), f0(dc1 - mat_e)))
-    L += ["", "Across every country and horizon, the proposed all-DC grid costs **orders of magnitude more** than 12 Hz AC, both in capital (SST replacement every 15 years) and in continuous semiconductor switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.", ""]
+    L += ["", "Across every country and horizon, the proposed all-DC grid costs **roughly an order of magnitude more (~%.0f–%.0f×)** than peacetime NOES 12 Hz AC (and far more against mature NOES+Al), driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (min(ratios_noes), max(ratios_noes)), ""]
 
     # B.11 Resilience, Transformer Wait, and Embargo Break-Even
     L += [
         "## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes", "",
         "Two real economic costs are omitted from peacetime TCO above: (1) **ordinary-year transformer waits**, where failed units leave load unserved during multi-year import queues (DOE 2024: 36+ months for 500 MVA; DIIS 2026: 12–18 months production + 6–8 months procurement for 50 MVA), and (2) **multi-year supply-chain shocks** (silicon embargoes, GOES embargoes, or general blockades). Energy not served is valued conservatively at national GDP per kWh consumed. Because 12 Hz uses rotary ties and passive compound rectifiers (with natural appliance turnover), it carries **zero silicon in the backbone or ties**.", "",
-        "Ordinary-year transformer wait cost (3%% annual failure rate in Zambia due to lightning/overloads; 1%% elsewhere; equal 3%% spares on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with spares):", "",
+        "Ordinary-year transformer wait cost (baseline assumes 3%% annual failure rate in Zambia due to lightning/overloads and 1%% elsewhere, with equal 3%% spares on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with spares):", "",
         "| System | VOLL ($/kWh) | Imported (No Spares) | Imported (3% Spares) | Local 12 Hz (3% Spares) | 30-Yr Wait Saving |",
         "|:---|:---|:---|:---|:---|:---|",
     ]
@@ -800,6 +877,19 @@ def appendix():
         sv30 = (r[1][2] - r[2][2]) * 30.0
         L.append("| %s | $%.2f | $%s M/yr | $%s M/yr | $%s M/yr | $%s M |" % (
             name, voll, f0(r[0][2]), f0(r[1][2]), f0(r[2][2]), f0(sv30)))
+
+    L += [
+        "",
+        "Because `1%%/yr × 36 months = 3.0%%` matches a 3%% strategic spares stock exactly, the four 1%%/yr countries sit at the zero-unserved threshold in ordinary years while Zambia shows sensitivity to its 3× failure multiplier. Varying failure rate and spares coverage shows the underlying sensitivity across grids (share of average load unserved during replacement queues):", "",
+        "| Annual Failure Rate | 2% Spares (Imp. / Local) | 3% Spares (Imp. / Local) | 5% Spares (Imp. / Local) |",
+        "|:---|:---|:---|:---|",
+    ]
+    for f_yr in (0.01, 0.02, 0.03):
+        cells = []
+        for sp_cov in (0.02, 0.03, 0.05):
+            ci, cl = next((c1, c2) for (fy, sp, c1, c2) in wait_sens if fy == f_yr and sp == sp_cov)
+            cells.append("%.2f%% / %.2f%%" % (100 * ci, 100 * cl))
+        L.append("| %.0f%%/yr | %s | %s | %s |" % (100 * f_yr, cells[0], cells[1], cells[2]))
 
     L += ["", "Five-year embargo or blockade savings per event ($M) and the **annual event probability** required for one event to repay the 30-year 12 Hz premium (comparing Peacetime NOES / Mature NOES+Al against present 50/60 Hz):", "",
           "| System | Embargo Scenario | 5-Yr Saving | Break-Even Prob./Yr (NOES / Mature) |",
@@ -814,7 +904,18 @@ def appendix():
                 if ben <= 0: return "—"
                 return "%.1f%%" % (100.0 * cost / (30.0 * ben))
             L.append("| %s | %s | $%s M | %s / %s |" % (name, sc_name, f0(ben), pbe(c_no), pbe(c_ma)))
-    L += ["", "In Zambia, avoiding ordinary-year transformer waits alone saves **$%s M over 30 years**, paying back the entire 12 Hz grid premium many times over **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions of dollars, reaching break-even at 0.2%%–0.8%% annual event probability in the mature NOES+Al build (and breaking even immediately over a 60-year horizon once natural-ester insulation life is credited)." % f0((zall["Zambia"][1][2] - zall["Zambia"][2][2]) * 30.0), ""]
+
+    am60_min = sys_out[("America", 60, "low")]["tot_mat_noes"][2]
+    am60_sym = sys_out[("America", 60, "low")]["tot_mat_noes"][3]
+    de60_min = sys_out[("Germany", 60, "low")]["tot_mat_noes"][2]
+    de60_sym = sys_out[("Germany", 60, "low")]["tot_mat_noes"][3]
+    zb_wait30 = (zall["Zambia"][1][2] - zall["Zambia"][2][2]) * 30.0
+    L += [
+        "",
+        "In Zambia, avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline (and remains strongly positive across lower failure rates whenever spares sit below ~3%%), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent, America reaches **%s M** (while Germany sits at **%s M**); under **symmetric 60-yr natural ester** on both grids, America sits at **%s M** and Germany at **%s M**, still breaking even at well under **1%%/yr** blockade probability." % (
+            f0(zb_wait30), fs(am60_min), fs(de60_min), fs(am60_sym), fs(de60_sym)),
+        "",
+    ]
 
     # B.12 Data Centers and Rapid Expansion
     L += [
@@ -837,17 +938,18 @@ def appendix():
     # B.13 Wargaming the Corridor
     L += [
         "## {{s:id02053}} — Wargaming the 1,000 km Corridor: HVDC vs. 12.5 Hz AC", "",
-        "On a 2,000 MW, 1,000 km corridor, a single ±500 kV HVDC bipole is compared against the cheapest compensated 12.5 Hz AC corridor (%d circuits of %s MW each, one spare). One AC circuit carries %.0f%% of rating, so a single circuit hit causes **zero load loss**; it takes **%d circuit hits** to cut delivery below half. One hit on an HVDC converter station eliminates 100%% of the corridor for 18–36+ months (or ~%.0f months under a silicon embargo)." % (
+        "On a 2,000 MW, 1,000 km corridor, a two-bipole N-1 ±500 kV HVDC link is compared at equal reliability against the cheapest compensated N-1 12.5 Hz AC corridor (%d circuits of %s MW each, one spare). One AC circuit carries %.0f%% of rating, so a single circuit hit causes **zero load loss**; it takes **%d circuit hits** to cut delivery below half. An HVDC bipole outage likewise leaves the second bipole carrying half to full short-term overload, whereas hitting the shared converter yard or both valve halls knocks out 100%% of the corridor for 18–36+ months (or ~%.0f months under a silicon embargo)." % (
             n12, f0(per12), 100 * per12 / cor_P, hits_ac, wg_si_lead), "",
-        "| Threat Vector | ±500 kV HVDC Bipole | 12.5 Hz AC Corridor | Advantage |",
+        "| Threat Vector | ±500 kV HVDC (2-Bipole N-1) | 12.5 Hz AC Corridor | Advantage |",
         "|:---|:---|:---|:---|",
-        "| Rifle / drone / bomb at terminal | Single valve hall or custom converter transformer knocks out 50–100%% for 18–36+ mo | Multiple hardened modular transformers; locally rebuilt in months; no single-point failure | **12.5 Hz AC** |",
-        "| Tower or span attack | One tower carries both poles (100%% corridor loss) | %d independent circuits (N-1 spare covers single hit; %d hits to halve flow) | **12.5 Hz AC** (continuity); HVDC (fewer towers) |" % (n12, hits_ac),
-        "| Semiconductor / chip embargo | Valves & controls are imported silicon; link decays unreplaced | Zero silicon in transformation path; passive copper & iron | **12.5 Hz AC** |",
+        "| Rifle / drone / bomb at terminal | Four custom converter valve halls / GOES transformers; yard strike knocks out 50–100%% for 18–36+ mo | Hardened modular IF-steel transformers; locally rebuilt in days–weeks; no semiconductor valve hall | **12.5 Hz AC** |",
+        "| Tower or span attack | Four independent poles across two bipole corridors (resists 1 bipole hit) | %d independent circuits (N-1 spare covers single hit; %d hits to halve flow) | Comparable (fewer HVDC lines) |" % (n12, hits_ac),
+        "| Semiconductor / chip embargo | Converter valves & controls are imported silicon; link decays unreplaced | Zero silicon in transformation path; passive copper & iron | **12.5 Hz AC** |",
         "| Cyberattack on firmware | Software-controlled valve firing at both terminals | Passive line & transformers (protection relays equal on both) | **12.5 Hz AC** |",
         "| Fast power steering / footprint | Millisecond flow control; narrow right-of-way | Passive AC impedance sharing; wider corridor | **HVDC** |",
         "",
-        "In peacetime capital cost on corridors beyond ~1,500 km, HVDC wins on footprint and power steering. Against physical sabotage, war, or supply-chain interdiction, 12 / 12.5 Hz AC removes every concentrated semiconductor single point of failure and restores damaged equipment using domestic steel, copper, and trade skills.", "",
+        "On pure point-to-point bulk capital where no intermediate taps are needed and foreign valves/GOES transformers remain obtainable, two-bipole HVDC is cheaper on line steel ($%s–$%s M vs. $%s–$%s M at 1,000 km; {{s:id02048}}) and uses a narrower right-of-way. Against physical terminal sabotage, intermediate regional service, war, or supply-chain interdiction, 12 / 12.5 Hz AC removes every concentrated semiconductor single point of failure and restores damaged equipment using domestic steel, copper, and trade skills." % (
+            f0(best[(1000.0, "HVDC2")][0]), f0(best[(1000.0, "HVDC2")][1]), f0(best[(1000.0, 12.0)][1][0]), f0(best[(1000.0, 12.0)][1][1])), "",
     ]
 
     # Note: clean up any stray double-percent escapes before writing!

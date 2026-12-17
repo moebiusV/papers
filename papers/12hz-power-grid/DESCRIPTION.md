@@ -20,5 +20,5 @@ rolled worldwide that is immune to magnetic aging and matches 50 Hz GOES core lo
 single GOES mill. Paired with hermetically sealed rapeseed natural ester dielectric, 12 / 12.5 Hz
 vacuum switchgear, and compound 12-pulse 380 V DC consumer delivery, the architecture eliminates
 foreign supply-chain chokepoints, compresses hostile-action recovery from years to days or weeks,
-turns 60-year fleet economics favorable over 60 Hz GOES under natural-ester insulation life, and
+offsets a mineral-oil fleet replacement cycle over 60 years, delivers 10×–159× return on avoided data-center waits, beats proposed all-DC solid-state grids by ~7–10×, and
 enables local manufacturing and trade-skilled maintenance worldwide.
