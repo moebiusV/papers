@@ -2,6 +2,8 @@
 
 ## {{s:id02001}} — Scope and Overview
 
+**The result first:** as a whole system, against the grid as it stands, 12 Hz saves America **$659 billion over 30 years and $1.64 trillion over 60**, 131% and 163% of what its transformer fleet costs to buy and power in those years; with no events counted the 60-year saving is still **$420 billion**, 42% of that cost ({{c:id02040}}).
+
 This Part establishes the core electrical engineering specification for a **12 Hz (60 Hz regions) / 12.5 Hz (50 Hz regions)** AC backbone built to bypass the global grain-oriented electrical steel (GOES) chokehold. By lowering transmission frequency four to five times (extending the proven 114-year operational envelope of Europe's 16.7 Hz Bahnstrom network), stationary utility transformers become steel-agnostic: peacetime fleets can procure widely traded motor-grade **non-oriented electrical steel (NOES, 0.37–0.52 W/kg)** for lowest core loss, while domestic-surge or blockade-resilient builds drop seamlessly to **commodity cold-rolled Interstitial-Free (IF) sheet steel (`EN 10130 DC06` / `ASTM A1008 EDDS`, 0.5–0.8 mm)**, matching 50 Hz GOES core loss kilogram for kilogram (about 0.85 W/kg for 0.27 mm GOES at 1.7 T) without a single GOES mill. Alongside core metallurgy, this Part covers frequency selection, transmission physics gains (angular stability, Ferranti suppression, XLPE cable reach), runner-free 12.5 Hz hydroelectric conversion, compound 12-pulse 380 V DC consumer delivery, protection coordination, validation milestones, and phased corridor cutover. Transformer fire survivability and Arctic cold-climate engineering follow in {{p:id00300}}.
 
 ## {{s:id02002}} — The Grid Chokehold: Why Every Country Waits

@@ -754,6 +754,9 @@ for (name, peak, *_r) in SYSTEMS:
             net_all[key] = design_sav[key][2] - fire - sab - block - dcv
             dc_all[key] = dc_net[key] - fire
             ester_all[key] = ester_net[key] - fire - 0.5 * sab
+            base = fleet_tco(Lq, "GOES 60 Hz", sys_out[key]["price"], yrs) * sc
+            put("12e yardstick", "%s %dyr %s" % key, "today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",
+                "%.0f / %.0f" % (base, -100.0 * net_all[key] / base), "$ million / percent")
             put("12d events", "%s %dyr %s" % key, "fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",
                 "%.0f / %.0f / %.0f / %.0f / %.0f / %.0f / %.0f" % (fire, sab, block, dcv, net_all[key], dc_all[key], ester_all[key]), "$ million")
 
@@ -963,6 +966,9 @@ def appendix():
             v = dict(event_sav[key])
             L.append("| %s, %d | %s | %s | %s | %s | %s | **%s** |" % (
                 name, yrs, fs(design_sav[key][2]), f0(v["Fire damage"]), f0(v["Sabotage"]), f0(v["Blockade"]), f0(v["Data centers"]), fs(net_all[key])))
+    y30, y60 = (fleet_tco(loadings[0], "GOES 60 Hz", SYSTEMS[0][4][0], y_) * SYSTEMS[0][1] / 1000.0 for y_ in periods)
+    L += ["", "For scale, America's present transformer fleet costs $%s billion to buy and power over 30 years and $%s billion over 60; the savings with everything counted equal %.0f%%%% and %.0f%%%% of those sums.".replace("%%%%", "%%") % (
+        f0(y30 / 1000.0), f0(y60 / 1000.0), -100.0 * net_all[("America", 30, "low")] / y30, -100.0 * net_all[("America", 60, "low")] / y60)]
     L += ["", "The blockade is the largest of the four, and the one that rests most on judgment: each 0.1%% of yearly chance is worth $%.0f billion to America over 30 years. Break-even chances are in {{s:id02051}}." % (
         event_sav[("America", 30, "low")][2][1] / 10.0 / 1000.0), ""]
 
@@ -1016,8 +1022,8 @@ def appendix():
         if premium <= 0: return "none needed"
         return "%.2f%%" % (100.0 * premium / (30.0 * ben))
     L += ["", "Five-year embargo or blockade savings per event ($M) and the **annual event probability** at which the expected saving repays what is left of the 30-year 12 Hz premium after every design saving (Peacetime NOES / Mature NOES+Al against present 50/60 Hz). Fire, sabotage and data-center events are not credited here, so these chances are on the high side:", "",
-          "| System | Embargo Scenario | 5-Yr Saving | Break-Even Prob./Yr (NOES / Mature) |",
-          "|:---|:---|:---|:---|"]
+          "| System | Embargo Scenario | 5-Yr Saving | Premium to Repay, 30 Yr (NOES / Mature) | Break-Even Prob./Yr (NOES / Mature) |",
+          "|:---|:---|:---|:---|:---|"]
     be_range = []
     for (name, *_r) in SYSTEMS:
         o = sys_out[(name, 30, "low")]
@@ -1025,7 +1031,7 @@ def appendix():
         p_no = o["tot_noes"][2] - saved; p_ma = o["tot_mat_noes"][2] - saved
         for sc_name, _, _ in SCEN:
             ben = res_out[(name, sc_name, 5.0)]["ben"]
-            L.append("| %s | %s | $%s M | %s / %s |" % (name, sc_name, f0(ben), be_prob(p_no, ben), be_prob(p_ma, ben)))
+            L.append("| %s | %s | $%s M | $%s M / $%s M | %s / %s |" % (name, sc_name, f0(ben), f0(max(p_no, 0.0)), f0(max(p_ma, 0.0)), be_prob(p_no, ben), be_prob(p_ma, ben)))
             if name in ("America", "Germany") and ben > 0 and sc_name.startswith("Full blockade"):
                 be_range.append(max(p_ma, 0.0) / (30.0 * ben))
     L.append("")

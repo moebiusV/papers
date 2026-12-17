@@ -4,7 +4,7 @@
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.65in   // spine width (258 pp, 50# cream)
+#let sw = 0.65in   // spine width (259 pp, 50# cream)
 #let bd = 0.125in  // bleed
 
 #set page(width: tw*2 + sw + bd*2, height: th + bd*2, margin: 0pt)
@@ -36,6 +36,9 @@
     #set par(first-line-indent: 0em, leading: 0.65em)
 
     *Every conventional 50 or 60 Hz power grid is held hostage by about a dozen grain-oriented electrical steel mills across roughly ten nations and a three-year global transformer queue. Step grid frequency down to 12 Hz (or 12.5 Hz for 50 Hz regions) and the chokehold breaks: peacetime fleets can run widely traded motor steel while surge builds drop seamlessly to ordinary automotive sheet steel rolled worldwide, tanks fill with domestically grown canola ester, and recovery from substation sabotage compresses from years to days or weeks.*
+
+    #v(0.8em)
+    *The saving for America: \$659 billion over thirty years and \$1.64 trillion over sixty, more than its whole transformer fleet costs to buy and power (131% and 163%), with fires, sabotage, data-center delays and blockade counted.*
 
     #v(0.8em)
     Grounded in 114 years of European 16.7 Hz Bahnstrom low-frequency transmission, _12 Hz Power for Energy Security_ compiles the complete engineering, survivability, institutional, and field blueprint: aging-immune Interstitial-Free sheet-steel metallurgy, fire-resistant natural-ester large power transformers, a full lifecycle comparison against 50/60 Hz GOES and all-DC grids, a phased defence-first and civilian transition roadmap, and a practical field guide for working electricians.

@@ -1,5 +1,25 @@
 # {{p:id00100}} — Executive Summary
 
+**The bottom line: the 12 Hz system saves America $659 billion over thirty years and $1.64 trillion over sixty.** That is 131% and 163% of what today's whole transformer fleet costs to buy and power over the same years ($504 billion and $1.01 trillion).
+
+| Country | Saved over 30 years | Against today's transformer cost | Saved over 60 years | Against today's transformer cost |
+|:---|:---|:---|:---|:---|
+| America | **$659 B** | 131% | **$1.64 T** | 163% |
+| Germany | **$103 B** | 153% | **$280 B** | 208% |
+| Japan | **$21 B** | 16% | **$159 B** | 59% |
+| Zambia | **$47 B** | 36 times | **$97 B** | 37 times |
+| Hong Kong | **$0.9 B** | 9% | **$9 B** | 47% |
+
+| Where America's saving comes from | 30 years | 60 years |
+|:---|:---|:---|
+| Design: losses, fire vaults, copper, insurance, upkeep, fleet life | $23 B more cost | $420 B saved |
+| Five-year import blockade, 1% chance a year | $534 B | $1.07 T |
+| AI data centers energized sooner | $138 B | $138 B |
+| Fire damage and sabotage avoided | $9 B | $19 B |
+| **Total saved** | **$659 B** | **$1.64 T** |
+
+The figures are against the grid as it stands, at wholesale power prices ($40/MWh, 50% load in America), with events counted at their expected value ({{c:id02040}}).
+
 ## {{s:id01001}} — The Problem
 
 When a large power transformer fails, the region it serves is short of that capacity until a replacement is in place: about three to four weeks if a spare is waiting, and three years or more if it is not [36, 37]. Every conventional 50/60 Hz replacement requires grain-oriented electrical steel (GOES), a specialty silicon-steel alloy manufactured at about **a dozen mills across about ten nations** (~70% of global capacity in Asia-Pacific, a single producer in the United States, and **zero mills anywhere in Africa**). A new transmission or generator step-up transformer ordered today takes **2.5 to 4 years** to arrive [36, 37]; 36 months is the figure commonly quoted, and before 2020 an order took under a year. Every large transformer in Africa is either imported or built from imported steel, and over 80% of the large units the United States bought in 2019 were imports [37], all waiting in the same queue.
@@ -14,9 +34,9 @@ Stepping frequency down to **12.5 Hz** (an exact 4:1 ratio for 50 Hz grids in Af
 
 Paired with **copper or aluminum windings**, **hermetically sealed rapeseed natural ester dielectric** (Class K >300°C fire point, biodegradable, domestically grown agricultural feedstock [14, 19]; {{p:id00300}}), and **12 / 12.5 Hz vacuum switchgear**, a domestic distribution-transformer workshop can be commissioned in **6–9 months**. The transformers and switchgear of the backbone need no megawatt-scale power electronics (no HVDC or solid-state-transformer valves); semiconductors are confined to the frequency converters at ties with neighbouring grids, inverters at solar and battery sites, and low-power protection relays. Per kilogram of steel a 12 Hz unit matches (IF) or beats (NOES) a GOES unit, while the larger 12 Hz core carries 3.3 to 3.9 times the active core-and-copper mass (~3.2 times installed mass), which the modular architecture of {{p:id00300}} is built to transport.
 
-**What it costs.** Bought one at a time today, a 12 Hz power transformer costs more than the GOES unit it replaces; built in volume, the gap narrows to 1.07–1.60 times. At the pole it already pays: replacing four 25 kVA 60 Hz pole units with one 100 kVA 12 Hz compound transformer and passive rectifier costs **30–41% less to buy** with copper windings and **53–61% less** with aluminum [33] ({{c:id02040}}).
+**What it costs.** Bought one at a time today, a 12 Hz power transformer costs more than the GOES unit it replaces; built in volume, the gap narrows to 1.07–1.60 times. At the pole it already pays: replacing four 25 kVA 60 Hz pole units with one 100 kVA 12 Hz compound transformer and passive rectifier costs **30–41% less to buy** with copper windings and **53–61% less** with aluminum [33]: for twenty homes, **$13,000–$16,600** saved with copper and **$19,200–$29,600** with aluminum ({{c:id02040}}).
 
-Priced as a whole system against America's grid as it stands (transformers, long lines, city vaults, frequency ties and rectifiers), with every saving counted, the proposal **saves $659 billion over thirty years** and **$1.64 trillion over sixty** at wholesale power prices ($40/MWh, 50% load). The savings are those of the design (appliance conversion losses, fire vaults, feeder copper, insurance and upkeep, and a mineral-oil fleet that need not be bought twice [4, 37]) and the expected value of events: fires, sabotage, data-center queues and, largest of all, a five-year import blockade at a 1% chance a year. With no events counted it costs $23 billion more over thirty years and saves $420 billion over sixty ({{c:id02040}}).
+Across a whole grid those higher purchase prices are repaid many times over, as the tables at the head of this Part show: the savings come from the design itself (appliance conversion losses, fire vaults, feeder copper, insurance and upkeep, and a mineral-oil fleet that need not be bought twice [4, 37]) and from the events the design is built to survive.
 
 **What it buys.** Zambia, which holds no spare transformers, gains **$29.2 billion** over thirty years from shorter waits alone. In a five-year blockade, the proposal saves America **$1.78 trillion**. An all-DC grid cannot be built with commercial hardware today: utility-scale high-voltage, high-current DC circuit breakers and 50–500 MVA DC-DC solid-state transformers do not exist outside bespoke showcase links [43]. Even if that hardware existed, an all-DC grid would still cost America **$3.8 trillion more** than this proposal over thirty years, each credited with all its savings. And an AI data-center campus that is energized more than a year sooner earns back the extra transformer cost **10 to 159 times** over [39, 40].
 

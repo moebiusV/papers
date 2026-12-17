@@ -172,6 +172,8 @@ At industrial electricity rates and 70% load ($85/MWh in America, $185/MWh in Ge
 | Japan, 30 | +21,352 | 1,398 | 553 | 40,320 | 0 | **-20,919** |
 | Japan, 60 | -74,695 | 2,795 | 1,107 | 80,640 | 0 | **-159,237** |
 
+For scale, America's present transformer fleet costs $504 billion to buy and power over 30 years and $1,007 billion over 60; the savings with everything counted equal 131% and 163% of those sums.
+
 The blockade is the largest of the four, and the one that rests most on judgment: each 0.1% of yearly chance is worth $53 billion to America over 30 years. Break-even chances are in {{s:id02051}}.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
@@ -217,23 +219,23 @@ For the four systems holding `3%` spares, `1%/yr × 36 months = 3.0%` sits right
 
 Five-year embargo or blockade savings per event ($M) and the **annual event probability** at which the expected saving repays what is left of the 30-year 12 Hz premium after every design saving (Peacetime NOES / Mature NOES+Al against present 50/60 Hz). Fire, sabotage and data-center events are not credited here, so these chances are on the high side:
 
-| System | Embargo Scenario | 5-Yr Saving | Break-Even Prob./Yr (NOES / Mature) |
-|:---|:---|:---|:---|
-| America | Silicon embargo (chips only) | $851,799 M | 0.99% / 0.09% |
-| America | Steel & transformer embargo | $928,000 M | 0.91% / 0.08% |
-| America | Full blockade (all imports) | $1,779,799 M | 0.47% / 0.04% |
-| Germany | Silicon embargo (chips only) | $270,170 M | 0.58% / 0.29% |
-| Germany | Steel & transformer embargo | $150,400 M | 1.04% / 0.53% |
-| Germany | Full blockade (all imports) | $420,570 M | 0.37% / 0.19% |
-| Zambia | Silicon embargo (chips only) | $21,788 M | none needed / none needed |
-| Zambia | Steel & transformer embargo | $14,735 M | none needed / none needed |
-| Zambia | Full blockade (all imports) | $36,523 M | none needed / none needed |
-| Hong Kong | Silicon embargo (chips only) | $0 M | — / — |
-| Hong Kong | Steel & transformer embargo | $13,024 M | 1.56% / 0.80% |
-| Hong Kong | Full blockade (all imports) | $13,024 M | 1.56% / 0.80% |
-| Japan | Silicon embargo (chips only) | $0 M | — / — |
-| Japan | Steel & transformer embargo | $134,400 M | 1.73% / 0.53% |
-| Japan | Full blockade (all imports) | $134,400 M | 1.73% / 0.53% |
+| System | Embargo Scenario | 5-Yr Saving | Premium to Repay, 30 Yr (NOES / Mature) | Break-Even Prob./Yr (NOES / Mature) |
+|:---|:---|:---|:---|:---|
+| America | Silicon embargo (chips only) | $851,799 M | $253,515 M / $22,686 M | 0.99% / 0.09% |
+| America | Steel & transformer embargo | $928,000 M | $253,515 M / $22,686 M | 0.91% / 0.08% |
+| America | Full blockade (all imports) | $1,779,799 M | $253,515 M / $22,686 M | 0.47% / 0.04% |
+| Germany | Silicon embargo (chips only) | $270,170 M | $46,774 M / $23,788 M | 0.58% / 0.29% |
+| Germany | Steel & transformer embargo | $150,400 M | $46,774 M / $23,788 M | 1.04% / 0.53% |
+| Germany | Full blockade (all imports) | $420,570 M | $46,774 M / $23,788 M | 0.37% / 0.19% |
+| Zambia | Silicon embargo (chips only) | $21,788 M | $0 M / $0 M | none needed / none needed |
+| Zambia | Steel & transformer embargo | $14,735 M | $0 M / $0 M | none needed / none needed |
+| Zambia | Full blockade (all imports) | $36,523 M | $0 M / $0 M | none needed / none needed |
+| Hong Kong | Silicon embargo (chips only) | $0 M | $6,078 M / $3,145 M | — / — |
+| Hong Kong | Steel & transformer embargo | $13,024 M | $6,078 M / $3,145 M | 1.56% / 0.80% |
+| Hong Kong | Full blockade (all imports) | $13,024 M | $6,078 M / $3,145 M | 1.56% / 0.80% |
+| Japan | Silicon embargo (chips only) | $0 M | $69,745 M / $21,352 M | — / — |
+| Japan | Steel & transformer embargo | $134,400 M | $69,745 M / $21,352 M | 1.73% / 0.53% |
+| Japan | Full blockade (all imports) | $134,400 M | $69,745 M / $21,352 M | 1.73% / 0.53% |
 
 
 In Zambia (`0%` spares), avoiding ordinary-year transformer waits saves **$29,190 M over 30 years** at the 3%/yr baseline and remains strongly positive even at 1%/yr (`1.65% → 0.49%`) or 2%/yr (`3.30% → 0.98%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, and in a full blockade reaches 30-year break-even, design savings included, at **0.04%–0.19%/yr** in the mature NOES+Al build. Over 60 years against today's grid, design savings included, at wholesale energy prices (`$40/MWh`, 50% load), America stands at **-419,951 M** (a **$419,951 M** saving; **-195,821 M** at `$85/MWh`, 70% load) and Germany at **-25,928 M**.

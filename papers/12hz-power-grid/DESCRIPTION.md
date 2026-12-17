@@ -2,6 +2,8 @@ Title: 12 Hz Power for Energy Security
 Tagline: When the Supply Chains Fail, Our Power Won't
 Creation-Date: 2026-03-13
 
+**As a whole system, 12 Hz saves America $659 billion over 30 years and $1.64 trillion over 60** (131% and 163% of what today's transformer fleet costs to buy and power), counting expected fires, sabotage, blockade and data-center delays; $420 billion (42%) over 60 years with no events counted.
+
 The global electrical grid is held prisoner by a structural supply-chain chokehold. Every
 country building or expanding grid capacity must wait 2.5 to 4 years for large power
 transformers and depend on about a dozen foreign mills across roughly ten nations (~70% of
@@ -20,5 +22,5 @@ rolled worldwide that is immune to magnetic aging and matches 50 Hz GOES core lo
 single GOES mill. Paired with hermetically sealed rapeseed natural ester dielectric, 12 / 12.5 Hz
 vacuum switchgear, and compound 12-pulse 380 V DC consumer delivery, the architecture eliminates
 foreign supply-chain chokepoints, compresses hostile-action recovery from years to days or weeks,
-as a whole system saves America $1.64 T over 60 years against the present grid at wholesale power rates, counting expected fires, sabotage, blockade and data-center delays ($420 B with no events counted), delivers 10×–159× return on avoided data-center waits, beats proposed all-DC solid-state grids — which lack commercially existing high-voltage DC breakers and utility-scale DC-DC solid-state transformers — by $3.8 trillion over 30 years even if that hardware existed, and
+delivers 10×–159× return on avoided data-center waits, beats proposed all-DC solid-state grids — which lack commercially existing high-voltage DC breakers and utility-scale DC-DC solid-state transformers — by $3.8 trillion over 30 years even if that hardware existed, and
 enables local manufacturing and trade-skilled maintenance worldwide.
