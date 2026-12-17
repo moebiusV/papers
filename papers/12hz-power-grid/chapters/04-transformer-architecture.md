@@ -853,7 +853,7 @@ Hostile-action survivability matters in conflict zones (the architecture is desi
 
 ## {{s:id03088}} — When the supply chains are gone
 
-A blockade leaves domestic industry standing. A great war may not: half the population lost, the supply chains broken, and over about a decade a slide toward an 1840s working base of local materials, muscle, water, wood and whatever coal can be mined. How a people climbs back from there is the subject of the companion volume, *Telegraph to Turbo Jet* [52]. This section covers only what that fall asks of the grid, and what a 12 Hz system still allows at each level. It is engineering judgment, not tested practice.
+A blockade leaves domestic industry standing. A great war may not: half the population lost, the supply chains broken, and over about a decade a slide toward an 1840s working base of local materials, muscle, water, wood and whatever coal can be mined. How a people climbs back from there is the subject of the companion volume, *Telegraph to Turbo Jet* [52]. This section covers only what that fall asks of the grid, and what a 12 Hz system still allows at each level.
 
 | What survives | Transformer cores | Insulating fluid | What it costs |
 |:---|:---|:---|:---|
