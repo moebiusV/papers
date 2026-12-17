@@ -715,17 +715,13 @@ for (name, peak, *_r) in SYSTEMS:
         put("12b design savings", "%s %dyr %s" % (name, yrs, tag), " / ".join(k for k, _ in items) + " / all-in net ($M)",
             " / ".join("%.0f" % v for _, v in items) + " / %.0f" % design_sav[(name, yrs, tag)][2], "$ million")
 
-# The two alternatives, each credited with every design saving it would also have, so net is compared with net.
-alt_dc_has    = ("Feeder copper", "DC at home", "Fire vaults", "Oil disposal", "Spills", "Oil theft")  # no oil, DC at the home
-alt_ester_has = ("Fire vaults", "Insurance", "Oil disposal", "Spills", "Oil theft")                     # ester on 60 Hz GOES
-dc_net, ester_net = {}, {}
+# All-DC alternative credited with every design saving it would also have, so net is compared with net.
+alt_dc_has = ("Feeder copper", "DC at home", "Fire vaults", "Oil disposal", "Spills", "Oil theft")  # no oil, DC at the home
+dc_net = {}
 for key, (items, _tot, _net) in design_sav.items():
-    name, yrs, tag = key
     dc_net[key] = dcs[key][4] - sum(v for k, v in items if k in alt_dc_has)
-    o = sys_out[key]
-    ester_net[key] = o["tot_mat_noes"][2] - o["tot_mat_noes"][3] - sum(v for k, v in items if k in alt_ester_has)
-    put("12c alternatives net of savings", "%s %dyr %s" % key, "proposal / all-DC / 60 Hz with ester only ($M against today's grid)",
-        "%.0f / %.0f / %.0f" % (design_sav[key][2], dc_net[key], ester_net[key]), "$ million")
+    put("12c alternatives net of savings", "%s %dyr %s" % key, "proposal / all-DC ($M against today's grid)",
+        "%.0f / %.0f" % (design_sav[key][2], dc_net[key]), "$ million")
 
 # ---- 12d. Events, counted as expected values (annual chance times cost) ------------------------
 fire_rate    = inp("catastrophic mineral-oil fires, large units", 0.0015, "1/unit/yr", "CIGRE A2.37 as cited by Cargill: 1-2 per 400 units per two years (0.125-0.25%); middle, rounded down")
@@ -739,7 +735,8 @@ dc_years     = inp("years the data-center build-out lasts", 10.0, "years", "educ
 dc_bound     = inp("share of new data-center load held up by transformers", 0.50, "fraction", "educated estimate")
 dc_wait_cut  = inp("years of waiting avoided", 1.5, "years", "from 24 vs 7.5 and 36 vs 12 month queues")
 
-event_sav, net_all, dc_all, ester_all = {}, {}, {}, {}
+event_sav, net_all, dc_all = {}, {}, {}
+yardstick_rows = []
 for (name, peak, *_r) in SYSTEMS:
     sc = peak / 1000.0
     for yrs in periods:
@@ -753,12 +750,13 @@ for (name, peak, *_r) in SYSTEMS:
             event_sav[key] = items
             net_all[key] = design_sav[key][2] - fire - sab - block - dcv
             dc_all[key] = dc_net[key] - fire
-            ester_all[key] = ester_net[key] - fire - 0.5 * sab
             base = fleet_tco(Lq, "GOES 60 Hz", sys_out[key]["price"], yrs) * sc
-            put("12e yardstick", "%s %dyr %s" % key, "today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",
-                "%.0f / %.0f" % (base, -100.0 * net_all[key] / base), "$ million / percent")
-            put("12d events", "%s %dyr %s" % key, "fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",
-                "%.0f / %.0f / %.0f / %.0f / %.0f / %.0f / %.0f" % (fire, sab, block, dcv, net_all[key], dc_all[key], ester_all[key]), "$ million")
+            yardstick_rows.append((key, base, -100.0 * net_all[key] / base))
+            put("12d events", "%s %dyr %s" % key, "fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",
+                "%.0f / %.0f / %.0f / %.0f / %.0f / %.0f" % (fire, sab, block, dcv, net_all[key], dc_all[key]), "$ million")
+for key, base, pct in yardstick_rows:
+    put("12e yardstick", "%s %dyr %s" % key, "today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",
+        "%.0f / %.0f" % (base, pct), "$ million / percent")
 
 def appendix():
     f0 = lambda x: f"{x:,.0f}"
@@ -967,8 +965,8 @@ def appendix():
             L.append("| %s, %d | %s | %s | %s | %s | %s | **%s** |" % (
                 name, yrs, fs(design_sav[key][2]), f0(v["Fire damage"]), f0(v["Sabotage"]), f0(v["Blockade"]), f0(v["Data centers"]), fs(net_all[key])))
     y30, y60 = (fleet_tco(loadings[0], "GOES 60 Hz", SYSTEMS[0][4][0], y_) * SYSTEMS[0][1] / 1000.0 for y_ in periods)
-    L += ["", "For scale, America's present transformer fleet costs $%s billion to buy and power over 30 years and $%s billion over 60; the savings with everything counted equal %.0f%%%% and %.0f%%%% of those sums.".replace("%%%%", "%%") % (
-        f0(y30 / 1000.0), f0(y60 / 1000.0), -100.0 * net_all[("America", 30, "low")] / y30, -100.0 * net_all[("America", 60, "low")] / y60)]
+    L += ["", "For scale, America's present transformer fleet costs $%s billion to buy and power over 30 years and $%.2f trillion over 60; the savings with everything counted equal %.0f%% and %.0f%% of those sums." % (
+        f0(y30 / 1000.0), y60 / 1e6, -100.0 * net_all[("America", 30, "low")] / y30, -100.0 * net_all[("America", 60, "low")] / y60)]
     L += ["", "The blockade is the largest of the four, and the one that rests most on judgment: each 0.1%% of yearly chance is worth $%.0f billion to America over 30 years. Break-even chances are in {{s:id02051}}." % (
         event_sav[("America", 30, "low")][2][1] / 10.0 / 1000.0), ""]
 

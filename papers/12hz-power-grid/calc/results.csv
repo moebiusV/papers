@@ -172,63 +172,63 @@ section,case,quantity,value,unit
 12b design savings,Japan 30yr high,Feeder copper / Fire vaults / DC at home / Oil theft / Insurance / Oil disposal / Spills / Shorter waits / all-in net ($M),0 / 2752 / 28894 / 0 / 931 / 0 / 89 / 0 / 42721,$ million
 12b design savings,Japan 60yr low,Feeder copper / Fire vaults / DC at home / Oil theft / Insurance / Oil disposal / Spills / Shorter waits / all-in net ($M),34699 / 3853 / 40934 / 0 / 2608 / 503 / 249 / 0 / -74695,$ million
 12b design savings,Japan 60yr high,Feeder copper / Fire vaults / DC at home / Oil theft / Insurance / Oil disposal / Spills / Shorter waits / all-in net ($M),34699 / 2752 / 67420 / 0 / 1863 / 359 / 178 / 0 / -14870,$ million
-12c alternatives net of savings,America 30yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),22686 / 3173226 / 7239,$ million
-12c alternatives net of savings,America 30yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),94643 / 3292352 / 5171,$ million
-12c alternatives net of savings,America 60yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-419951 / 6253537 / -382404,$ million
-12c alternatives net of savings,America 60yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-195821 / 6468476 / -273146,$ million
-12c alternatives net of savings,Germany 30yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),23788 / 428494 / 800,$ million
-12c alternatives net of savings,Germany 30yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),42788 / 521730 / 572,$ million
-12c alternatives net of savings,Germany 60yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-25928 / 823215 / -38001,$ million
-12c alternatives net of savings,Germany 60yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),18961 / 1006110 / -27143,$ million
-12c alternatives net of savings,Zambia 30yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-36254 / 1177 / -7468,$ million
-12c alternatives net of savings,Zambia 30yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-35969 / 105 / -7334,$ million
-12c alternatives net of savings,Zambia 60yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-75184 / 873 / -16109,$ million
-12c alternatives net of savings,Zambia 60yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-74339 / -1290 / -15506,$ million
-12c alternatives net of savings,Hong Kong 30yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),3145 / 60357 / 46,$ million
-12c alternatives net of savings,Hong Kong 30yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),4914 / 65467 / 33,$ million
-12c alternatives net of savings,Hong Kong 60yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-970 / 118359 / -4904,$ million
-12c alternatives net of savings,Hong Kong 60yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),3621 / 128301 / -3503,$ million
-12c alternatives net of savings,Japan 30yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),21352 / 844276 / 1099,$ million
-12c alternatives net of savings,Japan 30yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),42721 / 908349 / 785,$ million
-12c alternatives net of savings,Japan 60yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-74695 / 1651356 / -80589,$ million
-12c alternatives net of savings,Japan 60yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-14870 / 1774761 / -57563,$ million
-12e yardstick,America 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",503546 / 131,$ million / percent
-12d events,America 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",6666 / 2640 / 533940 / 138000 / -658560 / 3166560 / -747,$ million
-12e yardstick,America 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",558133 / 105,$ million / percent
-12d events,America 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",4762 / 2640 / 533940 / 138000 / -584698 / 3287590 / -911,$ million
-12e yardstick,America 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",1007092 / 163,$ million / percent
-12d events,America 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",13332 / 5280 / 1067879 / 138000 / -1644443 / 6240204 / -398377,$ million
-12e yardstick,America 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",1116266 / 127,$ million / percent
-12d events,America 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",9523 / 5280 / 1067879 / 138000 / -1416503 / 6458953 / -285309,$ million
-12e yardstick,Germany 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",67307 / 153,$ million / percent
-12d events,Germany 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",664 / 263 / 126171 / 0 / -103310 / 427830 / 5,$ million
-12e yardstick,Germany 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",89132 / 94,$ million / percent
-12d events,Germany 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",474 / 263 / 126171 / 0 / -84120 / 521256 / -34,$ million
-12e yardstick,Germany 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",134615 / 208,$ million / percent
-12d events,Germany 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",1328 / 526 / 252342 / 0 / -280123 / 821887 / -39591,$ million
-12e yardstick,Germany 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",178264 / 132,$ million / percent
-12d events,Germany 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",948 / 526 / 252342 / 0 / -234855 / 1005162 / -28355,$ million
-12e yardstick,Zambia 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",1328 / 3558,$ million / percent
-12d events,Zambia 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",19 / 8 / 10957 / 0 / -47238 / 1157 / -7491,$ million
-12e yardstick,Zambia 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",1180 / 3978,$ million / percent
-12d events,Zambia 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",14 / 8 / 10957 / 0 / -46947 / 91 / -7352,$ million
-12e yardstick,Zambia 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",2656 / 3658,$ million / percent
-12d events,Zambia 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",39 / 15 / 21914 / 0 / -97152 / 834 / -16155,$ million
-12e yardstick,Zambia 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",2360 / 4080,$ million / percent
-12d events,Zambia 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",28 / 15 / 21914 / 0 / -96296 / -1318 / -15541,$ million
-12e yardstick,Hong Kong 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",9526 / 9,$ million / percent
-12d events,Hong Kong 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",85 / 34 / 3907 / 0 / -880 / 60272 / -55,$ million
-12e yardstick,Hong Kong 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",11157 / -8,$ million / percent
-12d events,Hong Kong 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",60 / 34 / 3907 / 0 / 913 / 65406 / -44,$ million
-12e yardstick,Hong Kong 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",19051 / 47,$ million / percent
-12d events,Hong Kong 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",169 / 67 / 7814 / 0 / -9020 / 118189 / -5107,$ million
-12e yardstick,Hong Kong 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",22315 / 20,$ million / percent
-12d events,Hong Kong 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",121 / 67 / 7814 / 0 / -4382 / 128180 / -3657,$ million
-12e yardstick,Japan 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",134604 / 16,$ million / percent
-12d events,Japan 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",1398 / 553 / 40320 / 0 / -20919 / 842878 / -576,$ million
-12e yardstick,Japan 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",155862 / -1,$ million / percent
-12d events,Japan 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",998 / 553 / 40320 / 0 / 850 / 907351 / -490,$ million
-12e yardstick,Japan 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",269208 / 59,$ million / percent
-12d events,Japan 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",2795 / 1107 / 80640 / 0 / -159237 / 1648561 / -83937,$ million
-12e yardstick,Japan 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as %% of it",311724 / 32,$ million / percent
-12d events,Japan 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",1997 / 1107 / 80640 / 0 / -98614 / 1772765 / -60113,$ million
+12c alternatives net of savings,America 30yr low,proposal / all-DC ($M against today's grid),22686 / 3173226,$ million
+12c alternatives net of savings,America 30yr high,proposal / all-DC ($M against today's grid),94643 / 3292352,$ million
+12c alternatives net of savings,America 60yr low,proposal / all-DC ($M against today's grid),-419951 / 6253537,$ million
+12c alternatives net of savings,America 60yr high,proposal / all-DC ($M against today's grid),-195821 / 6468476,$ million
+12c alternatives net of savings,Germany 30yr low,proposal / all-DC ($M against today's grid),23788 / 428494,$ million
+12c alternatives net of savings,Germany 30yr high,proposal / all-DC ($M against today's grid),42788 / 521730,$ million
+12c alternatives net of savings,Germany 60yr low,proposal / all-DC ($M against today's grid),-25928 / 823215,$ million
+12c alternatives net of savings,Germany 60yr high,proposal / all-DC ($M against today's grid),18961 / 1006110,$ million
+12c alternatives net of savings,Zambia 30yr low,proposal / all-DC ($M against today's grid),-36254 / 1177,$ million
+12c alternatives net of savings,Zambia 30yr high,proposal / all-DC ($M against today's grid),-35969 / 105,$ million
+12c alternatives net of savings,Zambia 60yr low,proposal / all-DC ($M against today's grid),-75184 / 873,$ million
+12c alternatives net of savings,Zambia 60yr high,proposal / all-DC ($M against today's grid),-74339 / -1290,$ million
+12c alternatives net of savings,Hong Kong 30yr low,proposal / all-DC ($M against today's grid),3145 / 60357,$ million
+12c alternatives net of savings,Hong Kong 30yr high,proposal / all-DC ($M against today's grid),4914 / 65467,$ million
+12c alternatives net of savings,Hong Kong 60yr low,proposal / all-DC ($M against today's grid),-970 / 118359,$ million
+12c alternatives net of savings,Hong Kong 60yr high,proposal / all-DC ($M against today's grid),3621 / 128301,$ million
+12c alternatives net of savings,Japan 30yr low,proposal / all-DC ($M against today's grid),21352 / 844276,$ million
+12c alternatives net of savings,Japan 30yr high,proposal / all-DC ($M against today's grid),42721 / 908349,$ million
+12c alternatives net of savings,Japan 60yr low,proposal / all-DC ($M against today's grid),-74695 / 1651356,$ million
+12c alternatives net of savings,Japan 60yr high,proposal / all-DC ($M against today's grid),-14870 / 1774761,$ million
+12d events,America 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",6666 / 2640 / 533940 / 138000 / -658560 / 3166560,$ million
+12d events,America 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",4762 / 2640 / 533940 / 138000 / -584698 / 3287590,$ million
+12d events,America 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",13332 / 5280 / 1067879 / 138000 / -1644443 / 6240204,$ million
+12d events,America 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",9523 / 5280 / 1067879 / 138000 / -1416503 / 6458953,$ million
+12d events,Germany 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",664 / 263 / 126171 / 0 / -103310 / 427830,$ million
+12d events,Germany 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",474 / 263 / 126171 / 0 / -84120 / 521256,$ million
+12d events,Germany 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",1328 / 526 / 252342 / 0 / -280123 / 821887,$ million
+12d events,Germany 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",948 / 526 / 252342 / 0 / -234855 / 1005162,$ million
+12d events,Zambia 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",19 / 8 / 10957 / 0 / -47238 / 1157,$ million
+12d events,Zambia 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",14 / 8 / 10957 / 0 / -46947 / 91,$ million
+12d events,Zambia 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",39 / 15 / 21914 / 0 / -97152 / 834,$ million
+12d events,Zambia 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",28 / 15 / 21914 / 0 / -96296 / -1318,$ million
+12d events,Hong Kong 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",85 / 34 / 3907 / 0 / -880 / 60272,$ million
+12d events,Hong Kong 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",60 / 34 / 3907 / 0 / 913 / 65406,$ million
+12d events,Hong Kong 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",169 / 67 / 7814 / 0 / -9020 / 118189,$ million
+12d events,Hong Kong 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",121 / 67 / 7814 / 0 / -4382 / 128180,$ million
+12d events,Japan 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",1398 / 553 / 40320 / 0 / -20919 / 842878,$ million
+12d events,Japan 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",998 / 553 / 40320 / 0 / 850 / 907351,$ million
+12d events,Japan 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",2795 / 1107 / 80640 / 0 / -159237 / 1648561,$ million
+12d events,Japan 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC ($M)",1997 / 1107 / 80640 / 0 / -98614 / 1772765,$ million
+12e yardstick,America 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",503546 / 131,$ million / percent
+12e yardstick,America 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",558133 / 105,$ million / percent
+12e yardstick,America 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",1007092 / 163,$ million / percent
+12e yardstick,America 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",1116266 / 127,$ million / percent
+12e yardstick,Germany 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",67307 / 153,$ million / percent
+12e yardstick,Germany 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",89132 / 94,$ million / percent
+12e yardstick,Germany 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",134615 / 208,$ million / percent
+12e yardstick,Germany 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",178264 / 132,$ million / percent
+12e yardstick,Zambia 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",1328 / 3558,$ million / percent
+12e yardstick,Zambia 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",1180 / 3978,$ million / percent
+12e yardstick,Zambia 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",2656 / 3658,$ million / percent
+12e yardstick,Zambia 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",2360 / 4080,$ million / percent
+12e yardstick,Hong Kong 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",9526 / 9,$ million / percent
+12e yardstick,Hong Kong 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",11157 / -8,$ million / percent
+12e yardstick,Hong Kong 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",19051 / 47,$ million / percent
+12e yardstick,Hong Kong 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",22315 / 20,$ million / percent
+12e yardstick,Japan 30yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",134604 / 16,$ million / percent
+12e yardstick,Japan 30yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",155862 / -1,$ million / percent
+12e yardstick,Japan 60yr low,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",269208 / 59,$ million / percent
+12e yardstick,Japan 60yr high,"today's transformer fleet, purchase and losses ($M) / saving with all counted as % of it",311724 / 32,$ million / percent

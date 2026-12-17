@@ -172,7 +172,7 @@ At industrial electricity rates and 70% load ($85/MWh in America, $185/MWh in Ge
 | Japan, 30 | +21,352 | 1,398 | 553 | 40,320 | 0 | **-20,919** |
 | Japan, 60 | -74,695 | 2,795 | 1,107 | 80,640 | 0 | **-159,237** |
 
-For scale, America's present transformer fleet costs $504 billion to buy and power over 30 years and $1,007 billion over 60; the savings with everything counted equal 131% and 163% of those sums.
+For scale, America's present transformer fleet costs $504 billion to buy and power over 30 years and $1.01 trillion over 60; the savings with everything counted equal 131% and 163% of those sums.
 
 The blockade is the largest of the four, and the one that rests most on judgment: each 0.1% of yearly chance is worth $53 billion to America over 30 years. Break-even chances are in {{s:id02051}}.
 
