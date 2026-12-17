@@ -1010,27 +1010,33 @@ def appendix():
             cells.append("%.2f%% / %.2f%%" % (100 * ci, 100 * cl))
         L.append("| %.0f%%/yr | %s | %s | %s | %s |" % (100 * f_yr, cells[0], cells[1], cells[2], cells[3]))
 
-    L += ["", "Five-year embargo or blockade savings per event ($M) and the **annual event probability** required for one event to repay the 30-year 12 Hz premium (comparing Peacetime NOES / Mature NOES+Al against present 50/60 Hz):", "",
+    # Break-even: the premium left after every design saving, repaid by one blockade-type event.
+    def be_prob(premium, ben):
+        if ben <= 0: return "—"
+        if premium <= 0: return "none needed"
+        return "%.2f%%" % (100.0 * premium / (30.0 * ben))
+    L += ["", "Five-year embargo or blockade savings per event ($M) and the **annual event probability** at which the expected saving repays what is left of the 30-year 12 Hz premium after every design saving (Peacetime NOES / Mature NOES+Al against present 50/60 Hz). Fire, sabotage and data-center events are not credited here, so these chances are on the high side:", "",
           "| System | Embargo Scenario | 5-Yr Saving | Break-Even Prob./Yr (NOES / Mature) |",
           "|:---|:---|:---|:---|"]
+    be_range = []
     for (name, *_r) in SYSTEMS:
         o = sys_out[(name, 30, "low")]
-        c_no = o["tot_noes"][0]; c_ma = o["tot_mat_noes"][0]
+        saved = design_sav[(name, 30, "low")][1]
+        p_no = o["tot_noes"][2] - saved; p_ma = o["tot_mat_noes"][2] - saved
         for sc_name, _, _ in SCEN:
             ben = res_out[(name, sc_name, 5.0)]["ben"]
-            def pbe(cost):
-                if cost <= 0: return "0% (already cheaper)"
-                if ben <= 0: return "—"
-                return "%.1f%%" % (100.0 * cost / (30.0 * ben))
-            L.append("| %s | %s | $%s M | %s / %s |" % (name, sc_name, f0(ben), pbe(c_no), pbe(c_ma)))
+            L.append("| %s | %s | $%s M | %s / %s |" % (name, sc_name, f0(ben), be_prob(p_no, ben), be_prob(p_ma, ben)))
+            if name in ("America", "Germany") and ben > 0 and sc_name.startswith("Full blockade"):
+                be_range.append(max(p_ma, 0.0) / (30.0 * ben))
+    L.append("")
 
     am60_min = design_sav[("America", 60, "low")][2]
     de60_min = design_sav[("Germany", 60, "low")][2]
     zb_wait30 = (zall["Zambia"][1][2] - zall["Zambia"][2][2]) * 30.0
     L += [
         "",
-        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against today's grid, design savings included, at wholesale energy prices (`$40/MWh`, 50%% load), America stands at **%s M** (a **$%s M** saving; **%s M** at `$85/MWh`, 70%% load) and Germany at **%s M**." % (
-            f0(zb_wait30), fs(am60_min), f0(abs(am60_min)), fs(design_sav[("America", 60, "high")][2]), fs(de60_min)),
+        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, and in a full blockade reaches 30-year break-even, design savings included, at **%.2f%%–%.2f%%/yr** in the mature NOES+Al build. Over 60 years against today's grid, design savings included, at wholesale energy prices (`$40/MWh`, 50%% load), America stands at **%s M** (a **$%s M** saving; **%s M** at `$85/MWh`, 70%% load) and Germany at **%s M**." % (
+            f0(zb_wait30), 100.0 * min(be_range), 100.0 * max(be_range), fs(am60_min), f0(abs(am60_min)), fs(design_sav[("America", 60, "high")][2]), fs(de60_min)),
         "",
     ]
 
