@@ -776,7 +776,7 @@ def appendix():
     # B.10 All-DC comparison
     L += [
         "## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid", "",
-        "Comparing both strategic alternatives directly against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50%% loading, $M above present grid; all-DC replaces every transformer stage with solid-state transformers of 15-year field life and 95.5–96.5%% stage efficiency):", "",
+        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50%% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency), showing that even granting the missing hardware it still loses by orders of magnitude on lifecycle cost:", "",
         "| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mature + Ester) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
         "|:---|:---|:---|:---|:---|:---|",
     ]
