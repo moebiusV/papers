@@ -14,9 +14,6 @@
 #let book-tagline   = "The beauty of the baud, the poetry of the process"
 #let book-author    = "David Walther"
 #let book-year      = "2026"
-#let book-publisher = "Publisher Name"
-#let book-city      = "City"
-#let book-isbn      = "000-0-000000-00-0"
 
 // ─────────────────────────────────────────────────────────────────
 //  HELPERS
@@ -346,8 +343,6 @@
     #text(size: 12pt, weight: "regular", tracking: 0.04em, book-tagline)
     #v(2.8em)
     #text(size: 13pt, book-author)
-    #v(1fr)
-    #text(size: 11pt)[#book-publisher #sym.dot.c #book-city]
     #v(0.6in)
   ]
 ]
@@ -370,10 +365,6 @@
   #v(0.8em)
 
   First edition, #book-year
-
-  #v(0.8em)
-
-  ISBN #book-isbn
 
   #v(0.8em)
 

@@ -110,7 +110,7 @@ same stack.*
 
 <small>Created: 2026-12-13 · Updated: 2026-12-13</small>
 
-**[Jacket Copy / Blurb](chapters/blurb_jacket_copy.md)** — The book in 150 words: a three-millennium architecture of error correction, the brain built and its seven-layer architecture missing, pitched across information theory and comparative philology.
+**[Jacket Copy / Blurb](chapters/blurb_jacket_copy.md)** — Back-cover jacket copy: a three-millennium architecture of error correction, the brain built and its seven-layer architecture missing, pitched across information theory and comparative philology.
 
 <small>Created: 2026-07-03 · Updated: 2026-08-17</small>
 

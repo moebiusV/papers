@@ -18,7 +18,6 @@
 #let book-tagline   = "The beauty of the baud, the poetry of the process"
 #let book-author    = "David Walther"
 #let book-year      = "2026"
-#let book-isbn      = "000-0-000000-00-0"
 
 #set document(title: book-title, author: book-author)
 #set text(lang: "en")
@@ -166,8 +165,6 @@
   copyright holder. The full licence text is in the last appendix.
 
   First edition, #book-year
-
-  ISBN #book-isbn
 ]
 
 #html.elem("blockquote", attrs: (class: "epigraph"))[

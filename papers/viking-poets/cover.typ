@@ -1,10 +1,10 @@
 // Print cover — What the Viking Poets Knew
-// 6x9 in trade paperback, single integrated spread, Lulu-compatible
+// 6x9 in trade paperback, single integrated wraparound spread (KDP-ready)
 // Compile: typst compile cover.typ viking-poets-cover.pdf
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.81in   // spine width (322 pp, 50# cream)
+#let sw = 0.81in   // spine width (323 pp, 50# cream)
                    // speedrun book's 523 pp → 1.31 in; confirm against printer spec
 #let bd = 0.125in  // bleed
 
@@ -36,13 +36,16 @@
     #set text(fill: luma(205), size: 11pt)
     #set par(first-line-indent: 0em, leading: 0.65em)
 
-    *A skald composing in tenth-century Iceland and an engineer at Bell Labs in 1950 were working on the same problem, and they reached the same answer: structure is redundancy, and redundancy is how a signal survives a channel that wants to corrupt it. One worked in kennings, alliteration, and meter. The other worked in parity bits.*
+    A skald composing in tenth-century Iceland and an engineer at Bell Labs in 1950 were working on the same problem, and they reached the same answer: structure is redundancy, and redundancy is how a signal survives a channel that wants to corrupt it. One of them worked in kennings, alliteration, and meter. The other worked in parity bits.
 
     #v(0.7em)
-    The skald's channel was human memory, a poem carried intact across centuries of imperfect recall; the engineer's was a noisy wire. Same fight against loss, different substrate. The skalds were only one workshop among many: the scribes who counted every letter of the Hebrew Bible, the reciters who kept the Vedas word-perfect for three thousand years — whole information technologies built to hold knowledge against forgetting, corruption, and forgery.
+    The skald's channel was human memory, a poem carried intact across centuries of imperfect recall; the engineer's was a noisy wire. Same fight against loss, different substrate. And the skalds were only one workshop among many: the scribes who counted every letter of the Hebrew Bible, the reciters who kept the Vedas word-perfect for three thousand years, and others besides were building information technologies to hold knowledge against forgetting, corruption, and forgery.
 
     #v(0.7em)
-    Now a machine writes with perfect fluency and no idea when its own memory has invented something, while the field rediscovers these old defenses one patch at a time. If *Gödel, Escher, Bach* and *Hackers & Painters* are on your shelf, you have felt this convergence coming. The question the book leaves you turning over: what can the information technologies of the ancient world teach modern AI?
+    Now a machine writes with perfect fluency and no idea when its own memory has invented something, while the field rediscovers these old defenses one patch at a time. If _Gödel, Escher, Bach_ and _Hackers & Painters_ are on your shelf, you have felt this convergence coming. The question the book leaves you turning over: what can the information technologies of the ancient world teach modern AI?
+
+    #v(0.7em)
+    Since it was released almost a year ago, new research papers have been confirming the insights and theories in this book. The Viking Poets knew.
   ]
 )
 
@@ -123,36 +126,3 @@
     )
   )
 )
-
-// ═══════════════════════════════════════════════════════════════════════════
-//  CROP MARKS
-// ═══════════════════════════════════════════════════════════════════════════
-
-#let mk-len = 0.16in
-#let mk-lw  = 0.4pt
-
-#let crop(x, y, hd, vd) = {
-  let hx = if hd == -1 { x - mk-len } else { x }
-  place(top + left, dx: hx, dy: y, line(length: mk-len, stroke: mk-lw, angle: 0deg))
-  let vy = if vd == -1 { y - mk-len } else { y }
-  place(top + left, dx: x, dy: vy, line(length: mk-len, stroke: mk-lw, angle: 90deg))
-}
-
-#crop(bc-l,        bd,      -1, -1)
-#crop(bc-l + tw,   bd,       1, -1)
-#crop(bc-l,        bd + th, -1,  1)
-#crop(bc-l + tw,   bd + th,  1,  1)
-#crop(fc-l,        bd,      -1, -1)
-#crop(fc-l + tw,   bd,       1, -1)
-#crop(fc-l,        bd + th, -1,  1)
-#crop(fc-l + tw,   bd + th,  1,  1)
-
-// fold guides (dashed lines at spine edges)
-#let fold(x) = {
-  place(top + left, dx: x, dy: bd,
-    line(length: th,
-         stroke: (paint: luma(160), dash: "dashed", thickness: 0.3pt),
-         angle: 90deg))
-}
-#fold(bc-l + tw)
-#fold(fc-l)
