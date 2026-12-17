@@ -864,7 +864,7 @@ def appendix():
             fs(sys_out[("America", 60, "low")]["tot_mat_noes"][2]), fs(am60_hi["tot_mat_noes"][2]),
             fs(de60_hi["tot_mat_noes"][2]), fs(zb60_hi["tot_mat_noes"][2])),
         "",
-        "For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $%s billion over the same sixty years at the low price and $%s billion at the high one, while still depending on GOES." % (
+        "For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $%s billion over the same sixty years at 50%% loading and $%s billion at 70%% loading, while still depending on GOES." % (
             f0((am60_low["tot_mat_noes"][3] - am60_low["tot_mat_noes"][2]) / 1000.0),
             f0((am60_hi["tot_mat_noes"][3] - am60_hi["tot_mat_noes"][2]) / 1000.0)),
         "",

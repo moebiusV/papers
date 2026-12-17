@@ -148,7 +148,7 @@ Each national or regional grid is priced end-to-end as the difference between re
 
 **Power-price sensitivity (60 years, mature NOES+Al):** At $40/MWh wholesale and 50% load the proposal stands at -183,081 M in America against today's grid. At industrial rates and 70% loading, core-loss bills move America to **+167,009 M**, Germany to **+93,205 M** and Zambia to **+306 M**.
 
-For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $350 billion over the same sixty years at the low price and $250 billion at the high one, while still depending on GOES.
+For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $350 billion over the same sixty years at 50% loading and $250 billion at 70% loading, while still depending on GOES.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
