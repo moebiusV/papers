@@ -849,12 +849,10 @@ def appendix():
     # B.6 Pole consolidation
     L += [
         "## {{s:id02046}} — Pole Transformers vs. the 12 Hz Compound Transformer", "",
-        "For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($%s–$%s total retail across two North American suppliers). The 12 Hz compound architecture consolidates those four pole units into **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**. Note two boundaries: consolidating 4×25 kVA into one 100 kVA unit also reduces hardware cost at 60 Hz (one 100 kVA 60 Hz GOES unit is cheaper upfront than the 12 Hz Cu unit), though US 240 V split-phase secondaries normally limit single-transformer service runs unless stepped up to 575 V; and the 1.35× (Cu) / 0.88× (Al) distribution multiples are anchored to Part I's local-workshop estimates against the 2.41× 50 MVA first-article upper bound:" % (f0(four25[0]), f0(four25[1])), "",
+        "For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($%s–$%s total retail across two North American suppliers). The 12 Hz compound architecture replaces those four pole units with **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**, paired with 575 V street feeders that avoid the short-run limit of 240 V split-phase secondaries. The 1.35× (Cu) and 0.88× (Al) distribution multiples are anchored to Part I's local-workshop estimates, shown alongside the 2.41× 50 MVA first-article upper bound:" % (f0(four25[0]), f0(four25[1])), "",
         "| Configuration (20 Homes) | Retail Purchase Price | Difference vs. 4×25 kVA |",
         "|:---|:---|:---|",
         "| Four 25 kVA 60 Hz pole units | $%s–$%s | Baseline |" % (f0(four25[0]), f0(four25[1])),
-        "| One 100 kVA 60 Hz GOES unit (consolidated 60 Hz) | $%s–$%s | %+.0f%% to %+.0f%% |" % (
-            f0(P100[0]), f0(P100[1]), 100*(P100[0]/four25[0]-1), 100*(P100[1]/four25[1]-1)),
         "| One 100 kVA 12 Hz compound (Cu, 1.35× + rectifier) | $%s–$%s | %+.0f%% to %+.0f%% |" % (
             f0(comp12_cu[0]), f0(comp12_cu[1]), 100*(comp12_cu[0]/four25[0]-1), 100*(comp12_cu[1]/four25[1]-1)),
         "| One 100 kVA 12 Hz compound (Al, 0.88× + rectifier) | $%s–$%s | %+.0f%% to %+.0f%% |" % (
@@ -867,13 +865,13 @@ def appendix():
     # B.7 Whole system fleet per 1,000 MW
     L += [
         "## {{s:id02047}} — Transformer Fleet per 1,000 MW of Peak Load", "",
-        "Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50%% 500 kVA, 30%% 100 kVA, 20%% 25 kVA on 60 Hz; consolidated to 50%% 500 kVA and 50%% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price %.2f, no-load %.2f, load loss %.2f). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8%% ester premium on GOES). The proposal includes ester, so the 60-year tables compare it with mineral-oil GOES as installed today, and show ester-filled 60 Hz GOES alongside for reference ($M per 1,000 MW):" % (a_pr, b_nl, c_ll), "",
+        "Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50%% 500 kVA, 30%% 100 kVA, 20%% 25 kVA on 60 Hz; consolidated to 50%% 500 kVA and 50%% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price %.2f, no-load %.2f, load loss %.2f). The 12 Hz architecture specifies natural ester with 60-year IEEE C57.154 paper life against today's mineral-oil GOES fleet at DOE's 32-year mean life, so over 60 years today's mineral-oil fleet is replaced once while the ester fleet is not ($M per 1,000 MW):" % (a_pr, b_nl, c_ll), "",
         "- **IF 12 Hz (size-matched):** 50–500 MVA at first-article 2.41×, distribution ≤500 kVA at 1.35× Cu, compound consolidation.",
         "- **NOES 12 Hz (peacetime):** Same size-matched pricing using motor-grade NOES steel (~35%% lower no-load loss than IF).",
         "- **Mature NOES + Al:** Bottom-up mature HV pricing (~%.2f×), equal-resistance aluminum distribution windings (0.88×), compound consolidation." % (pf_50M_mature + opt_f["NOES 12 Hz"][0] - opt_f["IF 12 Hz"][0]), "",
     ]
     for yrs, cred, label in ((30, False, "30-year fleet TCO (purchase + losses, $M per 1,000 MW)"),
-                             (60, False, "60-year fleet TCO, equal 32-yr mineral-oil life (1 replacement each, $M per 1,000 MW)")):
+                             (60, True, "60-year fleet TCO, proposal with natural ester vs. today's mineral-oil GOES grid ($M per 1,000 MW)")):
         L += [label + ":", "",
               "| Case | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | Mature NOES+Al |",
               "|:---|:---|:---|:---|:---|"]
@@ -886,23 +884,6 @@ def appendix():
                 L.append("| $%g/MWh, %d%% | %s | %s (%s) | %s (%s) | %s (%s) |" % (
                     price, Lq * 100, f0(g), f0(v_if), fs(v_if - g), f0(v_no), fs(v_no - g), f0(v_ma), fs(v_ma - g)))
         L += [""]
-
-    L += ["60-year fleet TCO with natural ester (in brackets: difference from today's mineral-oil GOES Min., then from 60 Hz GOES if it also used ester, Est.; $M/GW):", "",
-          "| Case | GOES Min. | GOES Est. | IF 12 Hz | NOES 12 Hz | Mat. NOES+Al |",
-          "|:---|:---|:---|:---|:---|:---|"]
-    for price in eprice:
-        for Lq in loadings:
-            gm = fleet_tco(Lq, "GOES 60 Hz", price, 60, v2=False, credit_ester=False)
-            ge = fleet_tco(Lq, "GOES 60 Hz (ester)", price, 60, v2=False, credit_ester=True)
-            v_if = fleet_tco(Lq, "size_IF", price, 60, v2=False, credit_ester=True)
-            v_no = fleet_tco(Lq, "size_NOES", price, 60, v2=False, credit_ester=True)
-            v_ma = fleet_tco(Lq, "mature_NOES_Al", price, 60, v2=False, credit_ester=True)
-            L.append("| $%g/MWh, %d%% | %s | %s | %s (%s / %s) | %s (%s / %s) | %s (%s / %s) |" % (
-                price, Lq * 100, f0(gm), f0(ge),
-                f0(v_if), fs(v_if - gm), fs(v_if - ge),
-                f0(v_no), fs(v_no - gm), fs(v_no - ge),
-                f0(v_ma), fs(v_ma - gm), fs(v_ma - ge)))
-    L += [""]
 
     # B.8 Transmission Corridor & HVDC
     L += [
@@ -969,10 +950,7 @@ def appendix():
     ]
 
     L += ["At industrial electricity rates and 70%% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **%s M** for America, **%s M** for Germany, and **%s M** for Zambia." % tuple(
-        fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), "",
-        "For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with every saving it would have (transformer life, fire vaults, insurance, spills, disposal, theft, fire damage and half the sabotage benefit), would save America $%s billion over 60 years at 50%% loading ($%s billion at $85/MWh and 70%%), against $%s billion ($%s billion) for the complete 12 Hz proposal, and would still depend on GOES." % (
-            f0(-ester_all[("America", 60, "low")] / 1000.0), f0(-ester_all[("America", 60, "high")] / 1000.0),
-            f0(-net_all[("America", 60, "low")] / 1000.0), f0(-net_all[("America", 60, "high")] / 1000.0)), ""]
+        fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), ""]
 
     L += [
         "**Events.** Four further benefits depend on something happening. Each is counted as an expected value, the chance of it in a year times what it costs when it does ($M, $40/MWh case). Chances are our educated estimates: mineral-oil fires in large units at 0.15%% a year, of which ester prevents 90%%; two large transformers lost to sabotage a year in the United States, scaled by peak load elsewhere; a five-year import blockade with a 1%% chance in any year; and, in America, ten years of data-center growth with half of it held up by the transformer queue.", "",

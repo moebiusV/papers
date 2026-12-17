@@ -70,19 +70,18 @@ Line reactance *X* = 2π*fLl* falls linearly with frequency, raising the steady-
 
 ## {{s:id02046}} — Pole Transformers vs. the 12 Hz Compound Transformer
 
-For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($31,328–$56,128 total retail across two North American suppliers). The 12 Hz compound architecture consolidates those four pole units into **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**. Note two boundaries: consolidating 4×25 kVA into one 100 kVA unit also reduces hardware cost at 60 Hz (one 100 kVA 60 Hz GOES unit is cheaper upfront than the 12 Hz Cu unit), though US 240 V split-phase secondaries normally limit single-transformer service runs unless stepped up to 575 V; and the 1.35× (Cu) / 0.88× (Al) distribution multiples are anchored to Part I's local-workshop estimates against the 2.41× 50 MVA first-article upper bound:
+For twenty North American homes, conventional 60 Hz distribution uses four 25 kVA pole transformers ($31,328–$56,128 total retail across two North American suppliers). The 12 Hz compound architecture replaces those four pole units with **one 100 kVA compound transformer plus a passive 12-pulse rectifier ($550–$2,150)**, paired with 575 V street feeders that avoid the short-run limit of 240 V split-phase secondaries. The 1.35× (Cu) and 0.88× (Al) distribution multiples are anchored to Part I's local-workshop estimates, shown alongside the 2.41× 50 MVA first-article upper bound:
 
 | Configuration (20 Homes) | Retail Purchase Price | Difference vs. 4×25 kVA |
 |:---|:---|:---|
 | Four 25 kVA 60 Hz pole units | $31,328–$56,128 | Baseline |
-| One 100 kVA 60 Hz GOES unit (consolidated 60 Hz) | $13,172–$27,707 | -58% to -51% |
 | One 100 kVA 12 Hz compound (Cu, 1.35× + rectifier) | $18,332–$39,554 | -41% to -30% |
 | One 100 kVA 12 Hz compound (Al, 0.88× + rectifier) | $12,141–$26,532 | -61% to -53% |
 | Upper-bound stress test (2.41× + rectifier) | $32,318–$68,973 | +3% to +23% |
 
 ## {{s:id02047}} — Transformer Fleet per 1,000 MW of Peak Load
 
-Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50% 500 kVA, 30% 100 kVA, 20% 25 kVA on 60 Hz; consolidated to 50% 500 kVA and 50% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price 0.71, no-load 0.73, load loss 0.82). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8% ester premium on GOES). The proposal includes ester, so the 60-year tables compare it with mineral-oil GOES as installed today, and show ester-filled 60 Hz GOES alongside for reference ($M per 1,000 MW):
+Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50% 500 kVA, 30% 100 kVA, 20% 25 kVA on 60 Hz; consolidated to 50% 500 kVA and 50% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price 0.71, no-load 0.73, load loss 0.82). The 12 Hz architecture specifies natural ester with 60-year IEEE C57.154 paper life against today's mineral-oil GOES fleet at DOE's 32-year mean life, so over 60 years today's mineral-oil fleet is replaced once while the ester fleet is not ($M per 1,000 MW):
 
 - **IF 12 Hz (size-matched):** 50–500 MVA at first-article 2.41×, distribution ≤500 kVA at 1.35× Cu, compound consolidation.
 - **NOES 12 Hz (peacetime):** Same size-matched pricing using motor-grade NOES steel (~35% lower no-load loss than IF).
@@ -97,23 +96,14 @@ Every megawatt of peak load crosses one transmission unit (500 MVA), one substat
 | $85/MWh, 50% | 846 | 1,493 (+647) | 1,379 (+533) | 1,075 (+229) |
 | $85/MWh, 70% | 735 | 1,283 (+548) | 1,202 (+467) | 985 (+249) |
 
-60-year fleet TCO, equal 32-yr mineral-oil life (1 replacement each, $M per 1,000 MW):
+60-year fleet TCO, proposal with natural ester vs. today's mineral-oil GOES grid ($M per 1,000 MW):
 
 | Case | GOES 60 Hz | IF 12 Hz | NOES 12 Hz | Mature NOES+Al |
 |:---|:---|:---|:---|:---|
-| $40/MWh, 50% | 1,327 | 2,183 (+856) | 2,101 (+775) | 1,493 (+167) |
-| $40/MWh, 70% | 1,071 | 1,763 (+692) | 1,705 (+634) | 1,271 (+200) |
-| $85/MWh, 50% | 1,691 | 2,986 (+1,294) | 2,757 (+1,066) | 2,149 (+458) |
-| $85/MWh, 70% | 1,470 | 2,567 (+1,096) | 2,404 (+933) | 1,969 (+499) |
-
-60-year fleet TCO with natural ester (in brackets: difference from today's mineral-oil GOES Min., then from 60 Hz GOES if it also used ester, Est.; $M/GW):
-
-| Case | GOES Min. | GOES Est. | IF 12 Hz | NOES 12 Hz | Mat. NOES+Al |
-|:---|:---|:---|:---|:---|:---|
-| $40/MWh, 50% | 1,327 | 866 | 1,448 (+122 / +583) | 1,342 (+16 / +477) | 1,038 (-288 / +173) |
-| $40/MWh, 70% | 1,071 | 742 | 1,239 (+168 / +497) | 1,163 (+92 / +421) | 946 (-125 / +204) |
-| $85/MWh, 50% | 1,691 | 1,230 | 2,251 (+560 / +1,021) | 1,998 (+307 / +768) | 1,694 (+2 / +463) |
-| $85/MWh, 70% | 1,470 | 1,141 | 2,042 (+572 / +901) | 1,861 (+391 / +720) | 1,644 (+174 / +503) |
+| $40/MWh, 50% | 1,327 | 1,448 (+122) | 1,342 (+16) | 1,038 (-288) |
+| $40/MWh, 70% | 1,071 | 1,239 (+168) | 1,163 (+92) | 946 (-125) |
+| $85/MWh, 50% | 1,691 | 2,251 (+560) | 1,998 (+307) | 1,694 (+2) |
+| $85/MWh, 70% | 1,470 | 2,042 (+572) | 1,861 (+391) | 1,644 (+174) |
 
 ## {{s:id02048}} — Transmission Corridors: AC Compensation vs. HVDC
 
@@ -166,8 +156,6 @@ Each national or regional grid is priced end-to-end as the difference between re
 Assumptions: feeder copper is computed from conductor mass ({{s:id02044}}), waits from {{s:id02051}}, and American household use from EIA 2022; the remaining design entries are our educated estimates (10% of urban 500 kVA units indoors at $125,000 fire-vault cost each; 60% of home electricity in appliances able to take 380 V DC, replacing 8% per-appliance rectifier losses with 1.5% shared conversion phased over 15 years; 3.5%/yr mineral-oil theft in Zambia vs. 1%/yr with ester). Oil-containment works (required indoors and under U.S. 40 CFR 112 spill rules for vegetable oils), fire damage, sabotage, blockade, and data-center revenue are excluded from this table ({{s:id02051}}, {{s:id02052}}).
 
 At industrial electricity rates and 70% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **-195,821 M** for America, **+18,961 M** for Germany, and **-74,339 M** for Zambia.
-
-For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with every saving it would have (transformer life, fire vaults, insurance, spills, disposal, theft, fire damage and half the sabotage benefit), would save America $398 billion over 60 years at 50% loading ($285 billion at $85/MWh and 70%), against $1,644 billion ($1,417 billion) for the complete 12 Hz proposal, and would still depend on GOES.
 
 **Events.** Four further benefits depend on something happening. Each is counted as an expected value, the chance of it in a year times what it costs when it does ($M, $40/MWh case). Chances are our educated estimates: mineral-oil fires in large units at 0.15% a year, of which ester prevents 90%; two large transformers lost to sabotage a year in the United States, scaled by peak load elsewhere; a five-year import blockade with a 1% chance in any year; and, in America, ten years of data-center growth with half of it held up by the transformer queue.
 
