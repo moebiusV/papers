@@ -167,26 +167,43 @@ Assumptions: feeder copper is computed from conductor mass ({{s:id02044}}), wait
 
 At industrial electricity rates and 70% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **-195,821 M** for America, **+18,961 M** for Germany, and **-74,339 M** for Zambia.
 
-For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with its own design savings (transformer life, fire vaults, insurance, spills, disposal and theft), would save America $382 billion over 60 years at 50% loading ($273 billion at $85/MWh and 70%), against $420 billion ($196 billion) for the complete 12 Hz proposal, and would still depend on GOES.
+For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with every saving it would have (transformer life, fire vaults, insurance, spills, disposal, theft, fire damage and half the sabotage benefit), would save America $398 billion over 60 years at 50% loading ($285 billion at $85/MWh and 70%), against $1,644 billion ($1,417 billion) for the complete 12 Hz proposal, and would still depend on GOES.
+
+**Events.** Four further benefits depend on something happening. Each is counted as an expected value, the chance of it in a year times what it costs when it does ($M, $40/MWh case). Chances are our educated estimates: mineral-oil fires in large units at 0.15% a year, of which ester prevents 90%; two large transformers lost to sabotage a year in the United States, scaled by peak load elsewhere; a five-year import blockade with a 1% chance in any year; and, in America, ten years of data-center growth with half of it held up by the transformer queue.
+
+| System, years | Net after design savings | Fire damage | Sabotage | Blockade | Data centers | Net, all counted |
+|:---|:---|:---|:---|:---|:---|:---|
+| America, 30 | +22,686 | 6,666 | 2,640 | 533,940 | 138,000 | **-658,560** |
+| America, 60 | -419,951 | 13,332 | 5,280 | 1,067,879 | 138,000 | **-1,644,443** |
+| Germany, 30 | +23,788 | 664 | 263 | 126,171 | 0 | **-103,310** |
+| Germany, 60 | -25,928 | 1,328 | 526 | 252,342 | 0 | **-280,123** |
+| Zambia, 30 | -36,254 | 19 | 8 | 10,957 | 0 | **-47,238** |
+| Zambia, 60 | -75,184 | 39 | 15 | 21,914 | 0 | **-97,152** |
+| Hong Kong, 30 | +3,145 | 85 | 34 | 3,907 | 0 | **-880** |
+| Hong Kong, 60 | -970 | 169 | 67 | 7,814 | 0 | **-9,020** |
+| Japan, 30 | +21,352 | 1,398 | 553 | 40,320 | 0 | **-20,919** |
+| Japan, 60 | -74,695 | 2,795 | 1,107 | 80,640 | 0 | **-159,237** |
+
+The blockade is the largest of the four, and the one that rests most on judgment: each 0.1% of yearly chance is worth $53 billion to America over 30 years. Break-even chances are in {{s:id02051}}.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
-**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices it on an optimistic "even if that hardware existed" basis (every transformer stage an SST of 15-year field life and 95.5–96.5% efficiency). Both grids are shown against today's, each with all the design savings it would have: the all-DC grid is credited with DC at the home, feeder copper, fire vaults and the absence of oil (low-price 50% loading, $M):
+**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices it on an optimistic "even if that hardware existed" basis (every transformer stage an SST of 15-year field life and 95.5–96.5% efficiency). Both grids are shown against today's, each with every saving it would have, events included: the all-DC grid is credited with DC at the home, feeder copper, fire vaults, and the absence of oil and oil fires (low-price 50% loading, $M):
 
 | System | Years | 12 Hz Proposal, Net | All-DC Grid, Net | All-DC Costs More By |
 |:---|:---|:---|:---|:---|
-| America | 30 yr | +22,686 | +3,173,226 | 3,150,540 |
-| America | 60 yr | -419,951 | +6,253,537 | 6,673,488 |
-| Germany | 30 yr | +23,788 | +428,494 | 404,706 |
-| Germany | 60 yr | -25,928 | +823,215 | 849,143 |
-| Zambia | 30 yr | -36,254 | +1,177 | 37,431 |
-| Zambia | 60 yr | -75,184 | +873 | 76,057 |
-| Hong Kong | 30 yr | +3,145 | +60,357 | 57,212 |
-| Hong Kong | 60 yr | -970 | +118,359 | 119,328 |
-| Japan | 30 yr | +21,352 | +844,276 | 822,924 |
-| Japan | 60 yr | -74,695 | +1,651,356 | 1,726,050 |
+| America | 30 yr | -658,560 | +3,166,560 | 3,825,120 |
+| America | 60 yr | -1,644,443 | +6,240,204 | 7,884,647 |
+| Germany | 30 yr | -103,310 | +427,830 | 531,139 |
+| Germany | 60 yr | -280,123 | +821,887 | 1,102,010 |
+| Zambia | 30 yr | -47,238 | +1,157 | 48,395 |
+| Zambia | 60 yr | -97,152 | +834 | 97,986 |
+| Hong Kong | 30 yr | -880 | +60,272 | 61,152 |
+| Hong Kong | 60 yr | -9,020 | +118,189 | 127,210 |
+| Japan | 30 yr | -20,919 | +842,878 | 863,797 |
+| Japan | 60 yr | -159,237 | +1,648,561 | 1,807,797 |
 
-In every country and at both horizons the all-DC grid costs far more than the 12 Hz proposal: for America, **$3.2 trillion** more over 30 years and **$6.7 trillion** more over 60, driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
+In every country and at both horizons the all-DC grid costs far more than the 12 Hz proposal: for America, **$3.8 trillion** more over 30 years and **$7.9 trillion** more over 60, driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
 
 ## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes
 

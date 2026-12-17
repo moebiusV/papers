@@ -727,6 +727,36 @@ for key, (items, _tot, _net) in design_sav.items():
     put("12c alternatives net of savings", "%s %dyr %s" % key, "proposal / all-DC / 60 Hz with ester only ($M against today's grid)",
         "%.0f / %.0f / %.0f" % (design_sav[key][2], dc_net[key], ester_net[key]), "$ million")
 
+# ---- 12d. Events, counted as expected values (annual chance times cost) ------------------------
+fire_rate    = inp("catastrophic mineral-oil fires, large units", 0.0015, "1/unit/yr", "CIGRE A2.37 as cited by Cargill: 1-2 per 400 units per two years (0.125-0.25%); middle, rounded down")
+fire_cut     = inp("share of those fires ester prevents", 0.90, "fraction", "educated estimate from fire point 360 C vs 165 C")
+fire_collat  = inp("fire loss beyond the burnt unit", 1.0, "x unit price", "educated estimate: adjacent plant, cleanup, outage")
+sab_rate     = inp("large transformers lost to sabotage, US", 2.0, "1/yr", "educated estimate; other systems scaled by peak load")
+sab_cost     = inp("cost per sabotage loss on today's grid", 55.0, "$M", "educated estimate: unit plus about 100 MW unserved for three days")
+sab_cut      = inp("share of that cost the proposal avoids", 0.80, "fraction", "1-14 day in-place repair against months (book Part IV)")
+block_p      = inp("chance per year of a five-year import blockade", 0.01, "1/yr", "educated estimate: about once a century")
+dc_years     = inp("years the data-center build-out lasts", 10.0, "years", "educated estimate; LBNL forecasts to 2028")
+dc_bound     = inp("share of new data-center load held up by transformers", 0.50, "fraction", "educated estimate")
+dc_wait_cut  = inp("years of waiting avoided", 1.5, "years", "from 24 vs 7.5 and 36 vs 12 month queues")
+
+event_sav, net_all, dc_all, ester_all = {}, {}, {}, {}
+for (name, peak, *_r) in SYSTEMS:
+    sc = peak / 1000.0
+    for yrs in periods:
+        for tag, Lq in (("low", loadings[0]), ("high", loadings[1])):
+            key = (name, yrs, tag)
+            fire = fire_rate * fire_cut * (1.0 + fire_collat) * sc * yrs * sum(cnt_60[(Lq, nm)] * goes_unit(k)[0] for nm, k, _ in SIZES if k >= 50e3) / 1e6
+            sab = sab_rate * peak / SYSTEMS[0][1] * sab_cost * sab_cut * yrs
+            block = block_p * yrs * res_out[(name, "Full blockade (all imports)", 5.0)]["ben"]
+            dcv = dc_gw[1] * 1000.0 * dc_val[1] * dc_wait_cut * dc_bound * dc_years if name == "America" else 0.0
+            items = (("Fire damage", fire), ("Sabotage", sab), ("Blockade", block), ("Data centers", dcv))
+            event_sav[key] = items
+            net_all[key] = design_sav[key][2] - fire - sab - block - dcv
+            dc_all[key] = dc_net[key] - fire
+            ester_all[key] = ester_net[key] - fire - 0.5 * sab
+            put("12d events", "%s %dyr %s" % key, "fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",
+                "%.0f / %.0f / %.0f / %.0f / %.0f / %.0f / %.0f" % (fire, sab, block, dcv, net_all[key], dc_all[key], ester_all[key]), "$ million")
+
 def appendix():
     f0 = lambda x: f"{x:,.0f}"
     fs = lambda x: f"{x:+,.0f}"
@@ -940,22 +970,36 @@ def appendix():
 
     L += ["At industrial electricity rates and 70%% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **%s M** for America, **%s M** for Germany, and **%s M** for Zambia." % tuple(
         fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), "",
-        "For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with its own design savings (transformer life, fire vaults, insurance, spills, disposal and theft), would save America $%s billion over 60 years at 50%% loading ($%s billion at $85/MWh and 70%%), against $%s billion ($%s billion) for the complete 12 Hz proposal, and would still depend on GOES." % (
-            f0(-ester_net[("America", 60, "low")] / 1000.0), f0(-ester_net[("America", 60, "high")] / 1000.0),
-            f0(-design_sav[("America", 60, "low")][2] / 1000.0), f0(-design_sav[("America", 60, "high")][2] / 1000.0)), ""]
+        "For reference, a 60 Hz grid that switched to ester without the rest of the architecture, credited with every saving it would have (transformer life, fire vaults, insurance, spills, disposal, theft, fire damage and half the sabotage benefit), would save America $%s billion over 60 years at 50%% loading ($%s billion at $85/MWh and 70%%), against $%s billion ($%s billion) for the complete 12 Hz proposal, and would still depend on GOES." % (
+            f0(-ester_all[("America", 60, "low")] / 1000.0), f0(-ester_all[("America", 60, "high")] / 1000.0),
+            f0(-net_all[("America", 60, "low")] / 1000.0), f0(-net_all[("America", 60, "high")] / 1000.0)), ""]
+
+    L += [
+        "**Events.** Four further benefits depend on something happening. Each is counted as an expected value, the chance of it in a year times what it costs when it does ($M, $40/MWh case). Chances are our educated estimates: mineral-oil fires in large units at 0.15%% a year, of which ester prevents 90%%; two large transformers lost to sabotage a year in the United States, scaled by peak load elsewhere; a five-year import blockade with a 1%% chance in any year; and, in America, ten years of data-center growth with half of it held up by the transformer queue.", "",
+        "| System, years | Net after design savings | Fire damage | Sabotage | Blockade | Data centers | Net, all counted |",
+        "|:---|:---|:---|:---|:---|:---|:---|",
+    ]
+    for (name, *_r) in SYSTEMS:
+        for yrs in periods:
+            key = (name, yrs, "low")
+            v = dict(event_sav[key])
+            L.append("| %s, %d | %s | %s | %s | %s | %s | **%s** |" % (
+                name, yrs, fs(design_sav[key][2]), f0(v["Fire damage"]), f0(v["Sabotage"]), f0(v["Blockade"]), f0(v["Data centers"]), fs(net_all[key])))
+    L += ["", "The blockade is the largest of the four, and the one that rests most on judgment: each 0.1%% of yearly chance is worth $%.0f billion to America over 30 years. Break-even chances are in {{s:id02051}}." % (
+        event_sav[("America", 30, "low")][2][1] / 10.0 / 1000.0), ""]
 
     # B.10 All-DC comparison
-    am30 = dc_net[("America", 30, "low")] - design_sav[("America", 30, "low")][2]
-    am60 = dc_net[("America", 60, "low")] - design_sav[("America", 60, "low")][2]
+    am30 = dc_all[("America", 30, "low")] - net_all[("America", 30, "low")]
+    am60 = dc_all[("America", 60, "low")] - net_all[("America", 60, "low")]
     L += [
         "## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid", "",
-        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices it on an optimistic \"even if that hardware existed\" basis (every transformer stage an SST of 15-year field life and 95.5–96.5%% efficiency). Both grids are shown against today's, each with all the design savings it would have: the all-DC grid is credited with DC at the home, feeder copper, fire vaults and the absence of oil (low-price 50%% loading, $M):", "",
+        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices it on an optimistic \"even if that hardware existed\" basis (every transformer stage an SST of 15-year field life and 95.5–96.5%% efficiency). Both grids are shown against today's, each with every saving it would have, events included: the all-DC grid is credited with DC at the home, feeder copper, fire vaults, and the absence of oil and oil fires (low-price 50%% loading, $M):", "",
         "| System | Years | 12 Hz Proposal, Net | All-DC Grid, Net | All-DC Costs More By |",
         "|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
         for yrs in periods:
-            a_, b_ = design_sav[(name, yrs, "low")][2], dc_net[(name, yrs, "low")]
+            a_, b_ = net_all[(name, yrs, "low")], dc_all[(name, yrs, "low")]
             L.append("| %s | %d yr | %s | %s | %s |" % (name, yrs, fs(a_), fs(b_), f0(b_ - a_)))
     L += ["", "In every country and at both horizons the all-DC grid costs far more than the 12 Hz proposal: for America, **$%.1f trillion** more over 30 years and **$%.1f trillion** more over 60, driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (am30 / 1e6, am60 / 1e6), ""]
 

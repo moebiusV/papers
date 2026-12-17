@@ -192,3 +192,23 @@ section,case,quantity,value,unit
 12c alternatives net of savings,Japan 30yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),42721 / 908349 / 785,$ million
 12c alternatives net of savings,Japan 60yr low,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-74695 / 1651356 / -80589,$ million
 12c alternatives net of savings,Japan 60yr high,proposal / all-DC / 60 Hz with ester only ($M against today's grid),-14870 / 1774761 / -57563,$ million
+12d events,America 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",6666 / 2640 / 533940 / 138000 / -658560 / 3166560 / -747,$ million
+12d events,America 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",4762 / 2640 / 533940 / 138000 / -584698 / 3287590 / -911,$ million
+12d events,America 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",13332 / 5280 / 1067879 / 138000 / -1644443 / 6240204 / -398377,$ million
+12d events,America 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",9523 / 5280 / 1067879 / 138000 / -1416503 / 6458953 / -285309,$ million
+12d events,Germany 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",664 / 263 / 126171 / 0 / -103310 / 427830 / 5,$ million
+12d events,Germany 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",474 / 263 / 126171 / 0 / -84120 / 521256 / -34,$ million
+12d events,Germany 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",1328 / 526 / 252342 / 0 / -280123 / 821887 / -39591,$ million
+12d events,Germany 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",948 / 526 / 252342 / 0 / -234855 / 1005162 / -28355,$ million
+12d events,Zambia 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",19 / 8 / 10957 / 0 / -47238 / 1157 / -7491,$ million
+12d events,Zambia 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",14 / 8 / 10957 / 0 / -46947 / 91 / -7352,$ million
+12d events,Zambia 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",39 / 15 / 21914 / 0 / -97152 / 834 / -16155,$ million
+12d events,Zambia 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",28 / 15 / 21914 / 0 / -96296 / -1318 / -15541,$ million
+12d events,Hong Kong 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",85 / 34 / 3907 / 0 / -880 / 60272 / -55,$ million
+12d events,Hong Kong 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",60 / 34 / 3907 / 0 / 913 / 65406 / -44,$ million
+12d events,Hong Kong 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",169 / 67 / 7814 / 0 / -9020 / 118189 / -5107,$ million
+12d events,Hong Kong 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",121 / 67 / 7814 / 0 / -4382 / 128180 / -3657,$ million
+12d events,Japan 30yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",1398 / 553 / 40320 / 0 / -20919 / 842878 / -576,$ million
+12d events,Japan 30yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",998 / 553 / 40320 / 0 / 850 / 907351 / -490,$ million
+12d events,Japan 60yr low,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",2795 / 1107 / 80640 / 0 / -159237 / 1648561 / -83937,$ million
+12d events,Japan 60yr high,"fire / sabotage / blockade / data centers / net: proposal, all-DC, ester only ($M)",1997 / 1107 / 80640 / 0 / -98614 / 1772765 / -60113,$ million
