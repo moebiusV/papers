@@ -1,9 +1,11 @@
 Source: CBRE Research
-Title: North America Data Center Trends H2 2024 & H2 2025
-Retrieved: 2026-12-17 via web search
+Title: North America Data Center Trends H2 2024 (Feb 2025) & H2 2025 (Feb 2026)
+Canonical URLs:
+- https://www.cbre.com/insights/reports/north-america-data-center-trends-h2-2024
+- https://www.cbre.com/insights/reports/north-america-data-center-trends-h2-2025
+Access Note: Direct curl returned HTTP 403 Cloudflare challenge (cf-mitigated: challenge) on 2026-12-17; figures verified via web search index results on cbre.com and Utility Dive.
 
-Verified Key Figures:
-- H2 2024 wholesale colocation average asking rental rate: $184.06 / kW-month ($2.21M / MW-year)
-- H2 2025 wholesale colocation average asking rental rate: $196.00 / kW-month ($2.35M / MW-year)
-- Market vacancy rate: 1.4% (primary North American markets), 74.3% pre-leased under construction
+Verified Key Figures (250-500 kW primary wholesale colocation markets):
+- H2 2024 average asking rate: $184.06 / kW-month (+12.6% YoY; $2.21M / MW-year) at 1.9% vacancy
+- H2 2025 average asking rate: $194.95-$196.25 / kW-month (+6.5-6.6% YoY; $2.34-$2.35M / MW-year) at 1.4% vacancy
 - Used in calc/model.py Section 13 (dc_val = 1.5, 2.3, 5.0 $M/MW-yr covering conservative wholesale, CBRE H2 2024-2025 colocation, and AI compute) and Appendix B §B.12.

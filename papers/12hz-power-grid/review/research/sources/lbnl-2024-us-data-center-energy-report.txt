@@ -1,9 +1,11 @@
-Source: U.S. Department of Energy / Lawrence Berkeley National Laboratory (LBNL)
+Source: U.S. Department of Energy (DOE) / Lawrence Berkeley National Laboratory (LBNL)
 Title: 2024 United States Data Center Energy Usage Report (LBNL-2001637, Dec 2024)
-Retrieved: 2026-12-17 via web search
+Canonical Report URL: https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf (redirects to https://escholarship.org/uc/item/32d6m0d1, gated behind AWS WAF challenge on 2026-12-17)
+Archived Official DOE Primary Press Release: doe-2024-lbnl-data-center-release.html (HTTP 200 from https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers, saved 2026-12-17)
 
-Verified Key Figures:
-- 2023 US data center electricity consumption: 176 TWh (~4.4% of total US electricity)
-- Projected 2028 US data center electricity consumption: 325 to 580 TWh (6.7% to 12.0% of US electricity)
+Verified Key Figures (confirmed directly in archived DOE HTML release):
+- 2014 US data center electricity usage: 58 TWh
+- 2023 US data center electricity usage: 176 TWh (~4.4% of total US electricity)
+- Projected 2028 US data center electricity usage: 325 to 580 TWh (~6.7% to 12% of total US electricity)
 - Implied 5-year incremental average load (2023 -> 2028): (325 - 176) to (580 - 176) TWh / 8,760 h / 5 yr = 3.4 to 9.2 GW/yr average (~4 to 12 GW/yr peak demand growth)
 - Used in calc/model.py Section 13 (dc_gw = 4.0 to 12.0 GW/yr peak) and Appendix B §B.12.

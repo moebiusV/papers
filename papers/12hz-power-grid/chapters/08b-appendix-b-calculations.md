@@ -146,9 +146,11 @@ Each national or regional grid is priced end-to-end as the difference between re
 
 *Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.
 
+**High-price / 70% loading sensitivity (60-yr Mature NOES+Al):** The saving vs. mineral-oil GOES in America (-183,081 M at $40/MWh wholesale and 50% load) depends on energy prices. At industrial electricity rates and 70% loading, higher core-loss bills flip America to **+167,009 M** vs. mineral-oil GOES (**+417,007 M** vs. symmetric ester GOES), Germany to **+93,205 M** vs. mineral-oil (**+118,100 M** vs. ester), and Zambia to **+306 M** vs. mineral-oil (**+1,032 M** vs. ester).
+
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
-**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency), showing that even granting the missing hardware it still loses by roughly an order of magnitude (~7–10× above peacetime NOES before even counting 60 Hz ester parity):
+**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency). Across countries and horizons, all-DC adds **~7–10× the incremental cost** above peacetime 12 Hz NOES (or **~4.5× total 30-year transformer/backbone TCO** in America once today's ~$503,546 M 60 Hz transformer baseline is included):
 
 | System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mat. vs Min-Oil) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |
 |:---|:---|:---|:---|:---|:---|
@@ -163,29 +165,29 @@ Each national or regional grid is priced end-to-end as the difference between re
 | Japan | 30 yr | +92,570 | +44,177 | +865,797 | +773,227 to +821,620 |
 | Japan | 60 yr | +177,383 | +8,151 | +1,731,593 | +1,554,211 to +1,723,442 |
 
-Across every country and horizon, the proposed all-DC grid costs **roughly an order of magnitude more (~7–10×)** than peacetime NOES 12 Hz AC (and far more against mature NOES+Al), driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
+Across every country and horizon, the proposed all-DC grid adds **roughly an order of magnitude (~7–10×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~4.5× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
 
 ## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes
 
 Two real economic costs are omitted from peacetime TCO above: (1) **ordinary-year transformer waits**, where failed units leave load unserved during multi-year import queues (DOE 2024: 36+ months for 500 MVA; DIIS 2026: 12–18 months production + 6–8 months procurement for 50 MVA), and (2) **multi-year supply-chain shocks** (silicon embargoes, GOES embargoes, or general blockades). Energy not served is valued conservatively at national GDP per kWh consumed. Because 12 Hz uses rotary ties and passive compound rectifiers (with natural appliance turnover), it carries **zero silicon in the backbone or ties**.
 
-Ordinary-year transformer wait cost (baseline assumes 3% annual failure rate in Zambia due to lightning/overloads and 1% elsewhere, with equal 3% spares on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with spares):
+Ordinary-year transformer wait cost (baseline assumes 3% annual failure rate in Zambia due to lightning/overloads and 1% elsewhere; **Zambia holds 0% transformer and 0% silicon spares**, whereas the other four systems hold **3% transformer spares and 10% silicon spares** on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with held spares):
 
-| System | VOLL ($/kWh) | Imported (No Spares) | Imported (3% Spares) | Local 12 Hz (3% Spares) | 30-Yr Wait Saving |
+| System | VOLL ($/kWh) | Imported (No Spares) | Imported (Held Spares) | Local 12 Hz (Held Spares) | 30-Yr Wait Saving |
 |:---|:---|:---|:---|:---|:---|
-| America | $6.90 | $478,500 M/yr | $0 M/yr | $0 M/yr | $0 M |
-| Germany | $10.09 | $77,550 M/yr | $0 M/yr | $0 M/yr | $0 M |
-| Zambia | $1.95 | $1,386 M/yr | $672 M/yr | $0 M/yr | $20,160 M |
-| Hong Kong | $8.75 | $6,715 M/yr | $0 M/yr | $0 M/yr | $0 M |
-| Japan | $5.21 | $69,300 M/yr | $0 M/yr | $0 M/yr | $0 M |
+| America (3% spares) | $6.90 | $478,500 M/yr | $0 M/yr | $0 M/yr | $0 M |
+| Germany (3% spares) | $10.09 | $77,550 M/yr | $0 M/yr | $0 M/yr | $0 M |
+| Zambia (0% spares) | $1.95 | $1,386 M/yr | $1,386 M/yr | $413 M/yr | $29,190 M |
+| Hong Kong (3% spares) | $8.75 | $6,715 M/yr | $0 M/yr | $0 M/yr | $0 M |
+| Japan (3% spares) | $5.21 | $69,300 M/yr | $0 M/yr | $0 M/yr | $0 M |
 
-Because `1%/yr × 36 months = 3.0%` matches a 3% strategic spares stock exactly, the four 1%/yr countries sit at the zero-unserved threshold in ordinary years while Zambia shows sensitivity to its 3× failure multiplier. Varying failure rate and spares coverage shows the underlying sensitivity across grids (share of average load unserved during replacement queues):
+For the four systems holding `3%` spares, `1%/yr × 36 months = 3.0%` sits right at the zero-unserved threshold in ordinary years, whereas with `0%` spares in Zambia even local manufacture still leaves **$413 M/yr** of unserved energy during its 0.5–12 month shop queue (cutting wait losses by 70%, from **$1,386 M/yr**, and showing that 12 Hz speeds recovery without removing the need to stock strategic spares). Varying failure rate and spares coverage shows the underlying sensitivity across grids (share of average load unserved, Imported / Local 12 Hz):
 
-| Annual Failure Rate | 2% Spares (Imp. / Local) | 3% Spares (Imp. / Local) | 5% Spares (Imp. / Local) |
-|:---|:---|:---|:---|
-| 1%/yr | 0.20% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% |
-| 2%/yr | 1.60% / 0.00% | 1.00% / 0.00% | 0.20% / 0.00% |
-| 3%/yr | 3.00% / 0.20% | 2.40% / 0.00% | 1.20% / 0.00% |
+| Annual Failure | 0% Spares | 2% Spares | 3% Spares | 5% Spares |
+|:---|:---|:---|:---|:---|
+| 1%/yr | 1.65% / 0.49% | 0.20% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% |
+| 2%/yr | 3.30% / 0.98% | 1.60% / 0.00% | 1.00% / 0.00% | 0.20% / 0.00% |
+| 3%/yr | 4.95% / 1.47% | 3.00% / 0.20% | 2.40% / 0.00% | 1.20% / 0.00% |
 
 Five-year embargo or blockade savings per event ($M) and the **annual event probability** required for one event to repay the 30-year 12 Hz premium (comparing Peacetime NOES / Mature NOES+Al against present 50/60 Hz):
 
@@ -197,9 +199,9 @@ Five-year embargo or blockade savings per event ($M) and the **annual event prob
 | Germany | Silicon embargo (chips only) | $270,170 M | 0.7% / 0.4% |
 | Germany | Steel & transformer embargo | $150,400 M | 1.3% / 0.8% |
 | Germany | Full blockade (all imports) | $420,570 M | 0.5% / 0.3% |
-| Zambia | Silicon embargo (chips only) | $17,568 M | 0.2% / 0.1% |
-| Zambia | Steel & transformer embargo | $10,752 M | 0.4% / 0.2% |
-| Zambia | Full blockade (all imports) | $28,320 M | 0.1% / 0.1% |
+| Zambia | Silicon embargo (chips only) | $21,788 M | 0.2% / 0.1% |
+| Zambia | Steel & transformer embargo | $14,735 M | 0.3% / 0.1% |
+| Zambia | Full blockade (all imports) | $36,523 M | 0.1% / 0.1% |
 | Hong Kong | Silicon embargo (chips only) | $0 M | — / — |
 | Hong Kong | Steel & transformer embargo | $13,024 M | 2.0% / 1.2% |
 | Hong Kong | Full blockade (all imports) | $13,024 M | 2.0% / 1.2% |
@@ -207,11 +209,11 @@ Five-year embargo or blockade savings per event ($M) and the **annual event prob
 | Japan | Steel & transformer embargo | $134,400 M | 2.3% / 1.1% |
 | Japan | Full blockade (all imports) | $134,400 M | 2.3% / 1.1% |
 
-In Zambia, avoiding ordinary-year transformer waits saves **$20,160 M over 30 years** at the 3%/yr baseline (and remains strongly positive across lower failure rates whenever spares sit below ~3%), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent, America reaches **-183,081 M** (while Germany sits at **+26,801 M**); under **symmetric 60-yr natural ester** on both grids, America sits at **+166,917 M** and Germany at **+61,654 M**, still breaking even at well under **1%/yr** blockade probability.
+In Zambia (`0%` spares), avoiding ordinary-year transformer waits saves **$29,190 M over 30 years** at the 3%/yr baseline and remains strongly positive even at 1%/yr (`1.65% → 0.49%`) or 2%/yr (`3.30% → 0.98%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent at wholesale energy prices (`$40/MWh`, 50% load), America reaches **-183,081 M** (**$183,081 M** saving; flipping to **+167,009 M** at `$85/MWh`, 70% load, while Germany sits at **+26,801 M**); under **symmetric 60-yr natural ester** on both grids, America sits at **+166,917 M** and Germany at **+61,654 M**, still breaking even at well under **1%/yr** blockade probability.
 
 ## {{s:id02052}} — Data Centers and Rapid Grid Expansion
 
-Where load grows faster than the global GOES queue, the transformer wait becomes a direct revenue loss. The U.S. Department of Energy / Lawrence Berkeley National Laboratory *2024 United States Data Center Energy Usage Report* (December 2024) documents U.S. data-center electricity consumption rising from **176 TWh in 2023** (4.4% of U.S. electricity) to **325–580 TWh by 2028** (6.7%–12%), an addition of 3.4–9.2 GW/year average load (4–12 GW/year peak). CBRE's *North America Data Center Trends* reports wholesale colocation pricing climbing to **$184/kW-month (H2 2024) and $196/kW-month (H2 2025)**, equal to **$2.21–$2.35 million per MW-year** at 1.4% vacancy, while AI compute revenue is higher still.
+Where load grows faster than the global GOES queue, the transformer wait becomes a direct revenue loss. The U.S. Department of Energy / Lawrence Berkeley National Laboratory *2024 United States Data Center Energy Usage Report* (December 2024) documents U.S. data-center electricity consumption rising from **176 TWh in 2023** (4.4% of U.S. electricity) to **325–580 TWh by 2028** (6.7%–12%), an addition of 3.4–9.2 GW/year average load (4–12 GW/year peak). CBRE's *North America Data Center Trends* reports wholesale colocation pricing climbing to **$184.06/kW-month at 1.9% vacancy (H2 2024) and $194.95–$196.25/kW-month at 1.4% vacancy (H2 2025)**, equal to **$2.21–$2.35 million per MW-year**, while AI compute revenue is higher still.
 
 Building the 50 MVA and 500 MVA connection transformers locally at 12 Hz cuts the queue by **1.38 years** at 50 MVA (24 vs. 7.5 months) and **2.00 years** at 500 MVA (36 vs. 12 months). Against the 60 Hz HV transformers per gigawatt ($158 M over 30 years), the 12 Hz premium is **$213 M/GW** at first-article IF prices and **$63 M/GW** in the mature NOES build, just **0.6% to 2.1%** of a $10 billion/GW data-center shell (before servers):
 

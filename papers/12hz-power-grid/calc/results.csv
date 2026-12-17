@@ -114,23 +114,23 @@ section,case,quantity,value,unit
 "11 all-dc comparison (30yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),109955 / 75388 / 940085,$ million
 "11 all-dc comparison (60yr, low)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),177383 / 8151 / 1731593,$ million
 "11 all-dc comparison (60yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),213281 / 92401 / 1880170,$ million
-12 ordinary-year wait,America,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,6.90 / $0M/yr / $0M/yr / $0M,
+12 ordinary-year wait,America,VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving,6.90 / $0M/yr / $0M/yr / $0M,
 12 embargo 5-yr (America),Silicon embargo (chips only),5-yr saving ($M),851799,$ million
 12 embargo 5-yr (America),Steel & transformer embargo,5-yr saving ($M),928000,$ million
 12 embargo 5-yr (America),Full blockade (all imports),5-yr saving ($M),1779799,$ million
-12 ordinary-year wait,Germany,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,10.09 / $0M/yr / $0M/yr / $0M,
+12 ordinary-year wait,Germany,VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving,10.09 / $0M/yr / $0M/yr / $0M,
 12 embargo 5-yr (Germany),Silicon embargo (chips only),5-yr saving ($M),270170,$ million
 12 embargo 5-yr (Germany),Steel & transformer embargo,5-yr saving ($M),150400,$ million
 12 embargo 5-yr (Germany),Full blockade (all imports),5-yr saving ($M),420570,$ million
-12 ordinary-year wait,Zambia,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,1.95 / $672M/yr / $0M/yr / $20160M,
-12 embargo 5-yr (Zambia),Silicon embargo (chips only),5-yr saving ($M),17568,$ million
-12 embargo 5-yr (Zambia),Steel & transformer embargo,5-yr saving ($M),10752,$ million
-12 embargo 5-yr (Zambia),Full blockade (all imports),5-yr saving ($M),28320,$ million
-12 ordinary-year wait,Hong Kong,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,8.75 / $0M/yr / $0M/yr / $0M,
+12 ordinary-year wait,Zambia,VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving,1.95 / $1386M/yr / $413M/yr / $29190M,
+12 embargo 5-yr (Zambia),Silicon embargo (chips only),5-yr saving ($M),21788,$ million
+12 embargo 5-yr (Zambia),Steel & transformer embargo,5-yr saving ($M),14735,$ million
+12 embargo 5-yr (Zambia),Full blockade (all imports),5-yr saving ($M),36523,$ million
+12 ordinary-year wait,Hong Kong,VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving,8.75 / $0M/yr / $0M/yr / $0M,
 12 embargo 5-yr (Hong Kong),Silicon embargo (chips only),5-yr saving ($M),0,$ million
 12 embargo 5-yr (Hong Kong),Steel & transformer embargo,5-yr saving ($M),13024,$ million
 12 embargo 5-yr (Hong Kong),Full blockade (all imports),5-yr saving ($M),13024,$ million
-12 ordinary-year wait,Japan,VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving,5.21 / $0M/yr / $0M/yr / $0M,
+12 ordinary-year wait,Japan,VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving,5.21 / $0M/yr / $0M/yr / $0M,
 12 embargo 5-yr (Japan),Silicon embargo (chips only),5-yr saving ($M),0,$ million
 12 embargo 5-yr (Japan),Steel & transformer embargo,5-yr saving ($M),134400,$ million
 12 embargo 5-yr (Japan),Full blockade (all imports),5-yr saving ($M),134400,$ million
@@ -140,12 +140,15 @@ section,case,quantity,value,unit
 13 data centers,500 MVA ($1.5M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$3000M / 14x / 48x,
 13 data centers,500 MVA ($2.3M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$4600M / 22x / 73x,
 13 data centers,500 MVA ($5.0M/MW-yr),avoided wait value/GW / ROI (IF / Mat),$10000M / 47x / 159x,
+12 wait sensitivity,"1% fail, 0% spares",unserved load % (imported vs local 12 Hz),1.65% vs 0.49%,
 12 wait sensitivity,"1% fail, 2% spares",unserved load % (imported vs local 12 Hz),0.20% vs 0.00%,
 12 wait sensitivity,"1% fail, 3% spares",unserved load % (imported vs local 12 Hz),0.00% vs 0.00%,
 12 wait sensitivity,"1% fail, 5% spares",unserved load % (imported vs local 12 Hz),0.00% vs 0.00%,
+12 wait sensitivity,"2% fail, 0% spares",unserved load % (imported vs local 12 Hz),3.30% vs 0.98%,
 12 wait sensitivity,"2% fail, 2% spares",unserved load % (imported vs local 12 Hz),1.60% vs 0.00%,
 12 wait sensitivity,"2% fail, 3% spares",unserved load % (imported vs local 12 Hz),1.00% vs 0.00%,
 12 wait sensitivity,"2% fail, 5% spares",unserved load % (imported vs local 12 Hz),0.20% vs 0.00%,
+12 wait sensitivity,"3% fail, 0% spares",unserved load % (imported vs local 12 Hz),4.95% vs 1.47%,
 12 wait sensitivity,"3% fail, 2% spares",unserved load % (imported vs local 12 Hz),3.00% vs 0.20%,
 12 wait sensitivity,"3% fail, 3% spares",unserved load % (imported vs local 12 Hz),2.40% vs 0.00%,
 12 wait sensitivity,"3% fail, 5% spares",unserved load % (imported vs local 12 Hz),1.20% vs 0.00%,

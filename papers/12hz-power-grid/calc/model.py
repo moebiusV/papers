@@ -302,7 +302,7 @@ trf_life_min = inp("mean life, mineral-oil 60 Hz transformer", 32.0, "years", "D
 trf_life_est = inp("service life, natural-ester transformer (12 Hz or 60 Hz)", 60.0, "years", "IEEE C57.154 / IEC 60076-14 (5-8x Kraft paper life extension; conservative 60 yr)")
 ester_60_pf  = inp("price multiplier for natural ester on 60 Hz GOES", 1.08, "times", "book Part IV: +5-10% ester surcharge on 60 Hz GOES unit")
 om_rate      = inp("annual transformer maintenance", 0.01, "fraction of purchase", "standard 1%/yr utility O&M estimate")
-sp_hv_eq     = inp("equal HV spares inventory (both grids)", 0.05, "fraction of HV purchase", "like-for-like 5% strategic spares")
+sp_hv_eq     = inp("equal HV spares inventory (both grids)", 0.05, "fraction of HV purchase", "like-for-like 5% strategic spares") # v2 equal-spares sensitivity only; ordinary-year & embargo waits use spares_cov_map below
 sp_hv_3p1    = inp("hardened 3+1 single-phase spares (optional 12 Hz package)", 1.0 / 3.0, "fraction of HV purchase", "book Part IV: three active single-phase tanks + one on-site spare")
 sp_small     = inp("distribution spares inventory", 0.02, "fraction of dist purchase", "standard 2% utility stock")
 sp_eq        = inp("converter/reactor/capacitor spares", 0.05, "fraction of equipment price", "5% spares")
@@ -532,11 +532,17 @@ fail_mult    = 3.0
 outage_share = (0.2, 0.4, 1.0)
 wait_base    = (36.0, 24.0, 3.0)   # months: DOE 36m 500 MVA, DIIS+proc 24m 50 MVA, 3m dist
 wait_loc     = (12.0, 7.5, 0.5)    # months: local workshop 12 Hz
-spares_cov   = 0.03
-hv_reroute   = 0.5
-lam_si       = 0.07
-si_mult      = 2.0
-si_spares    = 0.10
+spares_cov     = 0.03
+spares_cov_map = {"America": 0.03, "Germany": 0.03, "Zambia": 0.0, "Hong Kong": 0.03, "Japan": 0.03}
+inp("held transformer spares coverage", "3% (Zambia 0%)", "fraction of fleet",
+    "ZESCO holds 0% spares; 3% strategic stock assumed for US, Germany, Hong Kong, Japan")
+hv_reroute     = 0.5
+lam_si         = 0.07
+si_mult        = 2.0
+si_spares      = 0.10
+si_spares_map  = {"America": 0.10, "Germany": 0.10, "Zambia": 0.0, "Hong Kong": 0.10, "Japan": 0.10}
+inp("held HVDC/inverter silicon spares", "10% (Zambia 0%)", "fraction of valve stock",
+    "Zambia holds 0% silicon spares; 10% module stock assumed elsewhere")
 cut_G        = 0.80
 cut_N        = 0.30
 
@@ -562,11 +568,11 @@ def tier_unserved(mult, D, local, sp=spares_cov):
         tot += outage_share[tier] * min(1.0, f_)
     return min(1.0, tot)
 
-def f_silicon(D, mult, R=R_si):
+def f_silicon(D, mult, si_sp=si_spares, R=R_si):
     T = D + R; steps = 200; f_ = 0.0
     for i in range(steps):
         tt = (i + 0.5) * T / steps
-        f_ += min(1.0, max(0.0, lam_si * mult * tt - si_spares)) / steps
+        f_ += min(1.0, max(0.0, lam_si * mult * tt - si_sp)) / steps
     return f_
 
 SCEN = (
@@ -583,20 +589,22 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     mult = fail_mult if name == "Zambia" else 1.0
     smult = si_mult if name == "Zambia" else 1.0
     hv_share = sum(MW for (Lkm, MW) in cors) / peak
+    sp_c = spares_cov_map[name]
+    si_sp_c = si_spares_map[name]
     # Ordinary-year wait
     row = []
-    for waits, spc in ((wait_base, 0.0), (wait_base, spares_cov), (wait_loc, spares_cov)):
+    for waits, spc in ((wait_base, 0.0), (wait_base, sp_c), (wait_loc, sp_c)):
         c = sum(outage_share[t] * max(0.0, fail * mult * waits[t] / 12.0 - spc) for t in (0, 1, 2))
         gwh = c * mean_MW * 8760.0 / 1000.0
         row.append((c, gwh, gwh * voll))
     zall[name] = row
-    put("12 ordinary-year wait", name, "VOLL ($/kWh) / Imported 3pct spares / Local 12Hz / 30yr saving",
+    put("12 ordinary-year wait", name, "VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving",
         "%.2f / $%.0fM/yr / $%.0fM/yr / $%.0fM" % (voll, row[1][2], row[2][2], (row[1][2] - row[2][2]) * 30.0), "")
     for (sc_name, trf_ok, si_cut) in SCEN:
         for D in D_events:
-            fb  = 0.0 if trf_ok else tier_unserved(mult, D, False)
-            f12 = 0.0 if trf_ok else tier_unserved(mult, D, True)
-            fsi = f_silicon(D, smult) if si_cut else 0.0
+            fb  = 0.0 if trf_ok else tier_unserved(mult, D, False, sp=sp_c)
+            f12 = 0.0 if trf_ok else tier_unserved(mult, D, True, sp=sp_c)
+            fsi = f_silicon(D, smult, si_sp=si_sp_c) if si_cut else 0.0
             e_base = mean_MW * 8760.0 * (fb * D + hv_share * hv_reroute * fsi * (D + R_si))
             e_12   = mean_MW * 8760.0 * (f12 * D)
             ben = (e_base - e_12) * 1000.0 * voll / 1e6
@@ -606,7 +614,7 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
     # GOES vs NOES steel embargo
     serow = []
     for D in D_events:
-        fb = tier_unserved(mult, D, False); f12 = tier_unserved(mult, D, True)
+        fb = tier_unserved(mult, D, False, sp=sp_c); f12 = tier_unserved(mult, D, True, sp=sp_c)
         b_g = mean_MW * 8760.0 * (fb * cut_G * D - f12 * D) * 1000.0 * voll / 1e6
         b_n = mean_MW * 8760.0 * (fb * cut_N * D - f12 * D) * 1000.0 * voll / 1e6
         serow.append((D, b_g, b_n))
@@ -649,7 +657,7 @@ for ti, tname in enumerate(("50 MVA", "500 MVA")):
 # Failure-rate x spares sensitivity per 1,000 MW (fraction unserved on imported vs local 12 Hz)
 wait_sens = []
 for f_yr in (0.01, 0.02, 0.03):
-    for sp_cov in (0.02, 0.03, 0.05):
+    for sp_cov in (0.0, 0.02, 0.03, 0.05):
         c_imp = sum(outage_share[t] * max(0.0, f_yr * wait_base[t] / 12.0 - sp_cov) for t in (0, 1, 2))
         c_loc = sum(outage_share[t] * max(0.0, f_yr * wait_loc[t] / 12.0 - sp_cov) for t in (0, 1, 2))
         wait_sens.append((f_yr, sp_cov, c_imp, c_loc))
@@ -847,13 +855,28 @@ def appendix():
             min_cell = fs(o["tot_mat_noes"][2]) if yrs == 60 else "—"
             L.append("| %s | %d | %s | %s | %s | %s | %s | −%s |" % (
                 name, yrs, fs(o["tot_if"][0]), fs(o["tot_noes"][0]), fs(o["tot_mat_noes"][0]), sym_cell, min_cell, f0(o["cu_offset"])))
-    L += ["", "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.", ""]
+    am60_hi = sys_out[("America", 60, "high")]
+    de60_hi = sys_out[("Germany", 60, "high")]
+    zb60_hi = sys_out[("Zambia", 60, "high")]
+    L += [
+        "",
+        "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.", "",
+        "**High-price / 70%% loading sensitivity (60-yr Mature NOES+Al):** The saving vs. mineral-oil GOES in America (%s M at $40/MWh wholesale and 50%% load) depends on energy prices. At industrial electricity rates and 70%% loading, higher core-loss bills flip America to **%s M** vs. mineral-oil GOES (**%s M** vs. symmetric ester GOES), Germany to **%s M** vs. mineral-oil (**%s M** vs. ester), and Zambia to **%s M** vs. mineral-oil (**%s M** vs. ester)." % (
+            fs(sys_out[("America", 60, "low")]["tot_mat_noes"][2]),
+            fs(am60_hi["tot_mat_noes"][2]), fs(am60_hi["tot_mat_noes"][3]),
+            fs(de60_hi["tot_mat_noes"][2]), fs(de60_hi["tot_mat_noes"][3]),
+            fs(zb60_hi["tot_mat_noes"][2]), fs(zb60_hi["tot_mat_noes"][3])),
+        "",
+    ]
 
     # B.10 All-DC comparison
     ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]
+    am_base30_tco = fleet_tco(loadings[0], "GOES 60 Hz", SYSTEMS[0][4][0], 30) * (SYSTEMS[0][1] / 1000.0)
+    am_dc_tot_ratio = (am_base30_tco + dcs[("America", 30, "low")][4]) / (am_base30_tco + dcs[("America", 30, "low")][0])
     L += [
         "## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid", "",
-        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis against the present 50/60 Hz grid (30-year and 60-year TCO v1, low-price 50%% loading, $M above present grid; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency), showing that even granting the missing hardware it still loses by roughly an order of magnitude (~%.0f–%.0f× above peacetime NOES before even counting 60 Hz ester parity):" % (min(ratios_noes), max(ratios_noes)), "",
+        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50%% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency). Across countries and horizons, all-DC adds **~%.0f–%.0f× the incremental cost** above peacetime 12 Hz NOES (or **~%.1f× total 30-year transformer/backbone TCO** in America once today's ~$%s M 60 Hz transformer baseline is included):" % (
+            min(ratios_noes), max(ratios_noes), am_dc_tot_ratio, f0(am_base30_tco)), "",
         "| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mat. vs Min-Oil) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
         "|:---|:---|:---|:---|:---|:---|",
     ]
@@ -862,34 +885,36 @@ def appendix():
             no1, if1, mat_e, mat_s, dc1, dc2 = dcs[(name, yrs, "low")]
             L.append("| %s | %d yr | %s | %s | %s | +%s to +%s |" % (
                 name, yrs, fs(no1), fs(mat_e), fs(dc1), f0(dc1 - no1), f0(dc1 - mat_e)))
-    L += ["", "Across every country and horizon, the proposed all-DC grid costs **roughly an order of magnitude more (~%.0f–%.0f×)** than peacetime NOES 12 Hz AC (and far more against mature NOES+Al), driven by 15-year SST module replacement and continuous switching losses, while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (min(ratios_noes), max(ratios_noes)), ""]
+    L += ["", "Across every country and horizon, the proposed all-DC grid adds **roughly an order of magnitude (~%.0f–%.0f×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~%.1f× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (min(ratios_noes), max(ratios_noes), am_dc_tot_ratio), ""]
 
     # B.11 Resilience, Transformer Wait, and Embargo Break-Even
     L += [
         "## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes", "",
         "Two real economic costs are omitted from peacetime TCO above: (1) **ordinary-year transformer waits**, where failed units leave load unserved during multi-year import queues (DOE 2024: 36+ months for 500 MVA; DIIS 2026: 12–18 months production + 6–8 months procurement for 50 MVA), and (2) **multi-year supply-chain shocks** (silicon embargoes, GOES embargoes, or general blockades). Energy not served is valued conservatively at national GDP per kWh consumed. Because 12 Hz uses rotary ties and passive compound rectifiers (with natural appliance turnover), it carries **zero silicon in the backbone or ties**.", "",
-        "Ordinary-year transformer wait cost (baseline assumes 3%% annual failure rate in Zambia due to lightning/overloads and 1%% elsewhere, with equal 3%% spares on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with spares):", "",
-        "| System | VOLL ($/kWh) | Imported (No Spares) | Imported (3% Spares) | Local 12 Hz (3% Spares) | 30-Yr Wait Saving |",
+        "Ordinary-year transformer wait cost (baseline assumes 3%% annual failure rate in Zambia due to lightning/overloads and 1%% elsewhere; **Zambia holds 0%% transformer and 0%% silicon spares**, whereas the other four systems hold **3%% transformer spares and 10%% silicon spares** on both grids; $M/year and 30-year savings of local 12 Hz manufacture vs. imported with held spares):", "",
+        "| System | VOLL ($/kWh) | Imported (No Spares) | Imported (Held Spares) | Local 12 Hz (Held Spares) | 30-Yr Wait Saving |",
         "|:---|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
         r = zall[name]; voll = RES[name][0] / RES[name][1]
         sv30 = (r[1][2] - r[2][2]) * 30.0
+        disp = "Zambia (0% spares)" if name == "Zambia" else "%s (3%% spares)" % name
         L.append("| %s | $%.2f | $%s M/yr | $%s M/yr | $%s M/yr | $%s M |" % (
-            name, voll, f0(r[0][2]), f0(r[1][2]), f0(r[2][2]), f0(sv30)))
+            disp, voll, f0(r[0][2]), f0(r[1][2]), f0(r[2][2]), f0(sv30)))
 
     L += [
         "",
-        "Because `1%%/yr × 36 months = 3.0%%` matches a 3%% strategic spares stock exactly, the four 1%%/yr countries sit at the zero-unserved threshold in ordinary years while Zambia shows sensitivity to its 3× failure multiplier. Varying failure rate and spares coverage shows the underlying sensitivity across grids (share of average load unserved during replacement queues):", "",
-        "| Annual Failure Rate | 2% Spares (Imp. / Local) | 3% Spares (Imp. / Local) | 5% Spares (Imp. / Local) |",
-        "|:---|:---|:---|:---|",
+        "For the four systems holding `3%%` spares, `1%%/yr × 36 months = 3.0%%` sits right at the zero-unserved threshold in ordinary years, whereas with `0%%` spares in Zambia even local manufacture still leaves **$%s M/yr** of unserved energy during its 0.5–12 month shop queue (cutting wait losses by 70%%, from **$%s M/yr**, and showing that 12 Hz speeds recovery without removing the need to stock strategic spares). Varying failure rate and spares coverage shows the underlying sensitivity across grids (share of average load unserved, Imported / Local 12 Hz):" % (
+            f0(zall["Zambia"][2][2]), f0(zall["Zambia"][1][2])), "",
+        "| Annual Failure | 0% Spares | 2% Spares | 3% Spares | 5% Spares |",
+        "|:---|:---|:---|:---|:---|",
     ]
     for f_yr in (0.01, 0.02, 0.03):
         cells = []
-        for sp_cov in (0.02, 0.03, 0.05):
+        for sp_cov in (0.0, 0.02, 0.03, 0.05):
             ci, cl = next((c1, c2) for (fy, sp, c1, c2) in wait_sens if fy == f_yr and sp == sp_cov)
             cells.append("%.2f%% / %.2f%%" % (100 * ci, 100 * cl))
-        L.append("| %.0f%%/yr | %s | %s | %s |" % (100 * f_yr, cells[0], cells[1], cells[2]))
+        L.append("| %.0f%%/yr | %s | %s | %s | %s |" % (100 * f_yr, cells[0], cells[1], cells[2], cells[3]))
 
     L += ["", "Five-year embargo or blockade savings per event ($M) and the **annual event probability** required for one event to repay the 30-year 12 Hz premium (comparing Peacetime NOES / Mature NOES+Al against present 50/60 Hz):", "",
           "| System | Embargo Scenario | 5-Yr Saving | Break-Even Prob./Yr (NOES / Mature) |",
@@ -912,15 +937,15 @@ def appendix():
     zb_wait30 = (zall["Zambia"][1][2] - zall["Zambia"][2][2]) * 30.0
     L += [
         "",
-        "In Zambia, avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline (and remains strongly positive across lower failure rates whenever spares sit below ~3%%), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent, America reaches **%s M** (while Germany sits at **%s M**); under **symmetric 60-yr natural ester** on both grids, America sits at **%s M** and Germany at **%s M**, still breaking even at well under **1%%/yr** blockade probability." % (
-            f0(zb_wait30), fs(am60_min), fs(de60_min), fs(am60_sym), fs(de60_sym)),
+        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent at wholesale energy prices (`$40/MWh`, 50%% load), America reaches **%s M** (**$%s M** saving; flipping to **%s M** at `$85/MWh`, 70%% load, while Germany sits at **%s M**); under **symmetric 60-yr natural ester** on both grids, America sits at **%s M** and Germany at **%s M**, still breaking even at well under **1%%/yr** blockade probability." % (
+            f0(zb_wait30), fs(am60_min), f0(abs(am60_min)), fs(am60_hi["tot_mat_noes"][2]), fs(de60_min), fs(am60_sym), fs(de60_sym)),
         "",
     ]
 
     # B.12 Data Centers and Rapid Expansion
     L += [
         "## {{s:id02052}} — Data Centers and Rapid Grid Expansion", "",
-        "Where load grows faster than the global GOES queue, the transformer wait becomes a direct revenue loss. The U.S. Department of Energy / Lawrence Berkeley National Laboratory *2024 United States Data Center Energy Usage Report* (December 2024) documents U.S. data-center electricity consumption rising from **176 TWh in 2023** (4.4%% of U.S. electricity) to **325–580 TWh by 2028** (6.7%%–12%%), an addition of 3.4–9.2 GW/year average load (4–12 GW/year peak). CBRE's *North America Data Center Trends* reports wholesale colocation pricing climbing to **$184/kW-month (H2 2024) and $196/kW-month (H2 2025)**, equal to **$2.21–$2.35 million per MW-year** at 1.4%% vacancy, while AI compute revenue is higher still.", "",
+        "Where load grows faster than the global GOES queue, the transformer wait becomes a direct revenue loss. The U.S. Department of Energy / Lawrence Berkeley National Laboratory *2024 United States Data Center Energy Usage Report* (December 2024) documents U.S. data-center electricity consumption rising from **176 TWh in 2023** (4.4%% of U.S. electricity) to **325–580 TWh by 2028** (6.7%%–12%%), an addition of 3.4–9.2 GW/year average load (4–12 GW/year peak). CBRE's *North America Data Center Trends* reports wholesale colocation pricing climbing to **$184.06/kW-month at 1.9%% vacancy (H2 2024) and $194.95–$196.25/kW-month at 1.4%% vacancy (H2 2025)**, equal to **$2.21–$2.35 million per MW-year**, while AI compute revenue is higher still.", "",
         "Building the 50 MVA and 500 MVA connection transformers locally at 12 Hz cuts the queue by **%.2f years** at 50 MVA (24 vs. 7.5 months) and **%.2f years** at 500 MVA (36 vs. 12 months). Against the 60 Hz HV transformers per gigawatt ($%.0f M over 30 years), the 12 Hz premium is **$%.0f M/GW** at first-article IF prices and **$%.0f M/GW** in the mature NOES build, just **%.1f%% to %.1f%%** of a $10 billion/GW data-center shell (before servers):" % (
             dc_avoid[0], dc_avoid[1], hv60, hv_if, hv_mat,
             100 * hv_mat / 10000.0, 100 * hv_if / 10000.0), "",
