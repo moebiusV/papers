@@ -82,7 +82,7 @@ For twenty North American homes, conventional 60 Hz distribution uses four 25 kV
 
 ## {{s:id02047}} — Transformer Fleet per 1,000 MW of Peak Load
 
-Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50% 500 kVA, 30% 100 kVA, 20% 25 kVA on 60 Hz; consolidated to 50% 500 kVA and 50% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price 0.71, no-load 0.73, load loss 0.82). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8% ester premium on GOES). The 60-year tables therefore show symmetric ester-vs-ester alongside the legacy mineral-oil GOES baseline ($M per 1,000 MW):
+Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50% 500 kVA, 30% 100 kVA, 20% 25 kVA on 60 Hz; consolidated to 50% 500 kVA and 50% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price 0.71, no-load 0.73, load loss 0.82). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8% ester premium on GOES). The proposal includes ester, so the 60-year tables compare it with mineral-oil GOES as installed today, and show ester-filled 60 Hz GOES alongside for reference ($M per 1,000 MW):
 
 - **IF 12 Hz (size-matched):** 50–500 MVA at first-article 2.41×, distribution ≤500 kVA at 1.35× Cu, compound consolidation.
 - **NOES 12 Hz (peacetime):** Same size-matched pricing using motor-grade NOES steel (~35% lower no-load loss than IF).
@@ -106,14 +106,14 @@ Every megawatt of peak load crosses one transmission unit (500 MVA), one substat
 | $85/MWh, 50% | 1,691 | 2,986 (+1,294) | 2,757 (+1,066) | 2,149 (+458) |
 | $85/MWh, 70% | 1,470 | 2,567 (+1,096) | 2,404 (+933) | 1,969 (+499) |
 
-60-year fleet TCO with natural ester (diff shown vs. symmetric 60 Hz GOES Est., and vs. 32-yr mineral-oil GOES Min. in brackets; $M/GW):
+60-year fleet TCO with natural ester (in brackets: difference from today's mineral-oil GOES Min., then from 60 Hz GOES if it also used ester, Est.; $M/GW):
 
 | Case | GOES Min. | GOES Est. | IF 12 Hz | NOES 12 Hz | Mat. NOES+Al |
 |:---|:---|:---|:---|:---|:---|
-| $40/MWh, 50% | 1,327 | 866 | 1,448 (+583 / +122) | 1,342 (+477 / +16) | 1,038 (+173 / -288) |
-| $40/MWh, 70% | 1,071 | 742 | 1,239 (+497 / +168) | 1,163 (+421 / +92) | 946 (+204 / -125) |
-| $85/MWh, 50% | 1,691 | 1,230 | 2,251 (+1,021 / +560) | 1,998 (+768 / +307) | 1,694 (+463 / +2) |
-| $85/MWh, 70% | 1,470 | 1,141 | 2,042 (+901 / +572) | 1,861 (+720 / +391) | 1,644 (+503 / +174) |
+| $40/MWh, 50% | 1,327 | 866 | 1,448 (+122 / +583) | 1,342 (+16 / +477) | 1,038 (-288 / +173) |
+| $40/MWh, 70% | 1,071 | 742 | 1,239 (+168 / +497) | 1,163 (+92 / +421) | 946 (-125 / +204) |
+| $85/MWh, 50% | 1,691 | 1,230 | 2,251 (+560 / +1,021) | 1,998 (+307 / +768) | 1,694 (+2 / +463) |
+| $85/MWh, 70% | 1,470 | 1,141 | 2,042 (+572 / +901) | 1,861 (+391 / +720) | 1,644 (+174 / +503) |
 
 ## {{s:id02048}} — Transmission Corridors: AC Compensation vs. HVDC
 
@@ -129,43 +129,45 @@ Compared against 60 Hz AC, 12 Hz AC eliminates extra parallel circuits and cuts 
 
 ## {{s:id02049}} — Five Whole Systems: Total Cost of Ownership
 
-Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio 2.61×, 0% O&M on concrete), rotary frequency ties (25% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). On 60-year horizons, `Symm. Ester (60 yr)` compares 12 Hz Mature NOES+Al against 60 Hz GOES **also running natural ester** (both 60-yr life), whereas `vs. Min. Oil (60 yr)` compares against today's 32-yr mineral-oil fleet ($M, low-price 50% loading case; positive = 12 Hz costs more):
+Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio 2.61×, 0% O&M on concrete), rotary frequency ties (25% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). Every figure is the whole proposal, natural ester included, against **today's grid as it stands** (GOES cores in mineral oil, 32-year transformer life). Over 30 years neither fleet is replaced; over 60 the mineral-oil fleet is bought a second time and the ester fleet is not ($M, low-price 50% loading case; positive = the proposal costs more):
 
-| System | Yr | IF (Size) | NOES | Mat. NOES+Al | Symm. Ester (60 yr) | vs. Min. Oil (60 yr) | Feeder Cu* |
-|:---|:---|:---|:---|:---|:---|:---|:---|
-| America | 30 | +359,051 | +328,223 | +97,393 | — | — | −84,269 |
-| America | 60 | +685,796 | +624,141 | +162,482 | +166,917 | -183,081 | −84,269 |
-| Germany | 30 | +69,358 | +59,366 | +36,380 | — | — | −25,405 |
-| Germany | 60 | +127,169 | +107,185 | +61,213 | +61,654 | +26,801 | −25,405 |
-| Zambia | 30 | +1,264 | +1,228 | +558 | — | — | −1,239 |
-| Zambia | 60 | +2,095 | +2,024 | +684 | +697 | -319 | −1,239 |
-| Hong Kong | 30 | +9,351 | +7,698 | +4,765 | — | — | −1,673 |
-| Hong Kong | 60 | +17,708 | +14,401 | +8,536 | +8,593 | +4,146 | −1,673 |
-| Japan | 30 | +110,743 | +92,570 | +44,177 | — | — | −34,699 |
-| Japan | 60 | +213,729 | +177,383 | +80,597 | +81,527 | +8,151 | −34,699 |
+| System | Yr | IF (Size) | NOES | Mat. NOES+Al | Feeder Cu* |
+|:---|:---|:---|:---|:---|:---|
+| America | 30 | +359,051 | +328,223 | +97,393 | −84,269 |
+| America | 60 | +128,227 | +47,749 | -183,081 | −84,269 |
+| Germany | 30 | +69,358 | +59,366 | +36,380 | −25,405 |
+| Germany | 60 | +71,646 | +49,788 | +26,801 | −25,405 |
+| Zambia | 30 | +1,264 | +1,228 | +558 | −1,239 |
+| Zambia | 60 | +477 | +351 | -319 | −1,239 |
+| Hong Kong | 30 | +9,351 | +7,698 | +4,765 | −1,673 |
+| Hong Kong | 60 | +10,624 | +7,079 | +4,146 | −1,673 |
+| Japan | 30 | +110,743 | +92,570 | +44,177 | −34,699 |
+| Japan | 60 | +96,836 | +56,543 | +8,151 | −34,699 |
 
 *Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.
 
-**High-price / 70% loading sensitivity (60-yr Mature NOES+Al):** The saving vs. mineral-oil GOES in America (-183,081 M at $40/MWh wholesale and 50% load) depends on energy prices. At industrial electricity rates and 70% loading, higher core-loss bills flip America to **+167,009 M** vs. mineral-oil GOES (**+417,007 M** vs. symmetric ester GOES), Germany to **+93,205 M** vs. mineral-oil (**+118,100 M** vs. ester), and Zambia to **+306 M** vs. mineral-oil (**+1,032 M** vs. ester).
+**Power-price sensitivity (60 years, mature NOES+Al):** At $40/MWh wholesale and 50% load the proposal stands at -183,081 M in America against today's grid. At industrial rates and 70% loading, core-loss bills move America to **+167,009 M**, Germany to **+93,205 M** and Zambia to **+306 M**.
+
+For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $350 billion over the same sixty years at the low price and $250 billion at the high one, while still depending on GOES.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
-**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency). Across countries and horizons, all-DC adds **~7–10× the incremental cost** above peacetime 12 Hz NOES (or **~4.5× total 30-year transformer/backbone TCO** in America once today's ~$503,546 M 60 Hz transformer baseline is included):
+**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic "even if that hardware existed" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5% stage efficiency). Over 30 years, across countries, all-DC adds **~7–10× the incremental cost** above peacetime 12 Hz NOES (or **~4.5× total 30-year transformer/backbone TCO** in America once today's ~$503,546 M 60 Hz transformer baseline is included):
 
-| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mat. vs Min-Oil) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |
+| System | Years | 12 Hz System (NOES) | 12 Hz System (Mature) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |
 |:---|:---|:---|:---|:---|:---|
 | America | 30 yr | +328,223 | +97,393 | +3,241,714 | +2,913,491 to +3,144,320 |
-| America | 60 yr | +624,141 | -183,081 | +6,477,967 | +5,853,825 to +6,661,048 |
+| America | 60 yr | +47,749 | -183,081 | +6,477,967 | +6,430,218 to +6,661,048 |
 | Germany | 30 yr | +59,366 | +36,380 | +440,466 | +381,100 to +404,086 |
-| Germany | 60 yr | +107,185 | +26,801 | +874,705 | +767,520 to +847,904 |
+| Germany | 60 yr | +49,788 | +26,801 | +874,705 | +824,917 to +847,904 |
 | Zambia | 30 yr | +1,228 | +558 | +8,781 | +7,552 to +8,223 |
-| Zambia | 60 yr | +2,024 | -319 | +17,322 | +15,297 to +17,641 |
+| Zambia | 60 yr | +351 | -319 | +17,322 | +16,971 to +17,641 |
 | Hong Kong | 30 yr | +7,698 | +4,765 | +61,898 | +54,200 to +57,133 |
-| Hong Kong | 60 yr | +14,401 | +4,146 | +123,316 | +108,915 to +119,170 |
+| Hong Kong | 60 yr | +7,079 | +4,146 | +123,316 | +116,238 to +119,170 |
 | Japan | 30 yr | +92,570 | +44,177 | +865,797 | +773,227 to +821,620 |
-| Japan | 60 yr | +177,383 | +8,151 | +1,731,593 | +1,554,211 to +1,723,442 |
+| Japan | 60 yr | +56,543 | +8,151 | +1,731,593 | +1,675,050 to +1,723,442 |
 
-Across every country and horizon, the proposed all-DC grid adds **roughly an order of magnitude (~7–10×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~4.5× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
+Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~7–10×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~4.5× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
 
 ## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes
 
@@ -209,7 +211,7 @@ Five-year embargo or blockade savings per event ($M) and the **annual event prob
 | Japan | Steel & transformer embargo | $134,400 M | 2.3% / 1.1% |
 | Japan | Full blockade (all imports) | $134,400 M | 2.3% / 1.1% |
 
-In Zambia (`0%` spares), avoiding ordinary-year transformer waits saves **$29,190 M over 30 years** at the 3%/yr baseline and remains strongly positive even at 1%/yr (`1.65% → 0.49%`) or 2%/yr (`3.30% → 0.98%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent at wholesale energy prices (`$40/MWh`, 50% load), America reaches **-183,081 M** (**$183,081 M** saving; flipping to **+167,009 M** at `$85/MWh`, 70% load, while Germany sits at **+26,801 M**); under **symmetric 60-yr natural ester** on both grids, America sits at **+166,917 M** and Germany at **+61,654 M**, still breaking even at well under **1%/yr** blockade probability.
+In Zambia (`0%` spares), avoiding ordinary-year transformer waits saves **$29,190 M over 30 years** at the 3%/yr baseline and remains strongly positive even at 1%/yr (`1.65% → 0.49%`) or 2%/yr (`3.30% → 0.98%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against today's grid at wholesale energy prices (`$40/MWh`, 50% load), America stands at **-183,081 M** (a **$183,081 M** saving; **+167,009 M** at `$85/MWh`, 70% load) and Germany at **+26,801 M**.
 
 ## {{s:id02052}} — Data Centers and Rapid Grid Expansion
 

@@ -20,5 +20,5 @@ rolled worldwide that is immune to magnetic aging and matches 50 Hz GOES core lo
 single GOES mill. Paired with hermetically sealed rapeseed natural ester dielectric, 12 / 12.5 Hz
 vacuum switchgear, and compound 12-pulse 380 V DC consumer delivery, the architecture eliminates
 foreign supply-chain chokepoints, compresses hostile-action recovery from years to days or weeks,
-offsets a mineral-oil fleet replacement cycle over 60 years at wholesale power rates ($183 B saved in America at $40/MWh, 50% load; carrying a premium at industrial rates), delivers 10×–159× return on avoided data-center waits, adds ~7–10× less incremental cost over today's grid than proposed all-DC solid-state grids, and
+as a whole system saves America $183 B over 60 years against the present grid at wholesale power rates ($40/MWh, 50% load; it costs more at industrial rates), delivers 10×–159× return on avoided data-center waits, adds ~7–10× less incremental cost over today's grid than proposed all-DC solid-state grids, and
 enables local manufacturing and trade-skilled maintenance worldwide.

@@ -518,10 +518,10 @@ for (name, peak, f_old, f_new, (pr_lo, pr_hi), hh, urban, cors, ties, how) in SY
             v1_dc = (buy_dc - buy_60) + (loss_dc - loss_60) + tie_dc
             v2_dc = v1_dc + (om_dc * sst_cost * yrs - om_rate * pu60 * yrs) * sc + (sp_dc * sst_cost - sp_hv_eq * pu60) * sc
             o = sys_out[(name, yrs, tag)]
-            dcs[(name, yrs, tag)] = (o["tot_noes"][0], o["tot_if"][0], o["tot_mat_noes"][2], o["tot_mat_noes"][3], v1_dc, v2_dc)
+            dcs[(name, yrs, tag)] = (o["tot_noes"][2], o["tot_if"][2], o["tot_mat_noes"][2], o["tot_mat_noes"][3], v1_dc, v2_dc)
             put("11 all-dc comparison (%dyr, %s)" % (yrs, tag), name,
                 "12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M)",
-                "%.0f / %.0f / %.0f" % (o["tot_noes"][0], o["tot_mat_noes"][2], v1_dc), "$ million")
+                "%.0f / %.0f / %.0f" % (o["tot_noes"][2], o["tot_mat_noes"][2], v1_dc), "$ million")
 
 # ---- 12. Resilience, transformer wait, and embargo break-even --------------------------------
 D_events     = (3.0, 5.0)
@@ -781,7 +781,7 @@ def appendix():
     # B.7 Whole system fleet per 1,000 MW
     L += [
         "## {{s:id02047}} — Transformer Fleet per 1,000 MW of Peak Load", "",
-        "Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50%% 500 kVA, 30%% 100 kVA, 20%% 25 kVA on 60 Hz; consolidated to 50%% 500 kVA and 50%% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price %.2f, no-load %.2f, load loss %.2f). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8%% ester premium on GOES). The 60-year tables therefore show symmetric ester-vs-ester alongside the legacy mineral-oil GOES baseline ($M per 1,000 MW):" % (a_pr, b_nl, c_ll), "",
+        "Every megawatt of peak load crosses one transmission unit (500 MVA), one substation unit (50 MVA), and one distribution unit (split 50%% 500 kVA, 30%% 100 kVA, 20%% 25 kVA on 60 Hz; consolidated to 50%% 500 kVA and 50%% 100 kVA compound on 12 Hz). Unit prices and losses follow power laws anchored to the sourced 100 kVA retail unit and 50 MVA unit (exponents: price %.2f, no-load %.2f, load loss %.2f). Because IEEE C57.154 natural-ester paper-life extension (60 yr vs. DOE's 32-yr mineral-oil mean) is thermal/chemical rather than frequency-dependent, natural ester extends life on **both** 60 Hz and 12 Hz transformers (at a +8%% ester premium on GOES). The proposal includes ester, so the 60-year tables compare it with mineral-oil GOES as installed today, and show ester-filled 60 Hz GOES alongside for reference ($M per 1,000 MW):" % (a_pr, b_nl, c_ll), "",
         "- **IF 12 Hz (size-matched):** 50–500 MVA at first-article 2.41×, distribution ≤500 kVA at 1.35× Cu, compound consolidation.",
         "- **NOES 12 Hz (peacetime):** Same size-matched pricing using motor-grade NOES steel (~35%% lower no-load loss than IF).",
         "- **Mature NOES + Al:** Bottom-up mature HV pricing (~%.2f×), equal-resistance aluminum distribution windings (0.88×), compound consolidation." % (pf_50M_mature + opt_f["NOES 12 Hz"][0] - opt_f["IF 12 Hz"][0]), "",
@@ -801,7 +801,7 @@ def appendix():
                     price, Lq * 100, f0(g), f0(v_if), fs(v_if - g), f0(v_no), fs(v_no - g), f0(v_ma), fs(v_ma - g)))
         L += [""]
 
-    L += ["60-year fleet TCO with natural ester (diff shown vs. symmetric 60 Hz GOES Est., and vs. 32-yr mineral-oil GOES Min. in brackets; $M/GW):", "",
+    L += ["60-year fleet TCO with natural ester (in brackets: difference from today's mineral-oil GOES Min., then from 60 Hz GOES if it also used ester, Est.; $M/GW):", "",
           "| Case | GOES Min. | GOES Est. | IF 12 Hz | NOES 12 Hz | Mat. NOES+Al |",
           "|:---|:---|:---|:---|:---|:---|"]
     for price in eprice:
@@ -813,9 +813,9 @@ def appendix():
             v_ma = fleet_tco(Lq, "mature_NOES_Al", price, 60, v2=False, credit_ester=True)
             L.append("| $%g/MWh, %d%% | %s | %s | %s (%s / %s) | %s (%s / %s) | %s (%s / %s) |" % (
                 price, Lq * 100, f0(gm), f0(ge),
-                f0(v_if), fs(v_if - ge), fs(v_if - gm),
-                f0(v_no), fs(v_no - ge), fs(v_no - gm),
-                f0(v_ma), fs(v_ma - ge), fs(v_ma - gm)))
+                f0(v_if), fs(v_if - gm), fs(v_if - ge),
+                f0(v_no), fs(v_no - gm), fs(v_no - ge),
+                f0(v_ma), fs(v_ma - gm), fs(v_ma - ge)))
     L += [""]
 
     # B.8 Transmission Corridor & HVDC
@@ -844,40 +844,41 @@ def appendix():
     # B.9 Five Whole Systems
     L += [
         "## {{s:id02049}} — Five Whole Systems: Total Cost of Ownership", "",
-        "Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio %.2f×, 0%% O&M on concrete), rotary frequency ties (25%% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). On 60-year horizons, `Symm. Ester (60 yr)` compares 12 Hz Mature NOES+Al against 60 Hz GOES **also running natural ester** (both 60-yr life), whereas `vs. Min. Oil (60 yr)` compares against today's 32-yr mineral-oil fleet ($M, low-price 50%% loading case; positive = 12 Hz costs more):" % vol_ratio, "",
-        "| System | Yr | IF (Size) | NOES | Mat. NOES+Al | Symm. Ester (60 yr) | vs. Min. Oil (60 yr) | Feeder Cu* |",
-        "|:---|:---|:---|:---|:---|:---|:---|:---|",
+        "Each national or regional grid is priced end-to-end as the difference between rebuilding at 12 / 12.5 Hz and rebuilding at its present frequency (50 or 60 Hz, matched to each country). Components: transformer fleet, long corridors (cheaper of AC and N-1 HVDC), dense-area underground vaults (external volume ratio %.2f×, 0%% O&M on concrete), rotary frequency ties (25%% average utilization), and compound rectifiers at the customer edge (legacy appliances replaced at natural turnover, zero extra premium). Every figure is the whole proposal, natural ester included, against **today's grid as it stands** (GOES cores in mineral oil, 32-year transformer life). Over 30 years neither fleet is replaced; over 60 the mineral-oil fleet is bought a second time and the ester fleet is not ($M, low-price 50%% loading case; positive = the proposal costs more):" % vol_ratio, "",
+        "| System | Yr | IF (Size) | NOES | Mat. NOES+Al | Feeder Cu* |",
+        "|:---|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
         for yrs in periods:
             o = sys_out[(name, yrs, "low")]
-            sym_cell = fs(o["tot_mat_noes"][3]) if yrs == 60 else "—"
-            min_cell = fs(o["tot_mat_noes"][2]) if yrs == 60 else "—"
-            L.append("| %s | %d | %s | %s | %s | %s | %s | −%s |" % (
-                name, yrs, fs(o["tot_if"][0]), fs(o["tot_noes"][0]), fs(o["tot_mat_noes"][0]), sym_cell, min_cell, f0(o["cu_offset"])))
+            L.append("| %s | %d | %s | %s | %s | −%s |" % (
+                name, yrs, fs(o["tot_if"][2]), fs(o["tot_noes"][2]), fs(o["tot_mat_noes"][2]), f0(o["cu_offset"])))
+    am60_low = sys_out[("America", 60, "low")]
     am60_hi = sys_out[("America", 60, "high")]
     de60_hi = sys_out[("Germany", 60, "high")]
     zb60_hi = sys_out[("Zambia", 60, "high")]
     L += [
         "",
         "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.", "",
-        "**High-price / 70%% loading sensitivity (60-yr Mature NOES+Al):** The saving vs. mineral-oil GOES in America (%s M at $40/MWh wholesale and 50%% load) depends on energy prices. At industrial electricity rates and 70%% loading, higher core-loss bills flip America to **%s M** vs. mineral-oil GOES (**%s M** vs. symmetric ester GOES), Germany to **%s M** vs. mineral-oil (**%s M** vs. ester), and Zambia to **%s M** vs. mineral-oil (**%s M** vs. ester)." % (
-            fs(sys_out[("America", 60, "low")]["tot_mat_noes"][2]),
-            fs(am60_hi["tot_mat_noes"][2]), fs(am60_hi["tot_mat_noes"][3]),
-            fs(de60_hi["tot_mat_noes"][2]), fs(de60_hi["tot_mat_noes"][3]),
-            fs(zb60_hi["tot_mat_noes"][2]), fs(zb60_hi["tot_mat_noes"][3])),
+        "**Power-price sensitivity (60 years, mature NOES+Al):** At $40/MWh wholesale and 50%% load the proposal stands at %s M in America against today's grid. At industrial rates and 70%% loading, core-loss bills move America to **%s M**, Germany to **%s M** and Zambia to **%s M**." % (
+            fs(sys_out[("America", 60, "low")]["tot_mat_noes"][2]), fs(am60_hi["tot_mat_noes"][2]),
+            fs(de60_hi["tot_mat_noes"][2]), fs(zb60_hi["tot_mat_noes"][2])),
+        "",
+        "For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $%s billion over the same sixty years at the low price and $%s billion at the high one, while still depending on GOES." % (
+            f0((am60_low["tot_mat_noes"][3] - am60_low["tot_mat_noes"][2]) / 1000.0),
+            f0((am60_hi["tot_mat_noes"][3] - am60_hi["tot_mat_noes"][2]) / 1000.0)),
         "",
     ]
 
     # B.10 All-DC comparison
-    ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]
+    ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods[:1] for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]
     am_base30_tco = fleet_tco(loadings[0], "GOES 60 Hz", SYSTEMS[0][4][0], 30) * (SYSTEMS[0][1] / 1000.0)
     am_dc_tot_ratio = (am_base30_tco + dcs[("America", 30, "low")][4]) / (am_base30_tco + dcs[("America", 30, "low")][0])
     L += [
         "## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid", "",
-        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50%% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency). Across countries and horizons, all-DC adds **~%.0f–%.0f× the incremental cost** above peacetime 12 Hz NOES (or **~%.1f× total 30-year transformer/backbone TCO** in America once today's ~$%s M 60 Hz transformer baseline is included):" % (
+        "**Commercial utility-scale high-voltage / high-amperage DC circuit breakers and 50–500 MVA DC-DC solid-state transformers (SSTs) do not exist as deployable utility hardware today** (outside bespoke showcase links such as Zhangbei), making an all-DC grid unbuildable on hardware alone. To compare economics without leaning on that roadblocker, this section prices the proposed all-DC grid on an optimistic \"even if that hardware existed\" basis as **incremental cost above today's 50/60 Hz grid** (30-year and 60-year TCO v1, low-price 50%% loading, $M; all-DC replaces every transformer stage with SSTs of 15-year field life and 95.5–96.5%% stage efficiency). Over 30 years, across countries, all-DC adds **~%.0f–%.0f× the incremental cost** above peacetime 12 Hz NOES (or **~%.1f× total 30-year transformer/backbone TCO** in America once today's ~$%s M 60 Hz transformer baseline is included):" % (
             min(ratios_noes), max(ratios_noes), am_dc_tot_ratio, f0(am_base30_tco)), "",
-        "| System | Years | 12 Hz (Peacetime NOES) | 12 Hz (Mat. vs Min-Oil) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
+        "| System | Years | 12 Hz System (NOES) | 12 Hz System (Mature) | Proposed All-DC Grid | All-DC Extra Over 12 Hz |",
         "|:---|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
@@ -885,7 +886,7 @@ def appendix():
             no1, if1, mat_e, mat_s, dc1, dc2 = dcs[(name, yrs, "low")]
             L.append("| %s | %d yr | %s | %s | %s | +%s to +%s |" % (
                 name, yrs, fs(no1), fs(mat_e), fs(dc1), f0(dc1 - no1), f0(dc1 - mat_e)))
-    L += ["", "Across every country and horizon, the proposed all-DC grid adds **roughly an order of magnitude (~%.0f–%.0f×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~%.1f× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (min(ratios_noes), max(ratios_noes), am_dc_tot_ratio), ""]
+    L += ["", "Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~%.0f–%.0f×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~%.1f× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (min(ratios_noes), max(ratios_noes), am_dc_tot_ratio), ""]
 
     # B.11 Resilience, Transformer Wait, and Embargo Break-Even
     L += [
@@ -931,14 +932,12 @@ def appendix():
             L.append("| %s | %s | $%s M | %s / %s |" % (name, sc_name, f0(ben), pbe(c_no), pbe(c_ma)))
 
     am60_min = sys_out[("America", 60, "low")]["tot_mat_noes"][2]
-    am60_sym = sys_out[("America", 60, "low")]["tot_mat_noes"][3]
     de60_min = sys_out[("Germany", 60, "low")]["tot_mat_noes"][2]
-    de60_sym = sys_out[("Germany", 60, "low")]["tot_mat_noes"][3]
     zb_wait30 = (zall["Zambia"][1][2] - zall["Zambia"][2][2]) * 30.0
     L += [
         "",
-        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against the **32-yr mineral-oil** incumbent at wholesale energy prices (`$40/MWh`, 50%% load), America reaches **%s M** (**$%s M** saving; flipping to **%s M** at `$85/MWh`, 70%% load, while Germany sits at **%s M**); under **symmetric 60-yr natural ester** on both grids, America sits at **%s M** and Germany at **%s M**, still breaking even at well under **1%%/yr** blockade probability." % (
-            f0(zb_wait30), fs(am60_min), f0(abs(am60_min)), fs(am60_hi["tot_mat_noes"][2]), fs(de60_min), fs(am60_sym), fs(de60_sym)),
+        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against today's grid at wholesale energy prices (`$40/MWh`, 50%% load), America stands at **%s M** (a **$%s M** saving; **%s M** at `$85/MWh`, 70%% load) and Germany at **%s M**." % (
+            f0(zb_wait30), fs(am60_min), f0(abs(am60_min)), fs(am60_hi["tot_mat_noes"][2]), fs(de60_min)),
         "",
     ]
 

@@ -96,24 +96,24 @@ section,case,quantity,value,unit
 9 five systems,Japan 60yr high,IF / NOES / Mature NOES+Al / vs Min-Oil Ester60 / Symm Ester60 ($M),259689 / 213281 / 144148 / 92401 / 144812,$ million
 "11 all-dc comparison (30yr, low)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),328223 / 97393 / 3241714,$ million
 "11 all-dc comparison (30yr, high)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),385552 / 220674 / 3413940,$ million
-"11 all-dc comparison (60yr, low)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),624141 / -183081 / 6477967,$ million
-"11 all-dc comparison (60yr, high)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),743596 / 167009 / 6822420,$ million
+"11 all-dc comparison (60yr, low)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),47749 / -183081 / 6477967,$ million
+"11 all-dc comparison (60yr, high)",America,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),331887 / 167009 / 6822420,$ million
 "11 all-dc comparison (30yr, low)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),59366 / 36380 / 440466,$ million
 "11 all-dc comparison (30yr, high)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),80767 / 64348 / 542848,$ million
-"11 all-dc comparison (60yr, low)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),107185 / 26801 / 874705,$ million
-"11 all-dc comparison (60yr, high)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),150622 / 93205 / 1079469,$ million
+"11 all-dc comparison (60yr, low)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),49788 / 26801 / 874705,$ million
+"11 all-dc comparison (60yr, high)",Germany,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),109624 / 93205 / 1079469,$ million
 "11 all-dc comparison (30yr, low)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),1228 / 558 / 8781,$ million
 "11 all-dc comparison (30yr, high)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),1202 / 723 / 7594,$ million
-"11 all-dc comparison (60yr, low)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),2024 / -319 / 17322,$ million
-"11 all-dc comparison (60yr, high)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),1980 / 306 / 14949,$ million
+"11 all-dc comparison (60yr, low)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),351 / -319 / 17322,$ million
+"11 all-dc comparison (60yr, high)",Zambia,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),785 / 306 / 14949,$ million
 "11 all-dc comparison (30yr, low)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),7698 / 4765 / 61898,$ million
 "11 all-dc comparison (30yr, high)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),9171 / 7077 / 67572,$ million
-"11 all-dc comparison (60yr, low)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),14401 / 4146 / 123316,$ million
-"11 all-dc comparison (60yr, high)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),17423 / 10098 / 134666,$ million
+"11 all-dc comparison (60yr, low)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),7079 / 4146 / 123316,$ million
+"11 all-dc comparison (60yr, high)",Hong Kong,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),12193 / 10098 / 134666,$ million
 "11 all-dc comparison (30yr, low)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),92570 / 44177 / 865797,$ million
 "11 all-dc comparison (30yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),109955 / 75388 / 940085,$ million
-"11 all-dc comparison (60yr, low)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),177383 / 8151 / 1731593,$ million
-"11 all-dc comparison (60yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),213281 / 92401 / 1880170,$ million
+"11 all-dc comparison (60yr, low)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),56543 / 8151 / 1731593,$ million
+"11 all-dc comparison (60yr, high)",Japan,12 Hz Peacetime NOES / Mature vs Min-Oil / All-DC ($M),126967 / 92401 / 1880170,$ million
 12 ordinary-year wait,America,VOLL ($/kWh) / Imported held spares / Local 12Hz / 30yr saving,6.90 / $0M/yr / $0M/yr / $0M,
 12 embargo 5-yr (America),Silicon embargo (chips only),5-yr saving ($M),851799,$ million
 12 embargo 5-yr (America),Steel & transformer embargo,5-yr saving ($M),928000,$ million
