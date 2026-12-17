@@ -904,19 +904,15 @@ def appendix():
     L += [
         "",
         "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable where feeders are built or renewed; it is not subtracted above, and enters the design savings below at 60 years.", "",
-        "**Power-price sensitivity (60 years, mature NOES+Al, before the design savings below):** At $40/MWh wholesale and 50%% load the proposal stands at %s M in America against today's grid. At industrial rates and 70%% loading, core-loss bills move America to **%s M**, Germany to **%s M** and Zambia to **%s M**." % (
+        "**Power-price sensitivity (60 years, mature NOES+Al, before the design savings below):** At $40/MWh wholesale and 50%% load the hardware/loss balance stands at %s M in America against today's grid. At industrial rates and 70%% loading, higher core-loss bills move America to **%s M**, Germany to **%s M** and Zambia to **%s M**." % (
             fs(sys_out[("America", 60, "low")]["tot_mat_noes"][2]), fs(am60_hi["tot_mat_noes"][2]),
             fs(de60_hi["tot_mat_noes"][2]), fs(zb60_hi["tot_mat_noes"][2])),
-        "",
-        "For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $%s billion over the same sixty years at 50%% loading and $%s billion at 70%% loading, while still depending on GOES." % (
-            f0((am60_low["tot_mat_noes"][3] - am60_low["tot_mat_noes"][2]) / 1000.0),
-            f0((am60_hi["tot_mat_noes"][3] - am60_hi["tot_mat_noes"][2]) / 1000.0)),
         "",
     ]
 
     L += [
-        "**Design savings.** The totals above price the equipment and its losses. The design choices save money in further places, set out here against the mature NOES+Al build ($M over the period, $40/MWh case; a negative net means the whole proposal costs less than today's grid). Feeder copper assumes the conductors are renewed once in 60 years, and is left out at 30. Shorter waits come from {{s:id02051}}.", "",
-        "| System, years | Feeder copper | DC at home | Fire vaults | Insurance, spills, disposal | Theft, shorter waits | Net before | Net after |",
+        "**Design savings.** The totals above price the equipment and its losses. The design choices save money in further places, set out here against the mature NOES+Al build ($M over the period, low-price 50%% load case; a negative net means the whole proposal costs less than today's grid). Feeder copper assumes the conductors are renewed once in 60 years, and is left out at 30. Shorter waits come from {{s:id02051}}.", "",
+        "| System, years | Feeder copper | DC at home | Fire vaults | Ins., spills, disp. | Theft, shorter waits | Net before | Net after |",
         "|:---|:---|:---|:---|:---|:---|:---|:---|",
     ]
     for (name, *_r) in SYSTEMS:
@@ -927,11 +923,16 @@ def appendix():
                 name, yrs, f0(v["Feeder copper"]), f0(v["DC at home"]), f0(v["Fire vaults"]), f0(v["Insurance"] + v["Spills"] + v["Oil disposal"]), f0(v["Shorter waits"] + v["Oil theft"]),
                 fs(sys_out[(name, yrs, "low")]["tot_mat_noes"][2]), fs(net)))
     L += ["",
-        "How firm these are: feeder copper is computed from conductor mass ({{s:id02044}}), waits from the model of {{s:id02051}}, and American household use is the EIA 2022 figure. The other quantities are middle estimates, many of them inferred: 10%% of urban 500 kVA units indoors at $125,000 of fire protection each; 60%% of home electricity in appliances able to take 380 V DC, each losing 8%% in its own rectifier against 1.5%% in a shared one, phased in over 15 years; and mineral-oil theft of 3.5%% of distribution units a year in Zambia against 1%% with ester. Not counted: oil-containment works, which ester still needs indoors and, in the United States, under spill rules that cover vegetable oils; and fire damage, sabotage, blockade and data-center revenue, which depend on events ({{s:id02051}}, {{s:id02052}}).", "",
+        "Assumptions: feeder copper is computed from conductor mass ({{s:id02044}}), waits from {{s:id02051}}, and American household use from EIA 2022; the remaining design entries use middle values from the text (10%% of urban 500 kVA units indoors at $125,000 fire-vault cost each; 60%% of home electricity in appliances able to take 380 V DC, replacing 8%% per-appliance rectifier losses with 1.5%% shared conversion phased over 15 years; 3.5%%/yr mineral-oil theft in Zambia vs. 1%%/yr with ester). Oil-containment works (required indoors and under U.S. 40 CFR 112 spill rules for vegetable oils), fire damage, sabotage, blockade, and data-center revenue are excluded from this table ({{s:id02051}}, {{s:id02052}}).", "",
     ]
 
-    L += ["At $85/MWh and 70%% load the net over 60 years, design savings included, is %s M for America, %s M for Germany and %s M for Zambia." % tuple(
-        fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), ""]
+    L += ["At industrial electricity rates and 70%% load ($85/MWh in America, $185/MWh in Germany, $40/MWh in Zambia), the 60-year net with design savings is **%s M** for America, **%s M** for Germany, and **%s M** for Zambia." % tuple(
+        fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), "",
+        "For reference, a 60 Hz grid that merely switched to ester without the rest of the architecture would save America $%s billion over 60 years at 50%% loading ($%s billion at 70%% loading), compared with $%s billion saved by the complete 12 Hz proposal at 50%% loading ($%s billion at $85/MWh and 70%%), while leaving the grid dependent on GOES." % (
+            f0((am60_low["tot_mat_noes"][3] - am60_low["tot_mat_noes"][2]) / 1000.0),
+            f0((am60_hi["tot_mat_noes"][3] - am60_hi["tot_mat_noes"][2]) / 1000.0),
+            f0(abs(design_sav[("America", 60, "low")][2]) / 1000.0),
+            f0(abs(design_sav[("America", 60, "high")][2]) / 1000.0)), ""]
 
     # B.10 All-DC comparison
     ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods[:1] for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]

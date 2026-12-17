@@ -1064,7 +1064,7 @@ Where a transformer stays underground because there is no room above the street,
 
 **Cold.** Rapeseed-based ester has a pour point of –31°C / –24°F, above that of mineral oil ({{s:id03006}}). In a vault below the frost line in seasonal-frost country the surrounding soil holds about 0°C to +10°C / 32°F to 50°F all year ({{s:id03066}}), more than 30°C above that pour point, however cold the air above. The fluid does not come near gelling even on a de-energized unit, cold-start heating is greatly reduced, and the vault also keeps out wind, drifting snow, ice loading and rifle fire. In continuous permafrost the soil is colder and thaw settlement is a hazard, so surface installation in an insulated cabinet is preferred there ({{s:id03066}}).
 
-The cost model does not count the fire-vault saving. It counts only the cost of building the underground vaults that 12 Hz units need larger ({{c:id02040}}).
+In the whole-system cost model, both effects are counted: the added underground volume for larger 12 Hz urban vaults and the avoided indoor fire-vault expense where natural ester meets Article 450.23 conditions ({{c:id02040}}).
 
 ### {{s:id03067}} — The architecture: rapeseed natural ester everywhere
 
