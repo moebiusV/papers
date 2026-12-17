@@ -144,11 +144,30 @@ Each national or regional grid is priced end-to-end as the difference between re
 | Japan | 30 | +110,743 | +92,570 | +44,177 | −34,699 |
 | Japan | 60 | +96,836 | +56,543 | +8,151 | −34,699 |
 
-*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.
+*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable where feeders are built or renewed; it is not subtracted above, and enters the design savings below at 60 years.
 
-**Power-price sensitivity (60 years, mature NOES+Al):** At $40/MWh wholesale and 50% load the proposal stands at -183,081 M in America against today's grid. At industrial rates and 70% loading, core-loss bills move America to **+167,009 M**, Germany to **+93,205 M** and Zambia to **+306 M**.
+**Power-price sensitivity (60 years, mature NOES+Al, before the design savings below):** At $40/MWh wholesale and 50% load the proposal stands at -183,081 M in America against today's grid. At industrial rates and 70% loading, core-loss bills move America to **+167,009 M**, Germany to **+93,205 M** and Zambia to **+306 M**.
 
 For comparison, a 60 Hz grid that switched to ester and changed nothing else would save America $350 billion over the same sixty years at 50% loading and $250 billion at 70% loading, while still depending on GOES.
+
+**Design savings.** The totals above price the equipment and its losses. The design choices save money in further places, set out here against the mature NOES+Al build ($M over the period, $40/MWh case; a negative net means the whole proposal costs less than today's grid). Feeder copper assumes the conductors are renewed once in 60 years, and is left out at 30. Shorter waits come from {{s:id02051}}.
+
+| System, years | Feeder copper | DC at home | Fire vaults | Insurance, spills, disposal | Theft, shorter waits | Net before | Net after |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| America, 30 | 0 | 51,512 | 16,382 | 6,813 | 0 | +97,393 | **+22,686** |
+| America, 60 | 84,269 | 120,194 | 16,382 | 16,024 | 0 | -183,081 | **-419,951** |
+| Germany, 30 | 0 | 10,362 | 1,552 | 678 | 0 | +36,380 | **+23,788** |
+| Germany, 60 | 25,405 | 24,177 | 1,552 | 1,596 | 0 | +26,801 | **-25,928** |
+| Zambia, 30 | 0 | 66 | 27 | 20 | 36,700 | +558 | **-36,254** |
+| Zambia, 60 | 1,239 | 154 | 27 | 47 | 73,399 | -319 | **-75,184** |
+| Hong Kong, 30 | 0 | 1,279 | 254 | 87 | 0 | +4,765 | **+3,145** |
+| Hong Kong, 60 | 1,673 | 2,985 | 254 | 204 | 0 | +4,146 | **-970** |
+| Japan, 30 | 0 | 17,543 | 3,853 | 1,428 | 0 | +44,177 | **+21,352** |
+| Japan, 60 | 34,699 | 40,934 | 3,853 | 3,359 | 0 | +8,151 | **-74,695** |
+
+How firm these are: feeder copper is computed from conductor mass ({{s:id02044}}), waits from the model of {{s:id02051}}, and American household use is the EIA 2022 figure. The other quantities are middle estimates, many of them inferred: 10% of urban 500 kVA units indoors at $125,000 of fire protection each; 60% of home electricity in appliances able to take 380 V DC, each losing 8% in its own rectifier against 1.5% in a shared one, phased in over 15 years; and mineral-oil theft of 3.5% of distribution units a year in Zambia against 1% with ester. Not counted: oil-containment works, which ester still needs indoors and, in the United States, under spill rules that cover vegetable oils; and fire damage, sabotage, blockade and data-center revenue, which depend on events ({{s:id02051}}, {{s:id02052}}).
+
+At $85/MWh and 70% load the net over 60 years, design savings included, is -195,821 M for America, +18,961 M for Germany and -74,339 M for Zambia.
 
 ## {{s:id02050}} — Apples-to-Apples: 12 Hz AC vs. Proposed All-DC Grid
 
@@ -167,7 +186,7 @@ For comparison, a 60 Hz grid that switched to ester and changed nothing else wou
 | Japan | 30 yr | +92,570 | +44,177 | +865,797 | +773,227 to +821,620 |
 | Japan | 60 yr | +56,543 | +8,151 | +1,731,593 | +1,675,050 to +1,723,442 |
 
-Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~7–10×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~4.5× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs.
+Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~7–10×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~4.5× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs. The savings from DC appliances at the home would accrue to either grid, so they are left out of this comparison.
 
 ## {{s:id02051}} — Resilience, Ordinary-Year Transformer Waits, and Embargoes
 
@@ -211,7 +230,7 @@ Five-year embargo or blockade savings per event ($M) and the **annual event prob
 | Japan | Steel & transformer embargo | $134,400 M | 2.3% / 1.1% |
 | Japan | Full blockade (all imports) | $134,400 M | 2.3% / 1.1% |
 
-In Zambia (`0%` spares), avoiding ordinary-year transformer waits saves **$29,190 M over 30 years** at the 3%/yr baseline and remains strongly positive even at 1%/yr (`1.65% → 0.49%`) or 2%/yr (`3.30% → 0.98%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against today's grid at wholesale energy prices (`$40/MWh`, 50% load), America stands at **-183,081 M** (a **$183,081 M** saving; **+167,009 M** at `$85/MWh`, 70% load) and Germany at **+26,801 M**.
+In Zambia (`0%` spares), avoiding ordinary-year transformer waits saves **$29,190 M over 30 years** at the 3%/yr baseline and remains strongly positive even at 1%/yr (`1.65% → 0.49%`) or 2%/yr (`3.30% → 0.98%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%–0.8%/yr** in the mature NOES+Al build. Over 60 years against today's grid, design savings included, at wholesale energy prices (`$40/MWh`, 50% load), America stands at **-419,951 M** (a **$419,951 M** saving; **-195,821 M** at `$85/MWh`, 70% load) and Germany at **-25,928 M**.
 
 ## {{s:id02052}} — Data Centers and Rapid Grid Expansion
 

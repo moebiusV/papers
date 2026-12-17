@@ -176,6 +176,7 @@ s2:id03063  Graduated cold-start protocol — three deployment scenarios
 s2:id03064  Auxiliary heating: liquid-withdrawal propane, hydronic jackets, and safe field recovery
 s2:id03065  Russian and Soviet cold-climate practice
 s2:id03066  Below-frost-line burial and permafrost
+s2:id03087  Vaults and natural ester: fire safety and cold
 s2:id03067  The architecture: rapeseed natural ester everywhere
 s1:id03068  Cost and adoption analysis
 s2:id03069  Cost as fraction of total grid expenditure

@@ -1034,6 +1034,8 @@ Practical cabinet specifications for ester service in continental cold (–40°C
 - Heated conservator volume with heating tape or jacket on the conservator pipe, ensuring that the standing fluid in the conservator (which has lowest flow velocity and is most vulnerable to gelling) remains above pour point throughout cold-soak.
 - Cold-start protocol and closed-loop hydronic glycol or liquid-withdrawal vaporizer propane cabinet heating as architectural standard.
 
+The proposal takes these Russian standards and Siberian practice as its starting point for cold-climate installations, and improves on them where ester, 12 Hz equipment and Phase 0 testing show the way. A written, field-proven standard is also what an insurer can price: it gives the underwriter something to inspect an installation against.
+
 ### {{s:id03066}} — Below-frost-line burial and permafrost
 
 For critical urban substations in cold climates where surface footprint is constrained and capital cost is acceptable, vault construction below frost depth maintains a soil-temperature ambient that reduces the cabinet thermal load substantially. Below frost line, soil temperature stabilizes near the local mean annual air temperature: approximately 0°C / 32°F to +10°C / 50°F in temperate-to-subarctic continental climates at depths of 1.5–3 m / 5–10 ft. The thermal benefit is real and well-documented in seasonal-frost regions.
@@ -1051,6 +1053,18 @@ The engineering complexity is foundation mechanics. Permafrost soils have substa
 For the 12 Hz architecture in continuous permafrost, the recommended approach is option 3 (surface installation with full cabinet) for most deployments, reserving option 1 (heavy talik-tolerant foundation) for applications where surface footprint is genuinely constrained. Option 2 (active refrigeration) introduces an auxiliary dependency the architecture is designed to avoid.
 
 In *seasonal frost* regions (most of populated cold climates, including most of Canada, Scandinavia, the Russian temperate zone, the contiguous US north tier, and northern China), below-frost-line burial provides the conventional thermal benefit without permafrost complications: foundation depth of 1.5–3 m / 5–10 ft below local frost line places the vault in soil that maintains 0°C / 32°F to +10°C / 50°F year-round, reducing cabinet heating load by an order of magnitude.
+
+### {{s:id03087}} — Vaults and natural ester: fire safety and cold
+
+A transformer vault and natural ester each answer the other's weakness. The vault shelters the fluid from the cold, and the fluid takes most of the fire hazard out of the vault.
+
+**Fire.** Natural ester has a fire point of 360°C / 680°F, against about 165°C / 330°F for mineral oil, and is classed K (less-flammable) by IEC 61039; the manufacturer describes it as non-propagating and self-extinguishing [51]. The United States National Electrical Code treats the two differently indoors [51]. An oil-insulated transformer must go in a fire vault (Article 450.26, with exceptions mostly for small units). A unit filled with a listed fluid whose fire point is at least 300°C (Article 450.23) may be installed without one, provided that it is rated 35 kV or less, the building is of fire-resistive or non-combustible construction, no combustible materials are stored there, a liquid containment area is provided and the limits in the fluid's listing are met. An automatic fire extinguishing system with containment is the alternative route up to 35 kV; above that rating an indoor unit still needs a vault. Urban distribution transformers fall inside the 35 kV limit.
+
+Where a transformer stays underground because there is no room above the street, the vault remains but the fuel in it is far harder to light. That matters to the people on the pavement and in the buildings overhead, and to the crew working inside. Utility-owned installations usually follow the National Electrical Safety Code, which also recognizes less-flammable liquids as a fire safeguard [51].
+
+**Cold.** Rapeseed-based ester has a pour point of –31°C / –24°F, above that of mineral oil ({{s:id03006}}). In a vault below the frost line in seasonal-frost country the surrounding soil holds about 0°C to +10°C / 32°F to 50°F all year ({{s:id03066}}), more than 30°C above that pour point, however cold the air above. The fluid does not come near gelling even on a de-energized unit, cold-start heating is greatly reduced, and the vault also keeps out wind, drifting snow, ice loading and rifle fire. In continuous permafrost the soil is colder and thaw settlement is a hazard, so surface installation in an insulated cabinet is preferred there ({{s:id03066}}).
+
+The cost model does not count the fire-vault saving. It counts only the cost of building the underground vaults that 12 Hz units need larger ({{c:id02040}}).
 
 ### {{s:id03067}} — The architecture: rapeseed natural ester everywhere
 
@@ -1123,7 +1137,7 @@ Sensitivity to assumed theft loss rate in target deployment regions: at current 
 
 Lifecycle cost considerations further reduce the realized premium:
 
-- *Foundation simplification*: ester transformers do not require oil-containment bunds sized to 110% of fluid volume. Foundation cost reduction of $20K–100K per unit depending on rating.
+- *Containment*: ester is not exempt from containment. The National Electrical Code requires a liquid confinement area for less-flammable units indoors [51], and U.S. spill-prevention rules (40 CFR 112) cover vegetable oils as well as petroleum. Biodegradability may justify simpler works where local rules allow; no saving is counted for it.
 - *Elimination of fire-rated vault construction* in urban installations. Indoor distribution transformers in mineral oil require fire-rated enclosures and active fire suppression; Class K ester units (>300°C fire point per **IEC 61039**) qualify for reduced substation clearances and simplified indoor vaults per **IEC 61936-1** and FM Approvals 3990. Installation cost reduction of $50K–200K per indoor location.
 - *Reduced insurance premium* for fire-class K equipment. Property and liability insurance pricing increasingly reflects fire risk; FM Global and other major insurers offer premium reductions of 10–30% on fire-class K transformer fleets.
 - *Simpler spill response*: biodegradable fluid does not require hazmat handling; spill response cost is in the low thousands rather than tens of thousands of dollars.

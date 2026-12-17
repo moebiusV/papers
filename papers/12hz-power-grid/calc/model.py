@@ -671,6 +671,50 @@ hits_ac = n12 - math.ceil(0.5 * cor_P / per12) + 1
 wg_si_lead = si_factor * wait_base[0]
 
 # ---- 15. Generate clean, publication-grade Appendix B (sequential IDs, 6x9 tables!) ----------
+# ---- 12b. Design savings the whole-system totals carry ---------------------------------------
+indoor_share = inp("share of urban 500 kVA units indoors that would need a fire vault with mineral oil", 0.10, "fraction",
+    "INFERRED: two thirds of the 15% underground-vault share; no installed-base figure found")
+fire_vault   = inp("fire vault and suppression avoided per indoor unit", 125000.0, "$", "book Part IV $50k-200k; middle")
+ins_rate     = inp("transformer property insurance premium", 0.003, "fraction of purchase/yr", "INFERRED; no base premium sourced")
+ins_cut      = inp("premium reduction, class K fluid", 0.20, "fraction of premium", "book Part IV 10-30%; middle")
+oil_L_kVA    = inp("insulating fluid per kVA of installed transformer", 0.4, "L/kVA", "INFERRED from typical nameplate oil volumes")
+oil_disposal = inp("mineral oil disposal cost avoided", 1.25, "$/L", "book Part IV $0.50-2/L; middle")
+spill_rate   = inp("spills per unit per year", 0.001, "1/yr", "INFERRED; no fleet spill statistic sourced")
+spill_hv     = inp("spill response saved, substation and transmission units", 17000.0, "$/spill", "INFERRED from book Part IV: tens of thousands vs low thousands")
+spill_dist   = inp("spill response saved, distribution units (500 kVA and below)", 2000.0, "$/spill", "INFERRED: a few hundred litres against tens of thousands")
+theft_min    = inp("distribution units drained per year, mineral oil, high-theft region", 0.035, "1/yr", "book Part IV 2-5% of fluid volume a year; middle")
+theft_est    = inp("distribution units drained per year, ester, high-theft region", 0.01, "1/yr", "INFERRED: no resale market today, one may develop (book Part IV)")
+theft_in     = "Zambia"   # book Part IV: sub-Saharan Africa; INFERRED not material in the other four
+hh_kwh       = {"America": 10791.0, "Germany": 3000.0, "Zambia": 1500.0, "Hong Kong": 4500.0, "Japan": 4200.0}
+inp("household electricity use", "US 10791; DE 3000; ZM 1500; HK 4500; JP 4200", "kWh/yr", "US: EIA 2022; others INFERRED")
+dc_share     = inp("share of household use in appliances that can take 380 V DC", 0.60, "fraction", "INFERRED: lighting, electronics, inverter appliances")
+front_loss   = inp("per-appliance AC-DC front-end loss avoided", 0.08, "fraction", "INFERRED typical, light load included; book Part III 5-15%")
+rect_loss    = inp("compound 12-pulse rectifier loss", 0.015, "fraction", "INFERRED: passive diode rectifier")
+appl_life    = inp("appliance turnover period", 15.0, "years", "INFERRED; savings ramp in as appliances are replaced")
+design_sav = {}
+for (name, peak, *_r) in SYSTEMS:
+    sc = peak / 1000.0
+    urban = _r[4]
+    for yrs, tag, Lq in [(y, g, L_) for y in periods for g, L_ in (("low", loadings[0]), ("high", loadings[1]))]:
+        o = sys_out[(name, yrs, tag)]
+        sv_kva = sum(cnt_12[(Lq, nm)] * k for nm, k, _ in SIZES) * sc
+        items = (
+            ("Feeder copper", o["cu_offset"] if yrs == 60 else 0.0),
+            ("Fire vaults", cnt_12[(Lq, "500 kVA")] * sc * urban * indoor_share * fire_vault / 1e6),
+            ("DC at home", _r[3] * hh_kwh[name] * dc_share * (front_loss - rect_loss) / 1000.0 * o["price"] * yrs * (1.0 - appl_life / (2.0 * yrs)) / 1e6),
+            ("Oil theft", (((theft_min * wait_base[2] - theft_est * wait_loc[2]) / 12.0 * RES[name][0] * 1000.0
+                            + (theft_min - theft_est) * sc * sum(cnt_12[(Lq, nm)] * goes_unit(k)[0] * small_pf_al for nm, k, _ in SIZES if k < 50e3) / 1e6) * yrs)
+                          if name == theft_in else 0.0),
+            ("Insurance", ins_rate * ins_cut * fleet_calc(Lq, "mature_NOES_Al")[0] * sc * yrs),
+            ("Oil disposal", oil_disposal * oil_L_kVA * sv_kva / 1e6 if yrs == 60 else 0.0),
+            ("Spills", spill_rate * yrs * sc * sum(cnt_12[(Lq, nm)] * (spill_hv if k >= 50e3 else spill_dist) for nm, k, _ in SIZES) / 1e6),
+            ("Shorter waits", (zall[name][1][2] - zall[name][2][2]) * yrs),
+        )
+        sv_total = sum(v for _, v in items)
+        design_sav[(name, yrs, tag)] = (items, sv_total, o["tot_mat_noes"][2] - sv_total)
+        put("12b design savings", "%s %dyr %s" % (name, yrs, tag), " / ".join(k for k, _ in items) + " / all-in net ($M)",
+            " / ".join("%.0f" % v for _, v in items) + " / %.0f" % design_sav[(name, yrs, tag)][2], "$ million")
+
 def appendix():
     f0 = lambda x: f"{x:,.0f}"
     fs = lambda x: f"{x:+,.0f}"
@@ -859,8 +903,8 @@ def appendix():
     zb60_hi = sys_out[("Zambia", 60, "high")]
     L += [
         "",
-        "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable to new-build electrification and distribution upgrades; it is NOT subtracted from the retrofit totals above.", "",
-        "**Power-price sensitivity (60 years, mature NOES+Al):** At $40/MWh wholesale and 50%% load the proposal stands at %s M in America against today's grid. At industrial rates and 70%% loading, core-loss bills move America to **%s M**, Germany to **%s M** and Zambia to **%s M**." % (
+        "*Feeder Cu Offset shows the 575 V vs. 400 V street-feeder copper savings (~$620/home, {{s:id02044}}) applicable where feeders are built or renewed; it is not subtracted above, and enters the design savings below at 60 years.", "",
+        "**Power-price sensitivity (60 years, mature NOES+Al, before the design savings below):** At $40/MWh wholesale and 50%% load the proposal stands at %s M in America against today's grid. At industrial rates and 70%% loading, core-loss bills move America to **%s M**, Germany to **%s M** and Zambia to **%s M**." % (
             fs(sys_out[("America", 60, "low")]["tot_mat_noes"][2]), fs(am60_hi["tot_mat_noes"][2]),
             fs(de60_hi["tot_mat_noes"][2]), fs(zb60_hi["tot_mat_noes"][2])),
         "",
@@ -869,6 +913,25 @@ def appendix():
             f0((am60_hi["tot_mat_noes"][3] - am60_hi["tot_mat_noes"][2]) / 1000.0)),
         "",
     ]
+
+    L += [
+        "**Design savings.** The totals above price the equipment and its losses. The design choices save money in further places, set out here against the mature NOES+Al build ($M over the period, $40/MWh case; a negative net means the whole proposal costs less than today's grid). Feeder copper assumes the conductors are renewed once in 60 years, and is left out at 30. Shorter waits come from {{s:id02051}}.", "",
+        "| System, years | Feeder copper | DC at home | Fire vaults | Insurance, spills, disposal | Theft, shorter waits | Net before | Net after |",
+        "|:---|:---|:---|:---|:---|:---|:---|:---|",
+    ]
+    for (name, *_r) in SYSTEMS:
+        for yrs in periods:
+            items, sv_total, net = design_sav[(name, yrs, "low")]
+            v = dict(items)
+            L.append("| %s, %d | %s | %s | %s | %s | %s | %s | **%s** |" % (
+                name, yrs, f0(v["Feeder copper"]), f0(v["DC at home"]), f0(v["Fire vaults"]), f0(v["Insurance"] + v["Spills"] + v["Oil disposal"]), f0(v["Shorter waits"] + v["Oil theft"]),
+                fs(sys_out[(name, yrs, "low")]["tot_mat_noes"][2]), fs(net)))
+    L += ["",
+        "How firm these are: feeder copper is computed from conductor mass ({{s:id02044}}), waits from the model of {{s:id02051}}, and American household use is the EIA 2022 figure. The other quantities are middle estimates, many of them inferred: 10%% of urban 500 kVA units indoors at $125,000 of fire protection each; 60%% of home electricity in appliances able to take 380 V DC, each losing 8%% in its own rectifier against 1.5%% in a shared one, phased in over 15 years; and mineral-oil theft of 3.5%% of distribution units a year in Zambia against 1%% with ester. Not counted: oil-containment works, which ester still needs indoors and, in the United States, under spill rules that cover vegetable oils; and fire damage, sabotage, blockade and data-center revenue, which depend on events ({{s:id02051}}, {{s:id02052}}).", "",
+    ]
+
+    L += ["At $85/MWh and 70%% load the net over 60 years, design savings included, is %s M for America, %s M for Germany and %s M for Zambia." % tuple(
+        fs(design_sav[(n_, 60, "high")][2]) for n_ in ("America", "Germany", "Zambia")), ""]
 
     # B.10 All-DC comparison
     ratios_noes = [dc1 / no1 for (name, *_r) in SYSTEMS for yrs in periods[:1] for (no1, if1, mat_e, mat_s, dc1, dc2) in (dcs[(name, yrs, "low")],) if no1 > 0]
@@ -886,7 +949,7 @@ def appendix():
             no1, if1, mat_e, mat_s, dc1, dc2 = dcs[(name, yrs, "low")]
             L.append("| %s | %d yr | %s | %s | %s | +%s to +%s |" % (
                 name, yrs, fs(no1), fs(mat_e), fs(dc1), f0(dc1 - no1), f0(dc1 - mat_e)))
-    L += ["", "Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~%.0f–%.0f×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~%.1f× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs." % (min(ratios_noes), max(ratios_noes), am_dc_tot_ratio), ""]
+    L += ["", "Over 30 years, in every country, the proposed all-DC grid adds **roughly an order of magnitude (~%.0f–%.0f×) more incremental cost over today's grid** than peacetime NOES 12 Hz AC (~%.1f× total 30-year backbone TCO in America, driven by 15-year SST module replacement and continuous switching losses), while concentrating total supply-chain vulnerability in overseas cleanroom fabs. The savings from DC appliances at the home would accrue to either grid, so they are left out of this comparison." % (min(ratios_noes), max(ratios_noes), am_dc_tot_ratio), ""]
 
     # B.11 Resilience, Transformer Wait, and Embargo Break-Even
     L += [
@@ -931,13 +994,13 @@ def appendix():
                 return "%.1f%%" % (100.0 * cost / (30.0 * ben))
             L.append("| %s | %s | $%s M | %s / %s |" % (name, sc_name, f0(ben), pbe(c_no), pbe(c_ma)))
 
-    am60_min = sys_out[("America", 60, "low")]["tot_mat_noes"][2]
-    de60_min = sys_out[("Germany", 60, "low")]["tot_mat_noes"][2]
+    am60_min = design_sav[("America", 60, "low")][2]
+    de60_min = design_sav[("Germany", 60, "low")][2]
     zb_wait30 = (zall["Zambia"][1][2] - zall["Zambia"][2][2]) * 30.0
     L += [
         "",
-        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against today's grid at wholesale energy prices (`$40/MWh`, 50%% load), America stands at **%s M** (a **$%s M** saving; **%s M** at `$85/MWh`, 70%% load) and Germany at **%s M**." % (
-            f0(zb_wait30), fs(am60_min), f0(abs(am60_min)), fs(am60_hi["tot_mat_noes"][2]), fs(de60_min)),
+        "In Zambia (`0%%` spares), avoiding ordinary-year transformer waits saves **$%s M over 30 years** at the 3%%/yr baseline and remains strongly positive even at 1%%/yr (`1.65%% → 0.49%%`) or 2%%/yr (`3.30%% → 0.98%%`), paying back the entire 12 Hz premium **even with zero embargoes or wars**. In America and Germany, a single 5-year GOES embargo or blockade saves hundreds of billions to $1.78 trillion, reaching 30-year break-even at **0.2%%–0.8%%/yr** in the mature NOES+Al build. Over 60 years against today's grid, design savings included, at wholesale energy prices (`$40/MWh`, 50%% load), America stands at **%s M** (a **$%s M** saving; **%s M** at `$85/MWh`, 70%% load) and Germany at **%s M**." % (
+            f0(zb_wait30), fs(am60_min), f0(abs(am60_min)), fs(design_sav[("America", 60, "high")][2]), fs(de60_min)),
         "",
     ]
 

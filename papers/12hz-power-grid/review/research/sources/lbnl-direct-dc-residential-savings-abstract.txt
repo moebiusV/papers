@@ -1,0 +1,78 @@
+URL: https://ees.lbl.gov/publications/energy-savings-direct-dc-us
+TITLE: Energy savings from direct-DC in U.S. residential buildings | Energy Efficiency Studies
+SAVED: 122702
+
+Skip to main content
+Berkeley Lab
+(link is external)
+Energy Technologies Area
+(link is external)
+Energy Analysis Division
+(link is external)
+What We Do
+Energy Use Analysis
+Energy Price Analysis
+Product Lifecycle Cost & Payback Period Analysis
+Market Assessment & Forecasting
+National Impacts Assessment
+Testing Capabilities
+Publications
+Energy savings from direct-DC in U.S. residential buildings
+Publication Type
+Journal Article
+Date Published
+01/2014
+Authors
+Vossos, Vagelis
+Karina Garbesi
+Hongxia Shen
+DOI
+10.1016/j.enbuild.2013.09.009
+(link is external)
+Abstract
+An increasing number of energy-efficient appliances operate on direct current (DC) internally, offering the potential to use DC directly from renewable energy systems, thereby avoiding the energy losses inherent in converting power to alternating current (AC) and back. This paper investigates that potential for net-metered residences with on-site photovoltaics (PV) by modeling the net power draw of a ‘direct-DC house’ compared to that of a typical net-metered house with AC distribution, assuming identical DC-internal loads. The model comparisons were run for 14 cities in the United States, using hourly, simulated PV-system output and residential loads. The model tested the effects of climate and battery storage. A sensitivity analysis was conducted to determine how future changes in the efficiencies of power system components might affect potential energy savings. Based on this work, we estimate that net-metered PV residences could save 5% of their total electricity load for houses without storage and 14% for houses with storage. Direct-DC energy savings are sensitive to power system and appliance conversion efficiencies but are not significantly influenced by climate.
+Journal
+Energy and Buildings
+Volume
+Volume 68, Part A
+Year of Publication
+2014
+URL
+http://www.sciencedirect.com/science/article/pii/S0378778813005720
+(link is external)
+Organization
+Energy Efficiency Studies Department
+Research Areas
+EA Energy Efficiency
+(link is external)
+(link is external)
+(link is external)
+©2026 Energy Technologies Area, Berkeley Lab
+OUR ORGANIZATION
+Lawrence Berkeley National Laboratory
+(link is external)
+Energy Technologies Area
+(link is external)
+Energy Analysis Division
+(link is external)
+Privacy and Security Notice
+(link is external)
+Lawrence Berkeley National Laboratory
+(link is external)
+twitter
+(link is external)
+instagram
+(link is external)
+LinkedIn
+(link is external)
+facebook
+(link is external)
+youtube
+(link is external)
+DOE logo
+UC logo
+A U.S. Department of Energy National Laboratory Managed by the University of California
+Questions & Comments
+(link is external)
+Privacy & Security Notice
+(link is external)
